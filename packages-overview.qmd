@@ -680,3 +680,11 @@ packages](https://www.epirhandbook.com/en/new_pages/packages_suggested.html).
   | [ctpteam/DST](https://github.com/ctpteam/DST)                                                         | Guide to LPR3, DST manuals, slides and a heaven PDF                                                                       |
   | [steno-aarhus/registers-project-database](https://steno-aarhus.github.io/registers-project-database/) | Steno Diabetes Center Aarhus's own database: variable lists, register descriptions and application templates for the Danish Health Data Authority |
   | [github.com/tagteam](https://github.com/tagteam)                                                      | `riskRegression`, `prodlim`, `Publish`, `pec`, `heaven` - Thomas Gerds and Brice Ozenne, KU (University of Copenhagen) Biostatistics                 |
+
+## Versions the code was tested with
+
+The code on this page was run on synthetic data with these package versions.
+The versions for the whole guide are in `renv.lock` in the
+[repository](https://github.com/register-guide/registers-guide).
+
+{{< include /includes/_tested-package-versions.md >}}
