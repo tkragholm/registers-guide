@@ -413,8 +413,9 @@ practice](good-coding-practice.qmd).
 
 ```r
 # Step 3: exclude prevalent cases ----------------------------------------------
-# hip fracture (example study): S72.0-S72.2, as in the case definition
-# "hip-fracture" (version 1) on the Case definitions page. Adapt to your outcome.
+# hip fracture (example study): S72.0-S72.2, the codes of the case definition
+# "hip-fracture" (version 1) on the Case definitions page, which were
+# validated in a narrower group (see Outcomes). Adapt to your outcome.
 OUTCOME_CODES <- c("S720", "S721", "S722")
 
 # diagnoses = every contact with an outcome code, for EVERYONE in BEF (not only

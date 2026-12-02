@@ -38,6 +38,27 @@ figures page can be used at any point; it sits after Table 1 in the menu. Read t
   | [Analysing costs](analysing-costs.qmd)                   | `glm` (two-part model, GLM with log link; skewed costs with zeros)                  |
   | [Sensitivity analyses](sensitivity-analyses.qmd)         | `survival` (robustness checks, negative control outcome, active comparator)         |
 
+## The example study {#example-study}
+
+The analysis pages read `analysis.rds` from [Link your
+extracts](joins.qmd). In the guide's example study (bariatric surgery and hip
+fracture, see [Plan your study](plan-your-study.qmd#key-concepts)),
+`exposure` is 1 for the operated patients and 0 for their matched
+comparators, `outcome` is hip fracture, and `status_code` is 0 for censored,
+1 for hip fracture and 2 for death. Its analysis is three steps:
+
+- Table 1 of the two groups ([Descriptive tables](descriptive-tables.qmd)).
+- The cumulative incidence of hip fracture with death as a competing event,
+  and the cause-specific Cox models ([Time-to-event](time-to-event.qmd#competing-risks)).
+- The adjusted 5-year risk of hip fracture in each group and the difference
+  ([Time-to-event](time-to-event.qmd#adjusted-risk)), with persons
+  bootstrapped, since a comparator can appear more than once.
+
+The comparators come from the general population, so the difference compares
+operated patients with people of the same age and sex. It is not the effect of
+surgery ([What the example compares](plan-your-study.qmd#example-comparison)).
+To run these steps on synthetic data, see [Run the example](plan-your-study.qmd#run-the-example).
+
 ::: {.callout-warning}
 **Output control decides what you can compute, not just what you can send.**
 Only aggregated results leave DST (Statistics Denmark), and cells below the threshold (3 or 5

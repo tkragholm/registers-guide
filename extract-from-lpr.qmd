@@ -491,8 +491,9 @@ person](#one-row-per-person) shows the other way of collapsing.
 # filter, inner_join, group_by, arrange, slice, left_join
 library(dplyr)
 
-# hip fracture (example study): DS720, DS721, DS722 and their subcodes, as in
-# the case definition "hip-fracture" (version 1) on the Case definitions page.
+# hip fracture (example study): DS720, DS721, DS722 and their subcodes, the
+# codes of the case definition "hip-fracture" (version 1) on the Case
+# definitions page, which were validated in a narrower group (see Outcomes).
 # Change to your outcome.
 CODES_REGEX <- "^DS72[012]"
 
@@ -890,8 +891,9 @@ all_dx <- get_lpr_diagnoses(
 # Returns: source | pnr | c_pattype | date_contact | date_end | c_diag | c_diagtype | icd3
 
 # Extract one outcome from all_dx - repeat per outcome (only if you pulled ALL, i.e. no icd_codes)
-# hip fracture (example study): DS720, DS721, DS722 and their subcodes, as in
-# the case definition "hip-fracture" (version 1) on the Case definitions page
+# hip fracture (example study): DS720, DS721, DS722 and their subcodes, the
+# codes of the case definition "hip-fracture" (version 1) on the Case
+# definitions page, which were validated in a narrower group (see Outcomes)
 CODES_REGEX <- "^DS72[012]"
 
 hip_fracture <- all_dx %>%

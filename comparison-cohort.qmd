@@ -85,6 +85,41 @@ Choose based on your research question; some studies report both. If you use mor
 
 </details>
 
+### The example study's comparison group {#example-comparison-group}
+
+The code on this page draws the example's comparators from the general
+population, matched on age and sex. For bariatric surgery that compares people
+with severe obesity with people who mostly do not have it, and obesity is
+associated with hip fracture. What that comparison estimates, and what it
+cannot, is in [Plan your study](plan-your-study.qmd#example-comparison).
+
+An indication-based pool keeps only people with a hospital diagnosis of
+obesity (ICD-10 E66). On this page that is one more date per person, used like
+the outcome and exposure dates, and the same rule applies to the exposed
+before matching. Add it after [building the pool](#code-build-the-pool):
+
+```{.r .fragment}
+# first hospital diagnosis of obesity (ICD-10 E66) for everyone in BEF
+obesity <- get_lpr_diagnoses(pnr_vector = demographics$pnr, icd_codes = "E66") %>%
+  group_by(pnr) %>%
+  summarise(first_obesity_date = min(date_contact))
+
+pool <- pool %>% left_join(obesity, by = "pnr")
+# the exposed must have the diagnosis before their index date
+exposed <- exposed %>%
+  inner_join(obesity, by = "pnr") %>%
+  filter(first_obesity_date < index_date)
+
+# Route B, in the loop next to the exposure-free and outcome-free filters:
+#   filter(!is.na(first_obesity_date) & first_obesity_date < idx)
+# Route A, in spells (after joining obesity on pnr); no diagnosis gives NA,
+# and the filter on eligible_from < end_fu then drops the row:
+#   eligible_from = pmax(eligible_from, first_obesity_date + 1)
+```
+
+Whether the diagnosis must come before the index date or may fall on it is a
+design choice. Use the same rule for both groups.
+
 <details>
 <summary>Which variables to match on, and how many comparison persons per exposed</summary>
 
