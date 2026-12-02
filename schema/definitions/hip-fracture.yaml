@@ -69,16 +69,20 @@ validation:
       record, written on the day of surgery, giving the indication, the
       diagnosis and the procedure. Reviewers did not see the registry data.
     results:
-      - {code_list: all, measure: ppv, estimate: 100, confirmed: 750, n: 750,
-         table: "Results, first paragraph (hip fracture of any kind, surgery on the recorded date)"}
+      - {code_list: all, measure: ppv, estimate: 100, confirmed: 750, total: 750,
+         table: "Results, first paragraph"}
       - {code_list: femoral-neck, measure: ppv, estimate: 90, ci_low: 86, ci_high: 93,
-         confirmed: 225, n: 250, table: "Table 2"}
+         confirmed: 225, total: 250, table: "Table 2"}
       - {code_list: trochanteric, measure: ppv, estimate: 92, ci_low: 87, ci_high: 95,
-         confirmed: 229, n: 250, table: "Table 2"}
+         confirmed: 229, total: 250, table: "Table 2"}
       - {code_list: subtrochanteric, measure: ppv, estimate: 83, ci_low: 78, ci_high: 88,
-         confirmed: 208, n: 250, table: "Table 2"}
+         confirmed: 208, total: 250, table: "Table 2"}
       - {code_list: [trochanteric, subtrochanteric], measure: ppv, estimate: 97,
-         ci_low: 95, ci_high: 98, confirmed: 483, n: 500, table: "Table 2"}
+         ci_low: 95, ci_high: 98, confirmed: 483, total: 500, table: "Table 2"}
+    results_note: >-
+      The 100% for all codes means that every sampled patient had a hip
+      fracture of some kind and had surgery on the date in the registry. The
+      lower figures per code are for the type of fracture.
 
 no_danish_validation: null
 

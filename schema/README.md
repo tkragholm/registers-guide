@@ -385,7 +385,8 @@ validation:                  # one entry per study, or per approach in a study
     reference_standard: >-
     results:
       - {code_list: femoral-neck, measure: ppv, estimate: 90, ci_low: 86, ci_high: 93,
-         confirmed: 225, n: 250, table: "Table 2"}
+         confirmed: 225, total: 250, table: "Table 2"}
+    results_note: null       # optional: how to read the results, shown under them
 no_danish_validation: null   # required text when no entry has danish: true
 provenance:
   source_url: https://doi.org/10.2147/CLEP.S238722
@@ -414,7 +415,7 @@ to tell first-time from recurrent myocardial infarction. They are not part of
 the case and the R helper leaves them out unless asked.
 
 **Results are the published numbers, rounded as published.** `estimate`,
-`ci_low` and `ci_high` are percentages. `confirmed` and `n` are the counts
+`ci_low` and `ci_high` are percentages. `confirmed` and `total` are the counts
 behind them where the paper gives them. `table` names the table or figure the
 row came from. A result that applies to the whole definition rather than one
 list uses `code_list: all`, and a result for several lists pooled gives them

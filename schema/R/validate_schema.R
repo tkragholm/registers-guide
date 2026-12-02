@@ -543,8 +543,12 @@ validate_definitions <- function(schema, add) {
                    !(r$ci_low <= est && est <= r$ci_high)) {
           add(rw, ": estimate ", est, " lies outside its interval ", r$ci_low, "-", r$ci_high)
         }
-        if (is.numeric(r$confirmed) && is.numeric(r$n) && r$confirmed > r$n) {
-          add(rw, ": confirmed is larger than n")
+        # `total`, not `n`: YAML 1.1 reads a bare n as false, key or not.
+        if (!is.null(r[["n"]]) || "FALSE" %in% names(r)) {
+          add(rw, ": use `total` for the number reviewed, not `n`")
+        }
+        if (is.numeric(r$confirmed) && is.numeric(r$total) && r$confirmed > r$total) {
+          add(rw, ": confirmed is larger than total")
         }
       }
     }

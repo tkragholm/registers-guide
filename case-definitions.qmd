@@ -1,0 +1,51 @@
+---
+title: "Case definitions"
+subtitle: "Codes for conditions as published in Danish validation studies, with what each study found"
+date: last-modified
+pagetitle: "Case definitions from Danish validation studies"
+description: "ICD-10 codes for conditions in the Danish National Patient Register, each as published in a Danish validation study, with the period, the population and the positive predictive value the study found, and a CSV of the codes."
+---
+
+Use this page when you need codes for a condition in LPR (the National
+Patient Register) and a published source for them. Each definition gives the
+codes as a Danish validation study used them, which registers it searched, the
+years and patients it covered, and what it found when it checked the codes
+against medical records. You end with a list of codes you can cite, and a CSV
+to read into R.
+
+::: {.callout-important}
+**As published, not recommended.** Every definition here is what one study
+did and found. Whether the codes suit your study depends on your question, your
+years and your population. A positive predictive value (PPV) from 2014 in
+patients over 65 says little about 1995 or about children, and a high PPV says
+nothing about how many true cases the codes miss (sensitivity), which most of
+these studies did not measure. Read the population and the period before you
+rely on a number, and cite the study, which is where the numbers come from.
+:::
+
+For **diabetes**, use [OSDC](osdc.qmd), the validated algorithm that combines
+diagnoses, prescriptions, podiatrist services and HbA1c results, rather than a
+list of diagnosis codes. For how far a diagnosis code can be trusted in general, see
+[Misclassification](outcomes.qmd#misclassification).
+
+<details>
+<summary>Where these definitions come from</summary>
+
+Each definition is a file in the guide's schema, `schema/definitions/<id>.yaml`,
+built the same way as the register tables: every code and every number is
+taken from the paper or its supplement, and the file says which table it came
+from. The page and the CSV files are generated from those files. A definition
+gets a new version number whenever a code or a recorded result changes. The
+format, and how to add a definition, is described in the [schema
+README](https://github.com/register-guide/registers-guide/blob/main/schema/README.md#case-definitions).
+Only conditions with a published source are added.
+
+</details>
+
+{{< include _generated/case-definitions.md >}}
+
+## See also
+
+- [Extract from LPR](extract-from-lpr.qmd): `get_lpr_diagnoses()` and the D prefix
+- [Understand LPR](understand-lpr.qmd#diagtype): diagnosis types A, B and the others
+- [Outcomes](outcomes.qmd#where-does-your-codelist-come-from): where else to find code lists
