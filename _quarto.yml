@@ -27,6 +27,8 @@ project:
     # Fetched by the browser on the "Find a variable" page, so it has to be
     # copied into _site even though nothing links to it as a page.
     - "assets/variables.json"
+    # The code lists offered for download on the Case definitions page.
+    - "assets/case-definitions/*.csv"
     - "assets/search-index.json"
     # Larger favicons, linked from the page header (see format: html: below).
     - "assets/favicon-192.png"
@@ -225,6 +227,8 @@ website:
               href: search.qmd
             - text: "Overview of registers"
               href: register-reference.qmd
+            - text: "Case definitions"
+              href: case-definitions.qmd
             - text: "Find a variable"
               href: find-a-variable.qmd
             - text: "How the registers join"

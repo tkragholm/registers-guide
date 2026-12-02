@@ -1,0 +1,100 @@
+id: myocardial-infarction
+label: Acute myocardial infarction
+version: 1
+summary: >-
+  ICD-10 I21 as a primary or secondary diagnosis on an inpatient contact, as
+  validated for first-time myocardial infarction in three hospitals in the
+  Central Denmark Region in 2010 to 2012.
+
+code_lists:
+  - id: ami
+    label: Acute myocardial infarction
+    code_system: icd10
+    codes: [I21]
+    published_as: "I21"
+  - id: ami-icd8
+    label: Acute myocardial infarction, ICD-8
+    code_system: icd8
+    codes: ["410"]
+    published_as: "410"
+    use: earlier_events
+
+registers: [lpr_adm, lpr_diag]
+
+lpr2_lpr3: >-
+  The study covers 2010 to 2012, which is LPR2 only. It says nothing about the
+  same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8 code
+  matters only when you look back before 1994 for an earlier infarction.
+
+validation:
+  - study:
+      authors: "Sundbøll J, Adelborg K, Munch T, Frøslev T, Sørensen HT, Bøtker HE, Schmidt M"
+      year: 2016
+      title: >-
+        Positive predictive value of cardiovascular diagnoses in the Danish
+        National Patient Registry: a validation study
+      journal: "BMJ Open"
+      volume: "6"
+      issue: "11"
+      pages: "e012832"
+      doi: "10.1136/bmjopen-2016-012832"
+      pmcid: "PMC5129042"
+    danish: true
+    validated: >-
+      The positive predictive value of a first-time diagnosis of myocardial
+      infarction, and of a recurrent one. The study validated other
+      cardiovascular diagnoses in the same way. Sensitivity could not be
+      estimated, because patients were sampled on the codes.
+    population: >-
+      Up to 100 randomly sampled patients per diagnosis, discharged with a
+      first-time primary or secondary diagnosis from departments of cardiology,
+      internal medicine, acute medicine and neurology at Aarhus University
+      Hospital and the regional hospitals of Randers and Herning. For
+      myocardial infarction only inpatient diagnoses were sampled.
+    period: {from: 2010, to: 2012}
+    register_version: LPR2
+    diagnosis_types: [A, B]
+    contact_types: [inpatient]
+    lookback: >-
+      Not given as a number of years. ICD-8 codes were used to identify
+      first-time and recurrent ICD-10 diagnoses (Supplementary Table 1,
+      footnote a).
+    other_criteria: null
+    reference_standard: >-
+      The discharge summary, or the full medical record where the summary did
+      not settle it, reviewed by one of three physicians, with a second review
+      where in doubt. Descriptions of ECGs and other tests were used, not the
+      recordings themselves.
+    results:
+      - {code_list: ami, measure: ppv, estimate: 97, ci_low: 91, ci_high: 99,
+         confirmed: 96, total: 99, subgroup: "first-time", table: "Figure 1"}
+      - {code_list: ami, measure: ppv, estimate: 99, ci_low: 94, ci_high: 100,
+         confirmed: 88, total: 89, subgroup: "first-time, primary diagnosis", table: "Table 4"}
+      - {code_list: ami, measure: ppv, estimate: 80, ci_low: 49, ci_high: 94,
+         confirmed: 8, total: 10, subgroup: "first-time, secondary diagnosis", table: "Table 4"}
+      - {code_list: ami, measure: ppv, estimate: 88, ci_low: 80, ci_high: 93,
+         confirmed: 88, total: 100,
+         subgroup: "recurrent, the first readmission after the initial diagnosis",
+         table: "Figure 1"}
+    results_note: >-
+      A recurrent infarction counted only if the patient had been discharged
+      for more than 24 hours, so that a transfer between departments was not
+      taken for a new event. Confidence intervals are Wilson score intervals.
+
+no_danish_validation: null
+
+provenance:
+  source_url: https://doi.org/10.1136/bmjopen-2016-012832
+  source_type: validation_study
+  verified_on: 2026-12-02
+  verified_against: >-
+    Sundbøll et al. 2016, full text on PubMed Central (PMC5129042) and the
+    online supplement. ICD-10, ICD-8 and inpatient restriction from
+    Supplementary Table 1 and its footnote a. Population, departments,
+    hospitals and the 24-hour rule from Methods, Study population. Overall
+    and recurrent PPVs from Figure 1; by primary and secondary diagnosis
+    from Table 4.
+  guide_page: null
+  credit: null
+
+reviewed: null

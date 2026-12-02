@@ -1,0 +1,102 @@
+id: hip-fracture
+label: Hip fracture
+version: 1
+summary: >-
+  ICD-10 S72.0 (neck of femur), S72.1 (trochanteric) and S72.2
+  (subtrochanteric), as validated among patients over 65 who had surgery for a
+  hip fracture and were recorded in the Danish Multidisciplinary Hip Fracture
+  Registry, which takes its diagnoses from LPR.
+
+code_lists:
+  - id: femoral-neck
+    label: Fracture of the neck of femur
+    code_system: icd10
+    codes: [S720]
+    published_as: "DS720"
+  - id: trochanteric
+    label: Trochanteric fracture
+    code_system: icd10
+    codes: [S721]
+    published_as: "DS721"
+  - id: subtrochanteric
+    label: Subtrochanteric fracture
+    code_system: icd10
+    codes: [S722]
+    published_as: "DS722"
+
+registers: [lpr_adm, lpr_diag]
+
+lpr2_lpr3: >-
+  The study covers 2014 to 2017, which is LPR2 only. It says nothing about
+  the same codes in LPR3, where they are found in `lpr_a_diagnose`.
+
+validation:
+  - study:
+      authors: "Hjelholt TJ, Edwards NM, Vesterager JD, Kristensen PK, Pedersen AB"
+      year: 2020
+      title: >-
+        The positive predictive value of hip fracture diagnoses and surgical
+        procedure codes in the Danish Multidisciplinary Hip Fracture Registry
+        and the Danish National Patient Registry
+      journal: "Clin Epidemiol"
+      volume: "12"
+      pages: "123-131"
+      doi: "10.2147/CLEP.S238722"
+      pmcid: "PMC7007794"
+    danish: true
+    validated: >-
+      The positive predictive value of each of the three diagnosis codes, and
+      of five groups of surgical procedure codes (NOMESCO KNFB and KNFJ), as
+      recorded in the Danish Multidisciplinary Hip Fracture Registry. The
+      registry takes both from LPR. Sensitivity, specificity and negative
+      predictive value were not studied.
+    population: >-
+      A random sample of 750 patients over 65 years of age who were surgically
+      treated for a hip fracture: 150 from each of five hospitals in the
+      Central Denmark and North Denmark Regions, with 50 per diagnosis code at
+      each hospital.
+    period: {from: 2014, to: 2017}
+    register_version: LPR2
+    diagnosis_types: null
+    contact_types: null
+    lookback: null
+    other_criteria: >-
+      Surgery. The hip fracture registry only includes patients recorded in
+      LPR with both a diagnosis code and a procedure code, so every sampled
+      patient had a procedure code for hip fracture surgery.
+    reference_standard: >-
+      The operating surgeon's description of the procedure in the medical
+      record, written on the day of surgery, giving the indication, the
+      diagnosis and the procedure. Reviewers did not see the registry data.
+    results:
+      - {code_list: all, measure: ppv, estimate: 100, confirmed: 750, total: 750,
+         table: "Results, first paragraph"}
+      - {code_list: femoral-neck, measure: ppv, estimate: 90, ci_low: 86, ci_high: 93,
+         confirmed: 225, total: 250, table: "Table 2"}
+      - {code_list: trochanteric, measure: ppv, estimate: 92, ci_low: 87, ci_high: 95,
+         confirmed: 229, total: 250, table: "Table 2"}
+      - {code_list: subtrochanteric, measure: ppv, estimate: 83, ci_low: 78, ci_high: 88,
+         confirmed: 208, total: 250, table: "Table 2"}
+      - {code_list: [trochanteric, subtrochanteric], measure: ppv, estimate: 97,
+         ci_low: 95, ci_high: 98, confirmed: 483, total: 500, table: "Table 2"}
+    results_note: >-
+      The 100% for all codes means that every sampled patient had a hip
+      fracture of some kind and had surgery on the date in the registry. The
+      lower figures per code are for the type of fracture.
+
+no_danish_validation: null
+
+provenance:
+  source_url: https://doi.org/10.2147/CLEP.S238722
+  source_type: validation_study
+  verified_on: 2026-12-02
+  verified_against: >-
+    Hjelholt et al. 2020, full text on PubMed Central (PMC7007794). Codes and
+    their labels from Methods, Study Population. Period, age and sampling from
+    Methods, Study Population. The requirement of a procedure code from the
+    Discussion. Per-code PPVs and counts from Table 2. The overall 100% from
+    the first paragraph of Results.
+  guide_page: plan-your-study.qmd#hip-fracture-codes
+  credit: null
+
+reviewed: null

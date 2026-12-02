@@ -1,0 +1,116 @@
+---
+title: "Case definitions"
+subtitle: "Codes for conditions as published in Danish validation studies, with what each study found"
+date: last-modified
+pagetitle: "Case definitions from Danish validation studies"
+description: "ICD-10 codes for conditions in the Danish National Patient Register, each as published in a Danish validation study, with the period, the population and the positive predictive value the study found, and a CSV of the codes."
+---
+
+Use this page when you need codes for a condition in LPR (the National
+Patient Register) and a published source for them. Each definition gives the
+codes as a Danish validation study used them, which registers it searched, the
+years and patients it covered, and what it found when it checked the codes
+against medical records. You end with a list of codes you can cite, and a CSV
+to read into R.
+
+{{< include /includes/_code-status.qmd >}}
+
+::: {.callout-important}
+**As published, not recommended.** Every definition here is what one study
+did and found. Whether the codes suit your study depends on your question, your
+years and your population. A positive predictive value (PPV) from 2014 in
+patients over 65 says little about 1995 or about children, and a high PPV says
+nothing about how many true cases the codes miss (sensitivity), which most of
+these studies did not measure. Read the population and the period before you
+rely on a number, and cite the study, which is where the numbers come from.
+:::
+
+For **diabetes**, use [OSDC](osdc.qmd), the validated algorithm that combines
+diagnoses, prescriptions, podiatrist services and HbA1c results, rather than a
+list of diagnosis codes. For how far a diagnosis code can be trusted in general, see
+[Misclassification](outcomes.qmd#misclassification).
+
+<details>
+<summary>Where these definitions come from</summary>
+
+Each definition is a file in the guide's schema, `schema/definitions/<id>.yaml`,
+built the same way as the register tables: every code and every number is
+taken from the paper or its supplement, and the file says which table it came
+from. The page and the CSV files are generated from those files. A definition
+gets a new version number whenever a code or a recorded result changes. The
+format, and how to add a definition, is described in the [schema
+README](https://github.com/register-guide/registers-guide/blob/main/schema/README.md#case-definitions).
+Only conditions with a published source are added.
+
+</details>
+
+## Use the codes in R {#use-in-r}
+
+Each definition below has its codes as a CSV, one row per code. `code` is the
+code without the D that LPR puts in front of ICD-10 codes, which is what
+`get_lpr_diagnoses()` from [Extract from
+LPR](extract-from-lpr.qmd#reusable-function) takes. `code_lpr` is the code as
+LPR holds it, for filtering with `%in%` or a regular expression of your own.
+`use` is `case` for the codes that find the condition and `earlier_events` for
+codes a study searched only to decide whether an event was the first.
+
+The DST servers have no internet, so the CSV goes into your project folder
+like any other file you bring in. For a short list it can be simpler to copy
+the codes into your script, as the pages of this guide do, with the
+definition's name and version in a comment.
+
+```r
+# %>%, filter()
+library(dplyr)
+
+# Function: read_case_codes() - the codes of one case definition ----------
+read_case_codes <- function(path, code_lists = NULL, use_for = "case") {
+  # Arguments:
+  #   path       : the CSV downloaded from this page,
+  #                e.g. "path/to/hip-fracture.csv"
+  #   code_lists : optional, the code lists to keep, e.g. c("femoral-neck").
+  #                Default NULL = every list in the definition.
+  #   use_for    : "case" = the codes that find the condition (default);
+  #                "earlier_events" = codes used only to look back for an
+  #                earlier event, such as ICD-8 codes
+  # colClasses = "character" keeps codes as text, so none lose a leading zero
+  codes <- read.csv(path, colClasses = "character") %>%
+    filter(use %in% use_for)
+  if (!is.null(code_lists)) {
+    codes <- codes %>% filter(code_list %in% code_lists)
+  }
+  codes
+}
+```
+
+With the guide's own LPR extraction, for the example study's hip fracture
+outcome:
+
+```r
+# your cohort from Build your study population: row_id, pnr, index_date
+cohort <- readRDS("path/to/full_cohort.rds")
+
+# Hip fracture, version 1 of the definition below (Hjelholt et al. 2020)
+hip_codes <- read_case_codes("path/to/hip-fracture.csv")
+# "S720" "S721" "S722"
+hip_codes$code
+
+# get_lpr_diagnoses() is defined on Extract from LPR; it adds the D itself
+hip_dx <- get_lpr_diagnoses(unique(cohort$pnr), icd_codes = hip_codes$code)
+# one row per diagnosis; c_diag holds the code as LPR has it, e.g. "DS720"
+count(hip_dx, c_diag)
+```
+
+`get_lpr_diagnoses()` matches ICD-10 codes only. ICD-8 codes have no D in LPR,
+so read the `earlier_events` rows separately and match them against `c_diag`
+for the years before 1994 yourself.
+
+## The definitions {#definitions}
+
+{{< include _generated/case-definitions.md >}}
+
+## See also
+
+- [Extract from LPR](extract-from-lpr.qmd): `get_lpr_diagnoses()` and the D prefix
+- [Understand LPR](understand-lpr.qmd#diagtype): diagnosis types A, B and the others
+- [Outcomes](outcomes.qmd#where-does-your-codelist-come-from): where else to find code lists

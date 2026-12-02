@@ -465,10 +465,22 @@ check_links <- function() {
   n_anchors <- 0L
 
   ids_cache <- new.env(parent = emptyenv())
+  # An anchor can sit in an included file, such as a section of
+  # _generated/case-definitions.md, so the includes are read as part of the page.
+  with_includes <- function(path) {
+    lines <- readLines(path, warn = FALSE)
+    inc <- regmatches(lines, regexpr("\\{\\{< include [^ ]+ >\\}\\}", lines))
+    for (i in inc) {
+      target <- sub("^\\{\\{< include ([^ ]+) >\\}\\}$", "\\1", i)
+      f <- if (startsWith(target, "/")) file.path(ROOT, target) else file.path(dirname(path), target)
+      if (file.exists(f)) lines <- c(lines, readLines(f, warn = FALSE))
+    }
+    lines
+  }
   ids_for <- function(path) {
     key <- normalizePath(path, mustWork = FALSE)
     if (is.null(ids_cache[[key]])) {
-      ids_cache[[key]] <- if (file.exists(key)) page_ids(readLines(key, warn = FALSE)) else character()
+      ids_cache[[key]] <- if (file.exists(key)) page_ids(with_includes(key)) else character()
     }
     ids_cache[[key]]
   }
@@ -538,8 +550,9 @@ check_links <- function() {
   # it, so a page that gets renamed or a section that gets rewritten breaks it
   # silently. An anchor is allowed and expected: landing at the top of a long
   # page is barely better than no link.
-  schema_dir <- file.path(ROOT, "schema", "registers")
-  if (dir.exists(schema_dir)) {
+  # Case definitions point into the guide the same way.
+  for (schema_dir in file.path(ROOT, "schema", c("registers", "definitions"))) {
+    if (!dir.exists(schema_dir)) next
     for (yf in list.files(schema_dir, pattern = "\\.yaml$", full.names = TRUE)) {
       yl <- readLines(yf, warn = FALSE)
       for (i in seq_along(yl)) {
@@ -549,7 +562,7 @@ check_links <- function() {
         if (identical(link, "null")) next
         target <- sub("#.*$", "", link)
         anchor <- if (grepl("#", link)) sub("^[^#]*#", "", link) else ""
-        where <- paste0("schema/registers/", basename(yf), ":", i)
+        where <- paste0("schema/", basename(schema_dir), "/", basename(yf), ":", i)
         check_target(target, file.path(ROOT, target), where)
         if (file.exists(file.path(ROOT, target))) {
           check_anchor(file.path(ROOT, target), anchor, where, link)
@@ -601,14 +614,16 @@ check_schema <- function() {
     if (found$severity[i] == "error") fail("schema - ", found$message[i])
     else warn("schema - ", found$message[i])
   }
-  cat("Checked ", length(schema$registers), " registers and ",
-      length(schema$code_systems), " code systems, ",
+  cat("Checked ", length(schema$registers), " registers, ",
+      length(schema$code_systems), " code systems and ",
+      length(schema$definitions), " case definitions, ",
       sum(found$severity == "error"), " errors.\n", sep = "")
 
   # Regenerate into a temp dir and compare, file by file.
   gen_dir <- file.path(ROOT, "_generated")
   tmp <- file.path(tempdir(), "schema-tables-check")
   unlink(tmp, recursive = TRUE)
+  unlink(file.path(tempdir(), "assets", "case-definitions"), recursive = TRUE)
   old_out <- Sys.getenv("SCHEMA_TABLES_OUT", unset = NA)
   old_pages <- Sys.getenv("SCHEMA_PAGES_OUT", unset = NA)
   pages_tmp <- file.path(dirname(tmp), "schema-pages-check")
@@ -689,6 +704,26 @@ check_schema <- function() {
   if (!file.exists(file.path(si_tmp, "search-index.json"))) {
     fail("the search index could not be built. ",
          "Run this to see the error: Rscript tools/build-search-index.R")
+  }
+
+  # The case-definition CSVs are downloads, so they live in assets/ too.
+  cd_fresh_dir <- file.path(dirname(tmp), "assets", "case-definitions")
+  cd_dir <- file.path(ROOT, "assets", "case-definitions")
+  cd_fresh <- if (dir.exists(cd_fresh_dir)) list.files(cd_fresh_dir, pattern = "\\.csv$") else character()
+  for (f in cd_fresh) {
+    committed <- file.path(cd_dir, f)
+    if (!file.exists(committed) ||
+        !identical(readLines(committed, warn = FALSE),
+                   readLines(file.path(cd_fresh_dir, f), warn = FALSE))) {
+      fail("assets/case-definitions/", f, " is missing or out of date. Run: just build-schema-tables")
+      n_drift <- n_drift + 1
+    }
+  }
+  if (dir.exists(cd_dir)) {
+    for (f in setdiff(list.files(cd_dir, pattern = "\\.csv$"), cd_fresh)) {
+      fail("assets/case-definitions/", f, " has no definition in schema/definitions/. Delete it")
+      n_drift <- n_drift + 1
+    }
   }
 
   vj <- file.path(ROOT, "assets", "variables.json")

@@ -637,7 +637,8 @@ Used in two places:
 filter(c_diagtype %in% c("A", "B"))
 # only post-operative contacts
 filter(date_contact >= surgery_date)
-# only hip fracture codes: DS720, DS721, DS722 and their subcodes (grepl() below)
+# only hip fracture codes: DS720, DS721, DS722 and their subcodes (grepl() below),
+# as in the case definition "hip-fracture" on the Case definitions page
 filter(grepl("^DS72[012]", c_diag))
 ```
 

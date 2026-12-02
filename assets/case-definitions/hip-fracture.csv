@@ -1,0 +1,4 @@
+"definition","version","code_list","label","use","code_system","code","code_lpr","published_as"
+"hip-fracture","1","femoral-neck","Fracture of the neck of femur","case","icd10","S720","DS720","DS720"
+"hip-fracture","1","trochanteric","Trochanteric fracture","case","icd10","S721","DS721","DS721"
+"hip-fracture","1","subtrochanteric","Subtrochanteric fracture","case","icd10","S722","DS722","DS722"

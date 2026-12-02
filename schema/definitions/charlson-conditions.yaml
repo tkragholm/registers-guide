@@ -1,0 +1,218 @@
+id: charlson-conditions
+label: Charlson comorbidity conditions
+version: 1
+summary: >-
+  The ICD-10 codes for the 19 conditions of the Charlson comorbidity index, as
+  validated for first-listed diagnoses on inpatient and outpatient contacts in
+  the North Jutland Region in 1998 to 2007. A record counted as confirmed if
+  it described a diagnosis in the same Charlson condition, which is what the
+  index needs, not necessarily the exact code.
+
+code_lists:
+  - id: myocardial-infarction
+    label: Myocardial infarction
+    code_system: icd10
+    codes: [I21, I22, I23]
+    published_as: "I21;I22;I23"
+  - id: congestive-heart-failure
+    label: Congestive heart failure
+    code_system: icd10
+    codes: [I50, I110, I130, I132]
+    published_as: "I50; I11.0; I13.0; I13.2"
+  - id: peripheral-vascular-disease
+    label: Peripheral vascular disease
+    code_system: icd10
+    codes: [I70, I71, I72, I73, I74, I77]
+    published_as: "I70; I71; I72; I73; I74; I77"
+  - id: cerebrovascular-disease
+    label: Cerebrovascular disease
+    code_system: icd10
+    codes: [I60-I69, G45, G46]
+    published_as: "I60-I69; G45; G46"
+  - id: dementia
+    label: Dementia
+    code_system: icd10
+    codes: [F00-F03, F051, G30]
+    published_as: "F00-F03; F05.1; G30"
+  - id: chronic-pulmonary-disease
+    label: Chronic pulmonary disease
+    code_system: icd10
+    codes: [J40-J47, J60-J67, J684, J701, J703, J841, J920, J961, J982, J983]
+    published_as: "J40-J47; J60-J67; J68.4; J70.1; J70.3; J84.1; J92.0; J96.1; J98.2; J98.3"
+  - id: connective-tissue-disease
+    label: Connective tissue disease
+    code_system: icd10
+    codes: [M05, M06, M08, M09, M30, M31, M32, M33, M34, M35, M36, D86]
+    published_as: "M05; M06; M08; M09;M30;M31; M32; M33; M34; M35; M36; D86"
+  - id: ulcer-disease
+    label: Ulcer disease
+    code_system: icd10
+    codes: [K221, K25-K28]
+    published_as: "K22.1; K25-K28"
+  - id: mild-liver-disease
+    label: Mild liver disease
+    code_system: icd10
+    codes: [B18, K700-K703, K709, K71, K73, K74, K760]
+    published_as: "B18; K70.0-K70.3; K70.9; K71; K73; K74; K76.0"
+  - id: diabetes
+    label: Diabetes mellitus
+    code_system: icd10
+    codes: [E100, E101, E109, E110, E111, E119]
+    published_as: "E10.0, E10.1; E10.9; E11.0; E11.1; E11.9"
+  - id: hemiplegia
+    label: Hemiplegia
+    code_system: icd10
+    codes: [G81, G82]
+    published_as: "G81; G82"
+  - id: renal-disease
+    label: Moderate/severe renal disease
+    code_system: icd10
+    codes: [I12, I13, N00-N05, N07, N11, N14, N17-N19, Q61]
+    published_as: "I12; I13; N00-N05; N07; N11; N14; N17-N19; Q61"
+  - id: diabetes-complications
+    label: Diabetes mellitus with chronic complications
+    code_system: icd10
+    codes: [E102-E108, E112-E118]
+    published_as: "E10.2-E10.8; E11.2-E11.8"
+  - id: any-tumour
+    label: Any tumour
+    code_system: icd10
+    codes: [C00-C75]
+    published_as: "C00-C75"
+  - id: leukaemia
+    label: Leukaemia
+    code_system: icd10
+    codes: [C91-C95]
+    published_as: "C91-C95"
+  - id: lymphoma
+    label: Lymphoma
+    code_system: icd10
+    codes: [C81-C85, C88, C90, C96]
+    published_as: "C81-C85; C88; C90; C96"
+  - id: severe-liver-disease
+    label: Moderate/severe liver disease
+    code_system: icd10
+    codes: [B150, B160, B162, B190, K704, K72, K766, I85]
+    published_as: "B15.0; B16.0; B16.2; B19.0; K70.4; K72; K76.6; I85"
+  - id: metastatic-tumour
+    label: Metastatic solid tumour
+    code_system: icd10
+    codes: [C76-C80]
+    published_as: "C76-C80"
+  - id: aids
+    label: AIDS
+    code_system: icd10
+    codes: [B21-B24]
+    published_as: "B21-B24"
+
+registers: [lpr_adm, lpr_diag]
+
+lpr2_lpr3: >-
+  The study covers 1998 to 2007, which is LPR2 only, and ICD-10 only. It
+  says nothing about the same codes in LPR3, where they are found in
+  `lpr_a_diagnose`, or about the ICD-8 years before 1994.
+
+validation:
+  - study:
+      authors: "Thygesen SK, Christiansen CF, Christensen S, Lash TL, Sørensen HT"
+      year: 2011
+      title: >-
+        The predictive value of ICD-10 diagnostic coding used to assess
+        Charlson comorbidity index conditions in the population-based Danish
+        National Registry of Patients
+      journal: "BMC Med Res Methodol"
+      volume: "11"
+      pages: "83"
+      doi: "10.1186/1471-2288-11-83"
+      pmcid: "PMC3125388"
+    danish: true
+    validated: >-
+      The positive predictive value of the ICD-10 codes for each Charlson
+      condition as the first-listed diagnosis. The diagnosis was checked
+      against the discharge physician's description, not against diagnostic
+      criteria. Sensitivity and negative predictive value could not be
+      estimated.
+    population: >-
+      All hospital contacts in the North Jutland Region with a Charlson
+      condition as the first-listed diagnosis, which in Danish practice is
+      the main reason for the contact. Five contacts were sampled at random
+      per condition per year, 950 in all, with no age limit. Outpatient
+      contacts include emergency room visits.
+    period: {from: 1998, to: 2007}
+    register_version: LPR2
+    diagnosis_types: [A]
+    contact_types: [inpatient, outpatient, emergency]
+    lookback: null
+    other_criteria: null
+    reference_standard: >-
+      The discharge summary, or the medical record where the summary did not
+      settle it, reviewed by one physician, with a second physician where in
+      doubt. A diagnosis counted as confirmed if the record described it or
+      another diagnosis within the same Charlson condition.
+    results:
+      - {code_list: all, measure: ppv, estimate: "98.0", ci_low: "96.9", ci_high: "98.8",
+         confirmed: 931, total: 950, table: "Table 1"}
+      - {code_list: all, measure: ppv, estimate: "98.6", ci_low: "97.3", ci_high: "99.4",
+         subgroup: "inpatients", table: "Results, text after Table 1"}
+      - {code_list: all, measure: ppv, estimate: "97.0", ci_low: "94.6", ci_high: "98.5",
+         subgroup: "outpatients", table: "Results, text after Table 1"}
+      - {code_list: myocardial-infarction, measure: ppv, estimate: "98.0", ci_low: "89.4", ci_high: "99.9",
+         confirmed: 49, total: 50, table: "Table 1"}
+      - {code_list: congestive-heart-failure, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+      - {code_list: peripheral-vascular-disease, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+      - {code_list: cerebrovascular-disease, measure: ppv, estimate: "94.0", ci_low: "83.5", ci_high: "98.7",
+         confirmed: 47, total: 50, table: "Table 1"}
+      - {code_list: dementia, measure: ppv, estimate: "98.0", ci_low: "89.4", ci_high: "99.9",
+         confirmed: 49, total: 50, table: "Table 1"}
+      - {code_list: chronic-pulmonary-disease, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+      - {code_list: connective-tissue-disease, measure: ppv, estimate: "98.0", ci_low: "89.4", ci_high: "99.9",
+         confirmed: 49, total: 50, table: "Table 1"}
+      - {code_list: ulcer-disease, measure: ppv, estimate: "98.0", ci_low: "89.4", ci_high: "99.9",
+         confirmed: 49, total: 50, table: "Table 1"}
+      - {code_list: mild-liver-disease, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+      - {code_list: diabetes, measure: ppv, estimate: "96.0", ci_low: "86.3", ci_high: "99.5",
+         confirmed: 48, total: 50, table: "Table 1"}
+      - {code_list: hemiplegia, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+      - {code_list: renal-disease, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+      - {code_list: diabetes-complications, measure: ppv, estimate: "82.0", ci_low: "68.6", ci_high: "91.4",
+         confirmed: 41, total: 50, table: "Table 1"}
+      - {code_list: any-tumour, measure: ppv, estimate: "98.0", ci_low: "89.4", ci_high: "99.9",
+         confirmed: 49, total: 50, table: "Table 1"}
+      - {code_list: leukaemia, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+      - {code_list: lymphoma, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+      - {code_list: severe-liver-disease, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+      - {code_list: metastatic-tumour, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+      - {code_list: aids, measure: ppv, estimate: 100, ci_low: "92.9", ci_high: 100, interval: "one-sided 97.5% CI",
+         confirmed: 50, total: 50, table: "Table 1"}
+    results_note: >-
+      Confidence intervals are Clopper-Pearson intervals. Where the PPV is
+      100%, the paper gives a one-sided 97.5% interval.
+
+no_danish_validation: null
+
+provenance:
+  source_url: https://doi.org/10.1186/1471-2288-11-83
+  source_type: validation_study
+  verified_on: 2026-12-02
+  verified_against: >-
+    Thygesen et al. 2011, full text on PubMed Central (PMC3125388). Codes,
+    counts and PPVs per condition from Table 1, keeping the paper's own
+    notation in published_as. Region, period, sampling and the rule for a
+    confirmed diagnosis from Methods. Inpatient and outpatient PPVs from the
+    Results text. Where the Results text gives 92.2% as the lower limit for
+    the 100% conditions, Table 1 and the abstract give 92.9%, which is used
+    here.
+  guide_page: comorbidity.qmd#charlson
+  credit: null
+
+reviewed: null

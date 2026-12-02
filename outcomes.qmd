@@ -32,7 +32,8 @@ library(dplyr)
 
 # your cohort from Build your study population: row_id, pnr, index_date
 cohort <- readRDS("path/to/full_cohort.rds")
-# hip fracture (example study): S72.0-S72.2, see Plan your study. Change to your outcome.
+# hip fracture (example study): S72.0-S72.2, as in the case definition
+# "hip-fracture" (version 1) on the Case definitions page. Change to your outcome.
 # get_lpr_diagnoses() matches from the start of the code, so "S720" also takes DS7200
 CODES <- c("S720", "S721", "S722")
 
@@ -197,8 +198,11 @@ Applying a codelist (regex, `%in%`) is the easy part. Deciding which codes make
 up your condition is the hard part. Use a published, ideally validated list
 where one exists, and document and share your own so others can reproduce it.
 
-- **ICD-10 diagnoses in LPR:** start with Table S1 of [Schmidt et al.
-  2015](https://doi.org/10.2147/CLEP.S91125), *Clinical Epidemiology*. It lists
+- **Danish validation studies:** [Case definitions](case-definitions.qmd) has
+  codes for several conditions as published in Danish validation studies, with
+  the period, the population and the PPV each study found.
+- **ICD-10 diagnoses in LPR:** Table S1 of [Schmidt et al.
+  2015](https://doi.org/10.2147/CLEP.S91125), *Clinical Epidemiology*, lists
   the Danish validation studies of LPR diagnoses, with the codes or algorithm
   each study checked and the positive predictive value and sensitivity it
   found. A definition taken from one of them comes with its validation.

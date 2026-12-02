@@ -1,0 +1,4 @@
+"definition","version","code_list","label","use","code_system","code","code_lpr","published_as"
+"stroke","1","intracerebral-haemorrhage","Intracerebral haemorrhage","case","icd10","I61","DI61","I61"
+"stroke","1","cerebral-infarction","Cerebral infarction","case","icd10","I63","DI63","I63"
+"stroke","1","unspecified-stroke","Stroke, not specified","case","icd10","I64","DI64","I64"

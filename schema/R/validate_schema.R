@@ -337,9 +337,241 @@ validate_schema <- function(schema = load_schema()) {
     }
   }
 
+  validate_definitions(schema, add)
+
   if (!length(problems)) {
     return(data.frame(severity = character(), message = character(),
                       stringsAsFactors = FALSE))
   }
   do.call(rbind, problems)
+}
+
+# Case definitions (definitions/<id>.yaml) -------------------------------------
+#
+# The format is described under "Case definitions" in schema/README.md. A
+# definition is only worth having if a reader can trace every code and every
+# number back to a paper, so the checks below are mostly about sources.
+
+# What a code looks like in each system. A code that does not match is almost
+# always a copying error: a D left on from LPR (DS720 instead of S720), a
+# decimal point (S72.0), or a space.
+CODE_PATTERNS <- c(
+  icd10 = "^[A-Z][0-9]{2}[0-9A-Z]*$",
+  icd8  = "^[0-9]{3}([0-9]{1,2})?$",
+  atc   = "^[A-Z]([0-9]{2}([A-Z]([A-Z]([0-9]{2})?)?)?)?$",
+  sks   = "^[A-Z][A-Z0-9]+$"
+)
+DEFINITION_ID_PATTERN <- "^[a-z0-9]+(-[a-z0-9]+)*$"
+ALLOWED_DEF_SOURCE_TYPES <- c("validation_study", "published_definition")
+ALLOWED_CODE_USE <- c("case", "earlier_events")
+ALLOWED_CONTACT_TYPES <- c("inpatient", "outpatient", "emergency")
+ALLOWED_MEASURES <- c("ppv", "sensitivity", "specificity", "npv")
+# LPR registers carry the LPR2/LPR3 question with them, so a definition that
+# searches them has to say how it handles the change.
+LPR_FAMILIES <- c("lpr2_somatic", "lpr2_psychiatric", "lpr3")
+
+# Is one entry of `codes` well formed? A range must have the same letters and
+# the same number of digits at both ends, and run upwards.
+check_code_entry <- function(code, system) {
+  pattern <- CODE_PATTERNS[[system]]
+  m <- regmatches(code, regexec("^([A-Z]*)([0-9]+)-([A-Z]*)([0-9]+)$", code))[[1]]
+  if (length(m)) {
+    if (m[2] != m[4] || nchar(m[3]) != nchar(m[5])) {
+      return("a range whose two ends differ in letters or number of digits")
+    }
+    if (as.integer(m[3]) >= as.integer(m[5])) return("a range that does not run upwards")
+    ends <- c(paste0(m[2], m[3]), paste0(m[4], m[5]))
+    if (!all(grepl(pattern, ends))) return(paste0("not a well-formed ", system, " range"))
+    return(NULL)
+  }
+  if (!grepl(pattern, code)) return(paste0("not a well-formed ", system, " code"))
+  NULL
+}
+
+validate_definitions <- function(schema, add) {
+  reg_ids <- names(schema$registers)
+  ids <- names(schema$definitions)
+  if (any(is.na(ids))) add("A file in definitions/ has no `id` field.")
+  if (anyDuplicated(ids)) {
+    add("Duplicate case definition id: ", paste(unique(ids[duplicated(ids)]), collapse = ", "))
+  }
+  diag_codes <- names(schema$code_systems$diagtype$lookup)
+  # The id is also the file name, so a reader can go from the page to the file.
+  def_dir <- file.path(schema$root %||% "", "definitions")
+  if (dir.exists(def_dir)) {
+    files <- sub("\\.ya?ml$", "", list.files(def_dir, pattern = "\\.ya?ml$"))
+    for (f in setdiff(files, ids)) {
+      add("definitions/", f, ".yaml: its `id` does not match the file name")
+    }
+  }
+
+  for (d in schema$definitions) {
+    where <- paste0("case definition '", d$id %||% "?", "'")
+
+    for (f in c("id", "label", "version", "summary", "code_lists", "registers", "provenance")) {
+      if (is.null(d[[f]])) add(where, ": missing required field `", f, "`")
+    }
+    if (!is.null(d$id) && !grepl(DEFINITION_ID_PATTERN, d$id)) {
+      add(where, ": id must be lower case letters, digits and hyphens, since it is",
+          " also the anchor on the page")
+    }
+    if (!is.null(d$version) && !(is.numeric(d$version) && d$version >= 1 &&
+                                 d$version == round(d$version))) {
+      add(where, ": version must be a whole number from 1")
+    }
+    if (!is.null(d$note)) {
+      add(where, ": has a `note` field. Use `summary` for readers; maintenance",
+          " commentary belongs in provenance or git history.")
+    }
+
+    # The source. Without it the definition is a list of codes from nowhere,
+    # which is the thing this library exists to replace.
+    pv <- d$provenance
+    if (is.null(pv$source_url) || !grepl("^https?://", pv$source_url)) {
+      add(where, ": no provenance.source_url. Every definition needs the paper it",
+          " was taken from")
+    }
+    if (is.null(pv$source_type) || !pv$source_type %in% ALLOWED_DEF_SOURCE_TYPES) {
+      add(where, ": provenance.source_type '", pv$source_type %||% "NULL",
+          "' is not one of ", paste(ALLOWED_DEF_SOURCE_TYPES, collapse = "/"))
+    }
+    for (f in c("verified_on", "verified_against")) {
+      if (is.null(pv[[f]])) add(where, ": missing provenance.", f)
+    }
+
+    # Codes
+    list_ids <- character()
+    for (cl in d$code_lists) {
+      cw <- paste0(where, ", code list '", cl$id %||% "?", "'")
+      for (f in c("id", "label", "code_system", "codes", "published_as")) {
+        if (is.null(cl[[f]])) add(cw, ": missing required field `", f, "`")
+      }
+      list_ids <- c(list_ids, cl$id %||% NA_character_)
+      if (!is.null(cl$use) && !cl$use %in% ALLOWED_CODE_USE) {
+        add(cw, ": use '", cl$use, "' is not one of ", paste(ALLOWED_CODE_USE, collapse = "/"))
+      }
+      sys <- cl$code_system
+      if (is.null(sys)) next
+      if (!sys %in% names(schema$code_systems)) {
+        add(cw, ": code_system '", sys, "' has no file in code-systems/")
+        next
+      }
+      if (!sys %in% names(CODE_PATTERNS)) {
+        add(cw, ": code_system '", sys, "' has no code pattern in validate_schema.R yet")
+        next
+      }
+      codes <- as.character(unlist(cl$codes))
+      if (!length(codes)) add(cw, ": `codes` is empty")
+      for (code in codes) {
+        why <- check_code_entry(code, sys)
+        if (!is.null(why)) add(cw, ": '", code, "' is ", why)
+      }
+      if (anyDuplicated(codes)) {
+        add(cw, ": duplicate code ", paste(unique(codes[duplicated(codes)]), collapse = ", "))
+      }
+    }
+    if (anyDuplicated(list_ids)) add(where, ": two code lists share an id")
+    if (!any(vapply(d$code_lists, function(cl) (cl$use %||% "case") == "case", logical(1)))) {
+      add(where, ": no code list with use: case")
+    }
+
+    # Registers
+    regs <- unlist(d$registers)
+    for (r in regs) {
+      if (!r %in% reg_ids) add(where, ": register '", r, "' has no file in registers/")
+    }
+    fams <- vapply(regs, function(r) schema$registers[[r]]$family %||% NA_character_, character(1))
+    if (any(fams %in% LPR_FAMILIES) && is.null(d$lpr2_lpr3)) {
+      add(where, ": searches LPR but has no `lpr2_lpr3`. Say which LPR the study",
+          " used and what that means for the other")
+    }
+
+    # Validation
+    vals <- d$validation
+    for (i in seq_along(vals)) {
+      v <- vals[[i]]
+      vw <- paste0(where, ", validation ", i)
+      for (f in c("study", "danish", "validated", "population", "period",
+                  "register_version", "reference_standard", "results")) {
+        if (is.null(v[[f]])) add(vw, ": missing required field `", f, "`")
+      }
+      for (f in c("diagnosis_types", "contact_types", "lookback", "other_criteria")) {
+        if (!f %in% names(v)) {
+          add(vw, ": `", f, "` is absent. Write null if the paper does not state it")
+        }
+      }
+      st <- v$study
+      for (f in c("authors", "year", "title", "journal")) {
+        if (is.null(st[[f]])) add(vw, ": study has no `", f, "`")
+      }
+      if (is.null(st$doi) && is.null(st$url)) add(vw, ": study has neither `doi` nor `url`")
+      if (!is.null(st$doi) && !grepl("^10\\.[0-9]+/", st$doi)) {
+        add(vw, ": study doi '", st$doi, "' should start 10.xxxx/ (no https://doi.org/)")
+      }
+      if (!is.logical(v$danish)) add(vw, ": `danish` must be true or false")
+      for (end in c("from", "to")) {
+        if (!check_coverage_value(v$period[[end]])) {
+          add(vw, ": period.", end, " is not YYYY, YYYY-MM or YYYY-Qn")
+        }
+      }
+      for (t in unlist(v$diagnosis_types)) {
+        if (!t %in% diag_codes) add(vw, ": diagnosis type '", t, "' is not a c_diagtype code")
+      }
+      for (t in unlist(v$contact_types)) {
+        if (!t %in% ALLOWED_CONTACT_TYPES) {
+          add(vw, ": contact type '", t, "' is not one of ",
+              paste(ALLOWED_CONTACT_TYPES, collapse = "/"))
+        }
+      }
+      for (r in v$results) {
+        # A result can cover one list, several pooled (trochanteric and
+        # subtrochanteric fractures together), or the whole definition.
+        rl <- unlist(r$code_list)
+        rw <- paste0(vw, ", result for '", paste(rl, collapse = "+"), "'")
+        if (!length(rl) || !all(rl %in% c(list_ids, "all"))) {
+          add(rw, ": code_list is not one of this definition's lists, or 'all'")
+        }
+        if (is.null(r$measure) || !r$measure %in% ALLOWED_MEASURES) {
+          add(rw, ": measure '", r$measure %||% "NULL", "' is not one of ",
+              paste(ALLOWED_MEASURES, collapse = "/"))
+        }
+        if (is.null(r$table)) add(rw, ": no `table`. Say where in the paper the number is")
+        # A number may be quoted ("98.0") to keep the decimals the paper prints.
+        num <- function(x) if (is.null(x)) NA_real_ else suppressWarnings(as.numeric(x))
+        est <- num(r$estimate)
+        lo <- num(r$ci_low)
+        hi <- num(r$ci_high)
+        if (is.na(est) || est < 0 || est > 100) {
+          add(rw, ": estimate must be a percentage between 0 and 100")
+        } else if (!is.na(lo) && !is.na(hi) && !(lo <= est && est <= hi)) {
+          add(rw, ": estimate ", est, " lies outside its interval ", lo, "-", hi)
+        }
+        if (xor(is.null(r$ci_low), is.null(r$ci_high)) ||
+            (!is.null(r$ci_low) && (is.na(lo) || is.na(hi)))) {
+          add(rw, ": ci_low and ci_high must both be numbers, or both be absent")
+        }
+        # `total`, not `n`: YAML 1.1 reads a bare n as false, key or not.
+        if (!is.null(r[["n"]]) || "FALSE" %in% names(r)) {
+          add(rw, ": use `total` for the number reviewed, not `n`")
+        }
+        if (is.numeric(r$confirmed) && is.numeric(r$total) && r$confirmed > r$total) {
+          add(rw, ": confirmed is larger than total")
+        }
+      }
+    }
+
+    # A list of codes nobody has checked in Danish data is still useful, but a
+    # reader must never mistake it for a validated one.
+    has_danish <- any(vapply(vals, function(v) isTRUE(v$danish), logical(1)))
+    if (!has_danish && (is.null(d$no_danish_validation) || !nzchar(d$no_danish_validation))) {
+      add(where, ": has no Danish validation study and does not say so. Add",
+          " `no_danish_validation` with the reason the codes are listed anyway")
+    }
+    if (has_danish && !is.null(d$no_danish_validation)) {
+      add(where, ": has a Danish validation study and also `no_danish_validation`")
+    }
+    if (!is.null(d$reviewed) && (is.null(d$reviewed$by) || is.null(d$reviewed$date))) {
+      add(where, ": `reviewed` needs both `by` and `date`")
+    }
+  }
 }

@@ -1,0 +1,145 @@
+id: stroke
+label: Acute stroke
+version: 1
+summary: >-
+  ICD-10 I61 (intracerebral haemorrhage), I63 (cerebral infarction) and I64
+  (stroke, not specified) as the primary diagnosis on an inpatient contact in
+  adults, as validated nationally for 2009 and on four neurology wards in
+  2010. Subarachnoid haemorrhage (I60) is not included.
+
+code_lists:
+  - id: intracerebral-haemorrhage
+    label: Intracerebral haemorrhage
+    code_system: icd10
+    codes: [I61]
+    published_as: "I61"
+  - id: cerebral-infarction
+    label: Cerebral infarction
+    code_system: icd10
+    codes: [I63]
+    published_as: "I63"
+  - id: unspecified-stroke
+    label: Stroke, not specified
+    code_system: icd10
+    codes: [I64]
+    published_as: "I64"
+
+registers: [lpr_adm, lpr_diag]
+
+lpr2_lpr3: >-
+  The study covers 2009 and January 2010, which is LPR2 only. It says nothing
+  about the same codes in LPR3, where they are found in `lpr_a_diagnose`.
+
+validation:
+  - label: national sample, 2009
+    study:
+      authors: "Wildenschild C, Mehnert F, Thomsen RW, Iversen HK, Vestergaard K, Ingeman A, Johnsen SP"
+      year: 2014
+      title: >-
+        Registration of acute stroke: validity in the Danish Stroke Registry
+        and the Danish National Registry of Patients
+      journal: "Clin Epidemiol"
+      volume: "6"
+      pages: "27-36"
+      doi: "10.2147/CLEP.S50449"
+      pmcid: "PMC3875194"
+    danish: true
+    validated: >-
+      Sensitivity and positive predictive value of LPR and of the Danish
+      Stroke Registry for acute stroke. Assuming every hospitalised stroke was
+      in at least one of the two, the study reviewed 25 records registered
+      only in the stroke registry, 25 only in LPR and 25 in both, and
+      extrapolated to all patients registered in 2009.
+    population: >-
+      Patients aged 18 or older, inpatients at a Danish hospital, with acute
+      stroke as the primary diagnosis, discharged in 2009. 72 of the 75
+      records could be used.
+    period: {from: 2009, to: 2009}
+    register_version: LPR2
+    diagnosis_types: [A]
+    contact_types: [inpatient]
+    lookback: null
+    other_criteria: null
+    reference_standard: >-
+      The medical record, including descriptions of CT and MRI scans,
+      reviewed by a physician, with uncertain cases decided by two
+      neurologists. Stroke followed the World Health Organization criteria;
+      subarachnoid haemorrhage, transient ischaemic attack and old,
+      non-acute strokes did not count.
+    results:
+      - {code_list: all, measure: sensitivity, estimate: 79, ci_low: 73, ci_high: 84,
+         interval: "worst and best case", table: "Table 1"}
+      - {code_list: all, measure: ppv, estimate: 79, ci_low: 62, ci_high: 88,
+         interval: "worst and best case", table: "Table 1"}
+      - {code_list: all, measure: ppv, estimate: 20, ci_low: 9, ci_high: 39,
+         confirmed: 5, total: 25,
+         subgroup: "patients in LPR but not in the Danish Stroke Registry",
+         table: "Results, and Appendix Table 1"}
+    results_note: >-
+      The sensitivity and the PPV for LPR as a whole are extrapolated from the
+      reviewed records to all 12,429 patients registered with stroke in either
+      source in 2009. Their ranges are worst and best case scenarios from the
+      confidence intervals of the samples, not confidence intervals.
+  - label: four neurology wards, January 2010
+    study:
+      authors: "Wildenschild C, Mehnert F, Thomsen RW, Iversen HK, Vestergaard K, Ingeman A, Johnsen SP"
+      year: 2014
+      title: >-
+        Registration of acute stroke: validity in the Danish Stroke Registry
+        and the Danish National Registry of Patients
+      journal: "Clin Epidemiol"
+      volume: "6"
+      pages: "27-36"
+      doi: "10.2147/CLEP.S50449"
+      pmcid: "PMC3875194"
+    danish: true
+    validated: >-
+      Sensitivity, specificity, positive and negative predictive value of LPR
+      and of the Danish Stroke Registry for acute stroke, against a review of
+      every patient discharged from four high-volume neurology wards in one
+      week who might have had a stroke.
+    population: >-
+      Patients discharged from four neurology wards from 4 to 10 January
+      2010 whose discharge diagnoses were in I60-I69, G00-G09, G40-G47,
+      G81-G83, R25-R29, S062-S069 or Z501. 156 of 160 could be used, and 74
+      had an acute stroke.
+    period: {from: 2010-01, to: 2010-01}
+    register_version: LPR2
+    diagnosis_types: null
+    contact_types: null
+    lookback: null
+    other_criteria: null
+    reference_standard: >-
+      The discharge summary, and the medical record and scan descriptions
+      where stroke was suspected, judged by the same criteria as the national
+      sample.
+    results:
+      - {code_list: all, measure: sensitivity, estimate: 58, ci_low: 46, ci_high: 69,
+         confirmed: 43, total: 74, table: "Table 2"}
+      - {code_list: all, measure: specificity, estimate: 96, ci_low: 90, ci_high: 99,
+         confirmed: 79, total: 82, table: "Table 2"}
+      - {code_list: all, measure: ppv, estimate: 93, ci_low: 82, ci_high: 99,
+         confirmed: 43, total: 46, table: "Table 2"}
+      - {code_list: all, measure: npv, estimate: 72, ci_low: 62, ci_high: 80,
+         confirmed: 79, total: 110, table: "Table 2"}
+    results_note: >-
+      The paper does not restate for this sample which codes counted as a
+      stroke in LPR.
+
+no_danish_validation: null
+
+provenance:
+  source_url: https://doi.org/10.2147/CLEP.S50449
+  source_type: validation_study
+  verified_on: 2026-12-02
+  verified_against: >-
+    Wildenschild et al. 2014, full text on PubMed Central (PMC3875194). Codes,
+    age, inpatient and primary-diagnosis criteria for the national sample from
+    Methods, Study design and population. Criteria for a confirmed stroke from
+    Methods, Medical record review. National results from Table 1; the
+    LPR-only sample from Results and Appendix Table 1; ward results from
+    Table 2.
+  guide_page: null
+  credit: null
+
+reviewed: null

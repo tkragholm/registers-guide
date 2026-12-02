@@ -538,9 +538,200 @@ build_variable_index <- function(schema = load_schema()) {
   cat("wrote", normalizePath(path, mustWork = FALSE), "(", length(rows), "columns )\n")
 }
 
+# Case definitions --------------------------------------------------------------
+#
+# One markdown partial for case-definitions.qmd, with an overview table and a
+# section per definition, and one CSV of codes per definition. Each definition
+# is shown as published in its validation study, never as the guide's advice.
+
+short_ref <- function(st) {
+  first <- sub(" .*$", "", trimws(strsplit(st$authors, ",")[[1]][1]))
+  n_auth <- length(strsplit(st$authors, ",")[[1]])
+  paste0(first, if (n_auth > 2) " et al." else if (n_auth == 2) {
+    paste0(" and ", sub(" .*$", "", trimws(strsplit(st$authors, ",")[[1]][2])))
+  } else "", " ", st$year)
+}
+
+study_url <- function(st) {
+  if (!is.null(st$doi)) paste0("https://doi.org/", st$doi) else st$url
+}
+
+# Vancouver style, which is what Danish medical journals ask for.
+full_ref <- function(st) {
+  title <- gsub("\\s+", " ", trimws(st$title))
+  where <- paste0(st$journal, ". ", st$year,
+                  if (!is.null(st$volume)) paste0(";", st$volume) else "",
+                  if (!is.null(st$issue)) paste0("(", st$issue, ")") else "",
+                  if (!is.null(st$pages)) paste0(":", st$pages) else "", ".")
+  paste0(st$authors, ". ", sub("\\.$", "", title), ". ", where,
+         if (!is.null(st$doi)) paste0(" doi:", st$doi) else paste0(" ", st$url))
+}
+
+squash <- function(x) gsub("\\s+", " ", trimws(x))
+
+fmt_result <- function(r) {
+  est <- paste0(r$estimate, "%")
+  if (!is.null(r$ci_low) && !is.null(r$ci_high)) {
+    iv <- r$interval %||% "95% CI"
+    est <- paste0(est, " (", iv, " ", r$ci_low, " to ", r$ci_high, ")")
+  }
+  est
+}
+
+# The title of a guide page, for link text. Falls back to the file name.
+page_title <- function(link) {
+  f <- file.path(schema_root(), "..", sub("#.*$", "", link))
+  if (!file.exists(f)) return(link)
+  t <- grep("^title:", readLines(f, n = 10, warn = FALSE), value = TRUE)[1]
+  if (is.na(t)) return(link)
+  gsub('^title:[[:space:]]*["\']?|["\']?[[:space:]]*$', "", t)
+}
+
+MEASURE_LABEL <- c(ppv = "PPV", sensitivity = "Sensitivity",
+                   specificity = "Specificity", npv = "NPV")
+
+build_case_definitions <- function(schema = load_schema()) {
+  # In the order of their labels, which is the order a reader scans for.
+  ids <- names(schema$definitions)
+  ids <- ids[order(tolower(vapply(ids, function(i) schema$definitions[[i]]$label, character(1))))]
+  csv_dir <- file.path(dirname(OUT), "assets", "case-definitions")
+  dir.create(csv_dir, showWarnings = FALSE, recursive = TRUE)
+  diag_labels <- schema$code_systems$diagtype$lookup
+
+  overview <- lapply(ids, function(id) {
+    d <- schema$definitions[[id]]
+    studies <- unique(vapply(d$validation, function(v) {
+      paste0("[", short_ref(v$study), "](", study_url(v$study), ")")
+    }, character(1)))
+    systems <- unique(vapply(Filter(function(cl) (cl$use %||% "case") == "case", d$code_lists),
+                             function(cl) toupper(sub("icd", "ICD-", cl$code_system)), character(1)))
+    data.frame(
+      Condition = paste0("[", d$label, "](#", id, ")"),
+      Codes = paste(systems, collapse = ", "),
+      `Validated in` = if (length(studies)) paste(studies, collapse = ", ") else "*no Danish validation*",
+      Version = as.character(d$version),
+      check.names = FALSE, stringsAsFactors = FALSE
+    )
+  })
+
+  out <- c("<!-- Generated from schema/definitions/ by tools/build-schema-tables.R. Do not edit by hand. -->",
+           "", md_table(do.call(rbind, overview)), "")
+
+  for (id in ids) {
+    d <- schema$definitions[[id]]
+    codes <- definition_codes(id, schema)
+    csv <- file.path(csv_dir, paste0(id, ".csv"))
+    write.csv(codes, csv, row.names = FALSE, na = "")
+
+    first_study <- if (length(d$validation)) d$validation[[1]]$study else NULL
+    out <- c(out, paste0("### ", d$label, " {#", id, "}"), "",
+             paste0("Version ", d$version, ". [Download the codes as CSV](assets/case-definitions/",
+                    id, ".csv)."), "")
+    lead <- if (!is.null(first_study)) {
+      paste0("As published in [", short_ref(first_study), "](", study_url(first_study), "), *",
+             first_study$journal, "*: ")
+    } else "As published: "
+    out <- c(out, paste0(lead, squash(d$summary)), "")
+
+    # The codes, one row per list
+    tbl <- data.frame(
+      `Code list` = vapply(d$code_lists, function(cl) {
+        lab <- cl$label
+        if ((cl$use %||% "case") == "earlier_events") paste0(lab, " (earlier events only)") else lab
+      }, character(1)),
+      System = vapply(d$code_lists, function(cl) toupper(sub("icd", "ICD-", cl$code_system)), character(1)),
+      Codes = vapply(d$code_lists, function(cl) {
+        paste0("`", unlist(cl$codes), "`", collapse = ", ")
+      }, character(1)),
+      `As printed` = vapply(d$code_lists, function(cl) squash(cl$published_as), character(1)),
+      check.names = FALSE, stringsAsFactors = FALSE
+    )
+    out <- c(out, md_table(tbl), "",
+             "Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S720` is `DS720`).",
+             "")
+    if (any(vapply(d$code_lists, function(cl) identical(cl$use, "earlier_events"), logical(1)))) {
+      out <- c(out, paste0("Lists marked *earlier events only* were used to decide whether an ",
+                           "event was the first, not to find the event itself."), "")
+    }
+
+    out <- c(out, paste0("**Registers the study searched:** ",
+                         paste0("`", unlist(d$registers), "`", collapse = ", "), "."), "")
+    if (!is.null(d$lpr2_lpr3)) out <- c(out, paste0("**LPR2 and LPR3:** ", squash(d$lpr2_lpr3)), "")
+    if (!is.null(d$no_danish_validation)) {
+      out <- c(out, paste0("**No Danish validation study:** ", squash(d$no_danish_validation)), "")
+    }
+
+    for (v in d$validation) {
+      st <- v$study
+      stated <- function(x, f = identity) if (is.null(x)) "not stated" else f(x)
+      dt <- stated(v$diagnosis_types, function(x) paste(vapply(unlist(x), function(t)
+        paste0("`", t, "` (", tolower(sub(" - .*$", "", diag_labels[[t]]$en %||% t)), ")"),
+        character(1)), collapse = ", "))
+      ct <- stated(v$contact_types, function(x) paste(unlist(x), collapse = ", "))
+      per <- paste0(v$period$from, " to ", v$period$to, " (", v$register_version, ")")
+      title <- paste0("As published in ", short_ref(st), if (!isTRUE(v$danish)) " (not Danish data)" else "")
+      if (!is.null(v$label)) title <- paste0(title, ": ", v$label)
+      out <- c(out, paste0("**", title, "**"), "",
+               paste0("- **What was validated:** ", squash(v$validated)),
+               paste0("- **Population:** ", squash(v$population)),
+               paste0("- **Period:** ", per),
+               paste0("- **Diagnosis types:** ", dt),
+               paste0("- **Contact types:** ", ct),
+               paste0("- **Lookback for earlier events:** ", stated(v$lookback, squash)))
+      if (!is.null(v$other_criteria)) out <- c(out, paste0("- **Also required:** ", squash(v$other_criteria)))
+      out <- c(out, paste0("- **Reference standard:** ", squash(v$reference_standard)), "")
+
+      list_label <- function(x) {
+        x <- unlist(x)
+        if (identical(x, "all")) return("All codes")
+        labs <- vapply(x, function(i) {
+          for (cl in d$code_lists) if (identical(cl$id, i)) return(cl$label)
+          i
+        }, character(1))
+        paste(labs, collapse = " + ")
+      }
+      res <- data.frame(
+        Codes = vapply(v$results, function(r) {
+          lab <- list_label(r$code_list)
+          if (is.null(r$subgroup)) lab else paste0(lab, ", ", squash(r$subgroup))
+        }, character(1)),
+        Measure = vapply(v$results, function(r) MEASURE_LABEL[[r$measure]], character(1)),
+        Result = vapply(v$results, fmt_result, character(1)),
+        Count = vapply(v$results, function(r) {
+          if (is.null(r$confirmed) || is.null(r$total)) "" else
+            paste0(format(r$confirmed, big.mark = ","), "/", format(r$total, big.mark = ","))
+        }, character(1)),
+        `From the paper` = vapply(v$results, function(r) squash(r$table), character(1)),
+        check.names = FALSE, stringsAsFactors = FALSE
+      )
+      out <- c(out, md_table(res), "")
+      if (!is.null(v$results_note)) out <- c(out, paste0("*", squash(v$results_note), "*"), "")
+    }
+
+    if (length(d$validation)) {
+      refs <- unique(vapply(d$validation, function(v) full_ref(v$study), character(1)))
+      out <- c(out, paste0("**How to cite:** ", paste(refs, collapse = " ")), "")
+    }
+    gp <- d$provenance$guide_page
+    if (!is.null(gp)) {
+      out <- c(out, paste0("**Used in this guide:** [", page_title(gp), "](", gp, ")."), "")
+    }
+    if (!is.null(d$reviewed)) {
+      out <- c(out, paste0("*Reviewed by ", d$reviewed$by, " on ", d$reviewed$date, ".*"), "")
+    }
+    cat("wrote", normalizePath(csv, mustWork = FALSE), "\n")
+  }
+
+  while (length(out) && !nzchar(out[length(out)])) out <- out[-length(out)]
+  path <- file.path(OUT, "case-definitions.md")
+  writeLines(out, path)
+  cat("wrote", normalizePath(path, mustWork = FALSE), "\n")
+}
+
 schema <- load_schema()
 for (id in names(schema$registers)) build_register(id, schema)
 build_overview(schema)
 build_register_pages(schema)
 build_join_pages(schema)
 build_variable_index(schema)
+if (length(schema$definitions)) build_case_definitions(schema)

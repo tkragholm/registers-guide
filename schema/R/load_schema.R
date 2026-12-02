@@ -49,11 +49,17 @@ load_schema <- function(root = schema_root()) {
   } else {
     list()
   }
+  definitions <- if (dir.exists(file.path(root, "definitions"))) {
+    read_yaml_dir(file.path(root, "definitions"))
+  } else {
+    list()
+  }
   list(
     root = root,
     registers = read_yaml_dir(file.path(root, "registers")),
     families = families,
-    code_systems = read_yaml_dir(file.path(root, "code-systems"))
+    code_systems = read_yaml_dir(file.path(root, "code-systems")),
+    definitions = definitions
   )
 }
 
@@ -119,6 +125,55 @@ get_code_system <- function(id, schema = load_schema()) {
          paste(names(schema$code_systems), collapse = ", "))
   }
   cs
+}
+
+#' One case definition
+get_definition <- function(id, schema = load_schema()) {
+  d <- schema$definitions[[id]]
+  if (is.null(d)) {
+    stop("No such case definition: ", id, ". Known: ",
+         paste(names(schema$definitions), collapse = ", "))
+  }
+  d
+}
+
+#' Expand one code entry into the codes it stands for
+#'
+#' "I60-I69" becomes I60, I61, ... I69 and "E102-E108" becomes E102 ... E108.
+#' Both ends must share their letters and their number of digits; anything else
+#' is returned unchanged, and the validator reports it.
+expand_code_range <- function(x) {
+  m <- regmatches(x, regexec("^([A-Z]*)([0-9]+)-([A-Z]*)([0-9]+)$", x))[[1]]
+  if (!length(m)) return(x)
+  if (m[2] != m[4] || nchar(m[3]) != nchar(m[5])) return(x)
+  from <- as.integer(m[3])
+  to <- as.integer(m[5])
+  if (from > to) return(x)
+  paste0(m[2], formatC(from:to, width = nchar(m[3]), flag = "0"))
+}
+
+#' The codes of a case definition, one row per code, ranges expanded
+#'
+#' `code` is the form stored in the definition (S720); `code_lpr` is the form
+#' LPR holds, with the D in front of an ICD-10 code (DS720).
+definition_codes <- function(id, schema = load_schema()) {
+  d <- get_definition(id, schema)
+  rows <- lapply(d$code_lists, function(cl) {
+    codes <- unlist(lapply(unlist(cl$codes), expand_code_range))
+    data.frame(
+      definition   = d$id,
+      version      = as.character(d$version),
+      code_list    = cl$id,
+      label        = cl$label,
+      use          = cl$use %||% "case",
+      code_system  = cl$code_system,
+      code         = codes,
+      code_lpr     = if (identical(cl$code_system, "icd10")) paste0("D", codes) else codes,
+      published_as = cl$published_as %||% NA_character_,
+      stringsAsFactors = FALSE
+    )
+  })
+  do.call(rbind, rows)
 }
 
 #' Every fact whose value set or provenance is unresolved

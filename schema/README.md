@@ -23,6 +23,7 @@ observations do not.
 registers/<id>.yaml      # id matches fastreg's read_register() name
 families/<id>.yaml       # facts shared by several datasets, e.g. the LPR2/LPR3 boundary
 code-systems/<id>.yaml   # koen, civst, reg, and later icd10, atc ...
+definitions/<id>.yaml    # case definitions: codes plus the study that validated them
 R/load_schema.R          # loader and query helpers
 ```
 
@@ -34,6 +35,8 @@ source("schema/R/load_schema.R")
 get_register("bef")        # one register, family fields merged in
 get_columns("bef")         # its columns as a data frame
 get_code_system("koen")    # a code system
+get_definition("hip-fracture")    # one case definition
+definition_codes("hip-fracture")  # its codes as a data frame, ranges expanded
 unresolved()               # every fact that is inferred or unsourced (the open questions)
 ```
 
@@ -329,3 +332,128 @@ to know it exists, or would they only ever arrive at it already knowing its
 name? The overview page answers the first question; "Find a variable"
 (`assets/variables.json`) answers the second, for every register regardless
 of this flag.
+
+## Case definitions
+
+`definitions/<id>.yaml` holds one case definition per condition: the codes a
+published study used to find the condition in the registers, and what that
+study found when it checked those codes against medical records. They are
+built like the register files, one fact per field and a source on every one,
+so the library can grow one definition at a time.
+
+**A definition is recorded as published, not recommended.** The page that shows
+them says "as published in" and names the study. The schema records what a
+paper did and found; whether those codes suit a given study is for the
+researcher to judge. A condition with no published source is not added at all.
+
+### What one file holds
+
+```yaml
+id: hip-fracture             # file name, lower case with hyphens; also the page anchor
+label: Hip fracture
+version: 1                   # raise by one whenever a code or a recorded result changes
+summary: >-                  # one or two sentences for the reader
+  ...
+code_lists:                  # one or more named groups of codes
+  - id: femoral-neck
+    label: Fracture of the neck of femur
+    code_system: icd10       # a file in code-systems/: icd10, icd8, atc, sks
+    codes: [S720]            # prefixes; a range such as I60-I69 is expanded
+    published_as: "DS720"    # the codes exactly as the paper prints them
+    use: case                # case (default) or earlier_events
+registers: [lpr_adm, lpr_diag]   # ids from registers/ that the study searched
+lpr2_lpr3: >-                # required when the registers include LPR
+  ...
+validation:                  # one entry per study, or per approach in a study
+  - study:
+      authors: "Hjelholt TJ, Edwards NM, Vesterager JD, Kristensen PK, Pedersen AB"
+      year: 2020
+      title: "..."
+      journal: "Clin Epidemiol"
+      volume: "12"
+      pages: "123-131"
+      doi: "10.2147/CLEP.S238722"
+    danish: true
+    validated: >-            # what was checked, in one or two sentences
+    population: >-
+    period: {from: 2014, to: 2017}
+    register_version: LPR2
+    diagnosis_types: null    # LPR2 c_diagtype codes the study sampled; null = not stated
+    contact_types: null      # inpatient / outpatient / emergency; null = not stated
+    lookback: null           # how earlier events were looked for; null = not stated
+    other_criteria: null     # anything else the study required, such as surgery
+    reference_standard: >-
+    results:
+      - {code_list: femoral-neck, measure: ppv, estimate: 90, ci_low: 86, ci_high: 93,
+         confirmed: 225, total: 250, table: "Table 2"}
+    results_note: null       # optional: how to read the results, shown under them
+no_danish_validation: null   # required text when no entry has danish: true
+provenance:
+  source_url: https://doi.org/10.2147/CLEP.S238722
+  source_type: validation_study
+  verified_on: 2026-12-02
+  verified_against: >-       # the table or section each value came from
+  guide_page: plan-your-study.qmd#hip-fracture-codes
+  credit: null
+reviewed: null               # optional: {by: "Name", date: 2027-01-15}; shown only when set
+```
+
+**Codes are stored in the WHO form**, without the D that LPR puts in front of
+ICD-10 codes, because that is the form the guide's `get_lpr_diagnoses()` takes
+and the form the cause-of-death registers hold. `published_as` keeps the
+paper's own spelling, so a reader can compare. The CSV built from a definition
+has both: `code` (S720) and `code_lpr` (DS720).
+
+**Every code is a prefix.** S720 means S720 and all its sub-codes. Where a paper
+printed a range, the range is written as published (`I60-I69`, `E102-E108`)
+and expanded when the codes are read. Both ends of a range must have the same
+letters and the same number of digits.
+
+**`use: earlier_events`** marks a list that a study used only to decide whether
+an event was the first one, such as the ICD-8 codes Sundbøll et al. searched
+to tell first-time from recurrent myocardial infarction. They are not part of
+the case and the R helper leaves them out unless asked.
+
+**Results are the published numbers, rounded as published.** `estimate`,
+`ci_low` and `ci_high` are percentages. Quote a number (`"98.0"`) to keep a
+trailing zero the paper prints. `confirmed` and `total` are the counts
+behind them where the paper gives them. `table` names the table or figure the
+row came from. A result that applies to the whole definition rather than one
+list uses `code_list: all`, and a result for several lists pooled gives them
+as a list, `code_list: [trochanteric, subtrochanteric]`. Measures are `ppv`, `sensitivity`, `specificity`
+and `npv`. A result for part of the sample, such as primary diagnoses only,
+names it in `subgroup`. A study reported in two parts, such as a national and a local
+sample, gets one `validation` entry per part, told apart by `label`. Where a paper reports something other than a 95% confidence
+interval, say so in `interval`, for example
+`interval: "worst and best case scenario"`.
+
+**The fields under `validation` describe the study, not a recommendation.**
+`diagnosis_types: [A]` says the study sampled action diagnoses only. It does
+not say that A is the right choice for a new study. A field the paper does not
+report stays `null`, and the page shows "not stated".
+
+**`danish: true`** means the study checked the codes in Danish registers. A
+definition with no such study must say so in `no_danish_validation`, with the
+reason the codes are listed anyway, so a reader never mistakes an unvalidated
+list for a validated one.
+
+**`source_type`** is `validation_study` for a paper that checked the codes
+against a reference standard, and `published_definition` for one that only
+published the list.
+
+### What the validator checks
+
+`validate_schema()` checks the definitions with the registers. It fails a
+definition that has no source URL, a code that is not well formed for its
+system (a D left on from LPR, a decimal point, a range whose ends differ), a
+register that has no file in `registers/`, a diagnosis type that is not a
+`c_diagtype` code, a result outside its own interval, or a result with no
+table to find it in. It also fails a definition that has no study with
+`danish: true` and no `no_danish_validation` saying so.
+
+### The pages built from them
+
+`just build-schema-tables` writes `_generated/case-definitions.md`, which
+`case-definitions.qmd` includes, and one CSV per definition to
+`assets/case-definitions/<id>.csv`. `just check-guide schema` fails when
+either is out of date, as it does for the register tables.

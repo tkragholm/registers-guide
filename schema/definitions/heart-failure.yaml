@@ -1,0 +1,98 @@
+id: heart-failure
+label: Heart failure
+version: 1
+summary: >-
+  ICD-10 heart failure codes, including hypertensive heart disease with heart
+  failure and cardiomyopathy codes, as a primary or secondary diagnosis on an
+  inpatient contact, as validated for a first-time admission for heart failure
+  in three hospitals in the Central Denmark Region in 2010 to 2012.
+
+code_lists:
+  - id: heart-failure
+    label: Heart failure
+    code_system: icd10
+    codes: [I500, I501, I502, I503, I508, I509, I110, I130, I132, I420, I426, I427, I428, I429]
+    published_as: "I500, I501, I502, I503, I508, I509, I110, I130, I132, I420, I426, I427, I428, I429"
+  - id: heart-failure-icd8
+    label: Heart failure, ICD-8
+    code_system: icd8
+    codes: ["42709", "42710", "42711", "42719", "42899", "78249"]
+    published_as: "42709, 42710, 42711, 42719, 42899, 78249"
+    use: earlier_events
+
+registers: [lpr_adm, lpr_diag]
+
+lpr2_lpr3: >-
+  The study covers 2010 to 2012, which is LPR2 only. It says nothing about the
+  same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8
+  codes matter only when you look back before 1994 for an earlier event.
+
+validation:
+  - study:
+      authors: "Sundbøll J, Adelborg K, Munch T, Frøslev T, Sørensen HT, Bøtker HE, Schmidt M"
+      year: 2016
+      title: >-
+        Positive predictive value of cardiovascular diagnoses in the Danish
+        National Patient Registry: a validation study
+      journal: "BMJ Open"
+      volume: "6"
+      issue: "11"
+      pages: "e012832"
+      doi: "10.1136/bmjopen-2016-012832"
+      pmcid: "PMC5129042"
+    danish: true
+    validated: >-
+      The positive predictive value of a first-time admission for heart
+      failure, and of the first readmission for heart failure. Sensitivity
+      could not be estimated, because patients were sampled on the codes.
+    population: >-
+      Up to 100 randomly sampled patients per diagnosis, discharged with a
+      first-time primary or secondary diagnosis from departments of cardiology,
+      internal medicine, acute medicine and neurology at Aarhus University
+      Hospital and the regional hospitals of Randers and Herning. For
+      heart failure only inpatient diagnoses were sampled.
+    period: {from: 2010, to: 2012}
+    register_version: LPR2
+    diagnosis_types: [A, B]
+    contact_types: [inpatient]
+    lookback: >-
+      Not given as a number of years. ICD-8 codes were used to identify
+      first-time and recurrent ICD-10 diagnoses (Supplementary Table 1,
+      footnote a).
+    other_criteria: null
+    reference_standard: >-
+      The discharge summary, or the full medical record where the summary did
+      not settle it, reviewed by one of three physicians, with a second review
+      where in doubt. Descriptions of ECGs and other tests were used, not the
+      recordings themselves.
+    results:
+      - {code_list: heart-failure, measure: ppv, estimate: 76, ci_low: 66, ci_high: 83,
+         confirmed: 72, total: 95, subgroup: "first-time admission", table: "Figure 1"}
+      - {code_list: heart-failure, measure: ppv, estimate: 79, ci_low: 64, ci_high: 89,
+         confirmed: 31, total: 39, subgroup: "first-time, primary diagnosis", table: "Table 4"}
+      - {code_list: heart-failure, measure: ppv, estimate: 73, ci_low: 60, ci_high: 83,
+         confirmed: 41, total: 56, subgroup: "first-time, secondary diagnosis", table: "Table 4"}
+      - {code_list: heart-failure, measure: ppv, estimate: 76, ci_low: 67, ci_high: 83,
+         confirmed: 73, total: 96, subgroup: "readmission, the first after the initial diagnosis",
+         table: "Figure 1"}
+    results_note: >-
+      A readmission counted only if it was for a worsening of heart failure
+      and the patient had been discharged for more than 24 hours. Confidence
+      intervals are Wilson score intervals.
+
+no_danish_validation: null
+
+provenance:
+  source_url: https://doi.org/10.1136/bmjopen-2016-012832
+  source_type: validation_study
+  verified_on: 2026-12-02
+  verified_against: >-
+    Sundbøll et al. 2016, full text on PubMed Central (PMC5129042) and the
+    online supplement. ICD-10, ICD-8 and inpatient restriction from
+    Supplementary Table 1 and its footnote a. Population and the readmission
+    rules from Methods, Study population and Medical record review. PPVs from
+    Figure 1; by primary and secondary diagnosis from Table 4.
+  guide_page: null
+  credit: null
+
+reviewed: null
