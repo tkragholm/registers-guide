@@ -81,7 +81,18 @@ six questions below are the ones every later page assumes you have answered.
 **Example study (illustration only).** The examples on this page, and in many
 code examples across the guide, use one made-up study: does bariatric surgery
 change the risk of hip fracture? It is not a real project. The choices in it are
-there to show the method, not as recommendations for your study.
+there to show the method, not as recommendations for your study. What its
+comparison can and cannot estimate is under [What the example
+compares](#example-comparison).
+
+[]{#run-the-example}To run the example's code on synthetic registers, from Build
+your study population to Export, write it out as numbered R scripts: in a
+copy of the [guide's
+repository](https://github.com/register-guide/registers-guide), run
+`Rscript tools/run-on-fiktive.R --export my-study`. It needs the R packages
+`fiktive`, `fastreg`, `arrow` and `callr`. Then run `00_setup.R` and the
+other scripts in order, from the `my-study` folder. The numbers they produce
+come from synthetic data and say nothing about real patients.
 :::
 
   | Question                                  | Example                                              |

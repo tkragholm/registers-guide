@@ -262,6 +262,21 @@ If you are in doubt about a file, DST's instruction is not to take it home
 until you have aggregated further or asked. General questions go to
 DDVHjemtag@dst.dk, described with made-up numbers, never with real data.
 
+## The example study {#example-study}
+
+In the guide's example study ([Analysis](analysis.qmd#example-study)), three
+results go home, and each is checked as above:
+
+- **Table 1.** Every cell, including a count of missing values, has at least
+  the minimum number of people.
+- **The cumulative incidence curves of hip fracture.** Each step is one or a
+  few fractures, and the numbers at risk are table cells ([Figures and
+  curves](#figures-and-curves)).
+- **The adjusted risks and risk difference.** Each risk rests on the hip
+  fractures behind it, so check that count in each group. Label the difference as a
+  comparison with the general population, not as the effect of surgery
+  ([What the example compares](plan-your-study.qmd#example-comparison)).
+
 ## Checklist before uploading
 
 - [ ] No individual-level data - only aggregated results
