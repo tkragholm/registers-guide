@@ -68,8 +68,8 @@ done. If your code stopped with an error, go to
 **Study design**
 
 - []{#immortal-time-bias}**10. Immortal time bias.** Follow-up must start when
-  eligibility and exposure are decided, or one group gets time it could not
-  die in. [Immortal time bias](plan-your-study.qmd#immortal-time-bias).
+  eligibility and exposure are decided, or one group gets time in which it
+  could not have had the outcome. [Immortal time bias](plan-your-study.qmd#immortal-time-bias).
 
 ## 3. `rename_with(tolower)` must be called on each register {#tolower}
 
