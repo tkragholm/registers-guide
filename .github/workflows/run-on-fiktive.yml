@@ -1,0 +1,104 @@
+name: Run the guide's code on synthetic data
+
+# Runs every page's R code, top to bottom, on synthetic registers made by the
+# fiktive package from this repository's schema/ (tools/run-on-fiktive.R, the
+# same as `just run-on-fiktive`). The about page says the code has been run this
+# way. This is the check that keeps it true.
+#
+# It runs every Monday, and on pull requests that change a page, the setup
+# files in tools/fiktive-setup/, the runner or the schema. It writes
+# _ignore/run-on-fiktive-status.json: one row per page with the result, the
+# date, and the versions of fiktive and fastreg. The file is uploaded as an
+# artifact. build-website.yml downloads the newest one from main when it builds
+# the site, so each page can show the date of its last passing run.
+#
+# A page that fails fails the run. Some failures are known and are not caused
+# by the change under test; see the "Known failures" paragraph in
+# CONTRIBUTING.md before assuming a pull request broke something.
+
+on:
+  schedule:
+    # 05:00 UTC every Monday.
+    - cron: "0 5 * * 1"
+  pull_request:
+    paths:
+      - "**.qmd"
+      - "schema/**"
+      - "tools/fiktive-setup/**"
+      - "tools/run-on-fiktive.R"
+      - "tools/code-blocks.R"
+      - "renv.lock"
+      - ".github/workflows/run-on-fiktive.yml"
+  workflow_dispatch: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: read-all
+
+jobs:
+  run-on-fiktive:
+    name: Run the guide's code
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+        with:
+          use-public-rspm: true
+
+      # The R packages the pages load, at the versions in renv.lock (made by
+      # tools/update-renv-lock.R). renv installs fiktive from its GitHub
+      # commit, so GITHUB_PAT is the job's own token. Without a project
+      # library, restore() installs into the library R already uses.
+      # The cache is keyed on the lockfile, so a run installs nothing unless a
+      # version changed.
+      - name: Cache the R packages
+        id: r-library
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.R_LIBS_USER }}
+          key: r-library-${{ runner.os }}-${{ hashFiles('renv.lock') }}
+
+      - name: Install the packages in renv.lock
+        shell: Rscript {0}
+        run: |
+          dir.create(Sys.getenv("R_LIBS_USER"), recursive = TRUE, showWarnings = FALSE)
+          install.packages("renv")
+          renv::restore(lockfile = "renv.lock", library = Sys.getenv("R_LIBS_USER"), prompt = FALSE)
+        env:
+          GITHUB_PAT: ${{ github.token }}
+          RENV_CONFIG_CACHE_ENABLED: "false"
+
+      # The generated registers depend on the schema, the runner (seed, size
+      # and example codes) and the package versions, so the key hashes those.
+      - name: Cache the synthetic registers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: _ignore/fiktive-registers
+          key: fiktive-registers-${{ hashFiles('schema/**', 'tools/run-on-fiktive.R', 'renv.lock') }}
+
+      - name: Run tools/run-on-fiktive.R
+        run: Rscript tools/run-on-fiktive.R
+
+      # Uploaded even when a page failed, because the file records which pages
+      # did.
+      - name: Upload the status file
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: run-on-fiktive-status
+          path: |
+            _ignore/run-on-fiktive-status.json
+            _ignore/run-on-fiktive.csv
+          if-no-files-found: warn
+          retention-days: 90

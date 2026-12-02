@@ -39,6 +39,12 @@
 # Build your study population"), the setup can run that page first with run_page_first("page.qmd"),
 # or only up to the block that contains some text: up_to = "<text>".
 #
+# A run of the whole guide (no page given) also writes
+# _ignore/run-on-fiktive-status.json: per page the status and the date, and the
+# versions of fiktive and fastreg. The workflow in .github/workflows/
+# run-on-fiktive.yml uploads it, and the "code-tested" line under each page
+# (tools/page-status.lua) reads it.
+#
 # What the runner does NOT run:
 #   - Pseudocode marked ```{.r .no-check} (same rule as check-guide).
 #   - Blocks marked ```{.r .dst-only}: real R that needs something only DST's
@@ -132,6 +138,10 @@ add_year <- function(tbl) {
 
 generate_data <- function() {
   cat("Generating synthetic registers into ", DATA_DIR, "\n", sep = "")
+  # fiktive does not download anything unless told to. The occupation list
+  # (DISCO-08) and industry list (NACE) that AKM needs are public files on
+  # dst.dk.
+  options(fiktive.fetch_disco08 = TRUE, fiktive.fetch_nace_db07 = TRUE)
   unlink(DATA_DIR, recursive = TRUE)
   dir.create(DATA_DIR, recursive = TRUE)
 
@@ -280,13 +290,59 @@ run_page <- function(page) {
   row(res$status, n_ran = res$n_ran, line = res$line, note = substr(err, 1, 160))
 }
 
+# Pages that read what the study pages save, but sit early in the sidebar
+# ("When something goes wrong"). They run after everything else, so the files
+# are there on a fresh checkout too.
+RUN_LAST <- c("dst-pitfalls.qmd")
+
 # The sidebar order in _quarto.yml, so pages that save a file come before the
 # pages that read it. Pages not in the sidebar (about.qmd) go last.
 pages_in_order <- function() {
   yml <- readLines(file.path(ROOT, "_quarto.yml"), warn = FALSE)
   in_sidebar <- unique(regmatches(yml, regexpr("[a-z0-9-]+\\.qmd", yml)))
   all_pages <- setdiff(basename(list.files(ROOT, pattern = "\\.qmd$")), c("README.qmd", "404.qmd"))
-  c(intersect(in_sidebar, all_pages), setdiff(all_pages, in_sidebar))
+  ordered <- c(intersect(in_sidebar, all_pages), setdiff(all_pages, in_sidebar))
+  c(setdiff(ordered, RUN_LAST), intersect(RUN_LAST, ordered))
+}
+
+# Machine-readable result of a run of the whole guide, read by
+# tools/page-status.lua and uploaded by the workflow. JSON is written by hand so
+# that the runner needs no package for it.
+json_string <- function(x) {
+  x <- gsub("\\", "\\\\", x, fixed = TRUE)
+  x <- gsub("\"", "\\\"", x, fixed = TRUE)
+  x <- gsub("\n", "\\n", x, fixed = TRUE)
+  paste0("\"", x, "\"")
+}
+
+write_status <- function(results) {
+  today <- format(Sys.Date(), "%Y-%m-%d")
+  # A package installed from GitHub has no release number worth showing alone,
+  # so its commit is added.
+  version <- function(pkg) {
+    v <- as.character(utils::packageVersion(pkg))
+    sha <- utils::packageDescription(pkg)$RemoteSha
+    if (!is.null(sha)) v <- paste0(v, " (", substr(sha, 1, 7), ")")
+    v
+  }
+  rows <- sprintf(
+    "    {\"page\": %s, \"status\": %s, \"date\": %s}",
+    vapply(results$page, json_string, ""),
+    vapply(results$status, json_string, ""),
+    json_string(today)
+  )
+  txt <- c(
+    "{",
+    sprintf("  \"date\": %s,", json_string(today)),
+    sprintf("  \"r\": %s,", json_string(paste(R.version$major, R.version$minor, sep = "."))),
+    sprintf("  \"packages\": {\"fiktive\": %s, \"fastreg\": %s},",
+            json_string(version("fiktive")), json_string(version("fastreg"))),
+    "  \"pages\": [",
+    paste(rows, collapse = ",\n"),
+    "  ]",
+    "}"
+  )
+  writeLines(txt, file.path(ROOT, "_ignore", "run-on-fiktive-status.json"))
 }
 
 # 3. Run -----------------------------------------------------------------------
@@ -294,7 +350,8 @@ pages_in_order <- function() {
 args <- commandArgs(trailingOnly = TRUE)
 regenerate <- "--regenerate" %in% args
 pages <- setdiff(args, "--regenerate")
-if (!length(pages)) pages <- pages_in_order()
+all_pages <- !length(pages)
+if (all_pages) pages <- pages_in_order()
 
 if (regenerate || !file.exists(file.path(DATA_DIR, "_made.txt"))) generate_data()
 
@@ -325,4 +382,16 @@ cat("\n", sum(results$status == "ran"), " ran, ",
     sum(results$status == "skipped"), " skipped.\n", sep = "")
 
 write.csv(results, file.path(ROOT, "_ignore", "run-on-fiktive.csv"), row.names = FALSE)
-if (any(results$status == "failed")) quit(status = 1)
+if (all_pages) write_status(results)
+
+# Pages that fail because of something outside the guide (a register fiktive
+# cannot make yet) are listed in tools/fiktive-setup/known-failures.txt, one
+# "page.qmd: reason" per line. They are reported but do not fail the run, and a
+# listed page that passes is reported so that it can be taken off the list.
+known_file <- file.path(SETUP_DIR, "known-failures.txt")
+known <- if (file.exists(known_file)) sub(":.*$", "", grep("^[a-z0-9-]+\\.qmd:", readLines(known_file, warn = FALSE), value = TRUE)) else character()
+failed <- results$page[results$status == "failed"]
+if (length(setdiff(failed, known)) == 0 && length(failed)) cat("All failures are listed in known-failures.txt.\n")
+now_ok <- intersect(known, results$page[results$status == "ran"])
+if (length(now_ok)) cat("Passing now, remove from known-failures.txt: ", paste(now_ok, collapse = ", "), "\n", sep = "")
+if (length(setdiff(failed, known))) quit(status = 1)

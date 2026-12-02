@@ -107,6 +107,13 @@ the repository: the tasks in the `justfile` and the workflows in
 - Every push to `main`: Build website renders the site and publishes it to
   GitHub Pages. It also builds the search index and the contributor list, so
   neither is committed by hand.
+- Every Monday at 05:00 UTC, and on pull requests that change a page, the
+  schema, the setup files in `tools/fiktive-setup/` or the runner: Run the
+  guide's code on synthetic data. It runs `tools/run-on-fiktive.R` and uploads
+  the per-page result. The website build reads the newest result from `main`
+  and shows the date of the last passing run under each page's opening
+  paragraph. Pages that fail because of a gap in `fiktive` are listed in
+  `tools/fiktive-setup/known-failures.txt` and do not fail the run.
 - The 1st of each month at 06:00 UTC: Monthly maintenance checks. One job
   compares the schema with DST's register overview, one checks the external
   links. Each opens a GitHub issue, or comments on the open one, only when it
