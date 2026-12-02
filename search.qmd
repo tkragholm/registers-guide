@@ -434,8 +434,21 @@ description: "Search the guide by what you are trying to do, in English or Danis
     }).join("") + "</ol>";
   }
 
-  fetch("assets/search-index.json")
-    .then(function (r) { return r.json(); })
+  // Reads a JSON file with fetch(). A page opened from disk cannot fetch(), so
+  // the offline build also ships each file as a script that sets a global.
+  function loadData(url, name) {
+    if (window[name]) return Promise.resolve(window[name]);
+    if (location.protocol !== "file:") return fetch(url).then(function (r) { return r.json(); });
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = url.replace(/\.json$/, ".js");
+      s.onload = function () { resolve(window[name]); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  loadData("assets/search-index.json", "RG_SEARCH_INDEX")
     .then(function (d) {
       // Prepare each section once, so typing does not redo it: the same
       // fields in the norm() spelling. The anchor counts as part of the

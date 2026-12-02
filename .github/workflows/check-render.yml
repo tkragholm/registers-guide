@@ -54,3 +54,22 @@ jobs:
       # Fails the check if any page does not render.
       - name: Render the site (not published)
         uses: quarto-dev/quarto-actions/render@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
+
+      # Fails if a page uses an icon that assets/_icons.scss does not hold. The
+      # script exits with 1 and names the icon; rebuild with
+      # `uv run tools/subset-icons.py --write`. It needs the rendered site.
+      - name: Check that every icon is in the icon subset
+        run: |
+          python3 -m pip install fonttools
+          python3 tools/subset-icons.py
+
+      # Size budget per page and for the large files. See the numbers at the
+      # top of the script and raise one when the growth is intended.
+      - name: Check the size budget
+        run: python3 tools/check-site-size.py --report
+
+      # axe on five pages, using the Chrome the runner already has.
+      - name: Check accessibility
+        run: |
+          PUPPETEER_SKIP_DOWNLOAD=1 npm install --no-save --no-package-lock pa11y@10.0.0
+          CHROME_PATH="$(command -v google-chrome)" node tools/check-a11y.mjs

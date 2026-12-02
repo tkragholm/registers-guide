@@ -1,0 +1,7 @@
+---
+title: "Every page with R code says whether it has been run"
+date: "2026-12-02"
+description: "A line under the opening paragraph gives the status of the code."
+---
+
+Pages with R code now open with a short status line. It says whether the code has been run on synthetic data and whether it is known not to have been run on a DST project. [About this guide](../about.qmd) explains how the code is tested and what a synthetic run does and does not show.

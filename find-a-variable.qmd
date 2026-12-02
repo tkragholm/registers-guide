@@ -522,9 +522,22 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
       ? '<p class="vf-empty">Showing the first 300 names. Narrow the search to see the rest.</p>' : "");
   }
 
+  // Reads a JSON file with fetch(). A page opened from disk cannot fetch(), so
+  // the offline build also ships each file as a script that sets a global.
+  function loadData(url, name) {
+    if (window[name]) return Promise.resolve(window[name]);
+    if (location.protocol !== "file:") return fetch(url).then(function (r) { return r.json(); });
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = url.replace(/\.json$/, ".js");
+      s.onload = function () { resolve(window[name]); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
   count.textContent = "Loading the column list...";
-  fetch("assets/variables.json")
-    .then(function (r) { return r.json(); })
+  loadData("assets/variables.json", "RG_VARIABLES")
     .then(function (d) {
       DATA = d.columns; CS = d.code_systems || {}; REG = d.registers || {};
       (d.synonyms || []).forEach(function (g) {

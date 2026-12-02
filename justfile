@@ -98,6 +98,15 @@ build-contributors:
 build-website:
   uvx --from quarto quarto render
 
+# Build a copy of the site that opens from disk with no network, in
+# _site-offline, and zip it as registerguide-offline.zip. See
+# tools/offline-postprocess.py for what file:// needs.
+build-offline: build-search-index
+  uvx --from quarto quarto render --profile offline
+  python3 tools/offline-postprocess.py
+  rm -f registerguide-offline.zip
+  cd _site-offline && zip -qr ../registerguide-offline.zip .
+
 # Preview the website with automatic reload on changes
 preview-website:
   uvx --from quarto quarto preview
@@ -106,3 +115,10 @@ preview-website:
 # diverged from the template, so expect conflicts.
 update-from-template:
   uvx copier update --defaults
+
+# Check the rendered site (_site) against the size budget and run axe on five
+# pages. Render first. Set CHROME_PATH to use a browser pa11y did not download.
+check-site:
+  python3 tools/check-site-size.py --report
+  npm install --no-save --no-package-lock pa11y@10.0.0
+  node tools/check-a11y.mjs

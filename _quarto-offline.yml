@@ -1,0 +1,14 @@
+# A copy of the site that opens from disk with no network: no visit counting,
+# announcement or feedback form, and no search box that reads search.json,
+# which a browser will not load from file://. Build it with `just build-offline`.
+project:
+  output-dir: _site-offline
+website:
+  # Quarto's own search fetches search.json. "Search by meaning" stays in the
+  # navbar and works offline (see assets/search-index.js in the build).
+  search: false
+  page-footer:
+    center: "Offline copy of registerguide.org. Visits are not counted."
+format:
+  html:
+    canonical-url: false

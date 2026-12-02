@@ -1,0 +1,7 @@
+---
+title: "Steps follow the order a study is done"
+date: "2026-12-02"
+description: "The sidebar and the step numbers have been reordered."
+---
+
+Find your registers is now step 2, because choosing registers is part of planning. Parquet and fastreg is step 6, before the pages that use read_register(). The LPR pages sit under Build your study population. Missing data and time-varying variables are part of Analysis. Troubleshooting and DST pitfalls are at the top of the sidebar.

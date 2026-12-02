@@ -1,3 +1,10 @@
+# _quarto-online.yml is read unless the offline profile is chosen:
+# quarto render --profile offline (see `just build-offline`).
+profile:
+  default: online
+  group:
+    - [online, offline]
+
 project:
   type: website
   output-dir: _site
@@ -53,21 +60,18 @@ website:
   repo-actions: ["edit", "source", "issue"]
   # Adds og: tags, so a link shared in Teams, Slack or email shows the page
   # title and its description instead of a bare URL.
-  open-graph: true
+  open-graph:
+    image: assets/og-image.png
+  # Cards for links shared on X and similar. The image is the default for
+  # every page; made from tools/og-image.html.
+  twitter-card:
+    image: assets/og-image.png
   # Browser-tab icon, also the icon Google shows next to the site in search
   # results (without one it shows a grey globe). Kept in the repo root because
   # browsers and crawlers ask for /favicon.ico even when no page links to it.
   # The file holds three sizes (16, 32, 48 px); the 16 px one is drawn pixel by
   # pixel so it stays sharp, and the browser picks the size it needs.
   favicon: favicon.ico
-
-  # A dated line reads as a maintained guide; "under active development" read
-  # as unfinished. Change the month when the guide is reviewed again.
-  announcement:
-    content: "Last reviewed November 2026. Found something wrong or out of date? Use the feedback box on the page."
-    type: light
-    dismissable: true
-    position: below-navbar
 
   navbar:
     # The full name on wide screens, the short site name on narrow ones, where
@@ -254,31 +258,35 @@ website:
     # Says openly that visits are counted. GoatCounter sets no cookies, so no
     # consent banner is needed, but readers should still be able to see it.
     center: "Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies."
-    right: "[Errors or suggestions?](mailto:saras@clin.au.dk)"
+    right: "[Errors or suggestions?](mailto:saras@clin.au.dk) · [Recent changes](changes.qmd)"
 
 format:
   html:
-    # Visitor statistics via GoatCounter
-    # Dashboard: https://dsthelp.goatcounter.com
+    # GoatCounter, the announcement and the feedback form are in
+    # _quarto-online.yml, which is left out of the offline build.
     include-in-header:
-      - text: |
-          <script data-goatcounter="https://dsthelp.goatcounter.com/count"
-                  async src="//gc.zgo.at/count.js"></script>
+      - file: includes/_speculation.html
       # Larger versions of the favicon: 192 px for Google and Android, and a
       # square 180 px icon for iPhone/iPad home screens (iOS rounds the corners
       # itself, so this one has none). Both files are listed under resources.
       - text: |
           <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
           <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    # Feedback widget -> Cloudflare Worker + D1.
-    # Markup/JS in assets/_feedback.html, styling in assets/custom.scss.
     include-after-body:
-      - file: assets/_feedback.html
       - file: assets/_open-details.html
     theme:
       - flatly
       - assets/custom.scss
     smooth-scroll: true
+    # citation_title, citation_publication_date and citation_public_url in the
+    # head, which Zotero and Google Scholar read. The visible "Citation" box
+    # (`citation: true`) is left off: it would print an empty author on every
+    # page.
+    # DRAFT for Sara: decide who the author of the guide is. Set `author:` here
+    # or on the pages, then switch `citation: true` on.
+    google-scholar: true
+    # rel=canonical and og:url for every page, built from site-url.
+    canonical-url: true
     toc: true
     toc-depth: 3
     toc-title: "On this page"

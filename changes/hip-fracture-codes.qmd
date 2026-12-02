@@ -1,0 +1,7 @@
+---
+title: "Hip fracture example uses the three hip codes"
+date: "2026-12-02"
+description: "The example study no longer counts every femur fracture."
+---
+
+The example study defined hip fracture as all of S72, which also includes fractures of the shaft and the lower end of the femur. It now uses S72.0 to S72.2, the codes validated in the Danish National Patient Register. The recipes on [Build your study population](../build-study-population.qmd) and the pages after it match diagnosis codes from the start of the code, so subcodes such as DS7210 are counted.

@@ -55,6 +55,22 @@ to judge how far to trust a recipe. -->
   formats and years differ between projects, so check the code against your own
   data.
 
+## How to cite
+
+Cite the page you used, with its address and the date you read it, because the
+guide changes:
+
+> Register Guide contributors. *Page title*. https://registerguide.org/page-name.html. Accessed 2 December 2026.
+
+The "Last modified" date under each page title shows when that page last
+changed. The repository root has a `CITATION.cff` file that reference managers
+and GitHub read.
+
+<!-- DRAFT for Sara: the author line above is a placeholder until you decide
+how the guide should be credited. Once a release has a DOI, add one sentence
+here: "To cite the guide as a whole, use DOI: ..." and say that the DOI
+points to a fixed version. No DOI exists yet. -->
+
 ## Found a mistake?
 
 Both humans and AI make confident mistakes. Use the feedback box at the
