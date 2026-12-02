@@ -118,8 +118,8 @@ data.frame normal again. Rule of thumb: always end a `group_by()` chain with
 first_hip_fracture <- cohort %>%
   select(row_id, pnr, index_date) %>%
   inner_join(all_dx, by = "pnr", relationship = "many-to-many") %>%
-  # only hip fracture codes (after removing the leading D - see Extract from LPR)
-  filter(icd3 == "S72") %>%
+  # only hip fracture codes: DS720, DS721, DS722 and their subcodes (see Plan your study)
+  filter(grepl("^DS72[012]", c_diag)) %>%
   # only diagnoses after index
   filter(date_contact > index_date) %>%
   # group per cohort row
