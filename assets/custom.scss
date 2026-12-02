@@ -1,5 +1,12 @@
 /*-- scss:defaults --*/
 $font-size-base: 0.95rem;
+
+// No web font: Flatly's default imports Lato from fonts.googleapis.com on
+// every page. The system font stack needs no third-party request.
+$web-font-path: false;
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif;
+
 $link-color: #1558b0;
 $link-hover-color: #0d3d7a;
 
