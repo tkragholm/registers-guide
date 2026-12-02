@@ -22,9 +22,10 @@ Rules and routes change, so check the linked page before you plan around one.
 
   | Data | Held by | How it reaches your DST project | Source |
   | ---- | ------- | ------------------------------- | ------ |
-  | DST's own registers: population, migration, education, income, labour market (BEF, VNDS, UDDA, IND, FAIK, AKM and others) | DST | You order them in DST's data order (*databestilling*), for the populations and periods in your approved project | [DST, databestilling](https://www.dst.dk/da/TilSalg/data-til-forskning/anmodning-om-data/oprettelse-af-databestilling) |
-  | LPR, the National Patient Register | SDS, with copies at DST | Ordered from DST like DST's own registers. DST holds LPR2 for 1977 to 2019 and LPR3 from 2019 (the `lpr_a_` tables, see [Understanding LPR](understand-lpr.qmd)) | [DST, data fra andre kilder](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/data-fra-andre-kilder); [DST, LPR_A_KONTAKT](https://www.dst.dk/extranet/ForskningVariabellister/LPR_A_KONTAKT%20-%20Landspatientregistret%20%28LPR3%29%20-Kontaktoplysninger%20omkring%20de%20enkelte%20kontakter.html) |
-  | LMDB, the prescription register | SDS | Available at DST by agreement with SDS, but you apply to SDS yourself. DST releases the data to your project only after SDS has approved the application | [DST, data fra andre kilder](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/data-fra-andre-kilder) |
+  | DST's own registers: population, migration, education, income, labour market ([BEF](registers/bef.qmd), [VNDS](registers/vnds.qmd), [UDDA](registers/udda.qmd), [IND](registers/ind.qmd), [FAIK](registers/faik.qmd), [AKM](registers/akm.qmd) and others) | DST | You order them in DST's data order (*databestilling*), for the populations and periods in your approved project | [DST, databestilling](https://www.dst.dk/da/TilSalg/data-til-forskning/anmodning-om-data/oprettelse-af-databestilling) |
+  | LPR, the National Patient Register | SDS, with copies at DST | Ordered from DST like DST's own registers. DST holds LPR2 for 1977 to 2019 ([LPR_ADM](registers/lpr_adm.qmd) and the tables linked to it) and LPR3 from 2019 (the `lpr_a_` tables such as [LPR_A_KONTAKT](registers/lpr_a_kontakt.qmd), see [Understanding LPR](understand-lpr.qmd)) | [DST, data fra andre kilder](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/data-fra-andre-kilder); [DST, LPR_A_KONTAKT](https://www.dst.dk/extranet/ForskningVariabellister/LPR_A_KONTAKT%20-%20Landspatientregistret%20%28LPR3%29%20-Kontaktoplysninger%20omkring%20de%20enkelte%20kontakter.html) |
+  | The Medical Birth Register (MFR) and the Cause of Death Register | SDS, with copies at DST | Ordered from DST like LPR. Both are in DST's research data (*grunddata*): [MFR](registers/mfr.qmd) for 1997 to 2018 and [MFR_NYFOEDTE](registers/mfr_nyfoedte.qmd) with its satellite tables from 2019; the causes of death in [DODSAARS](registers/dodsaars.qmd) to 2001, [DODSAASG](registers/dodsaasg.qmd) for 2002 to 2022 and [DODSAARSAGER](registers/dodsaarsager.qmd) from 2022 (see [Cause of death as an outcome](outcomes.qmd#cause-of-death)) | [DST, register overview](https://www.dst.dk/extranet/forskningvariabellister/Oversigt%20over%20registre.html); [DST, nyt om grunddata, 1st quarter 2025](https://www.dst.dk/da/TilSalg/data-til-forskning/nyt-og-meddelelser/2025/nyt-om-grunddata-1-kvartal-2025); [SDS, Fødselsregisteret](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/foedselsregisteret); [SDS, Dødsårsagsregisteret](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/doedsaarsagsregisteret) |
+  | [LMDB](registers/lmdb.qmd), the prescription register | SDS | Available at DST by agreement with SDS, but you apply to SDS yourself. DST releases the data to your project only after SDS has approved the application | [DST, data fra andre kilder](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/data-fra-andre-kilder) |
   | Other SDS registers, such as the Cancer Register, the laboratory database (LAB_F) and the Hospital Medication Register (SMR) | SDS | A separate application to SDS Forskerservice for delivery to a DST project. SDS sends the data to DST, which encrypts the CPR numbers and places the data in your project | [SDS, data til Danmarks Statistik](https://sundhedsdatastyrelsen.dk/data-og-registre/forskerservice/ansoeg-om-data/data-til-danmarks-statistik) |
   | Clinical quality databases (RKKP, now anchored in Sundhedsvæsenets Kvalitetsinstitut, SundK) | The public authority, a region or a municipality, that is data controller for each database | An application to SundK for a research extract. The extract reaches a DST project as external data (next row) | [SundK, forskningsudtræk](https://www.sundk.dk/teknisk-dokumentation/forskningsudtraek/) |
   | Other data: a database held by a region or a hospital department, a survey, your own data | The holder | Delivered to DST as external data, through DDV Upload or directly from the data holder. DST de-identifies the key variables and adds the data to your project | [DST, tilknytning af eksterne data](https://www.dst.dk/da/TilSalg/data-til-forskning/databestilling/tilknytning-af-eksterne-data) |
@@ -38,11 +39,13 @@ Serum Institut.
 
 Which SDS registers are in this guide, and what is different about each, is on
 [Find your registers](find-your-registers.qmd) and [Overview of
-registers](register-reference.qmd): the [Cancer
+registers](register-reference.qmd). Ordered from DST: LPR, the [Medical Birth
+Register](register-reference.qmd#mfr---medical-birth-register) and the
+[Cause of Death Register](outcomes.qmd#cause-of-death). On a separate
+application to SDS: LMDB, the [Cancer
 Register](register-reference.qmd#the-cancer-register), [laboratory
-results](laboratory-results.qmd), [hospital
-medication](hospital-medication.qmd) and the [Medical Birth
-Register](register-reference.qmd#mfr---medical-birth-register).
+results](laboratory-results.qmd) and [hospital
+medication](hospital-medication.qmd).
 
 ## Data from the Danish Health Data Authority {#sds}
 
@@ -144,7 +147,7 @@ the rest of the project, so the person key links to the DST registers.
 ## What this means for planning {#planning}
 
 - **Count the applications.** A study of bariatric surgery and hip fracture
-  needs only the registers DST holds (BEF, LPR, DOD, VNDS, UDDA, FAIK, AKM). Add
+  needs only the registers DST holds (BEF, LPR, [DOD](registers/dod.qmd), VNDS, UDDA, FAIK, AKM). Add
   prescriptions and you need an SDS application for LMDB. Add laboratory results
   or cancer diagnoses and you need an SDS application for data to DST. Add
   data from a clinical quality database and you need a SundK application as
