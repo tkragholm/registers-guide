@@ -402,14 +402,61 @@ people like the exposed.
 - **The estimate is only as good as the two Cox models.** Check proportional
   hazards as above, and model age flexibly if its effect is not linear.
 
-### Cross-check with weighting {#adjusted-risk-weighting}
+### Weighting and doubly robust estimates {#adjusted-risk-weighting}
 
 Weighting reaches the same quantity by another route: model the exposure
-instead of the outcome, weight each person by the inverse of the probability of
-the exposure they had, and estimate the cumulative incidence (Aalen-Johansen)
-in the weighted data. The two methods rely on different models, so if their
-risks are close, neither rests much on its own model. If they differ, look at
-the weights and the Cox models before you report either.
+instead of the outcome, and weight each person by the inverse of the
+probability of the exposure they had. `ate()` does this too. Give it a model
+for the exposure and a model for censoring as well as the Cox models, and it
+returns three estimates: the g-formula above, inverse probability of
+treatment weighting (IPTW), and augmented IPTW (AIPTW). AIPTW combines the
+two kinds of model. It is consistent if either the outcome models or the
+exposure and censoring models are correctly specified, which is why it is
+called doubly robust ([Ozenne et al.
+2020](https://doi.org/10.1002/bimj.201800298)). The confidence intervals
+include the uncertainty from estimating the weights.
+
+```r
+# the same Cox models (csc), plus a model for the exposure and one for
+# censoring, with the same confounders
+risk3 <- ate(
+  event = csc,
+  treatment = exposure ~ age + sex + education_cat + income_cat,
+  censor = Surv(time_days, status_code == 0) ~
+    exposure + age + sex + education_cat + income_cat,
+  data = df,
+  times = 365.25 * 5,
+  cause = 1,
+  estimator = c("GFORMULA", "IPTW", "AIPTW")
+)
+
+# the 5-year risk difference from each estimator, one row each
+# (summary() shows only one estimator at a time)
+do.call(rbind, lapply(
+  c("GFORMULA", "IPTW", "AIPTW"),
+  function(e) model.tables(risk3, type = "diffRisk", estimator = e)
+))
+```
+
+Choose the estimator you will report in the analysis plan, before you see the
+results. The standard errors with a censoring model take much longer than the
+estimates, and the time grows fast with the number of rows: on 3,000
+simulated rows it was about two minutes on a laptop. Time the call on a
+sample of your cohort first. If it is too slow on the whole cohort, set
+`se = FALSE`, read the estimates from `risk3$diffRisk`, and bootstrap persons
+as in [IP weighting](weighting-iptw.qmd#weighted-risk).
+
+If the estimates are close, the models agree, which is reassuring. It does
+not show that the estimate is causal: all three adjust for the same
+confounders, and none of them can correct for a confounder that is missing
+from that list. If they differ, look at the weights (very large weights mean
+some people had almost no chance of the exposure they got) and at the Cox
+models before you report any of them.
+
+The same weighting can be done step by step, which lets you look at the
+weights and check balance as on [IP weighting](weighting-iptw.qmd): weight
+with `WeightIt` and estimate the cumulative incidence (Aalen-Johansen) in the
+weighted data.
 
 ```r
 library(WeightIt) # weightit()
@@ -446,7 +493,8 @@ data.frame(
 )
 ```
 
-Compare these risks with the `meanRisk` rows from `ate()`. The standard
+Compare these risks with the IPTW risks from `ate()`,
+`model.tables(risk3, type = "meanRisk", estimator = "IPTW")`. The standard
 errors `survfit()` gives here treat the weights as known numbers. How to get a
 confidence interval for the weighted risk difference is in [IP
 weighting](weighting-iptw.qmd#weighted-risk).
