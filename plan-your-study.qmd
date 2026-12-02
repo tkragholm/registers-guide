@@ -91,8 +91,11 @@ copy of the [guide's
 repository](https://github.com/register-guide/registers-guide), run
 `Rscript tools/run-on-fiktive.R --export my-study`. It needs the R packages
 `fiktive`, `fastreg`, `arrow` and `callr`. Then run `00_setup.R` and the
-other scripts in order, from the `my-study` folder. The numbers they produce
-come from synthetic data and say nothing about real patients.
+other scripts in order, from the `my-study` folder. Two scripts stop on the
+synthetic data: laboratory results (fiktive cannot make that register) and
+analysing costs (the cost model does not converge). The example does not use
+either. The numbers the scripts produce come from synthetic data and say
+nothing about real patients.
 :::
 
   | Question                                  | Example                                              |
