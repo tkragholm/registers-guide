@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you cite this guide, please use the metadata below."
+title: "Register Guide: register-based research at Statistics Denmark"
+type: dataset
+# DRAFT for Sara: the title above, the author list and the licence line are
+# placeholders. Decide them before the first release. A DOI is permanent.
+# "type: dataset" is a stand-in because CITATION.cff has no type for a website
+# or guide; change it if you prefer "software".
+authors:
+  # DRAFT for Sara: replace with the real authors, or with an organisation
+  # entry, and add ORCIDs where people want them.
+  - name: "Register Guide contributors"
+license: CC-BY-4.0
+repository-code: "https://github.com/register-guide/registers-guide"
+url: "https://registerguide.org"
+abstract: "A guide to register-based cohort studies at Statistics Denmark (DST)."
+keywords:
+  - registers
+  - Statistics Denmark
+  - epidemiology
+  - R
+# DRAFT for Sara: add `doi:` here once a release has been archived on Zenodo.
