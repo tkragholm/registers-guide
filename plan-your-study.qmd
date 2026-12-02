@@ -94,7 +94,8 @@ there to show the method, not as recommendations for your study.
   | Which confounders should be adjusted for? | Age, sex, comorbidity, SES (socioeconomic status)                           |
 
 []{#hip-fracture-codes}Hip fracture is three ICD-10 codes: S72.0 (neck of
-femur), S72.1 (pertrochanteric) and S72.2 (subtrochanteric). In LPR they are
+femur), S72.1 (pertrochanteric in ICD-10, trochanteric in the validation
+study below) and S72.2 (subtrochanteric). In LPR they are
 `DS720`, `DS721` and `DS722`, with or without further digits. The rest of S72
 is the femoral shaft, the lower end of the femur, and multiple or unspecified
 femur fractures, so S72 as a whole is too wide. A Danish validation study
