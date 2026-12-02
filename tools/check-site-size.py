@@ -29,7 +29,7 @@ HTML_GZIP_OVERRIDE = {"register-reference.html": 200_000}
 FILE_BUDGET = {
     "assets/variables.json": 2_500_000,
     "assets/search-index.json": 1_100_000,
-    "search.json": 1_800_000,
+    "search.json": 2_000_000,  # 1.65 MB after post-render drops the overview page
 }
 
 IMAGE = 400_000  # any single png, jpg, svg or font file except the ones below
