@@ -1,6 +1,6 @@
 ---
 title: "Build your study population"
-subtitle: "Define who could enter the study, find the exposed or cases, give each an index date and exclude prevalent cases"
+subtitle: "Define who could enter the study, find the exposed or cases, give each an index date and apply the eligibility criteria at index"
 date: last-modified
 pagetitle: "Build a study population from DST registers"
 description: "Define the source population with BEF and VNDS, find exposed or cases via LPR diagnoses or SKS codes, exclude prevalent cases and draw a STROBE flow diagram."
@@ -10,8 +10,9 @@ Use this page to build your study population, once you know which registers
 your study needs and before you extract any covariates. You decide who could
 have entered the study at all (the source population), find the exposed people
 or cases, give each of them an index date, and exclude those who already had the
-outcome. When you are done you have a cohort: a table with `pnr` and
-`index_date` per person, which every later phase builds on ([Phase
+outcome or did not meet the eligibility criteria on that date. When you are
+done you have the eligible cohort: a table with `pnr` and `index_date` per
+person, which every later phase builds on ([Phase
 11](extract-variables.qmd) to [Phase 13](analysis.qmd)).
 
 Finding exposed people or cases in hospital data uses the LPR (the National Patient Register) extraction pattern
@@ -141,75 +142,101 @@ registration, and the history alone cannot tell you which. Count how many
 people in your own cohort have a gap before you decide how to treat them.
 :::
 
-### Code: the source population at study start
+### Code: the registers and one eligibility function {#eligibility-function}
+
+The code below reads what eligibility depends on, for the whole population,
+and writes the rule above as one function. The function does not exclude
+anyone. It adds the columns each criterion needs, so you can apply the criteria
+one at a time and count who drops out at each. [Step
+4](#step-4) applies it to the exposed, and [Comparison
+cohort](comparison-cohort.qmd) applies the same function to the comparison
+pool.
 
 ```r
-# Step 1: the source population at study start (BEF + VNDS) --------------------
-library(fastreg) # read_register()
-library(dplyr)   # the verbs are translated to SQL and run in DuckDB
+# Step 1: the registers eligibility depends on (BEF, VNDS, DOD) ----------------
+library(fastreg)   # read_register()
+library(dplyr)     # the verbs are translated to SQL and run in DuckDB
+library(lubridate) # year()
 
-# Here residence is decided at ONE fixed date: study start. That is the simplest
-# version, and it gives a list at person level. If each person has their own index
-# date the rule is the same - but the date only exists later, see the note below
-# the code.
-STUDY_START <- as.Date("2010-01-01")   # we choose: first day of the study
+YEAR_FROM <- 2005L   # we choose: first BEF year of the study window
+YEAR_TO   <- 2022L   # we choose: last BEF year of the study window
 
-# 1.1 The population and date of birth (BEF, all snapshots combined) -----------
-# One row per person across ALL snapshots. Using a single year's snapshot loses
-# those who moved home later that year. BEF can correct a birth date (or sex)
-# between snapshots, so distinct(pnr, foed_dag, koen) could give a person two
-# rows: take each person's latest snapshot, which holds the corrected value.
-bef <- read_register("bef") %>%
+# 1.1 Demographics: one row per person -----------------------------------------
+# Everyone in BEF in the study window, all snapshots combined. Using a single
+# year's snapshot loses those who moved home later that year. BEF can correct a
+# birth date (or sex) between snapshots, so take each person's latest snapshot,
+# which holds the corrected value.
+demographics <- read_register("bef") %>%
   rename_with(tolower) %>%
+  filter(year >= YEAR_FROM, year <= YEAR_TO) %>%
   group_by(pnr) %>%
   slice_max(referencetid, n = 1, with_ties = FALSE) %>%
   ungroup() %>%
-  select(pnr, foed_dag, koen)
-
-# 1.2 Latest migration event BEFORE study start --------------------------------
-# Everything is lazy: DuckDB does the lookup, and we only fetch the result at the
-# end. Pulling VNDS into R first fills memory for no reason.
-vnds <- read_register("vnds") %>%
-  rename_with(tolower) %>%
-  select(pnr, indud_kode, haend_dato)
-
-latest_event <- vnds %>%
-  filter(haend_dato <= STUDY_START) %>%                 # only events before study start
-  group_by(pnr) %>%
-  slice_max(haend_dato, n = 1, with_ties = FALSE) %>%   # the latest of them
-  ungroup() %>%
-  select(pnr, last_code = indud_kode, last_date = haend_dato)
-
-# 1.3 Decide residence and apply the criteria ----------------------------------
-# left_join: people WITHOUT events get NA - and NA here means "never left",
-# i.e. resident since birth. That is the default, not an exception.
-source_population <- bef %>%
-  left_join(latest_event, by = "pnr") %>%
+  select(pnr, foed_dag, koen) %>%
+  collect() %>%                                   # one row per person, now in R
   mutate(
-    resident       = is.na(last_code) | last_code == "I",   # no event OR last one was an entry
-    resident_since = if_else(is.na(last_code), foed_dag, last_date)
+    foed_dag   = as.Date(foed_dag),
+    birth_year = year(foed_dag),                  # a matching variable on Comparison cohort
+    sex        = if_else(koen == 1L, "Male", "Female")
   ) %>%
-  filter(resident) %>%                                                 # resident at study start
-  filter(as.numeric(STUDY_START - resident_since) / 365.25 >= 5) %>%   # 5 years continuous residence
-  collect()   # only now is data pulled into RAM
+  select(pnr, foed_dag, birth_year, sex)
+
+# 1.2 Migration events: ONE row per entry or exit ------------------------------
+# Keep the events, not one date per person: a person can have left and come
+# back, and which event applies depends on the index date.
+vnds_ev <- read_register("vnds") %>%
+  rename_with(tolower) %>%
+  select(pnr, indud_kode, haend_dato) %>%
+  collect()
+
+# 1.3 Date of death ------------------------------------------------------------
+death <- read_register("dod") %>%
+  rename_with(tolower) %>%
+  select(pnr, death_date = doddato) %>%
+  collect()
+
+# 1.4 Eligibility at index, as columns -----------------------------------------
+# persons: one row per person and index date, with pnr, index_date, foed_dag
+# and death_date. Returns the same rows with the columns the criteria need.
+eligibility_at_index <- function(persons, vnds_ev) {
+  last_event <- persons %>%
+    distinct(pnr, index_date) %>%
+    inner_join(vnds_ev, by = "pnr", relationship = "many-to-many") %>%
+    filter(haend_dato <= index_date) %>%                     # events on or before index
+    group_by(pnr, index_date) %>%
+    slice_max(haend_dato, n = 1, with_ties = FALSE) %>%      # the latest of them
+    ungroup() %>%
+    select(pnr, index_date, last_code = indud_kode, last_date = haend_dato)
+
+  persons %>%
+    left_join(last_event, by = c("pnr", "index_date")) %>%
+    mutate(
+      age_at_index   = as.numeric(index_date - foed_dag) / 365.25,
+      alive          = is.na(death_date) | death_date > index_date,
+      # No event before index = never left = resident since birth
+      resident       = is.na(last_code) | last_code == "I",
+      resident_since = if_else(is.na(last_code), foed_dag, last_date),
+      years_resident = as.numeric(index_date - resident_since) / 365.25
+    ) %>%
+    select(-last_code, -last_date)
+}
 ```
 
+The objects `demographics`, `vnds_ev` and `death` cover the whole population
+in the study window, because a comparison person or a control can be anyone in
+it. If your study has neither, you can restrict them to the exposed once you
+have found them.
+
+`YEAR_FROM` only decides who is in `demographics`. Residence is decided by
+VNDS, so the window does not limit how far back the residence requirement can
+look.
+
 ::: {.callout-note}
-**Does each person have their own index date?** Then the same rule applies,
-but it has to be used where the date exists, not here. The index date is not a
-property of the person:
-
-- **The exposed** get their index date in Step 2 (the exposure date). Residence
-  is therefore decided for them when you prepare the exposed on [Comparison
-  cohort](comparison-cohort.qmd).
-- **Comparison persons** are only assigned an index date at the match itself,
-  and the *same* person can be a candidate at several different index dates -
-  and be resident at one but not the other. So residence is decided per (person,
-  index date) at match time on [Comparison cohort](comparison-cohort.qmd), never
-  once and for all.
-
-So the source population here is at person level, while eligibility at index is
-at the level of person and date.
+**Why a function of person and index date.** The index date is not a property
+of the person. The exposed get theirs in Step 2. A comparison person is only
+assigned one at the match itself, and the same person can be a candidate on
+several index dates and be resident on one but not the other. So eligibility
+is decided per person and index date, never once and for all.
 :::
 
 ## Step 2 - Identify the exposed (or cases) {.step-heading}
@@ -371,13 +398,8 @@ OUTCOME_CODES <- c("S72")   # hip fracture (example study) - ICD-10 for your out
 # diagnoses = every contact with an outcome code, for EVERYONE in BEF (not only
 # the exposed), so the same table can be reused for the comparison pool later.
 # get_lpr_diagnoses() is the helper from Phase 9 (Extract from LPR): define it first.
-all_pnrs <- bef %>%                # bef from Step 1 (still lazy)
-  distinct(pnr) %>%                # one row per person
-  collect() %>%
-  pull(pnr)                        # vector with every pnr in BEF
-
 diagnoses <- get_lpr_diagnoses(
-  pnr_vector = all_pnrs,           # everyone, not only the exposed
+  pnr_vector = demographics$pnr,   # everyone in BEF from Step 1, not only the exposed
   icd_codes  = OUTCOME_CODES       # only the outcome codes are fetched
 )
 # Columns: source | pnr | c_pattype | date_contact | date_end | c_diag | c_diagtype | icd3
@@ -385,29 +407,22 @@ diagnoses <- get_lpr_diagnoses(
 # We make our OWN function (a reusable block of code). It takes three arguments:
 #   diagnoses = your LPR diagnosis extract (columns: pnr, date_contact, icd3)
 #   codes     = the ICD codes that define your outcome (here OUTCOME_CODES)
-#   cohort    = the group to check, with pnr + index_date
-# It returns the pnr that had the outcome ON or BEFORE their own index date.
-prior_outcome_pnrs <- function(diagnoses, codes, cohort) {
+#   persons   = the group to check, with pnr + index_date
+# It returns the (pnr, index_date) pairs with the outcome ON or BEFORE that index date.
+prior_outcome <- function(diagnoses, codes, persons) {
   diagnoses %>%
     filter(icd3 %in% codes) %>%
-    inner_join(cohort %>% select(pnr, index_date), by = "pnr") %>%   # attach each person's index
+    inner_join(persons %>% distinct(pnr, index_date), by = "pnr",
+               relationship = "many-to-many") %>%                    # attach each index date
     filter(date_contact <= index_date) %>%                           # contacts ON or BEFORE index
-    # distinct(pnr) alone is only correct if pnr is unique in your cohort. If
-    # it is not (e.g. a comparison cohort matched with replacement, so the
-    # same pnr has several index_dates), this over-excludes: a diagnosis that
-    # predates only ONE of a person's index_dates would drop them from ALL of
-    # their occurrences below, not just that one. Fix: distinct(pnr,
-    # index_date) here, and anti_join(prevalent, by = c("pnr", "index_date"))
-    # in place of the filter(!pnr %in% prevalent) below - same idea as nmi.qmd.
-    distinct(pnr) %>%                                                 # one row per person
-    pull(pnr)                                                         # vector of pnr's to exclude
+    distinct(pnr, index_date)
 }
 
-prevalent <- prior_outcome_pnrs(diagnoses, OUTCOME_CODES, exposed)
+prevalent <- prior_outcome(diagnoses, OUTCOME_CODES, exposed)
 
 n_before <- nrow(exposed)                     # nrow() = number of rows (here: number of persons)
 exposed <- exposed %>%
-  filter(!pnr %in% prevalent)                 # keep only those WITHOUT a prevalent outcome - see the comment above if pnr repeats
+  anti_join(prevalent, by = c("pnr", "index_date"))   # keep only those WITHOUT a prevalent outcome
 
 # cat() simply prints a readable line in the console so you can follow the attrition.
 cat("After prevalence exclusion:", nrow(exposed),
@@ -417,6 +432,9 @@ cat("After prevalence exclusion:", nrow(exposed),
 stopifnot(n_distinct(exposed$pnr) == nrow(exposed))   # check: one row per person
 ```
 
+The function works on person and index date, so it gives the right answer
+also for a table where the same person has several index dates.
+
 **Planning a comparison cohort?** Extract the outcome (and exposure) dates for
 the whole population here rather than just for the exposed, and reuse them:
 restricted to the exposed as above, and later for the comparison pool (see
@@ -424,41 +442,74 @@ restricted to the exposed as above, and later for the comparison pool (see
 returns everyone with the diagnosis anyway, so it saves a second query against
 the registers.
 
-**If that comparison group is matched with replacement, know what
-`distinct(pnr) %>% pull(pnr)` excludes.** `prior_outcome_pnrs()` checks each
-row against that row's own `index_date` (the `inner_join` before the filter),
-but the final `distinct(pnr)` collapses the result to a plain list of people,
-so `filter(!pnr %in% prevalent)` drops every row for that `pnr`, not just the
-one where they had a prevalent outcome. If the same person is matched to a different case
-with an earlier `index_date`, where they did not yet have the outcome, that
-instance gets excluded too. That may be the conservative rule you want, but
-decide it on purpose. See [the callout on repeated `pnr` on Comparison
-cohort](comparison-cohort.qmd#step-4---assemble-validate-and-save) for the
-general repeated-`pnr` problem this is one version of.
+## Step 4 - Apply the eligibility criteria at index {#step-4 .step-heading}
+
+Now apply the criteria from Step 1 to the exposed, each on that person's own
+index date. Apply them one at a time and count, so every exclusion has a number
+in the flow diagram below.
+
+```r
+# Step 4: eligibility at index -------------------------------------------------
+MIN_AGE            <- 18   # we choose: adults only - adapt
+MIN_YEARS_RESIDENT <- 5    # we choose: continuous residence before index - adapt
+
+exposed <- exposed %>%
+  left_join(demographics, by = "pnr") %>%        # foed_dag, birth_year, sex
+  left_join(death, by = "pnr") %>%               # death_date; NA = no registered death
+  eligibility_at_index(vnds_ev)                  # the function from Step 1
+
+flow <- tibble(step = "Exposed without prevalent outcome", n = nrow(exposed))
+
+exposed <- exposed %>% filter(alive, resident)   # alive and resident in Denmark ON the index date
+flow <- add_row(flow, step = "Alive and resident at index", n = nrow(exposed))
+
+exposed <- exposed %>% filter(years_resident >= MIN_YEARS_RESIDENT)
+flow <- add_row(flow, step = "Continuous residence before index", n = nrow(exposed))
+
+exposed <- exposed %>% filter(age_at_index >= MIN_AGE)
+flow <- add_row(flow, step = "Age at index", n = nrow(exposed))
+
+flow   # the numbers for the flow diagram
+stopifnot(n_distinct(exposed$pnr) == nrow(exposed))   # still one row per person
+```
+
+`exposed` is now the eligible cohort: one row per person with `pnr`,
+`index_date`, `exposed = 1`, birth date, sex and age at index. Someone who died
+on the index date is excluded here, and a comparison person who dies on that
+date cannot be drawn either, so the two groups are treated the same.
+
+**Without a comparison group,** this is your study population. Save it:
+
+```r
+saveRDS(exposed, "path/to/full_cohort.rds")
+```
 
 ## Participant flow diagram (STROBE)
 
-The N counts you made in Step 2 and Step 3 come together in a STROBE flow
+The N counts you made in Steps 2 to 4 come together in a STROBE flow
 diagram: a figure showing how many people were in from the start, how many
 were excluded at each step and why, and how many ended up in the study
-population. The diagram below also shows where the data comes from at each step (the numbers are
-simulated).
+population. The diagram below also shows where the data comes from at each
+step (the numbers are simulated).
 
 ```{mermaid}
 flowchart TD
-    A[("Source registers - whole population<br>LPR2: lpr_sksopr + lpr_adm<br>LPR3: lpr_a_procregistrering + lpr_a_kontakt")]:::store
-    B["Step 2: filter on exposure codes<br>exposed with pnr + index_date<br>n = 12,300"]:::step
-    E1["Excluded in Step 3:<br>prevalent outcome before index<br>(from LPR diagnoses)<br>n = 1,150"]:::excl
-    C["Exposed cohort<br>n = 11,150"]:::step
-    F["Optional:<br>+ matched comparison cohort"]:::optional
-    D["Final study population<br>pnr + index_date<br>(→ Phase 11)"]:::result
+    A[("Source population<br>BEF in the study window, VNDS, DOD<br>(Step 1)")]:::store
+    B["Exposed: first exposure code in LPR2 or LPR3<br>pnr + index_date<br>n = 12,300"]:::step
+    E1["Prevalent outcome on or before index<br>n = 1,150"]:::excl
+    E2["Dead or not resident at index<br>n = 40"]:::excl
+    E3["Less than 5 years of continuous residence<br>n = 310"]:::excl
+    E4["Under 18 at index<br>n = 120"]:::excl
+    C["Eligible cohort<br>n = 10,680"]:::result
+    F["Optional: matched comparison cohort<br>(Comparison cohort)"]:::optional
 
-    A --> B
+    A -->|"Step 2"| B
     B --> C
-    B -.->|attrition| E1
+    B -.->|"Step 3"| E1
+    B -.->|"Step 4"| E2
+    B -.->|"Step 4"| E3
+    B -.->|"Step 4"| E4
     C -.-> F
-    C --> D
-    F -.-> D
 
     classDef store fill:#eef0f2,stroke:#8a94a6,color:#1f2733;
     classDef step fill:#eaf2fb,stroke:#4a78b5,color:#173a5e;
@@ -469,18 +520,17 @@ flowchart TD
 
 How each step maps to the data:
 
-- **Source registers:** the whole population's LPR data (you have no cohort list
-  yet). LPR2 and LPR3 are opened lazily with `read_register()`, see Step 2
-  above.
-- **Step 2:** you filter on your exposure codes and attach `pnr` + `index_date`.
-  The result is `exposed`.
-- **Step 3 (exclusion):** prevalent cases (people with the outcome before their
-  index date) are found in the LPR diagnoses and removed. That is the
-  `n_before - nrow(exposed)` shown in the exclusion box.
-- **Final study population:** `pnr` + `index_date` per person, ready for [Phase
-  11 - Extract variables](extract-variables.qmd). If you build a comparison
-  cohort, [Comparison cohort](comparison-cohort.qmd) comes before the last
-  step.
+- **Source population:** `demographics`, `vnds_ev` and `death` from Step 1,
+  for everyone in BEF in the study window.
+- **Step 2:** you filter the whole population's LPR data on your exposure
+  codes and attach `pnr` + `index_date`. The result is `exposed`.
+- **Step 3:** prevalent cases (people with the outcome on or before their
+  index date) are found in the LPR diagnoses and removed.
+- **Step 4:** the eligibility criteria at index, one box per criterion. The
+  counts are the differences between the rows of `flow`.
+- **Eligible cohort:** `exposed`, ready for [Phase 11 - Extract
+  variables](extract-variables.qmd). If you build a comparison cohort,
+  [Comparison cohort](comparison-cohort.qmd) adds it before you extract.
 
 ::: {.callout-warning}
 **Output control:** the exclusion boxes show raw counts. Small numbers (e.g. an
@@ -492,7 +542,7 @@ possible to work out](export.qmd#back-calculation).
 ## Next step depends on your design {#what-now-choose-your-design}
 
 - **Prevalence study / cohort without a comparison group:** after this page you
-  are done: you have your study population with an index date. Continue to
+  are done: you have saved your eligible cohort with an index date. Continue to
   [Phase 11 - Extract variables](extract-variables.qmd) and [Phase 12 -
   Assemble and prepare the dataset](data-manipulation.qmd).
 - **Cohort study with a comparison cohort:** continue to [Comparison

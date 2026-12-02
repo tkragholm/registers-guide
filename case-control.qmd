@@ -61,7 +61,9 @@ population](build-study-population.qmd). Here you need one row per person and re
 depends on. Reuse the `pool` from [Comparison cohort, Step
 2](comparison-cohort.qmd#step-2---build-the-comparison-pool) (demographics +
 death date + first outcome date), and `demographics` and the migration events
-`vnds_ev` from Step 1 there, for the residence spells. For case-control, though:
+`vnds_ev` from [Build your study
+population](build-study-population.qmd#eligibility-function), for the residence
+spells. For case-control, though:
 
 - **Exposure is not an eligibility criterion here:** unlike the comparison
   cohort, where a control must be exposure-free at index. In case-control,
@@ -74,8 +76,9 @@ death date + first outcome date), and `demographics` and the migration events
 ```r
 # Step 1: build the dataset for matching ---------------------------------------
 # 'pool' = one row per person from Comparison cohort, Step 2 (pnr, foed_dag, sex, birth_year,
-#          death_date, first_outcome_date); 'vnds_ev' = all migration events and
-#          'demographics' = one row per person, both from Comparison cohort, Step 1.
+#          death_date, first_outcome_date); 'vnds_ev' = all migration events,
+#          'demographics' = one row per person, and MIN_AGE and MIN_YEARS_RESIDENT,
+#          all from Build your study population.
 #          The exposure date in 'pool' is NOT used here.
 STUDY_END <- as.Date("2022-12-31")                # we choose: last day of the study
 
@@ -104,9 +107,9 @@ all_persons <- pool %>%
     birth_year = as.factor(birth_year),            # matching variable
     case_index = if_else(case == 1L, first_outcome_date, as.Date(NA)),  # the case index = outcome date (NA if not a case)
     # Entry = the date the person first meets the inclusion criteria within this spell:
-    # here age >= 18 and 5 years continuous residence - adapt
-    entry      = pmax(foed_dag + ceiling(18 * 365.25),     # age >= 18
-                      spell_start + ceiling(5 * 365.25)),  # 5 years residence in this spell
+    # age and continuous residence, as on Build your study population
+    entry      = pmax(foed_dag + ceiling(MIN_AGE * 365.25),                 # age
+                      spell_start + ceiling(MIN_YEARS_RESIDENT * 365.25)),  # residence in this spell
     # end_fu = when this row leaves the risk set: the EARLIEST of the next migration event
     #          (end of the spell), death, own outcome (they become a case then) or study end.
     end_fu     = pmin(spell_end, death_date, first_outcome_date, STUDY_END, na.rm = TRUE)

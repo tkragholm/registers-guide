@@ -17,3 +17,8 @@ event
 # closest() only exists inside dplyr::join_by() (rolling joins, dplyr >= 1.1.0).
 # It is not exported as a function, so the checker cannot look it up.
 closest
+
+# eligibility_at_index() is defined on build-study-population.qmd (Step 1) and
+# called again on comparison-cohort.qmd, so the eligibility rule lives in one
+# place. The reader has defined it before they reach the second page.
+eligibility_at_index
