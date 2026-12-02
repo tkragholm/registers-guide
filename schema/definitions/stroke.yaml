@@ -24,11 +24,11 @@ code_lists:
     codes: [I64]
     published_as: "I64"
 
-registers: [lpr_adm, lpr_diag]
+registers: [lpr_adm, lpr_diag, lpr_a_kontakt, lpr_a_diagnose]
 
 lpr2_lpr3: >-
   The study covers 2009 and January 2010, which is LPR2 only. It says nothing
-  about the same codes in LPR3, where they are found in `lpr_a_diagnose`.
+  about the same codes in LPR3.
 
 validation:
   - label: national sample, 2009
@@ -50,6 +50,10 @@ validation:
       in at least one of the two, the study reviewed 25 records registered
       only in the stroke registry, 25 only in LPR and 25 in both, and
       extrapolated to all patients registered in 2009.
+    searched: >-
+      LPR, which the paper calls the Danish National Registry of Patients
+      (DNRP), and the Danish Stroke Registry, a clinical quality database. The
+      sample was drawn from patients registered in one of them or in both.
     population: >-
       Patients aged 18 or older, inpatients at a Danish hospital, with acute
       stroke as the primary diagnosis, discharged in 2009. 72 of the 75
@@ -98,6 +102,10 @@ validation:
       and of the Danish Stroke Registry for acute stroke, against a review of
       every patient discharged from four high-volume neurology wards in one
       week who might have had a stroke.
+    searched: >-
+      The discharge summaries of the four wards, set against what LPR (the
+      paper's DNRP) and the Danish Stroke Registry recorded for the same
+      patients.
     population: >-
       Patients discharged from four neurology wards from 4 to 10 January
       2010 whose discharge diagnoses were in I60-I69, G00-G09, G40-G47,

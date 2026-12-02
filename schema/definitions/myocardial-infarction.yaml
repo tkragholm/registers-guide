@@ -19,12 +19,12 @@ code_lists:
     published_as: "410"
     use: earlier_events
 
-registers: [lpr_adm, lpr_diag]
+registers: [lpr_adm, lpr_diag, lpr_a_kontakt, lpr_a_diagnose]
 
 lpr2_lpr3: >-
-  The study covers 2010 to 2012, which is LPR2 only. It says nothing about the
-  same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8 code
-  matters only when you look back before 1994 for an earlier infarction.
+  The study covers 2010 to 2012, which is LPR2 only. It says nothing about
+  the same codes in LPR3. The ICD-8 code matters only when you look back
+  before 1994 for an earlier infarction.
 
 validation:
   - study:
@@ -45,6 +45,9 @@ validation:
       infarction, and of a recurrent one. The study validated other
       cardiovascular diagnoses in the same way. Sensitivity could not be
       estimated, because patients were sampled on the codes.
+    searched: >-
+      LPR, which the paper calls the Danish National Patient Registry
+      (DNPR). Diagnoses were sampled from it for the three hospitals.
     population: >-
       Up to 100 randomly sampled patients per diagnosis, discharged with a
       first-time primary or secondary diagnosis from departments of cardiology,

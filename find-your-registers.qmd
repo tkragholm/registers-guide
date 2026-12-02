@@ -58,6 +58,10 @@ The regions switched their reporting from LPR2 to LPR3 on 2-3 February or 2-3
 March 2019, and DST's LPR2 files end on 31 March 2019 - see [Understanding
 LPR (the National Patient Register)](understand-lpr.qmd#lpr-is-split-into-two-periods).
 
+For the diagnosis codes of a condition in LPR, with the Danish study that
+checked them, see [Case definitions](case-definitions.qmd). For diabetes, see
+[OSDC](osdc.qmd).
+
 ::: {.callout-note collapse="true" title="What are SKS codes?"}
 **SKS** (Sundhedsvæsenets Klassifikations System, the Danish Health
 Classification System) is the Danish health-care classification. It holds the

@@ -783,6 +783,8 @@ if (what %in% c("all", "style")) check_style()
 if (what %in% c("all", "links")) check_links()
 if (what %in% c("all", "schema")) check_schema()
 if (what %in% c("all", "reviews")) check_reviews()
+source(file.path(ROOT, "tools", "case-codes-on-pages.R"))
+if (what %in% c("all", "schema")) check_case_codes_on_pages()
 
 header("Result")
 

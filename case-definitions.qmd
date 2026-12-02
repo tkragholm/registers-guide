@@ -8,10 +8,10 @@ description: "ICD-10 codes for conditions in the Danish National Patient Registe
 
 Use this page when you need codes for a condition in LPR (the National
 Patient Register) and a published source for them. Each definition gives the
-codes as a Danish validation study used them, which registers it searched, the
-years and patients it covered, and what it found when it checked the codes
+codes as a Danish validation study used them, what data it searched and where
+the codes are at DST, the years and patients it covered, and what it found when it checked the codes
 against medical records. You end with a list of codes you can cite, and a CSV
-to read into R.
+to read into R with the function under [Use the codes in R](#use-in-r).
 
 {{< include /includes/_code-status.qmd >}}
 
@@ -30,6 +30,10 @@ diagnoses, prescriptions, podiatrist services and HbA1c results, rather than a
 list of diagnosis codes. For how far a diagnosis code can be trusted in general, see
 [Misclassification](outcomes.qmd#misclassification).
 
+## The definitions {#definitions}
+
+{{< include _generated/case-definitions.md >}}
+
 <details>
 <summary>Where these definitions come from</summary>
 
@@ -46,7 +50,7 @@ Only conditions with a published source are added.
 
 ## Use the codes in R {#use-in-r}
 
-Each definition below has its codes as a CSV, one row per code. `code` is the
+Each definition above has its codes as a CSV, one row per code. `code` is the
 code without the D that LPR puts in front of ICD-10 codes, which is what
 `get_lpr_diagnoses()` from [Extract from
 LPR](extract-from-lpr.qmd#reusable-function) takes. `code_lpr` is the code as
@@ -104,10 +108,6 @@ count(hip_dx, c_diag)
 `get_lpr_diagnoses()` matches ICD-10 codes only. ICD-8 codes have no D in LPR,
 so read the `earlier_events` rows separately and match them against `c_diag`
 for the years before 1994 yourself.
-
-## The definitions {#definitions}
-
-{{< include _generated/case-definitions.md >}}
 
 ## See also
 

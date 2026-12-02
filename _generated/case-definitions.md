@@ -25,13 +25,14 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 
 Lists marked *earlier events only* were used to decide whether an event was the first, not to find the event itself.
 
-**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+**Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8 code matters only when you look back before 1994 for an earlier infarction.
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 code matters only when you look back before 1994 for an earlier infarction. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr.qmd#patienttype) and [how to check your counts across 2019](understand-lpr.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Sundbøll et al. 2016**
 
 - **What was validated:** The positive predictive value of a first-time diagnosis of myocardial infarction, and of a recurrent one. The study validated other cardiovascular diagnoses in the same way. Sensitivity could not be estimated, because patients were sampled on the codes.
+- **Data searched:** LPR, which the paper calls the Danish National Patient Registry (DNPR). Diagnoses were sampled from it for the three hospitals.
 - **Population:** Up to 100 randomly sampled patients per diagnosis, discharged with a first-time primary or secondary diagnosis from departments of cardiology, internal medicine, acute medicine and neurology at Aarhus University Hospital and the regional hospitals of Randers and Herning. For myocardial infarction only inpatient diagnoses were sampled.
 - **Period:** 2010 to 2012 (LPR2)
 - **Diagnosis types:** `A` (action diagnosis), `B` (secondary diagnosis)
@@ -64,15 +65,16 @@ As published in [Wildenschild et al. 2014](https://doi.org/10.2147/CLEP.S50449),
 
 Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S720` is `DS720`).
 
-**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+**Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2009 and January 2010, which is LPR2 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`.
+**LPR2 and LPR3:** The study covers 2009 and January 2010, which is LPR2 only. It says nothing about the same codes in LPR3. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr.qmd#patienttype) and [how to check your counts across 2019](understand-lpr.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Wildenschild et al. 2014: national sample, 2009**
 
 - **What was validated:** Sensitivity and positive predictive value of LPR and of the Danish Stroke Registry for acute stroke. Assuming every hospitalised stroke was in at least one of the two, the study reviewed 25 records registered only in the stroke registry, 25 only in LPR and 25 in both, and extrapolated to all patients registered in 2009.
+- **Data searched:** LPR, which the paper calls the Danish National Registry of Patients (DNRP), and the Danish Stroke Registry, a clinical quality database. The sample was drawn from patients registered in one of them or in both.
 - **Population:** Patients aged 18 or older, inpatients at a Danish hospital, with acute stroke as the primary diagnosis, discharged in 2009. 72 of the 75 records could be used.
-- **Period:** 2009 to 2009 (LPR2)
+- **Period:** 2009 (LPR2)
 - **Diagnosis types:** `A` (action diagnosis)
 - **Contact types:** inpatient
 - **Lookback for earlier events:** not stated
@@ -89,8 +91,9 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 **As published in Wildenschild et al. 2014: four neurology wards, January 2010**
 
 - **What was validated:** Sensitivity, specificity, positive and negative predictive value of LPR and of the Danish Stroke Registry for acute stroke, against a review of every patient discharged from four high-volume neurology wards in one week who might have had a stroke.
+- **Data searched:** The discharge summaries of the four wards, set against what LPR (the paper's DNRP) and the Danish Stroke Registry recorded for the same patients.
 - **Population:** Patients discharged from four neurology wards from 4 to 10 January 2010 whose discharge diagnoses were in I60-I69, G00-G09, G40-G47, G81-G83, R25-R29, S062-S069 or Z501. 156 of 160 could be used, and 74 had an acute stroke.
-- **Period:** 2010-01 to 2010-01 (LPR2)
+- **Period:** 2010-01 (LPR2)
 - **Diagnosis types:** not stated
 - **Contact types:** not stated
 - **Lookback for earlier events:** not stated
@@ -122,13 +125,14 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 
 Lists marked *earlier events only* were used to decide whether an event was the first, not to find the event itself.
 
-**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+**Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8 codes matter only when you look back before 1994 for an earlier event.
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 codes matter only when you look back before 1994 for an earlier event. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr.qmd#patienttype) and [how to check your counts across 2019](understand-lpr.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Sundbøll et al. 2016**
 
 - **What was validated:** The positive predictive value of a first-time diagnosis of atrial fibrillation or flutter. Sensitivity could not be estimated, because patients were sampled on the codes.
+- **Data searched:** LPR, which the paper calls the Danish National Patient Registry (DNPR). Diagnoses were sampled from it for the three hospitals.
 - **Population:** Up to 100 randomly sampled patients per diagnosis, discharged with a first-time primary or secondary diagnosis from departments of cardiology, internal medicine, acute medicine and neurology at Aarhus University Hospital and the regional hospitals of Randers and Herning. Both inpatient and outpatient diagnoses were sampled.
 - **Period:** 2010 to 2012 (LPR2)
 - **Diagnosis types:** `A` (action diagnosis), `B` (secondary diagnosis)
@@ -178,13 +182,14 @@ As published in [Thygesen et al. 2011](https://doi.org/10.1186/1471-2288-11-83),
 
 Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S720` is `DS720`).
 
-**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+**Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 1998 to 2007, which is LPR2 only, and ICD-10 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`, or about the ICD-8 years before 1994.
+**LPR2 and LPR3:** The study covers 1998 to 2007, which is LPR2 only, and ICD-10 only. It says nothing about the same codes in LPR3 or about the ICD-8 years before 1994. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr.qmd#diagtype) and [how to check your counts across 2019](understand-lpr.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Thygesen et al. 2011**
 
 - **What was validated:** The positive predictive value of the ICD-10 codes for each Charlson condition as the first-listed diagnosis. The diagnosis was checked against the discharge physician's description, not against diagnostic criteria. Sensitivity and negative predictive value could not be estimated.
+- **Data searched:** LPR, which the paper calls the Danish National Registry of Patients (NRP). Diagnoses were sampled from it for hospitals in the North Jutland Region.
 - **Population:** All hospital contacts in the North Jutland Region with a Charlson condition as the first-listed diagnosis, which in Danish practice is the main reason for the contact. Five contacts were sampled at random per condition per year, 950 in all, with no age limit. Outpatient contacts include emergency room visits.
 - **Period:** 1998 to 2007 (LPR2)
 - **Diagnosis types:** `A` (action diagnosis)
@@ -238,13 +243,14 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 
 Lists marked *earlier events only* were used to decide whether an event was the first, not to find the event itself.
 
-**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+**Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8 codes matter only when you look back before 1994 for an earlier event.
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 codes matter only when you look back before 1994 for an earlier event. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr.qmd#patienttype) and [how to check your counts across 2019](understand-lpr.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Sundbøll et al. 2016**
 
 - **What was validated:** The positive predictive value of a first-time admission for heart failure, and of the first readmission for heart failure. Sensitivity could not be estimated, because patients were sampled on the codes.
+- **Data searched:** LPR, which the paper calls the Danish National Patient Registry (DNPR). Diagnoses were sampled from it for the three hospitals.
 - **Population:** Up to 100 randomly sampled patients per diagnosis, discharged with a first-time primary or secondary diagnosis from departments of cardiology, internal medicine, acute medicine and neurology at Aarhus University Hospital and the regional hospitals of Randers and Herning. For heart failure only inpatient diagnoses were sampled.
 - **Period:** 2010 to 2012 (LPR2)
 - **Diagnosis types:** `A` (action diagnosis), `B` (secondary diagnosis)
@@ -277,13 +283,14 @@ As published in [Hjelholt et al. 2020](https://doi.org/10.2147/CLEP.S238722), *C
 
 Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S720` is `DS720`).
 
-**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+**Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2014 to 2017, which is LPR2 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`.
+**LPR2 and LPR3:** The study covers 2014 to 2017, which is LPR2 only. It says nothing about the same codes in LPR3. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr.qmd#diagtype) and [how to check your counts across 2019](understand-lpr.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Hjelholt et al. 2020**
 
 - **What was validated:** The positive predictive value of each of the three diagnosis codes, and of five groups of surgical procedure codes (NOMESCO KNFB and KNFJ), as recorded in the Danish Multidisciplinary Hip Fracture Registry. The registry takes both from LPR. Sensitivity, specificity and negative predictive value were not studied.
+- **Data searched:** The Danish Multidisciplinary Hip Fracture Registry (DMHFR), a clinical quality database of patients aged 65 or over operated for a hip fracture. Since 2010 it takes its diagnosis and procedure codes from LPR, which the paper calls the Danish National Patient Registry (DNPR).
 - **Population:** A random sample of 750 patients over 65 years of age who were surgically treated for a hip fracture: 150 from each of five hospitals in the Central Denmark and North Denmark Regions, with 50 per diagnosis code at each hospital.
 - **Period:** 2014 to 2017 (LPR2)
 - **Diagnosis types:** not stated
@@ -323,13 +330,14 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 
 Lists marked *earlier events only* were used to decide whether an event was the first, not to find the event itself.
 
-**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+**Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8 codes matter only when you look back before 1994 for an earlier event.
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 codes matter only when you look back before 1994 for an earlier event. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr.qmd#patienttype) and [how to check your counts across 2019](understand-lpr.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Sundbøll et al. 2016**
 
 - **What was validated:** The positive predictive value of a first-time diagnosis of venous thromboembolism, of deep venous thrombosis and pulmonary embolism separately, and of recurrent events. Sensitivity could not be estimated, because patients were sampled on the codes.
+- **Data searched:** LPR, which the paper calls the Danish National Patient Registry (DNPR). Diagnoses were sampled from it for the three hospitals.
 - **Population:** Up to 100 randomly sampled patients per diagnosis, discharged with a first-time primary or secondary diagnosis from departments of cardiology, internal medicine, acute medicine and neurology at Aarhus University Hospital and the regional hospitals of Randers and Herning. For a first-time event both inpatient and outpatient diagnoses were sampled.
 - **Period:** 2010 to 2012 (LPR2)
 - **Diagnosis types:** `A` (action diagnosis), `B` (secondary diagnosis)

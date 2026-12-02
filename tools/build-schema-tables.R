@@ -594,6 +594,44 @@ page_title <- function(link) {
 MEASURE_LABEL <- c(ppv = "PPV", sensitivity = "Sensitivity",
                    specificity = "Specificity", npv = "NPV")
 
+FAMILY_LABEL <- c(lpr2_somatic = "LPR2", lpr2_psychiatric = "LPR2, psychiatry", lpr3 = "LPR3")
+
+family_of <- function(ids, schema) {
+  vapply(unlist(ids), function(r) schema$registers[[r]]$family %||% "", character(1))
+}
+
+# The DST tables of a definition, grouped by register family, each linked to
+# its register page: "`lpr_adm` and `lpr_diag` (LPR2), `lpr_a_kontakt` and
+# `lpr_a_diagnose` (LPR3)".
+dst_tables <- function(ids, schema) {
+  ids <- unlist(ids)
+  fam <- family_of(ids, schema)
+  groups <- vapply(unique(fam), function(f) {
+    links <- paste0("[`", ids[fam == f], "`](registers/", ids[fam == f], ".qmd)")
+    lab <- if (f %in% names(FAMILY_LABEL)) paste0(" (", FAMILY_LABEL[[f]], ")") else ""
+    paste0(paste(links, collapse = " and "), lab)
+  }, character(1))
+  paste(groups, collapse = ", ")
+}
+
+# The guide's sections on what differs in LPR3. None of them is a validated
+# rule, so the text says that the reader decides and reports it.
+lpr3_pointer <- function(d) {
+  restricted <- any(vapply(d$validation, function(v) {
+    ct <- unlist(v$contact_types)
+    length(ct) > 0 && !all(c("inpatient", "outpatient", "emergency") %in% ct)
+  }, logical(1)))
+  steps <- c("[how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3)",
+             "[which diagnosis types LPR3 has](understand-lpr.qmd#diagtype)",
+             if (restricted) paste0("[how to tell an admission from other contacts, which LPR3 ",
+                                    "has no field for](understand-lpr.qmd#patienttype)"),
+             "[how to check your counts across 2019](understand-lpr.qmd#lpr3-spike)")
+  paste0(" To use the codes in LPR3, the guide shows ",
+         paste(steps[-length(steps)], collapse = ", "), " and ", steps[length(steps)],
+         ". None of these steps was part of the validation, so say in your methods how ",
+         "you carried the definition into LPR3.")
+}
+
 build_case_definitions <- function(schema = load_schema()) {
   # In the order of their labels, which is the order a reader scans for.
   ids <- names(schema$definitions)
@@ -658,9 +696,14 @@ build_case_definitions <- function(schema = load_schema()) {
                            "event was the first, not to find the event itself."), "")
     }
 
-    out <- c(out, paste0("**Registers the study searched:** ",
-                         paste0("`", unlist(d$registers), "`", collapse = ", "), "."), "")
-    if (!is.null(d$lpr2_lpr3)) out <- c(out, paste0("**LPR2 and LPR3:** ", squash(d$lpr2_lpr3)), "")
+    out <- c(out, paste0("**Where these codes are at DST:** ", dst_tables(d$registers, schema),
+                         ". [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) ",
+                         "reads them together. What the study itself searched is under ",
+                         "*Data searched* below."), "")
+    if (!is.null(d$lpr2_lpr3)) {
+      out <- c(out, paste0("**LPR2 and LPR3:** ", squash(d$lpr2_lpr3),
+                           if (any(family_of(d$registers, schema) == "lpr3")) lpr3_pointer(d)), "")
+    }
     if (!is.null(d$no_danish_validation)) {
       out <- c(out, paste0("**No Danish validation study:** ", squash(d$no_danish_validation)), "")
     }
@@ -672,11 +715,13 @@ build_case_definitions <- function(schema = load_schema()) {
         paste0("`", t, "` (", tolower(sub(" - .*$", "", diag_labels[[t]]$en %||% t)), ")"),
         character(1)), collapse = ", "))
       ct <- stated(v$contact_types, function(x) paste(unlist(x), collapse = ", "))
-      per <- paste0(v$period$from, " to ", v$period$to, " (", v$register_version, ")")
+      per <- paste0(if (identical(v$period$from, v$period$to)) v$period$from else
+                      paste0(v$period$from, " to ", v$period$to), " (", v$register_version, ")")
       title <- paste0("As published in ", short_ref(st), if (!isTRUE(v$danish)) " (not Danish data)" else "")
       if (!is.null(v$label)) title <- paste0(title, ": ", v$label)
       out <- c(out, paste0("**", title, "**"), "",
                paste0("- **What was validated:** ", squash(v$validated)),
+               paste0("- **Data searched:** ", squash(v$searched)),
                paste0("- **Population:** ", squash(v$population)),
                paste0("- **Period:** ", per),
                paste0("- **Diagnosis types:** ", dt),
