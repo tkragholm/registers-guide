@@ -13,7 +13,7 @@ name: Run the guide's code on synthetic data
 # the site, so each page can show the date of its last passing run.
 #
 # A page that fails fails the run. Some failures are known and are not caused
-# by the change under test; see the "Known failures" paragraph in
+# by the change under test; see "Known failures of the weekly run" in
 # CONTRIBUTING.md before assuming a pull request broke something.
 
 on:
@@ -54,7 +54,22 @@ jobs:
       - name: Set up R
         uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
         with:
+          # The R version recorded in renv.lock, so the runner and the lockfile
+          # cannot drift apart. `Rscript tools/update-renv-lock.R` records the
+          # version of the R it runs under.
+          r-version: renv
           use-public-rspm: true
+
+      # renv::restore() installs from the repositories recorded in renv.lock
+      # (CRAN's source mirror) and ignores the repository setup-r configures.
+      # On Linux that compiles every package from source. This points renv at
+      # Posit Public Package Manager's binaries for the runner's Ubuntu release.
+      # "latest" has a binary only for the newest version of each package, so
+      # a package locked at an older version is still built from source.
+      - name: Use binary packages
+        run: |
+          . /etc/os-release
+          echo "RENV_CONFIG_REPOS_OVERRIDE=https://packagemanager.posit.co/cran/__linux__/${VERSION_CODENAME}/latest" >> "$GITHUB_ENV"
 
       # The R packages the pages load, at the versions in renv.lock (made by
       # tools/update-renv-lock.R). renv installs fiktive from its GitHub
@@ -102,3 +117,32 @@ jobs:
             _ignore/run-on-fiktive.csv
           if-no-files-found: warn
           retention-days: 90
+
+  # Opens an issue when the Monday run fails, so a broken run is not found only
+  # by someone who looks at the Actions tab. It is a job of its own so that it
+  # can be deleted without touching the run above. Without it, a failed
+  # scheduled run still sends GitHub's own notification, but only to the person
+  # who last changed the schedule.
+  report-failure:
+    name: Open an issue about the failed run
+    needs: run-on-fiktive
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="The weekly run of the guide's code failed"
+          body="Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+          See \"Known failures of the weekly run\" in CONTRIBUTING.md for the usual causes. Pages that fail show no date under their opening paragraph until a run passes them."
+          existing=$(gh issue list --repo "${{ github.repository }}" --state open \
+            --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "${{ github.repository }}" --body "$body"
+          else
+            gh issue create --repo "${{ github.repository }}" --title "$title" --body "$body"
+          fi
