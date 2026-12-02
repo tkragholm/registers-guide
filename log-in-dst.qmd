@@ -181,8 +181,8 @@ in the research group who does this work for several projects.
 
 <!-- DRAFT for Sara: who the data manager usually is in your groups, and what a
 new user should do when they do not know who it is on their project. The facts
-above are from DST's page on user roles; the rest is a placeholder. -->
-*Draft:* If you do not know who this is on your project, ask the person who
+above are from DST's page on user roles; the sentence below is a placeholder. -->
+If you do not know who this is on your project, ask the person who
 gave you access to it.
 
 ## Log off correctly when you are done
