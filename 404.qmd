@@ -28,10 +28,10 @@ were looking for, or start from one of the links below.
 </style>
 ```
 
-- [Front page](/index.qmd): the phases of a register study, in order
+- [Front page](/index.qmd): the steps of a register study, in order
 - [Search by meaning](/search.qmd): find a section by what you want to do
 - [Find a variable](/find-a-variable.qmd): look up a column in any register
 - [Overview of registers](/register-reference.qmd): registers and their columns
-- [Plan your study](/plan-your-study.qmd): phase 1, the start of the guide
+- [Plan your study](/plan-your-study.qmd): the first step of the guide
 - [Log in to DST](/log-in-dst.qmd): from the first login to a running RStudio
 - [Troubleshooting](/troubleshooting.qmd): error messages and empty results
