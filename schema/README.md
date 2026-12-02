@@ -381,6 +381,7 @@ validation:                  # one entry per study, or per approach in a study
     diagnosis_types: null    # LPR2 c_diagtype codes the study sampled; null = not stated
     contact_types: null      # inpatient / outpatient / emergency; null = not stated
     lookback: null           # how earlier events were looked for; null = not stated
+    other_criteria: null     # anything else the study required, such as surgery
     reference_standard: >-
     results:
       - {code_list: femoral-neck, measure: ppv, estimate: 90, ci_low: 86, ci_high: 93,
@@ -416,7 +417,8 @@ the case and the R helper leaves them out unless asked.
 `ci_low` and `ci_high` are percentages. `confirmed` and `n` are the counts
 behind them where the paper gives them. `table` names the table or figure the
 row came from. A result that applies to the whole definition rather than one
-list uses `code_list: all`. Measures are `ppv`, `sensitivity`, `specificity`
+list uses `code_list: all`, and a result for several lists pooled gives them
+as a list, `code_list: [trochanteric, subtrochanteric]`. Measures are `ppv`, `sensitivity`, `specificity`
 and `npv`. Where a paper reports something other than a 95% confidence
 interval, say so in `interval`, for example
 `interval: "worst and best case scenario"`.
@@ -434,6 +436,16 @@ list for a validated one.
 **`source_type`** is `validation_study` for a paper that checked the codes
 against a reference standard, and `published_definition` for one that only
 published the list.
+
+### What the validator checks
+
+`validate_schema()` checks the definitions with the registers. It fails a
+definition that has no source URL, a code that is not well formed for its
+system (a D left on from LPR, a decimal point, a range whose ends differ), a
+register that has no file in `registers/`, a diagnosis type that is not a
+`c_diagtype` code, a result outside its own interval, or a result with no
+table to find it in. It also fails a definition that has no study with
+`danish: true` and no `no_danish_validation` saying so.
 
 ### The pages built from them
 

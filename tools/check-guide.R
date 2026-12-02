@@ -538,8 +538,9 @@ check_links <- function() {
   # it, so a page that gets renamed or a section that gets rewritten breaks it
   # silently. An anchor is allowed and expected: landing at the top of a long
   # page is barely better than no link.
-  schema_dir <- file.path(ROOT, "schema", "registers")
-  if (dir.exists(schema_dir)) {
+  # Case definitions point into the guide the same way.
+  for (schema_dir in file.path(ROOT, "schema", c("registers", "definitions"))) {
+    if (!dir.exists(schema_dir)) next
     for (yf in list.files(schema_dir, pattern = "\\.yaml$", full.names = TRUE)) {
       yl <- readLines(yf, warn = FALSE)
       for (i in seq_along(yl)) {
@@ -549,7 +550,7 @@ check_links <- function() {
         if (identical(link, "null")) next
         target <- sub("#.*$", "", link)
         anchor <- if (grepl("#", link)) sub("^[^#]*#", "", link) else ""
-        where <- paste0("schema/registers/", basename(yf), ":", i)
+        where <- paste0("schema/", basename(schema_dir), "/", basename(yf), ":", i)
         check_target(target, file.path(ROOT, target), where)
         if (file.exists(file.path(ROOT, target))) {
           check_anchor(file.path(ROOT, target), anchor, where, link)
@@ -601,8 +602,9 @@ check_schema <- function() {
     if (found$severity[i] == "error") fail("schema - ", found$message[i])
     else warn("schema - ", found$message[i])
   }
-  cat("Checked ", length(schema$registers), " registers and ",
-      length(schema$code_systems), " code systems, ",
+  cat("Checked ", length(schema$registers), " registers, ",
+      length(schema$code_systems), " code systems and ",
+      length(schema$definitions), " case definitions, ",
       sum(found$severity == "error"), " errors.\n", sep = "")
 
   # Regenerate into a temp dir and compare, file by file.
