@@ -352,12 +352,19 @@ h1.title .title-icon {
 #dsthelp-fb-panel.docked #dsthelp-fb-close { display: none; }
 #dsthelp-fb-panel.docked h2 { font-size: 0.95rem; }
 #dsthelp-fb-panel.docked p { font-size: 0.8rem; }
+#dsthelp-fb-panel.docked .dsthelp-fb-note { display: none; }
+#dsthelp-fb-panel.docked textarea,
+#dsthelp-fb-panel.docked input[type="email"] { margin-bottom: 0.6rem; }
 
 /* Mobile: the box fills most of the width at the bottom. The tab becomes a
    small horizontal button in the bottom-left corner: on the right edge it
    covered the end of every line of text, and back-to-top already sits in the
    bottom-right corner. */
 @media (max-width: 768px) {
+  /* Room under the footer for the Feedback button and back-to-top. */
+  body {
+    padding-bottom: 4rem;
+  }
   #dsthelp-fb-panel {
     right: 0.5rem;
     left: 0.5rem;
