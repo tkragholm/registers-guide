@@ -19,6 +19,19 @@ The register tables are generated from the YAML files in `schema/`. To change a
 table, edit the YAML and run `just build-schema-tables`. Commit the YAML and the
 regenerated files in `_generated/` together.
 
+## Without installing anything
+
+You can change a page in the browser. Open the file on GitHub, click the pencil
+icon, and GitHub makes a fork and a pull request for you. You do not need R,
+git or any of the tools below.
+
+When you open the pull request, two checks run on it automatically, also for
+pull requests from a fork: Check guide (the same as `just check-guide`), Check
+render (a full Quarto render, not published) and a spelling check by
+pre-commit.ci. A red check does not mean
+the change is rejected. A maintainer can push a fix to your branch, or tell you
+what to change. If you do want to run the checks yourself, see below.
+
 ## Setting up
 
 The tasks are in the `justfile`. Run `just` to list them. On macOS with
@@ -50,4 +63,14 @@ browser can be ignored.
 `just check-guide` checks that R code blocks parse, that the functions they call
 exist, that internal links and anchors resolve, that the house style is followed
 and that the generated tables match `schema/`. To run one part, name it:
-`just check-guide code`, `functions`, `links`, `style` or `schema`.
+`just check-guide code`, `functions`, `links`, `style` or `schema`. It needs R.
+The common failures are:
+
+- A function is reported as not found, although it exists. Add its name to
+  `.config/known-functions.txt` with a comment saying why. If the block is
+  pseudocode, mark it ```` ```{.r .no-check} ````.
+- A generated table is out of date. Run `just build-schema-tables` and commit
+  the result.
+- A function from a package you do not have installed is counted as "cannot be
+  verified". That is a note, not an error. The check on GitHub does not install
+  those packages either.

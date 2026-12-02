@@ -131,4 +131,6 @@ A pull request is **only a proposal** - it is never merged automatically. We are
 
 Everything can be done in the browser; you don't need to install git. If you prefer email, that's perfectly fine.
 
+Automatic checks run on every pull request. A red check does not mean the change is rejected: we can push a fix to your branch or tell you what to change. What the checks verify, and how to run them yourself, is described in [CONTRIBUTING.md](https://github.com/register-guide/registers-guide/blob/main/CONTRIBUTING.md).
+
 </details>
