@@ -79,18 +79,23 @@ website:
       # Deliberately NOT icon: search. It sits next to Quarto's own search box,
       # and two magnifying glasses side by side read as two ways to do the same
       # thing. This one is the fallback for when you do not know the word.
-      # No aria-label: a screen reader should announce the same name the
-      # reader sees ("Search by meaning"), which is what voice control
-      # users will say to click it.
+      # The aria-label starts with the visible text, so voice control users
+      # can still say what they see; the rest tells a screen reader user what
+      # the link does that the box beside it does not.
       - icon: lightbulb
         text: "Search by meaning"
         href: search.qmd
+        aria-label: "Search by meaning: find a section by topic, in English or Danish"
+      - icon: table
+        text: "Find a variable"
+        href: find-a-variable.qmd
+        aria-label: "Find a variable: look up a column name across all registers"
     tools:
       # Beside the menu button, so it stays visible on a phone. custom.scss
       # hides it on wide screens, where the same link is in the menu bar above.
       - icon: lightbulb
         href: search.qmd
-        aria-label: "Search by meaning"
+        aria-label: "Search by meaning: find a section by topic, in English or Danish"
       - icon: github
         href: "https://github.com/register-guide/registers-guide"
         aria-label: "GitHub: source code"

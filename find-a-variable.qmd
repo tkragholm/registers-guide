@@ -18,6 +18,7 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
       <label><input type="checkbox" id="vf-inf"> Only unverified types</label>
       <label><input type="checkbox" id="vf-part"> Only columns that start or stop mid-register</label>
     </div>
+    <p class="vf-count">Looking for a topic? <a href="search.html">Search by meaning</a></p>
     <p id="vf-count" class="vf-count" role="status"></p>
     <p class="vf-count">A starting point, not an authority: the names, types and value sets
       come from published documentation and can be wrong or out of date.
