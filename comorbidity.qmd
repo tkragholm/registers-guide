@@ -26,7 +26,9 @@ approaches:
 1. **Individual comorbidities** as separate covariates, for example the specific
    diagnoses you identified as confounders in your DAG. You extract these as
    ordinary diagnosis variables, with the same LPR pattern as on
-   [Outcomes](outcomes.qmd). This gives the most control and transparency, but
+   [Outcomes](outcomes.qmd), and codes from [Case
+   definitions](case-definitions.qmd) where a Danish validation study has
+   checked them. This gives the most control and transparency, but
    you have to know in advance which conditions are confounders.
 2. **One combined measure** of comorbidity burden: a count or an index built
    from hospital diagnoses, sometimes together with prescriptions. It is
@@ -140,6 +142,10 @@ C60-C69 (for example prostate, kidney and bladder), which Quan's own list
 includes. The package source shows this in
 [`R/aso_charlson_score.R`](https://github.com/Laksafoss/EpiForsk/blob/master/R/aso_charlson_score.R),
 version 0.2.3. All three scores use Charlson's original weights.
+
+The ICD-10 codes for each Charlson condition, with the positive predictive
+value [Thygesen et al. 2011](https://doi.org/10.1186/1471-2288-11-83) found
+for each in LPR, are on [Case definitions](case-definitions.qmd#charlson-conditions).
 
 The lookback reads LPR2 (somatic and psychiatric) and LPR3 (the patient register from 2019), because LPR2 ends
 in March 2019 and an index date after that would otherwise miss most
