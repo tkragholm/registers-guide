@@ -395,3 +395,20 @@ h1.title .title-icon {
 #title-block-header .description {
   display: none;
 }
+
+/* Print: the page content only. Navigation, the announcement bar, the feedback
+   box and the repository links mean nothing on paper. */
+@media print {
+  #quarto-header,
+  #quarto-announcement,
+  #quarto-sidebar,
+  #quarto-margin-sidebar,
+  #quarto-back-to-top,
+  #dsthelp-fb,
+  #dsthelp-fb-panel,
+  .quarto-page-breadcrumbs,
+  .page-navigation,
+  .nav-footer {
+    display: none !important;
+  }
+}
