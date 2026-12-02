@@ -160,6 +160,11 @@ three- and four-character codes alike.
 The example fetches diabetes mellitus (E10-E14). Replace `CODES_REGEX` with your
 own codes. It runs in four steps: one per LPR table set, then the combine.
 
+E10-E14 only shows the pattern. To find the people with diabetes, use
+[OSDC](osdc.qmd), which also uses prescriptions and HbA1c and tells type 1
+from type 2. For other conditions, [Case definitions](case-definitions.qmd)
+has codes from Danish validation studies.
+
 **Setup.** The cohort's `pnr` and the codes you are looking for:
 
 ```r
