@@ -95,21 +95,28 @@ on the start of the code. `read_register()` needs fastreg [pointed at your
 registers](parquet-and-fastreg.qmd#fastreg-paths).
 
 ```r
-library(fastreg) # read_register()
-library(arrow) # open_dataset() - fallback without fastreg
+# read_register()
+library(fastreg)
+# open_dataset() - fallback without fastreg
+library(arrow)
 library(dplyr)
 
-cohort_pnrs <- unique(readRDS("path/to/full_cohort.rds")$pnr) # your cohort from Build your study population
+# your cohort from Build your study population
+cohort_pnrs <- unique(readRDS("path/to/full_cohort.rds")$pnr)
 
 # Open LMDB once. The later examples on this page use `lmdb` from here.
-lmdb <- read_register("lmdb") %>% # without fastreg: open_dataset("path/to/lmdb/")
+# without fastreg: open_dataset("path/to/lmdb/")
+lmdb <- read_register("lmdb") %>%
   rename_with(tolower)
 
 medication_rx <- lmdb %>%
-  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>% # ONLY your cohort
-  filter(substr(atc, 1, 5) == "A10BJ") %>% # GLP-1 analogues - filter BEFORE collect
+  # ONLY your cohort
+  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
+  # GLP-1 analogues - filter BEFORE collect
+  filter(substr(atc, 1, 5) == "A10BJ") %>%
   select(pnr, atc, eksd, vnr) %>%
-  collect() # only HERE is data pulled into RAM - ALL dispensings, one row per fill
+  # only HERE is data pulled into RAM - ALL dispensings, one row per fill
+  collect()
 
 medication <- medication_rx %>%
   group_by(pnr) %>%
@@ -117,7 +124,8 @@ medication <- medication_rx %>%
   slice(1) %>%
   ungroup() # first dispensing per person
 
-saveRDS(medication_rx, "path/to/extract_medication_rx.rds") # keep all fills: the user definition below needs them
+# keep all fills: the user definition below needs them
+saveRDS(medication_rx, "path/to/extract_medication_rx.rds")
 saveRDS(medication, "path/to/extract_medication.rds")
 ```
 
@@ -139,26 +147,31 @@ dispensings within a window, with the onset date being the date the definition
 is first met.
 
 ```r
-library(dplyr) # group_by, mutate, lag, filter, summarise
+# group_by, mutate, lag, filter, summarise
+library(dplyr)
 
 # Does the person have `min_dispensings` fills inside `window_days`?
 # lag() looks back to the (min_dispensings - 1)th previous fill for that person,
 # so the gap between them is the span of the whole qualifying run.
 flag_users <- function(data, min_dispensings = 2, window_days = 365) {
   data %>%
-    arrange(pnr, eksd) %>%                       # lag() needs the rows in date order
+    # lag() needs the rows in date order
+    arrange(pnr, eksd) %>%
     group_by(pnr) %>%
     mutate(
       lookback = lag(eksd, n = min_dispensings - 1),
       gap_days = as.numeric(eksd - lookback)
     ) %>%
     ungroup() %>%
-    filter(!is.na(gap_days), gap_days <= window_days) %>%  # the run is short enough
+    # the run is short enough
+    filter(!is.na(gap_days), gap_days <= window_days) %>%
     group_by(pnr) %>%
-    summarise(onset_date = min(eksd), .groups = "drop")    # first date the rule is met
+    # first date the rule is met
+    summarise(onset_date = min(eksd), .groups = "drop")
 }
 
-users <- flag_users(medication_rx, min_dispensings = 2, window_days = 365) # ALL fills, not the first-only table
+# ALL fills, not the first-only table
+users <- flag_users(medication_rx, min_dispensings = 2, window_days = 365)
 ```
 
 ::: {.callout-warning}
@@ -204,8 +217,10 @@ on DST.
 
 ```r
 # remotes::install_github("sara-schwartz/regmorbidity")
-library(regmorbidity) # mb_extract_medication_batch(), mb_codelist()
-library(DBI)          # dbConnect, dbExecute
+# mb_extract_medication_batch(), mb_codelist()
+library(regmorbidity)
+# dbConnect, dbExecute
+library(DBI)
 library(duckdb)
 library(dplyr)        # tbl, rename_with
 
@@ -227,9 +242,12 @@ lmdb <- tbl(con, "lmdb") %>% rename_with(tolower)
 # this page). Pass a later date if your own study starts later.
 rx <- mb_extract_medication_batch(
   lmdb,
-  codes = mb_codelist(),          # or conditions = c("diabetes", "pain")
-  ids = cohort_pnrs,              # the same cohort as the recipe above
-  code_col = "atc",               # the full code, not atc2 or atc4
+  # or conditions = c("diabetes", "pain")
+  codes = mb_codelist(),
+  # the same cohort as the recipe above
+  ids = cohort_pnrs,
+  # the full code, not atc2 or atc4
+  code_col = "atc",
   date_col = "eksd",
   from = as.Date("1997-01-01"),
   outdir = "path/to/medication-conditions"
@@ -287,7 +305,8 @@ library(dplyr) # filter, select, collect
 
 # Ischaemic heart disease treatment, defined as organic nitrates (C01DA):
 ihd <- lmdb %>%
-  filter(grepl("^C01DA", atc)) %>% # the full definition, in one filter
+  # the full definition, in one filter
+  filter(grepl("^C01DA", atc)) %>%
   select(pnr, atc, eksd) %>%
   collect()
 ```
@@ -320,8 +339,10 @@ library(dplyr) # filter, select, collect
 my_codes <- c("A10", "C09", "N02", "M01")
 
 lmdb %>%
-  mutate(atc3 = substr(atc, 1, 3)) %>%                              # the first 3 characters
-  semi_join(tibble(atc3 = my_codes), by = "atc3", copy = TRUE) %>% # keep those on your list
+  # the first 3 characters
+  mutate(atc3 = substr(atc, 1, 3)) %>%
+  # keep those on your list
+  semi_join(tibble(atc3 = my_codes), by = "atc3", copy = TRUE) %>%
   select(pnr, atc, eksd) %>%
   collect()
 ```
@@ -335,7 +356,8 @@ which matches whatever you give it:
 
 ```r
 lmdb %>%
-  filter(grepl("^N02|^A10BA|^C09AA", atc)) %>% # ^ means "starts with", | means "or"
+  # ^ means "starts with", | means "or"
+  filter(grepl("^N02|^A10BA|^C09AA", atc)) %>%
   select(pnr, atc, eksd) %>%
   collect()
 ```
@@ -367,8 +389,10 @@ When you want a descriptive breakdown by therapeutic subgroup, `atc2` is a
 ready-made grouping column and saves you a `substr()`:
 
 ```r
-lmdb %>% # the register itself: atc2 was not selected into medication_rx
-  count(atc2, sort = TRUE) %>% # dispensings per therapeutic subgroup
+# the register itself: atc2 was not selected into medication_rx
+lmdb %>%
+  # dispensings per therapeutic subgroup
+  count(atc2, sort = TRUE) %>%
   collect()
 ```
 
@@ -379,7 +403,8 @@ coded:
 ```r
 library(dplyr) # select, collect
 
-colnames(lmdb) # do you even have atc1-atc4? Not every delivery does
+# do you even have atc1-atc4? Not every delivery does
+colnames(lmdb)
 lmdb %>%
   select(atc, atc1, atc2, atc3, atc4) %>%
   head(20) %>%
@@ -433,12 +458,15 @@ Two columns separate them:
 ```r
 # 1. Build your own list of the varenumbers that belong to the product
 #    (look them up in the medicine taxonomy - one product has several varenumbers):
-ozempic_vnr <- c("xxxxxx", "yyyyyy") # placeholders - replace with your looked-up numbers
+# placeholders - replace with your looked-up numbers
+ozempic_vnr <- c("xxxxxx", "yyyyyy")
 
 # 2. Keep only the dispensings whose vnr is on your list:
 medication_rx %>%
-  filter(atc == "A10BJ06") %>% # semaglutide (Ozempic AND Wegovy)
-  filter(vnr %in% !!ozempic_vnr) # keep only rows with a vnr from your list
+  # semaglutide (Ozempic AND Wegovy)
+  filter(atc == "A10BJ06") %>%
+  # keep only rows with a vnr from your list
+  filter(vnr %in% !!ozempic_vnr)
 ```
 
 Keep the two names in the last line apart: `vnr` on its own is the register's

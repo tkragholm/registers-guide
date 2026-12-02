@@ -44,9 +44,12 @@ library(naniar) # overview of missing data
 
 df <- readRDS("path/to/analysis.rds") # analysis-ready dataset
 
-miss_var_summary(df) # table: count and proportion missing per variable
-gg_miss_var(df) # the same as a figure
-vis_miss(df) # a "map" of where in the dataset values are missing
+# table: count and proportion missing per variable
+miss_var_summary(df)
+# the same as a figure
+gg_miss_var(df)
+# a "map" of where in the dataset values are missing
+vis_miss(df)
 ```
 
 ## Approach 1: complete-case
@@ -60,7 +63,8 @@ library(tidyr) # drop_na()
 
 # Name the model variables: na.omit(df) would also drop rows with a structural NA
 # in a column the model does not use (e.g. death_date = NA means "alive")
-df_complete <- df %>% drop_na(outcome, exposure, age) # rows complete on the MODEL variables only
+# rows complete on the MODEL variables only
+df_complete <- df %>% drop_na(outcome, exposure, age)
 ```
 
 ## A "Missing" category: the missing-indicator method {#missing-category}
@@ -109,10 +113,13 @@ missing values **several times**, fit your model on each completed dataset, and
 combine the results, so the uncertainty from the imputation itself is counted.
 
 ```r
-library(mice) # md.pattern(), mice(), with(), pool()
-library(dplyr) # select()
+# md.pattern(), mice(), with(), pool()
+library(mice)
+# select()
+library(dplyr)
 
-md.pattern(df) # which variables are missing TOGETHER? (patterns), not just how much
+# which variables are missing TOGETHER? (patterns), not just how much
+md.pattern(df)
 
 # Step 1: fill in the gaps (impute) --------------------------------------------
 # mice() builds the IMPUTATION model and makes m complete datasets. By default it uses
@@ -126,7 +133,8 @@ df_imp <- df %>% select(outcome, exposure, age, sex, education_cat, income_cat)
 # many as the percentage of rows with at least one gap (if e.g. 30% of rows are
 # incomplete => set m around 30). Today 20-50 is typical; more m => more stable, but
 # slower.
-imp <- mice(df_imp, m = 20, seed = 123) # seed = fixed number => reproducible (same idea as in matching)
+# seed = fixed number => reproducible (same idea as in matching)
+imp <- mice(df_imp, m = 20, seed = 123)
 
 # Step 2: run YOUR analysis on each completed dataset --------------------------
 # Here YOU choose the ANALYSIS model (your research question): which variables go in is
@@ -134,9 +142,11 @@ imp <- mice(df_imp, m = 20, seed = 123) # seed = fixed number => reproducible (s
 fit <- with(imp, glm(outcome ~ exposure + age, family = binomial))
 
 # Step 3: combine the results into one -----------------------------------------
-pool(fit) %>% summary() # combine the 20 estimates into one result (Rubin's rules, see below)
+# combine the 20 estimates into one result (Rubin's rules, see below)
+pool(fit) %>% summary()
 
-complete(imp, 1) # the first completed dataset, if you want to inspect it
+# the first completed dataset, if you want to inspect it
+complete(imp, 1)
 ```
 
 ### How does it find the values?
@@ -191,14 +201,19 @@ assumption cannot be tested in the data, only judged on substantive grounds.
   `mice::nelsonaalen()` computes it:
 
   ```r
-  library(survival) # coxph(), Surv()
-  df$cumhaz <- nelsonaalen(df, time_days, outcome) # cumulative hazard at each person's follow-up time
+  # coxph(), Surv()
+  library(survival)
+  # cumulative hazard at each person's follow-up time
+  df$cumhaz <- nelsonaalen(df, time_days, outcome)
   df_imp <- df %>% select(outcome, cumhaz, time_days, exposure, age, sex, education_cat, income_cat)
-  pred <- make.predictorMatrix(df_imp) # who predicts whom in the imputation model
-  pred[, "time_days"] <- 0 # time_days is kept for the Cox model below, but not used to impute
+  # who predicts whom in the imputation model
+  pred <- make.predictorMatrix(df_imp)
+  # time_days is kept for the Cox model below, but not used to impute
+  pred[, "time_days"] <- 0
   imp <- mice(df_imp, m = 20, predictorMatrix = pred, seed = 123)
   fit <- with(imp, coxph(Surv(time_days, outcome) ~ exposure + age + sex))
-  pool(fit) %>% summary(conf.int = TRUE, exponentiate = TRUE) # pooled hazard ratios
+  # pooled hazard ratios
+  pool(fit) %>% summary(conf.int = TRUE, exponentiate = TRUE)
   ```
 - **Missing exposure:** here it is more uncertain. In principle exposure can be
   imputed like any other variable, but it is more fragile, and whether it is

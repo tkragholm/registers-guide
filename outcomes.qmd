@@ -25,11 +25,15 @@ needs fastreg [pointed at your
 registers](parquet-and-fastreg.qmd#fastreg-paths).
 
 ```r
-library(fastreg) # read_register(), used inside get_lpr_diagnoses()
-library(dplyr) # %>%, inner_join(), filter(), slice()
+# read_register(), used inside get_lpr_diagnoses()
+library(fastreg)
+# %>%, inner_join(), filter(), slice()
+library(dplyr)
 
-cohort <- readRDS("path/to/full_cohort.rds") # your cohort from Build your study population: row_id, pnr, index_date
-CODES <- c("S72") # hip fracture (example study) - change to your outcome
+# your cohort from Build your study population: row_id, pnr, index_date
+cohort <- readRDS("path/to/full_cohort.rds")
+# hip fracture (example study) - change to your outcome
+CODES <- c("S72")
 
 # Example: first hip fracture diagnosis after index (outcome)
 # lpr_diag has no pnr - pnr and contact date live in lpr_adm (join key recnum).
@@ -37,15 +41,19 @@ CODES <- c("S72") # hip fracture (example study) - change to your outcome
 # and keeps ONLY your cohort; define it first (see Extract from LPR).
 outcome <- get_lpr_diagnoses(unique(cohort$pnr), icd_codes = CODES) %>%
   inner_join(cohort %>% select(row_id, pnr, index_date), by = "pnr",
-             relationship = "many-to-many") %>% # each contact meets each of the person's cohort rows
-  filter(date_contact > index_date) %>% # AFTER index only = outcome
+             # each contact meets each of the person's cohort rows
+             relationship = "many-to-many") %>%
+  # AFTER index only = outcome
+  filter(date_contact > index_date) %>%
   group_by(row_id) %>%
   arrange(date_contact) %>%
   slice(1) %>%
-  ungroup() %>% # keep only the first event per cohort row
+  # keep only the first event per cohort row
+  ungroup() %>%
   select(row_id, event_date = date_contact)
 
-saveRDS(outcome, "path/to/extract_hip_fracture.rds") # read again in Link your extracts
+# read again in Link your extracts
+saveRDS(outcome, "path/to/extract_hip_fracture.rds")
 ```
 
 `group_by(row_id)`, `arrange()` and `slice(1)` keep only the first event after
@@ -109,11 +117,15 @@ D-prefix](understand-lpr.qmd#d-prefix-not-everywhere)), so the pattern has no
 `D`. Check the codes in `dodsaarsager` in your delivery the same way.
 
 ```r
-library(fastreg) # read_register()
-library(dplyr) # %>%, semi_join(), bind_rows(), inner_join()
-library(tibble) # tibble()
+# read_register()
+library(fastreg)
+# %>%, semi_join(), bind_rows(), inner_join()
+library(dplyr)
+# tibble()
+library(tibble)
 
-CAUSE_CODES <- "^I" # cardiovascular death, ICD-10 chapter IX (I00-I99) - change to your outcome
+# cardiovascular death, ICD-10 chapter IX (I00-I99) - change to your outcome
+CAUSE_CODES <- "^I"
 
 # One table per register, renamed to the same three columns
 cod_2002 <- read_register("dodsaasg") %>% # 2002-2022
@@ -130,11 +142,13 @@ cod_2022 <- read_register("dodsaarsager") %>% # 2022 on
 
 cause_of_death <- bind_rows(cod_2002, cod_2022) %>%
   mutate(death_date = as.Date(death_date)) %>%
-  distinct(pnr, .keep_all = TRUE) # deaths in 2022 can be in both registers: keep one row per person
+  # deaths in 2022 can be in both registers: keep one row per person
+  distinct(pnr, .keep_all = TRUE)
 
 cv_death <- cohort %>%
   select(row_id, pnr, index_date) %>%
-  inner_join(cause_of_death, by = "pnr") %>% # one death per person, so one row per cohort row
+  # one death per person, so one row per cohort row
+  inner_join(cause_of_death, by = "pnr") %>%
   filter(death_date > index_date, grepl(CAUSE_CODES, underlying)) %>%
   select(row_id, event_date = death_date)
 

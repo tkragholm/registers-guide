@@ -131,7 +131,8 @@ sas_file  <- "E:/rawdata/[projectnumber]/rawdata/my_register.sas7bdat"
 parq_path <- "E:/workdata/[projectnumber]/[your-parquet-folder]/my_register/"
 
 # 1. Read the SAS file into R
-df <- read_sas(sas_file)            # reads the entire file into RAM - we call it "df", but you can use any name
+# reads the entire file into RAM - we call it "df", but you can use any name
+df <- read_sas(sas_file)
 
 # 2. Standardise column names
 df <- df %>% rename_with(tolower)

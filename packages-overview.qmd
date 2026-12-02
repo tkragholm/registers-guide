@@ -60,11 +60,15 @@ library(heaven)
 # Age bands: the split points are added to each person's birth date
 df_split <- lexisSeq(
   indat       = cohort,
-  invars      = c("pnr", "inn", "out", "event"),   # id, start date, end date, outcome (0/1) - in that order
-  varname     = "birth_date",                       # date the split points are added to
-  splitvector = round(c(40, 50, 60, 70) * 365.25),  # age boundaries, in days
+  # id, start date, end date, outcome (0/1) - in that order
+  invars      = c("pnr", "inn", "out", "event"),
+  # date the split points are added to
+  varname     = "birth_date",
+  # age boundaries, in days
+  splitvector = round(c(40, 50, 60, 70) * 365.25),
   format      = "vector",
-  value       = "age_band"                          # 0 before age 40, then +1 at each boundary
+  # 0 before age 40, then +1 at each boundary
+  value       = "age_band"
 )
 # Calendar periods: fixed dates, nothing added (varname = NULL)
 df_split <- lexisSeq(
@@ -87,18 +91,22 @@ df_split <- lexisSeq(
 # minimum, maximum and default daily dose - the numbers here are illustrative.
 metformin <- list(
   atc      = "A10BA02",
-  maxdepot = 4000,                                # max total dose a person can stockpile
+  # max total dose a person can stockpile
+  maxdepot = 4000,
   period   = as.Date(c("1995-01-01", "2024-12-31")),
   prescriptionwindow = 2,
-  doses    = list(value = c(500, 850, 1000),     # strengths (strnum) in your data
+  # strengths (strnum) in your data
+  doses    = list(value = c(500, 850, 1000),
                   min   = c(500, 850, 1000),
                   max   = c(3000, 3000, 3000),
                   def   = c(1000, 1700, 2000))
 )
 exp_table <- medicinMacro(
   drugs  = list(metformin = metformin),
-  drugdb = data.table::as.data.table(lmdb_data),  # pnr, eksd, atc, strnum, packsize, apk; heaven needs a data.table
-  admdb  = NULL        # or admissions from getAdmLimits() to pause exposure during stays
+  # pnr, eksd, atc, strnum, packsize, apk; heaven needs a data.table
+  drugdb = data.table::as.data.table(lmdb_data),
+  # or admissions from getAdmLimits() to pause exposure during stays
+  admdb  = NULL
 )
 # Returns: a list with one data.table per drug (exp_table$metformin): one row
 # per exposure period per person, with firstday, lastday and the estimated
@@ -109,10 +117,14 @@ exp_table <- medicinMacro(
 
 ```r
 charlson_data <- charlsonIndex(data = lpr_diag_data, ptid = "pnr",
-                               vars = "c_diag",              # D-prefixed codes, as in LPR
-                               data.date = "d_inddto",       # date of each diagnosis
-                               charlson.date = "index_date", # date the index is computed at
-                               look.back = 5)                # years
+                               # D-prefixed codes, as in LPR
+                               vars = "c_diag",
+                               # date of each diagnosis
+                               data.date = "d_inddto",
+                               # date the index is computed at
+                               charlson.date = "index_date",
+                               # years
+                               look.back = 5)
 # Returns: a list of two data.tables - [[1]] the Charlson index per (pnr,
 # index_date), [[2]] binary indicators per Charlson disease group. People with
 # no Charlson diagnosis are missing from both: set them to 0 after joining.
@@ -121,11 +133,15 @@ charlson_data <- charlsonIndex(data = lpr_diag_data, ptid = "pnr",
 **Risk-set matching:** match cases to controls at index date (`incidenceMatch()`; `exposureMatch()` when exposure defines the case):
 
 ```r
-matched <- incidenceMatch(ptid = "pnr", event = "event",    # event: 0/1
-                          terms = c("koen", "birth_year"),   # exact matching - character/factor
+# event: 0/1
+matched <- incidenceMatch(ptid = "pnr", event = "event",
+                          # exact matching - character/factor
+                          terms = c("koen", "birth_year"),
                           data = cohort, n.controls = 5,
-                          case.index = "event_date",         # NA for non-cases
-                          end.followup = "end_date")         # death, emigration, study end
+                          # NA for non-cases
+                          case.index = "event_date",
+                          # death, emigration, study end
+                          end.followup = "end_date")
 # Returns: data.table of cases and their selected controls, with case.id
 # linking each case to its controls.
 ```
@@ -136,11 +152,14 @@ matched <- incidenceMatch(ptid = "pnr", event = "event",    # event: 0/1
 # averageIncome() only accepts data.tables: a tibble or data.frame stops with
 # an error, so convert both inputs with data.table::as.data.table() first.
 income <- averageIncome(
-  data       = data.table::as.data.table(cohort),      # id + the date to look back from
-  income     = data.table::as.data.table(faik_linked), # id + year + income, already linked to pnr
+  # id + the date to look back from
+  data       = data.table::as.data.table(cohort),
+  # id + year + income, already linked to pnr
+  income     = data.table::as.data.table(faik_linked),
   datvars    = c("pnr", "index_date"),
   incomevars = c("pnr", "year", "famaekvivadisp_13"),
-  numyears   = 3                                # default is 5; SEPLINE uses 3
+  # default is 5; SEPLINE uses 3
+  numyears   = 3
 )
 # Returns: one row per person and index year, with the columns pnr, year (the
 # index year) and income (the average).
@@ -159,13 +178,15 @@ income <- averageIncome(
 **Built-in lookup tables:** two of them replace hand-written code lists:
 
 ```r
-data(edu_code)  # 4,621 rows: hfaudd -> education category
+# 4,621 rows: hfaudd -> education category
+data(edu_code)
 # Columns: hfaudd, edu_uk / edu_dk (15 categories), code5 / code5txt (5 levels),
 # isced / isced_code (ISCED 0-9). Join it on hfaudd instead of writing your own
 # case_when() over the digits of hfaudd, which does not give the level -
 # see socioeconomic-variables.qmd and register-reference.qmd (UDDA).
 
-data(hypertensionATC)  # ATC codes per class of antihypertensive drug
+# ATC codes per class of antihypertensive drug
+data(hypertensionATC)
 ```
 
 ::: {.callout-note}
@@ -215,7 +236,8 @@ A person can have two overlapping admissions in LPR (e.g. a transfer). Before co
 library(EpiForsk)
 
 lpr_flat <- flatten_date_intervals(
-  data = lpr_contacts, id = pnr,        # bare column names, no quotes
+  # bare column names, no quotes
+  data = lpr_contacts, id = pnr,
   in_date = d_inddto, out_date = d_uddto
 )
 # Returns: a data frame with merged start/end per person -
@@ -323,7 +345,8 @@ the top of your analysis scripts.
 ```r
 library(survival)
 cox <- coxph(Surv(time, event) ~ age + sex + nmi, data = cohort)
-summary(cox) # HR, 95% CI, p-values - pass to Publish or gtsummary for formatted output
+# HR, 95% CI, p-values - pass to Publish or gtsummary for formatted output
+summary(cox)
 ```
 
 ### `gtsummary` - Table 1 and manuscript tables
@@ -344,7 +367,8 @@ library(gtsummary)
 table1 <- cohort %>%
   select(group, age, sex, nmi, occupation_cat) %>%
   tbl_summary(
-    by = group,                                                # stratify by exposure
+    # stratify by exposure
+    by = group,
     statistic = list(
       all_continuous()  ~ "{mean} ({sd})",                    # continuous: mean (SD)
       all_categorical() ~ "{n} ({p}%)"                        # categorical: n (%)
@@ -408,7 +432,8 @@ plot(fit_km)
 # Aalen–Johansen cumulative incidence (competing risks):
 # status: 0 = censored, 1 = primary event, 2 = competing event (e.g. death)
 fit_aj <- prodlim(Hist(time, status) ~ group, data = cohort)
-plot(fit_aj, cause = 1)   # cumulative incidence for primary event
+# cumulative incidence for primary event
+plot(fit_aj, cause = 1)
 ```
 
 ::: {.callout-note}
@@ -460,8 +485,10 @@ library(survival)
 
 cox_model <- coxph(Surv(time, event) ~ age + sex + nmi, data = cohort)
 
-regressionTable(cox_model) # HR, 95% CI, p-values
-plot(regressionTable(cox_model)) # forest plot (calls plotConfidence())
+# HR, 95% CI, p-values
+regressionTable(cox_model)
+# forest plot (calls plotConfidence())
+plot(regressionTable(cox_model))
 ```
 
 ### `MatchIt` - propensity score and exact matching
@@ -522,7 +549,8 @@ result <- BuyseTest(
   data = cohort,
   method.inference = "u-statistic"
 )
-summary(result) # win ratio, net benefit, win probability
+# win ratio, net benefit, win probability
+summary(result)
 ```
 
 `powerBuyseTest()` calculates the required sample size given desired power and
@@ -583,7 +611,8 @@ clust <- medic(lmdb_data, id = pnr, atc = atc, k = 5)
 
 # With timing information (column range):
 clust <- medic(lmdb_data, id = pnr, atc = atc,
-               timing = trimester_1:trimester_3,   # columns defining time windows
+               # columns defining time windows
+               timing = trimester_1:trimester_3,
                k = 5)
 
 summary(clust)   # summarise clusters
