@@ -637,8 +637,8 @@ Used in two places:
 filter(c_diagtype %in% c("A", "B"))
 # only post-operative contacts
 filter(date_contact >= surgery_date)
-# only hip fracture codes
-filter(icd3 == "S72")
+# only hip fracture codes: DS720, DS721, DS722 and their subcodes (grepl() below)
+filter(grepl("^DS72[012]", c_diag))
 ```
 
 ### `%in%` - "is in the list"

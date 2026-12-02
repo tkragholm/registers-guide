@@ -422,7 +422,7 @@ prefix places it first, before the numbered scripts (see [section
 # This file must contain ONLY definitions - nothing that runs on its own.
 
 # Constants the functions depend on - they have to live here too, see below
-hip_fracture_icd3 <- c("S72") # fracture of femur (ICD-10)
+hip_fracture_codes <- c("S720", "S721", "S722") # hip fracture, ICD-10 S72.0-S72.2
 n_controls_per_case <- 5L
 
 get_prior_hip_fracture_pnrs <- function(pnr_vector, before_date) {
@@ -453,14 +453,14 @@ old copy is not still sitting in memory:
 source("00_functions.R")
 
 exists("get_earliest_hip_fracture_dates") # must be TRUE
-hip_fracture_icd3 # must print "S72"
+hip_fracture_codes # must print "S720" "S721" "S722"
 ```
 
 ::: {.callout-warning}
-**Move the constants too.** `get_prior_hip_fracture_pnrs()` uses `hip_fracture_icd3`. If
+**Move the constants too.** `get_prior_hip_fracture_pnrs()` uses `hip_fracture_codes`. If
 you move the function but leave the constant behind in the old script, the
 function does not fail when you source it - it fails **later**, at a random
-point deep inside a run, with `object 'hip_fracture_icd3' not found`. Anything a
+point deep inside a run, with `object 'hip_fracture_codes' not found`. Anything a
 function refers to but does not take as an argument has to move with it.
 :::
 

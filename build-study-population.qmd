@@ -413,8 +413,8 @@ practice](good-coding-practice.qmd).
 
 ```r
 # Step 3: exclude prevalent cases ----------------------------------------------
-# hip fracture (example study) - ICD-10 for your outcome, adapt
-OUTCOME_CODES <- c("S72")
+# hip fracture (example study): S72.0-S72.2, see Plan your study. Adapt to your outcome.
+OUTCOME_CODES <- c("S720", "S721", "S722")
 
 # diagnoses = every contact with an outcome code, for EVERYONE in BEF (not only
 # the exposed), so the same table can be reused for the comparison pool later.
@@ -428,13 +428,15 @@ diagnoses <- get_lpr_diagnoses(
 # Columns: source | pnr | c_pattype | date_contact | date_end | c_diag | c_diagtype | icd3
 
 # We make our OWN function (a reusable block of code). It takes three arguments:
-#   diagnoses = your LPR diagnosis extract (columns: pnr, date_contact, icd3)
-#   codes     = the ICD codes that define your outcome (here OUTCOME_CODES)
+#   diagnoses = your LPR diagnosis extract (columns: pnr, date_contact, c_diag)
+#   codes     = the ICD codes that define your outcome, without the D (here OUTCOME_CODES)
 #   persons   = the group to check, with pnr + index_date
 # It returns the (pnr, index_date) pairs with the outcome ON or BEFORE that index date.
 prior_outcome <- function(diagnoses, codes, persons) {
+  # "^D(S720|S721|S722)": D-prefix, then a code, then any further digits
+  pattern <- paste0("^D(", paste(codes, collapse = "|"), ")")
   diagnoses %>%
-    filter(icd3 %in% codes) %>%
+    filter(grepl(pattern, c_diag)) %>%
     inner_join(persons %>% distinct(pnr, index_date), by = "pnr",
                # attach each index date
                relationship = "many-to-many") %>%

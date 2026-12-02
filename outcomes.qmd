@@ -32,8 +32,9 @@ library(dplyr)
 
 # your cohort from Build your study population: row_id, pnr, index_date
 cohort <- readRDS("path/to/full_cohort.rds")
-# hip fracture (example study) - change to your outcome
-CODES <- c("S72")
+# hip fracture (example study): S72.0-S72.2, see Plan your study. Change to your outcome.
+# get_lpr_diagnoses() matches from the start of the code, so "S720" also takes DS7200
+CODES <- c("S720", "S721", "S722")
 
 # Example: first hip fracture diagnosis after index (outcome)
 # lpr_diag has no pnr - pnr and contact date live in lpr_adm (join key recnum).
