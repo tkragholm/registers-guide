@@ -6,26 +6,13 @@ pagetitle: "Search by meaning"
 description: "Search the guide by what you are trying to do, in English or Danish. It knows synonyms and register terms: moves abroad finds emigration, uddannelse finds hfaudd."
 ---
 
-The guide has two searches. The search box in the top bar finds the exact words
-you type. The search on this page also looks for synonyms and for the English
-term behind a Danish word, and it takes you to the section, not just the page:
-*moves abroad* finds emigration, *uddannelse* finds `hfaudd`, and a pasted error
-message finds the table row that explains it.
-
-It works from a hand-written list of synonyms, not from a language model. A
-word that is not on the list is matched as you typed it (small typing errors
-are corrected). If a search that should have worked comes up empty, write it in
-the feedback box on this page so the word can be added.
-
-Looking for a column rather than an explanation? [Find a
-variable](find-a-variable.qmd) searches every column in every register.
-
 ```{=html}
 <div id="gsearch" role="search">
   <label for="gs-q" class="gs-label">What are you trying to do?</label>
   <input id="gs-q" type="search" autocomplete="off" spellcheck="false"
          aria-describedby="gs-count"
          placeholder="For example: people who move abroad">
+  <p class="gs-other">Looking for a column name? <a href="find-a-variable.html">Find a variable</a></p>
   <p id="gs-count" class="gs-count" role="status" aria-live="polite"></p>
   <div id="gs-results"></div>
   <noscript><p class="gs-empty">This search needs JavaScript. The search box in
@@ -38,6 +25,7 @@ variable](find-a-variable.qmd) searches every column in every register.
 #gs-q { width: 100%; padding: .7rem .9rem; font-size: 1.05rem; border-radius: 6px;
         border: 1px solid var(--bs-border-color, #6c757d); background: var(--bs-body-bg, #fff);
         color: var(--bs-body-color, #111); }
+.gs-other { font-size: .9rem; margin: .5rem 0 0; }
 .gs-count { font-size: .9rem; margin: .7rem 0 0; min-height: 1.4em; }
 .gs-list { list-style: none; margin: 0; padding: 0; }
 .gs-hit { border-top: 1px solid var(--bs-border-color, #ddd); padding: .9rem 0; }
@@ -54,7 +42,7 @@ variable](find-a-variable.qmd) searches every column in every register.
 
 <script>
 (function () {
-  var SECTIONS = [], GROUPS = [], VOCAB = {};
+  var SECTIONS = [], GROUPS = [], VOCAB = {}, PAGES = {};
 
   // Shown while the box is empty. One of each kind of search the page is
   // meant for: a lay phrase, Danish, a register name, an error message.
@@ -67,6 +55,12 @@ variable](find-a-variable.qmd) searches every column in every register.
   // page (so "lpr" lands on the page about LPR) and little on the sections
   // further down, which all share that title.
   var HEADING = 10, TITLE_TOP = 12, TITLE_BELOW = 2, CODE = 2, BODY = 2;
+  // The top-of-page entry also carries the words the maintainers list for the
+  // page (KEYWORD, from the "pages:" part of the synonym list). A word found
+  // anywhere else on the page counts a little for the top-of-page entry too
+  // (PAGE), so a page that covers every word of a query comes before one that
+  // has two of them in a single section.
+  var KEYWORD = 14, PAGE = 0.5;
   // A synonym counts for less than the word the reader typed.
   var SYNONYM = 0.6;
   // The whole query found word for word, as with a pasted error message.
@@ -309,10 +303,17 @@ variable](find-a-variable.qmd) searches every column in every register.
           if (times(t.re, sec.head)) s += HEADING;
           if (times(t.re, sec.title)) s += sec.heading ? TITLE_BELOW : TITLE_TOP;
           if (times(t.re, sec.code)) s += CODE;
+          if (!sec.heading) {
+            if (times(t.re, sec.keywords)) s += KEYWORD;
+          }
           // The first mention in the text counts fully, the next ones less
           // and less: a long section should not win only by being long.
           var n = times(t.re, sec.body);
           if (n) s += BODY * (1 + Math.log(n));
+          else if (!sec.heading) {
+            var m = times(t.re, PAGES[sec.page]);
+            if (m) s += PAGE * (1 + Math.log(m));
+          }
           s *= t.weight;
           if (s > best) { rest += best; best = s; } else rest += s;
         });
@@ -445,11 +446,14 @@ variable](find-a-variable.qmd) searches every column in every register.
           page: s.page, anchor: s.anchor, heading: s.heading, titleText: s.title, text: s.text,
           project: /^darter-/.test(s.page),
           head: norm(s.heading + " " + s.anchor), title: norm(s.title),
-          body: norm(s.text), code: norm(s.code)
+          body: norm(s.text), code: norm(s.code),
+          keywords: norm(s.keywords)
         };
-        sec.all = sec.head + " " + sec.title + " " + sec.body + " " + sec.code;
+        sec.all = sec.head + " " + sec.title + " " + sec.body + " " + sec.code + " " + sec.keywords;
         return sec;
       });
+      // All the text of each page, for the top-of-page entry's PAGE score.
+      SECTIONS.forEach(function (sec) { PAGES[sec.page] = (PAGES[sec.page] || "") + " " + sec.body; });
       // A term with a character that norm() would remove, and no letters
       // left to compare ("%>%", "!!"), is a symbol and is matched as typed.
       GROUPS = (d.synonyms || []).map(function (group) {
@@ -492,3 +496,19 @@ variable](find-a-variable.qmd) searches every column in every register.
 })();
 </script>
 ```
+
+::: {.callout-note collapse="true" title="How this search works"}
+The guide has two searches. The search box in the top bar finds the exact words
+you type. The search on this page also looks for synonyms and for the English
+term behind a Danish word, and it takes you to the section, not just the page:
+*moves abroad* finds emigration, *uddannelse* finds `hfaudd`, and a pasted error
+message finds the table row that explains it.
+
+It works from a hand-written list of synonyms, not from a language model. A
+word that is not on the list is matched as you typed it (small typing errors
+are corrected). If a search that should have worked comes up empty, write it in
+the feedback box on this page so the word can be added.
+
+Looking for a column rather than an explanation? [Find a
+variable](find-a-variable.qmd) searches every column in every register.
+:::

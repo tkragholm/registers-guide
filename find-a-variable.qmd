@@ -6,60 +6,6 @@ pagetitle: "Find a variable in the Danish registers"
 description: "Search columns across Danish registers such as BEF, LPR and LMDB by name or meaning: R type, register, join key, years covered and value sets for coded columns."
 ---
 
-Use this page when you know what you need but not where it is: which register
-has the variable, what it is called there, its R type and the codes it takes.
-You need it while you plan which registers to order and when you write code
-against an unfamiliar register. Search by column name, by what it means, or by
-register. [Overview of registers](register-reference.qmd) goes the other way,
-from a register to its columns. Both pages are generated from the same schema,
-so they show the same information.
-
-For more than half of the columns no published source gives a data type, so the
-type shown is our assumption and is marked *unverified* (see below).
-
-::: {.callout-important}
-**This is a starting point, not an authority.** The names, types and value sets
-here are collected from Statistics Denmark's (DST's) and Sundhedsdatastyrelsen's published
-documentation, and they can be out of date or simply wrong. Codes change
-meaning, columns are retired, and what is documented is the register, not what
-your project ordered.
-
-Found something wrong? [Open an
-issue](https://github.com/register-guide/registers-guide/issues) or use the
-feedback box on this page. A mistake spotted once is a morning nobody else loses.
-:::
-
-::: {.callout-note collapse="true" title="What a result shows you"}
-**Type** is the R type you get after loading. Where it says *unverified*, no
-published source gives a type for that column, so the one shown is our own
-assumption: DST publishes data types for none of its registers, and only
-Sundhedsdatastyrelsen does, for the health registers. Confirm with `sapply(class)` before relying on
-it, especially for code columns, which lose their leading zeros if they arrive
-as numbers.
-
-**Years** is what DST or Sundhedsdatastyrelsen documents that they hold, not
-what your project was delivered. It is shown only when a column covers a
-different period from its register, which is the case worth noticing: a column
-that stops in 2003 is a silent hole in a series that runs to 2024.
-
-**Same name, several registers** is the reason this page exists. `koen` in BEF (the population register)
-is a number, `c_sex` in LPR2 (the patient register up to 2019) changed coding in 2005, `borger_koen` in LPR3 is
-text with an unknown value set. Three answers to one question, and the register
-pages show them one at a time.
-
-**The value set** is folded under each coded column: what `U` means in `civst`,
-what `3` meant in `c_pattype` before 2014. Working that out is normally the slow
-part, and where the codes are too many to list, the fold-out links to the
-classification instead.
-
-**Under the register name** you get how to join it, what period it covers, and a
-warning if it is closed. A column in `dodsaars` is fine for causes of death and
-wrong for censoring, and the search says so before you use it.
-
-**Replaced by** marks a column with a successor, like `van_vtil`. Using it alone
-leaves a silent hole in the middle of a series.
-:::
-
 ```{=html}
 <div id="varfind">
   <div class="vf-controls">
@@ -72,7 +18,11 @@ leaves a silent hole in the middle of a series.
       <label><input type="checkbox" id="vf-inf"> Only unverified types</label>
       <label><input type="checkbox" id="vf-part"> Only columns that start or stop mid-register</label>
     </div>
-    <p id="vf-count" class="vf-count"></p>
+    <p class="vf-count">Looking for a topic? <a href="search.html">Search by meaning</a></p>
+    <p id="vf-count" class="vf-count" role="status"></p>
+    <p class="vf-count">A starting point, not an authority: the names, types and value sets
+      come from published documentation and can be wrong or out of date.
+      <a href="#about-these-results">More below</a>.</p>
   </div>
   <div id="vf-results"></div>
 </div>
@@ -176,6 +126,24 @@ leaves a silent hole in the middle of a series.
       if (hit) EXPAND[term].forEach(function (t) { if (all.indexOf(t) === -1) all.push(t); });
     });
     return all;
+  }
+
+  // True when `term` starts a word of `text`, not only occurs inside one.
+  function wordStart(text, term) {
+    var at = text.indexOf(term);
+    while (at !== -1) {
+      if (at === 0 || /[^\p{L}\p{N}]/u.test(text.charAt(at - 1))) return true;
+      at = text.indexOf(term, at + 1);
+    }
+    return false;
+  }
+
+  // True when the last word of `text` starts with `term` (a plural "s" or a
+  // short ending is allowed).
+  function endsWith(text, term) {
+    var words = text.trim().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    var last = words[words.length - 1] || "";
+    return last.indexOf(term) === 0 && last.length - term.length <= 3;
   }
 
   function matches(v, terms, expanded) {
@@ -419,6 +387,9 @@ leaves a silent hole in the middle of a series.
     //      does not get this boost: appearing in 26 tables is not more
     //      relevant than appearing in one, when it is the same fact 26 times.
     //   4. alphabetical, so the order is stable.
+    // Inside a tier the label decides before the key flag: how many typed
+    // words the label contains, how many it starts a word with, and how many
+    // it ends on.
     var typed = q.value.trim().toLowerCase();
     function rel(name) {
       var n = name.toLowerCase();
@@ -434,12 +405,31 @@ leaves a silent hole in the middle of a series.
       });
       return 3 + best;                                    // 3 label/register,
     }                                                      // 4 note/description, 5 code system only
+    function labelScore(name) {
+      var best = 0;
+      groups[name].forEach(function (v) {
+        var lab = (v.label || "").toLowerCase(), sc = 0;
+        terms.forEach(function (t) {
+          var forms = [t].concat(expanded[t] || []);
+          if (forms.some(function (f) { return lab.indexOf(f) !== -1; })) sc += 2;
+          if (forms.some(function (f) { return wordStart(lab, f); })) sc += 1;
+          // Labels are noun phrases, so the last word is what the column is:
+          // "Highest completed education" is an education, "Date the
+          // education was completed" is a date.
+          if (forms.some(function (f) { return endsWith(lab, f); })) sc += 2;
+        });
+        if (sc > best) best = sc;
+      });
+      return best;
+    }
     function anyKey(name) {
       return groups[name].some(function (v) { return v.key; });
     }
     order.sort(function (a, b) {
       var r = rel(a) - rel(b);
       if (r !== 0) return r;
+      var l = labelScore(b) - labelScore(a);
+      if (l !== 0) return l;
       var k = (anyKey(b) ? 1 : 0) - (anyKey(a) ? 1 : 0);
       if (k !== 0) return k;
       var d = (divergent(b) ? groups[b].length : 0) - (divergent(a) ? groups[a].length : 0);
@@ -452,7 +442,12 @@ leaves a silent hole in the middle of a series.
 
     if (!hits.length) {
       out.innerHTML = '<p class="vf-empty">Nothing matches. Try a shorter word, or the Danish label: ' +
-        'the labels are DST\'s own and many are only in Danish.</p>';
+        'the labels are DST\'s own and many are only in Danish.' +
+        (q.value.trim()
+          ? ' If "' + esc(q.value.trim()) + '" is a topic rather than a column, ' +
+            '<a href="search.html?query=' + encodeURIComponent(q.value.trim()) +
+            '">search the guide for it by meaning</a>.'
+          : '') + '</p>';
       return;
     }
 
@@ -523,6 +518,7 @@ leaves a silent hole in the middle of a series.
       ? '<p class="vf-empty">Showing the first 300 names. Narrow the search to see the rest.</p>' : "");
   }
 
+  count.textContent = "Loading the column list...";
   fetch("assets/variables.json")
     .then(function (r) { return r.json(); })
     .then(function (d) {
@@ -561,6 +557,7 @@ leaves a silent hole in the middle of a series.
     })
     .catch(function (err) {
       console.error("find-a-variable:", err);
+      count.textContent = "";
       out.innerHTML = '<p class="vf-empty">The variable index could not be loaded. ' +
         'Try reloading the page, or look the register up in ' +
         '<a href="register-reference.html">Overview of registers</a>.</p>';
@@ -568,3 +565,60 @@ leaves a silent hole in the middle of a series.
 })();
 </script>
 ```
+
+## About these results
+
+Use this page when you know what you need but not where it is: which register
+has the variable, what it is called there, its R type and the codes it takes.
+You need it while you plan which registers to order and when you write code
+against an unfamiliar register. Search by column name, by what it means, or by
+register. [Overview of registers](register-reference.qmd) goes the other way,
+from a register to its columns. Both pages are generated from the same schema,
+so they show the same information.
+
+For more than half of the columns no published source gives a data type, so the
+type shown is our assumption and is marked *unverified* (see below).
+
+::: {.callout-important}
+**This is a starting point, not an authority.** The names, types and value sets
+here are collected from Statistics Denmark's (DST's) and Sundhedsdatastyrelsen's published
+documentation, and they can be out of date or simply wrong. Codes change
+meaning, columns are retired, and what is documented is the register, not what
+your project ordered.
+
+Found something wrong? [Open an
+issue](https://github.com/register-guide/registers-guide/issues) or use the
+feedback box on this page. A mistake spotted once is a morning nobody else loses.
+:::
+
+::: {.callout-note collapse="true" title="What a result shows you"}
+**Type** is the R type you get after loading. Where it says *unverified*, no
+published source gives a type for that column, so the one shown is our own
+assumption: DST publishes data types for none of its registers, and only
+Sundhedsdatastyrelsen does, for the health registers. Confirm with `sapply(class)` before relying on
+it, especially for code columns, which lose their leading zeros if they arrive
+as numbers.
+
+**Years** is what DST or Sundhedsdatastyrelsen documents that they hold, not
+what your project was delivered. It is shown only when a column covers a
+different period from its register, which is the case worth noticing: a column
+that stops in 2003 is a silent hole in a series that runs to 2024.
+
+**Same name, several registers** is the reason this page exists. `koen` in BEF (the population register)
+is a number, `c_sex` in LPR2 (the patient register up to 2019) changed coding in 2005, `borger_koen` in LPR3 is
+text with an unknown value set. Three answers to one question, and the register
+pages show them one at a time.
+
+**The value set** is folded under each coded column: what `U` means in `civst`,
+what `3` meant in `c_pattype` before 2014. Working that out is normally the slow
+part, and where the codes are too many to list, the fold-out links to the
+classification instead.
+
+**Under the register name** you get how to join it, what period it covers, and a
+warning if it is closed. A column in `dodsaars` is fine for causes of death and
+wrong for censoring, and the search says so before you use it.
+
+**Replaced by** marks a column with a successor, like `van_vtil`. Using it alone
+leaves a silent hole in the middle of a series.
+:::
+

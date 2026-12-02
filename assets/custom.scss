@@ -434,3 +434,15 @@ div.sourceCode code span.co {
     visibility: hidden;
   }
 }
+
+/* Navbar: long brand name and the Search by meaning link in the menu bar on
+   wide screens; short brand name and the lightbulb button next to the menu
+   button on narrow ones. 992px is where Bootstrap collapses the menu. */
+.navbar .brand-short { display: none; }
+.quarto-navbar-tools a[href$="search.html"] { display: none; }
+@media (max-width: 991.98px) {
+  .navbar .brand-long { display: none; }
+  .navbar .brand-short { display: inline; }
+  .quarto-navbar-tools a[href$="search.html"] { display: inline-block; }
+  .navbar-nav a.nav-link[href$="search.html"] { display: none; }
+}

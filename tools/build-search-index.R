@@ -270,7 +270,17 @@ for (path in sort(qmd, method = "radix")) {
 # Synonyms ---------------------------------------------------------------------
 
 syn_path <- file.path(ROOT, ".config", "search-synonyms.yaml")
-syn <- if (file.exists(syn_path)) (yaml.load_file(syn_path)$groups %||% list()) else list()
+syn_file <- if (file.exists(syn_path)) yaml.load_file(syn_path) else list()
+syn <- syn_file$groups %||% list()
+
+# Page keywords from the "pages:" part of the same file go on the entry for the
+# top of each page. A page named there that does not exist is a typo.
+page_keys <- syn_file$pages %||% list()
+for (pg in names(page_keys)) {
+  hit <- which(vapply(entries, function(e) e$page == pg && !nzchar(e$heading), logical(1)))
+  if (!length(hit)) stop("search-synonyms.yaml: no indexed page named ", pg)
+  entries[[hit[1]]]$keywords <- paste(unlist(page_keys[[pg]]), collapse = " ; ")
+}
 
 # Write ------------------------------------------------------------------------
 
@@ -283,7 +293,8 @@ sections <- vapply(entries, function(e) paste0(
     paste0('"heading":', json_string(e$heading)),
     paste0('"anchor":', json_string(e$anchor)),
     paste0('"text":', json_string(e$text)),
-    paste0('"code":', json_string(e$code))
+    paste0('"code":', json_string(e$code)),
+    if (!is.null(e$keywords)) paste0('"keywords":', json_string(e$keywords))
   ), collapse = ","), "}"), character(1))
 
 groups <- vapply(syn, function(g) paste0("[",

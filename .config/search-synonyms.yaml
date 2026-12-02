@@ -208,3 +208,15 @@ groups:
   - [makro, macro, function, funktion, write a function]
   - [by-gruppe, by group, group_by, split by]
   - [libname, path, sti, base path, project_workdata_dir]
+
+# Words that should lead a reader to a whole page. Used for questions about
+# what to do first, where the answer page does not contain the reader's word:
+# "where do I start" is answered by phase 1, which never says "where to start".
+# Matched like a word in the page's title, so keep each list short and about
+# the page. Only the top of the page is boosted, not its sections.
+pages:
+  index.qmd: [start, begin, beginning, getting started, new, newcomer, first time, where to start, introduction, overview]
+  plan-your-study.qmd: [start, begin, getting started, new study, new project, first step, where to start, planning]
+  log-in-dst.qmd: [first time, first login, getting started, new user]
+  find-your-registers.qmd: [which registers, what registers, registers do i need, choose registers, order registers]
+  extract-from-lpr.qmd: [diagnoses, diagnosis, diagnosis codes, disease, icd-10, patient register, hospital diagnoses]
