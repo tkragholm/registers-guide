@@ -183,6 +183,13 @@ registers link, is in [Find your registers](find-your-registers.qmd). Column
 names and join keys for each register are in [Overview of
 registers](register-reference.qmd).
 
+Some of these data are not DST's. LMDB, the Cancer Register, laboratory
+results and the clinical quality databases each need an application to another
+data holder, and SDS (the Danish Health Data Authority) wants DST's approval
+of your project first. Which data come
+from where, and how each reaches your project, is in [Where your data come
+from](data-sources.qmd).
+
 ## 3. Choose your covariates using a DAG {#covariates-dag}
 
 Adjusting for as many variables as possible is not the goal: adjusting for the

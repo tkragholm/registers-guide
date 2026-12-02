@@ -132,6 +132,8 @@ website:
               href: plan-your-study.qmd
             - text: "2 - Find your registers"
               href: find-your-registers.qmd
+            - text: "Where your data come from"
+              href: data-sources.qmd
             - text: "3 - R: the bare essentials"
               href: r-intro.qmd
 
