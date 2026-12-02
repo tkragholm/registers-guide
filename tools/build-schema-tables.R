@@ -711,7 +711,8 @@ build_case_definitions <- function(schema = load_schema()) {
         paste0("`", t, "` (", tolower(sub(" - .*$", "", diag_labels[[t]]$en %||% t)), ")"),
         character(1)), collapse = ", "))
       ct <- stated(v$contact_types, function(x) paste(unlist(x), collapse = ", "))
-      per <- paste0(v$period$from, " to ", v$period$to, " (", v$register_version, ")")
+      per <- paste0(if (identical(v$period$from, v$period$to)) v$period$from else
+                      paste0(v$period$from, " to ", v$period$to), " (", v$register_version, ")")
       title <- paste0("As published in ", short_ref(st), if (!isTRUE(v$danish)) " (not Danish data)" else "")
       if (!is.null(v$label)) title <- paste0(title, ": ", v$label)
       out <- c(out, paste0("**", title, "**"), "",

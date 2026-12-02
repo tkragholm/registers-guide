@@ -74,7 +74,7 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 - **What was validated:** Sensitivity and positive predictive value of LPR and of the Danish Stroke Registry for acute stroke. Assuming every hospitalised stroke was in at least one of the two, the study reviewed 25 records registered only in the stroke registry, 25 only in LPR and 25 in both, and extrapolated to all patients registered in 2009.
 - **Data searched:** LPR, which the paper calls the Danish National Registry of Patients (DNRP), and the Danish Stroke Registry, a clinical quality database. The sample was drawn from patients registered in one of them or in both.
 - **Population:** Patients aged 18 or older, inpatients at a Danish hospital, with acute stroke as the primary diagnosis, discharged in 2009. 72 of the 75 records could be used.
-- **Period:** 2009 to 2009 (LPR2)
+- **Period:** 2009 (LPR2)
 - **Diagnosis types:** `A` (action diagnosis)
 - **Contact types:** inpatient
 - **Lookback for earlier events:** not stated
@@ -93,7 +93,7 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 - **What was validated:** Sensitivity, specificity, positive and negative predictive value of LPR and of the Danish Stroke Registry for acute stroke, against a review of every patient discharged from four high-volume neurology wards in one week who might have had a stroke.
 - **Data searched:** The discharge summaries of the four wards, set against what LPR (the paper's DNRP) and the Danish Stroke Registry recorded for the same patients.
 - **Population:** Patients discharged from four neurology wards from 4 to 10 January 2010 whose discharge diagnoses were in I60-I69, G00-G09, G40-G47, G81-G83, R25-R29, S062-S069 or Z501. 156 of 160 could be used, and 74 had an acute stroke.
-- **Period:** 2010-01 to 2010-01 (LPR2)
+- **Period:** 2010-01 (LPR2)
 - **Diagnosis types:** not stated
 - **Contact types:** not stated
 - **Lookback for earlier events:** not stated
