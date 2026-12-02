@@ -563,8 +563,8 @@ validate_definitions <- function(schema, add) {
     if (has_danish && !is.null(d$no_danish_validation)) {
       add(where, ": has a Danish validation study and also `no_danish_validation`")
     }
-    if (!is.null(d$reviewed) && (is.null(d$reviewed$by) || is.null(d$reviewed$on))) {
-      add(where, ": `reviewed` needs both `by` and `on`")
+    if (!is.null(d$reviewed) && (is.null(d$reviewed$by) || is.null(d$reviewed$date))) {
+      add(where, ": `reviewed` needs both `by` and `date`")
     }
   }
 }

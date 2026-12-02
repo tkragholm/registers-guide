@@ -3,6 +3,7 @@
 | Condition | Codes | Validated in | Version |
 | --- | --- | --- | --- |
 | [Hip fracture](#hip-fracture) | ICD-10 | [Hjelholt et al. 2020](https://doi.org/10.2147/CLEP.S238722) | 1 |
+| [Acute myocardial infarction](#myocardial-infarction) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
 
 ## Hip fracture {#hip-fracture}
 
@@ -46,3 +47,43 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 **How to cite:** Hjelholt TJ, Edwards NM, Vesterager JD, Kristensen PK, Pedersen AB. The positive predictive value of hip fracture diagnoses and surgical procedure codes in the Danish Multidisciplinary Hip Fracture Registry and the Danish National Patient Registry. Clin Epidemiol. 2020;12:123-131. doi:10.2147/CLEP.S238722
 
 **Used in this guide:** [Plan your study](plan-your-study.qmd#hip-fracture-codes).
+
+## Acute myocardial infarction {#myocardial-infarction}
+
+Version 1. [Download the codes as CSV](assets/case-definitions/myocardial-infarction.csv).
+
+As published in [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832), *BMJ Open*: ICD-10 I21 as a primary or secondary diagnosis on an inpatient contact, as validated for first-time myocardial infarction in three hospitals in the Central Denmark Region in 2010 to 2012.
+
+| Code list | System | Codes | As printed |
+| --- | --- | --- | --- |
+| Acute myocardial infarction | ICD-10 | `I21` | I21 |
+| Acute myocardial infarction, ICD-8 (earlier events only) | ICD-8 | `410` | 410 |
+
+Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S720` is `DS720`).
+
+Lists marked *earlier events only* were used to decide whether an event was the first, not to find the event itself.
+
+**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8 code matters only when you look back before 1994 for an earlier infarction.
+
+**As published in Sundbøll et al. 2016**
+
+- **What was validated:** The positive predictive value of a first-time diagnosis of myocardial infarction, and of a recurrent one. The study validated other cardiovascular diagnoses in the same way. Sensitivity could not be estimated, because patients were sampled on the codes.
+- **Population:** Up to 100 randomly sampled patients per diagnosis, discharged with a first-time primary or secondary diagnosis from departments of cardiology, internal medicine, acute medicine and neurology at Aarhus University Hospital and the regional hospitals of Randers and Herning. For myocardial infarction only inpatient diagnoses were sampled.
+- **Period:** 2010 to 2012 (LPR2)
+- **Diagnosis types:** `A` (action diagnosis), `B` (secondary diagnosis)
+- **Contact types:** inpatient
+- **Lookback for earlier events:** Not given as a number of years. ICD-8 codes were used to identify first-time and recurrent ICD-10 diagnoses (Supplementary Table 1, footnote a).
+- **Reference standard:** The discharge summary, or the full medical record where the summary did not settle it, reviewed by one of three physicians, with a second review where in doubt. Descriptions of ECGs and other tests were used, not the recordings themselves.
+
+| Codes | Measure | Result | Count | From the paper |
+| --- | --- | --- | --- | --- |
+| Acute myocardial infarction, first-time | PPV | 97% (95% CI 91 to 99) | 96/99 | Figure 1 |
+| Acute myocardial infarction, first-time, primary diagnosis | PPV | 99% (95% CI 94 to 100) | 88/89 | Table 4 |
+| Acute myocardial infarction, first-time, secondary diagnosis | PPV | 80% (95% CI 49 to 94) | 8/10 | Table 4 |
+| Acute myocardial infarction, recurrent, the first readmission after the initial diagnosis | PPV | 88% (95% CI 80 to 93) | 88/100 | Figure 1 |
+
+*A recurrent infarction counted only if the patient had been discharged for more than 24 hours, so that a transfer between departments was not taken for a new event. Confidence intervals are Wilson score intervals.*
+
+**How to cite:** Sundbøll J, Adelborg K, Munch T, Frøslev T, Sørensen HT, Bøtker HE, Schmidt M. Positive predictive value of cardiovascular diagnoses in the Danish National Patient Registry: a validation study. BMJ Open. 2016;6(11):e012832. doi:10.1136/bmjopen-2016-012832

@@ -468,6 +468,7 @@ full_ref <- function(st) {
   title <- gsub("\\s+", " ", trimws(st$title))
   where <- paste0(st$journal, ". ", st$year,
                   if (!is.null(st$volume)) paste0(";", st$volume) else "",
+                  if (!is.null(st$issue)) paste0("(", st$issue, ")") else "",
                   if (!is.null(st$pages)) paste0(":", st$pages) else "", ".")
   paste0(st$authors, ". ", sub("\\.$", "", title), ". ", where,
          if (!is.null(st$doi)) paste0(" doi:", st$doi) else paste0(" ", st$url))
@@ -569,7 +570,8 @@ build_case_definitions <- function(schema = load_schema()) {
       st <- v$study
       stated <- function(x, f = identity) if (is.null(x)) "not stated" else f(x)
       dt <- stated(v$diagnosis_types, function(x) paste(vapply(unlist(x), function(t)
-        paste0("`", t, "` (", tolower(diag_labels[[t]]$en %||% t), ")"), character(1)), collapse = ", "))
+        paste0("`", t, "` (", tolower(sub(" - .*$", "", diag_labels[[t]]$en %||% t)), ")"),
+        character(1)), collapse = ", "))
       ct <- stated(v$contact_types, function(x) paste(unlist(x), collapse = ", "))
       per <- paste0(v$period$from, " to ", v$period$to, " (", v$register_version, ")")
       title <- paste0("As published in ", short_ref(st), if (!isTRUE(v$danish)) " (not Danish data)" else "")
@@ -594,7 +596,10 @@ build_case_definitions <- function(schema = load_schema()) {
         paste(labs, collapse = " + ")
       }
       res <- data.frame(
-        Codes = vapply(v$results, function(r) list_label(r$code_list), character(1)),
+        Codes = vapply(v$results, function(r) {
+          lab <- list_label(r$code_list)
+          if (is.null(r$subgroup)) lab else paste0(lab, ", ", squash(r$subgroup))
+        }, character(1)),
         Measure = vapply(v$results, function(r) MEASURE_LABEL[[r$measure]], character(1)),
         Result = vapply(v$results, fmt_result, character(1)),
         Count = vapply(v$results, function(r) {
@@ -617,7 +622,7 @@ build_case_definitions <- function(schema = load_schema()) {
       out <- c(out, paste0("**Used in this guide:** [", page_title(gp), "](", gp, ")."), "")
     }
     if (!is.null(d$reviewed)) {
-      out <- c(out, paste0("*Reviewed by ", d$reviewed$by, " on ", d$reviewed$on, ".*"), "")
+      out <- c(out, paste0("*Reviewed by ", d$reviewed$by, " on ", d$reviewed$date, ".*"), "")
     }
     cat("wrote", normalizePath(csv, mustWork = FALSE), "\n")
   }

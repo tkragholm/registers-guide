@@ -395,7 +395,7 @@ provenance:
   verified_against: >-       # the table or section each value came from
   guide_page: plan-your-study.qmd#hip-fracture-codes
   credit: null
-reviewed: null               # optional: {by: "Name", on: 2027-01-15}; shown only when set
+reviewed: null               # optional: {by: "Name", date: 2027-01-15}; shown only when set
 ```
 
 **Codes are stored in the WHO form**, without the D that LPR puts in front of
@@ -420,7 +420,9 @@ behind them where the paper gives them. `table` names the table or figure the
 row came from. A result that applies to the whole definition rather than one
 list uses `code_list: all`, and a result for several lists pooled gives them
 as a list, `code_list: [trochanteric, subtrochanteric]`. Measures are `ppv`, `sensitivity`, `specificity`
-and `npv`. Where a paper reports something other than a 95% confidence
+and `npv`. A result for part of the sample, such as primary diagnoses only,
+names it in `subgroup`. A study reported in two parts, such as a national and a local
+sample, gets one `validation` entry per part, told apart by `label`. Where a paper reports something other than a 95% confidence
 interval, say so in `interval`, for example
 `interval: "worst and best case scenario"`.
 
