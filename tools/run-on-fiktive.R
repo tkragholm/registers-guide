@@ -17,6 +17,7 @@
 #      skipped (with the reason).
 #
 # Usage:  Rscript tools/run-on-fiktive.R [page.qmd ...] [--regenerate]
+#         Rscript tools/run-on-fiktive.R --export <folder>
 #         just run-on-fiktive
 #
 # The data are generated once into _ignore/fiktive-registers/ (gitignored) and
@@ -44,6 +45,10 @@
 # versions of fiktive and fastreg. The workflow in .github/workflows/
 # run-on-fiktive.yml uploads it, and the "code-tested" line under each page
 # (tools/page-status.lua) reads it.
+#
+# --export <folder> copies the synthetic registers into <folder>/registers/ and
+# writes the code of the study steps (Build your study population to Export) as
+# one numbered script per page, 00_setup.R first. It does not run anything.
 #
 # What the runner does NOT run:
 #   - Pseudocode marked ```{.r .no-check} (same rule as check-guide).
@@ -345,10 +350,119 @@ write_status <- function(results) {
   writeLines(txt, file.path(ROOT, "_ignore", "run-on-fiktive-status.json"))
 }
 
-# 3. Run -----------------------------------------------------------------------
+# 3. Export the study steps ------------------------------------------------------
+
+# The pages from "Build your study population" to "Export", in sidebar order.
+study_pages <- function() {
+  all <- pages_in_order()
+  all[match("build-study-population.qmd", all):match("export.qmd", all)]
+}
+
+# The code of a page as a reader would paste it: the same blocks the runner runs,
+# with install lines commented out.
+page_code <- function(page) {
+  r_blocks <- Filter(function(b) is_r_block(b$info), extract_blocks(readLines(file.path(ROOT, page), warn = FALSE)))
+  r_blocks <- Filter(function(b) !grepl("dst-only|fragment", b$info), r_blocks)
+  lapply(r_blocks, function(b) sub("^(\\s*)(install\\.packages|remotes::|pak::)", "\\1# \\2", b$code))
+}
+
+export_study <- function(dir) {
+  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  dir <- normalizePath(dir)
+  cat("Copying the synthetic registers to ", dir, "/registers\n", sep = "")
+  unlink(file.path(dir, "registers"), recursive = TRUE)
+  file.copy(DATA_DIR, dir, recursive = TRUE)
+  file.rename(file.path(dir, basename(DATA_DIR)), file.path(dir, "registers"))
+
+  pages <- Filter(function(p) !p %in% names(SKIP_PAGES) && length(page_code(p)), study_pages())
+  names(pages) <- sprintf("%02d_%s.R", seq_along(pages), sub("\\.qmd$", "", pages))
+
+  writeLines(c(
+    "# 00_setup.R - run this first, from this folder.",
+    "# Points fastreg at the synthetic registers in registers/ and makes the",
+    "# placeholder folders the pages use (path/to/..., output/, datasets/).",
+    "options(",
+    "  fastreg.project_rawdata_dir = normalizePath(\"registers\"),",
+    "  fastreg.project_workdata_dir = normalizePath(\"registers\"),",
+    "  width = 120",
+    ")",
+    "for (d in c(\"path/to\", \"output\", \"datasets\", \"synth_data\")) dir.create(d, recursive = TRUE, showWarnings = FALSE)",
+    "links <- c(\"parquet-registers\" = \"registers\", setNames(file.path(\"registers\", list.dirs(\"registers\", recursive = FALSE, full.names = FALSE)), list.dirs(\"registers\", recursive = FALSE, full.names = FALSE)))",
+    "for (nm in names(links)) {",
+    "  link <- file.path(\"path/to\", nm)",
+    "  if (!file.exists(link)) file.symlink(normalizePath(links[[nm]]), link)",
+    "}"
+  ), file.path(dir, "00_setup.R"))
+
+  # Code of another page's block or page, for setup lines that call the
+  # runner's helpers.
+  block_of <- function(pattern, page) {
+    blocks <- extract_blocks(readLines(file.path(ROOT, page), warn = FALSE))
+    hit <- Filter(function(b) any(grepl(pattern, b$code, fixed = TRUE)), blocks)
+    if (length(hit) != 1) stop("export: ", length(hit), " blocks match '", pattern, "' in ", page)
+    hit[[1]]$code
+  }
+  # The blocks of a page up to the one that contains `up_to` (all of them when
+  # it is NULL), as lines of code.
+  blocks_up_to <- function(page, up_to = NULL) {
+    out <- character()
+    for (code in page_code(page)) {
+      out <- c(out, code, "")
+      if (!is.null(up_to) && any(grepl(up_to, code, fixed = TRUE))) break
+    }
+    out
+  }
+  indent_by <- function(lines, prefix) ifelse(nzchar(lines), paste0(prefix, lines), lines)
+  expand_setup <- function(lines, page) {
+    out <- character()
+    for (ln in lines) {
+      m <- regmatches(ln, regexec("^(\\s*)run_block_containing\\(\"([^\"]+)\"(?:, page = \"([^\"]+)\")?\\)\\s*$", ln, perl = TRUE))[[1]]
+      f <- regmatches(ln, regexec("^(\\s*)run_page_first\\(\"([^\"]+)\"(?:, up_to = \"([^\"]+)\")?\\)\\s*$", ln, perl = TRUE))[[1]]
+      if (length(m)) {
+        src <- if (nzchar(m[4])) m[4] else page
+        out <- c(out, indent_by(c(sprintf("# from %s:", src), block_of(m[3], src)), m[2]))
+      } else if (length(f)) {
+        script <- names(pages)[pages == f[3]]
+        if (length(script) && !nzchar(f[4])) {
+          out <- c(out, sprintf("%ssource(\"%s\")", f[2], script))
+        } else {
+          other_setup <- file.path(SETUP_DIR, sub("\\.qmd$", ".R", f[3]))
+          earlier <- if (file.exists(other_setup)) expand_setup(readLines(other_setup, warn = FALSE), f[3]) else character()
+          out <- c(out, indent_by(c(earlier, blocks_up_to(f[3], if (nzchar(f[4])) f[4])), f[2]))
+        }
+      } else {
+        out <- c(out, ln)
+      }
+    }
+    out
+  }
+
+  for (i in seq_along(pages)) {
+    page <- pages[[i]]
+    setup_file <- file.path(SETUP_DIR, sub("\\.qmd$", ".R", page))
+    out <- c(sprintf("# %s: the R code of %s", names(pages)[i], page), "")
+    if (file.exists(setup_file)) {
+      out <- c(out,
+        "# What the page assumes you already have. The synthetic registers have no",
+        "# earlier study to continue from, so this makes it.",
+        expand_setup(readLines(setup_file, warn = FALSE), page), "")
+    }
+    for (code in page_code(page)) out <- c(out, code, "")
+    writeLines(out, file.path(dir, names(pages)[i]))
+  }
+  cat("Wrote 00_setup.R and ", length(pages), " scripts to ", dir, "\n", sep = "")
+}
+
+# 4. Run -----------------------------------------------------------------------
 
 args <- commandArgs(trailingOnly = TRUE)
 regenerate <- "--regenerate" %in% args
+export_at <- match("--export", args)
+export_dir <- if (!is.na(export_at)) args[export_at + 1L] else NULL
+if (!is.na(export_at) && (is.na(export_dir) || startsWith(export_dir, "--"))) {
+  stop("--export needs a folder: --export <folder>")
+}
+args <- if (is.na(export_at)) args else args[-c(export_at, export_at + 1L)]
 pages <- setdiff(args, "--regenerate")
 all_pages <- !length(pages)
 if (all_pages) pages <- pages_in_order()
@@ -367,6 +481,11 @@ for (id in readLines(file.path(DATA_DIR, "_made.txt"))) links[id] <- file.path(D
 for (nm in names(links)) {
   link <- file.path(WORK_DIR, "path/to", nm)
   if (!file.exists(link)) file.symlink(links[[nm]], link)
+}
+
+if (!is.null(export_dir)) {
+  export_study(export_dir)
+  quit(status = 0)
 }
 
 results <- do.call(rbind, lapply(pages, function(p) {
