@@ -36,7 +36,7 @@ answers:
   switches during follow-up (a treatment the person goes on and off). A common
   register use is an exposure that starts after cohort entry: counting the
   person as exposed from entry creates [immortal time
-  bias](dst-pitfalls.qmd#immortal-time-bias), while letting exposure switch on
+  bias](plan-your-study.qmd#immortal-time-bias), while letting exposure switch on
   at its start date in start/stop data avoids it. Exposures that go on and off
   are where it gets causally hard, see [the feedback section below](#feedback).
 - **Censoring is also time-varying:** people leave follow-up at different times

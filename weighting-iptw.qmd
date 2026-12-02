@@ -45,7 +45,7 @@ The propensity score (each person's probability of being exposed given the confo
 
 ::: {.callout-important}
 **Three assumptions for IPTW to work** (the general identifiability conditions
-for any causal estimate):
+for any causal estimate, see [Plan your study](plan-your-study.qmd#identifiability)):
 
 1. **Exchangeability:** you have measured and included the main confounders (no
    substantial *unmeasured* confounding).

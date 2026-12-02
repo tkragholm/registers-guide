@@ -7,9 +7,10 @@ description: "Plan a register-based study before coding: research question, whic
 ---
 
 Use this page before you write any code, ideally before you apply for data. It
-takes you through what to settle on paper: a precise research question, which
-registers cover your exposure, outcome and covariates, which covariates to adjust
-for (chosen with a causal diagram), and who your comparison group is. When you
+takes you through what to settle on paper: a precise research question and its
+time zero, which registers cover your exposure, outcome and covariates, which
+covariates to adjust for (chosen with a causal diagram), and who your comparison
+group is. When you
 are done you have a one-page overview of the study and the start of an analysis
 plan. Nothing here needs R or access to Statistics Denmark (DST).
 
@@ -94,7 +95,75 @@ there to show the method, not as recommendations for your study.
 
 Make sure follow-up starts at the same moment eligibility and exposure are
 decided. When those drift apart you get [immortal time
-bias](dst-pitfalls.qmd#immortal-time-bias).
+bias](#immortal-time-bias).
+
+### Time zero and the target trial {#time-zero}
+
+A useful way to settle these questions is to write the protocol of the trial
+you would run if you could, and then copy it with register data. This is
+called **target trial emulation** ([Hernán & Robins
+2016](https://doi.org/10.1093/aje/kwv254), *Am J Epidemiol*). The protocol has
+the parts of a real trial's: who is eligible, which treatment strategies are
+compared, how people are assigned to them, when follow-up starts and ends, the
+outcome, the effect you want to estimate, and the analysis. For each part you
+write down how the registers give it to you.
+
+The part that goes wrong most often is **time zero**, the start of follow-up.
+In a trial, three things happen on the same day: the person is found eligible,
+is assigned to a treatment, and starts being followed. In a register study you
+choose that day yourself, so make it the same day for all three. In this guide
+that day is the index date. Eligibility at index is applied in [Build your
+study population](build-study-population.qmd#step-4).
+
+### Immortal time bias {#immortal-time-bias}
+
+**Immortal time bias** arises when a person is given follow-up time during which
+they could not, by construction, have had the outcome. There is no error and no
+warning, only an effect estimate that looks too good. It is easy to do with
+register data, because you define the groups looking back at what eventually
+happened.
+
+An example with made-up numbers. Question: does bariatric surgery lower
+mortality in people with type 2 diabetes (T2D)? You take everyone diagnosed with
+T2D in 2010, split them into a surgery group (had surgery at some point during
+follow-up) and a no-surgery group, and start counting follow-up for everyone at
+the diagnosis date.
+
+To land in the surgery group, a person had to survive long enough to be
+operated. Say the average wait from diagnosis to surgery is 2 years. Those 2
+years are *immortal*: anyone who died in that window never reached surgery and
+so fell into the no-surgery group instead. The surgery group has been given
+about 2 years of guaranteed-alive person-time, labelled as surgery time.
+
+  | Group                                           | Deaths | Person-years | Rate (per 1000 py) |
+  | ----------------------------------------------- | ------ | ------------ | ------------------ |
+  | Surgery (immortal time counted as surgery time) | 24     | 12,000       | 2.0                |
+  | No surgery (immortal time left out)             | 51     | 13,000       | 3.9                |
+  | Surgery (time correctly aligned)                | 24     | 8,000        | 3.0                |
+  | No surgery (immortal time moved here)           | 51     | 17,000       | 3.0                |
+
+Correctly aligned, the 4,000 pre-surgery person-years count as no-surgery time,
+and the rates are identical (3.0): surgery does nothing. Counting those 4,000
+immortal person-years as surgery time drops its rate to 2.0, leaves the
+no-surgery rate at 3.9, and makes surgery look 49% protective (rate ratio 0.51).
+The "effect" comes from the misaligned time zero, not from surgery.
+
+The fix is to align time zero: eligibility, exposure assignment and start of
+follow-up must coincide.
+
+- **Risk-set (incidence-density) matching:** start each person's follow-up at
+  the moment they become exposed, and assign each comparator the *same* index
+  date (the core rule in [Comparison cohort](comparison-cohort.qmd)).
+- **Treat exposure as time-varying:** the person contributes *unexposed*
+  person-time until surgery, then *exposed* time after - never exposed time
+  before they were exposed (see [Time-varying variables](time-varying.qmd)).
+
+Defining a *baseline covariate* from post-index information is the same error
+(e.g. the Open Source Diabetes Classifier, OSDC diabetes type, see [OSDC](osdc.qmd)). Whenever
+a variable is built from the future, ask whether you are conditioning on the
+person having survived to see it. Background: [Hernán & Robins, *What If*,
+§3.6](https://miguelhernan.org/whatifbook) (target trial, time zero).
+
 
 ## 2. Which registers cover what?
 
@@ -183,6 +252,28 @@ For this DAG the minimal adjustment set is {Age}: you only need to adjust for ag
   [Learning resources](learning-resources.qmd).
 :::
 
+### Three conditions behind a causal estimate {#identifiability}
+
+Adjusting for the right confounders gives a causal estimate only if three
+conditions hold. They are called the identifiability conditions ([Hernán &
+Robins, *What If*, chapter 3](https://miguelhernan.org/whatifbook)):
+
+- **Exchangeability.** Within levels of the variables you adjust for, the
+  exposed and the unexposed would have had the same risk if neither had been
+  exposed. In practice: no important confounder is left out. The DAG is how
+  you argue for this, and it cannot be tested in the data.
+- **Positivity.** Within every combination of the adjustment variables, a
+  person could have been either exposed or unexposed. If nobody over 80 has the
+  operation, the data say nothing about its effect over 80.
+- **Consistency.** The exposure is defined well enough that "exposed" means
+  the same thing for everyone. "Bariatric surgery" covers several operations,
+  and if they work differently, the estimate is an average over a mix you
+  should describe.
+
+Matching, regression and [IP weighting](weighting-iptw.qmd) all rely on the
+same three. Each method handles positivity differently, so check it with the
+method you use.
+
 ## 4. Who do you compare with? The comparison cohort {#comparator-cohort}
 
 Many studies compare an exposed group with a **comparison cohort** (also called
@@ -202,6 +293,37 @@ Each of these, plus eligibility at index, the shared exclusions and the
 immortal-time trap, is worked through in [Build your study
 population](build-study-population.qmd) and [Comparison
 cohort](comparison-cohort.qmd).
+
+### Active comparator, new user {#active-comparator}
+
+In drug studies, the **active comparator, new user** design compares people
+who start the drug with people who start another drug for the same condition,
+instead of with non-users ([Lund, Richardson & Stürmer
+2015](https://doi.org/10.1007/s40471-015-0053-5), *Curr Epidemiol Rep*):
+
+- **Active comparator.** Both groups have the indication, so confounding by
+  indication and by how sick people are is smaller than against non-users.
+- **New user.** Everyone enters at the first dispensing, after a period without
+  either drug. Time zero is then the start of treatment in both groups, as in a
+  trial. People who have taken the drug for years, and have survived and
+  tolerated it, do not enter.
+
+**Example.** You study whether glucagon-like peptide-1 (GLP-1) receptor agonists
+(glucose-lowering drugs for type 2 diabetes) affect the risk of an outcome. If you
+compare against **non-users**, you are really comparing people with and without
+treatment-requiring diabetes - two wildly different groups, where the disease
+itself confounds the picture. If you instead compare against new users of
+dipeptidyl peptidase-4 (DPP-4) inhibitors (another class of glucose-lowering drugs for the same condition), the
+groups are far more alike on indication and disease severity, and the estimate
+is less coloured by *why* people are on treatment.
+
+In the registers, both groups come from LMDB (the prescription register): the
+index date is each person's first dispensing of either drug, with a washout
+before it ([Exposure, outcome or covariate](medication.qmd#roles)). There is no
+matching step: both groups are defined the same way, and confounding is then
+handled in the analysis, for example with [IP weighting](weighting-iptw.qmd).
+The design is also a way to probe unmeasured confounding, see [Active
+comparator (new user)](sensitivity-analyses.qmd#active-comparator-new-user).
 
 ## 5. Write a one-page overview of the study
 

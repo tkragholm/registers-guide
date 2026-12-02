@@ -40,7 +40,7 @@ analysing and finishing (13-14).
 
   | Step                                                               | Contents                                                                        |
   | ------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-  | [1 - Plan your study](plan-your-study.qmd)                         | Research question, key concepts, covariates from a causal diagram (DAG), the comparison group and an analysis plan |
+  | [1 - Plan your study](plan-your-study.qmd)                         | Research question, time zero, key concepts, covariates from a causal diagram (DAG), the comparison group and an analysis plan |
   | [2 - Find your registers](find-your-registers.qmd)                 | Which registers hold your exposure, outcome and covariates, and how they link   |
   | [3 - R: the bare essentials](r-intro.qmd)                          | The minimum of R you need to get going                                          |
   | [4 - Log in to DST](log-in-dst.qmd)                                | From the first login to a running RStudio                                       |
