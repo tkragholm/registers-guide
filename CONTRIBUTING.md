@@ -133,6 +133,13 @@ the repository: the tasks in the `justfile` and the workflows in
 - Every push to `main`: Build website renders the site and publishes it to
   GitHub Pages. It also builds the search index and the contributor list, so
   neither is committed by hand.
+- Every Monday at 05:00 UTC, and on pull requests that change a page, the
+  schema, the setup files in `tools/fiktive-setup/` or the runner: Run the
+  guide's code on synthetic data. It runs `tools/run-on-fiktive.R` and uploads
+  the per-page result. The website build reads the newest result from `main`
+  and shows the date of the last passing run under each page's opening
+  paragraph. Pages that fail because of a gap in `fiktive` are listed in
+  `tools/fiktive-setup/known-failures.txt` and do not fail the run.
 - The 1st of each month at 06:00 UTC: Monthly maintenance checks. One job
   compares the schema with DST's register overview, one checks the external
   links. Each opens a GitHub issue, or comments on the open one, only when it
@@ -170,6 +177,29 @@ needed.
 
 <!-- DRAFT for Sara: how the issues are triaged, and who is asked when a
 register's facts need a second look. -->
+
+### Review fields
+
+A page can say who checked it and when, in its front matter:
+
+```yaml
+reviewed-by: Name
+reviewed-on: 2027-03
+reviewed-against: DST documentation, March 2027
+```
+
+`reviewed-on` is written `YYYY-MM` or `YYYY-MM-DD`. When a page has these
+fields, one line appears under the opening paragraph, next to the code-status
+line. `reviewed-against` is optional. A page without the fields shows nothing.
+`reviewed-on` is the date a person checked the content against its sources. It
+is not changed for typo fixes. `check-guide` warns when a `reviewed-on` date is
+more than 12 months old.
+
+<!-- DRAFT for Sara: whether pages without a review should say so ("Not yet
+reviewed"), and who may be named as a reviewer. The mechanism shows nothing
+until a page has the fields, so no names are filled in. The line sits in the
+four includes/_code-status*.qmd files, so a page without a code-status line
+cannot show it yet. -->
 
 ### Open schema questions
 

@@ -28,15 +28,20 @@ lmdb_data <- read_register("lmdb") %>%
   mutate(trimester_1 = rbinom(n(), 1, 0.5), trimester_2 = rbinom(n(), 1, 0.5),
          trimester_3 = rbinom(n(), 1, 0.5))
 lpr_contacts <- read_register("lpr_adm") %>% select(pnr, d_inddto, d_uddto) %>% collect()
-lpr_diag_data <- read_register("lpr_adm") %>%
-  select(pnr, recnum, d_inddto) %>%
-  inner_join(read_register("lpr_diag") %>% select(recnum, c_diag), by = "recnum") %>%
+# Each lazy table is kept in a variable until collect(): a lazy table that is
+# only part of a nested expression can be dropped by the garbage collector
+# before the join runs, which stops with "Table with name arrow_... does not
+# exist".
+adm_lazy <- read_register("lpr_adm") %>% select(pnr, recnum, d_inddto)
+diag_lazy <- read_register("lpr_diag") %>% select(recnum, c_diag)
+lpr_diag_data <- adm_lazy %>%
+  inner_join(diag_lazy, by = "recnum") %>%
   collect() %>%
   inner_join(cohort %>% select(pnr, index_date), by = "pnr")
-faik_linked <- read_register("bef") %>%
-  distinct(pnr, familie_id, year) %>%
-  inner_join(read_register("faik") %>% distinct(familie_id, year, famaekvivadisp_13),
-             by = c("familie_id", "year")) %>%
+bef_lazy <- read_register("bef") %>% distinct(pnr, familie_id, year)
+faik_lazy <- read_register("faik") %>% distinct(familie_id, year, famaekvivadisp_13)
+faik_linked <- bef_lazy %>%
+  inner_join(faik_lazy, by = c("familie_id", "year")) %>%
   select(pnr, year, famaekvivadisp_13) %>%
   collect()
 my_extract <- cohort
@@ -44,4 +49,4 @@ my_extract <- cohort
 family <- tibble(pnr = c("p1", "p2", "c1", "c2"), pnr_father = c(NA, NA, "p1", "p1"),
                  pnr_mother = c(NA, NA, "p2", "p2"), koen = c(1, 2, 1, 2))
 # dataReporter will not overwrite the report from an earlier run
-unlink(c("dataReporter_my_extract.Rmd", "dataReporter_my_extract.html"))
+unlink(Sys.glob("dataReporter_my_extract.*"))

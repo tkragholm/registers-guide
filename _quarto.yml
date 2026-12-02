@@ -34,6 +34,11 @@ project:
     - "assets/favicon-192.png"
     - "assets/apple-touch-icon.png"
 
+# Lines under a page's opening paragraph: when its code last ran on synthetic
+# data, and who reviewed it (tools/page-status.lua).
+shortcodes:
+  - tools/page-status.lua
+
 # The built-in search matches literal text. These two say so, and point at the
 # page that does not, exactly when a reader needs to hear it.
 language:

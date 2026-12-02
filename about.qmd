@@ -41,6 +41,9 @@ to judge how far to trust a recipe. -->
   says whether the code has been run on synthetic data, and whether it is
   known not to have been run on a DST project. Many but not all of the
   examples have been run on DST; which ones is not yet recorded page by page.
+  The code is run on synthetic data every week. When a page passed in the
+  latest run, its line gives the date of that run and the versions of `fiktive`
+  and `fastreg` used.
 - All relevant code examples have been run, page by page and top to bottom, on
   synthetic data from the [`fiktive`](https://github.com/sara-schwartz/fiktive)
   package (with `tools/run-on-fiktive.R` in the repository). Synthetic data shows

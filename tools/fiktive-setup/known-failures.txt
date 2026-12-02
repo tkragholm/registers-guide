@@ -1,0 +1,6 @@
+# Pages whose code cannot pass on fiktive's data, one "page.qmd: reason" per
+# line. tools/run-on-fiktive.R reports them but does not fail the run for them,
+# and tells you when one passes so that it can be taken off this list. These are
+# not problems with the page's code.
+laboratory-results.qmd: fiktive cannot make lab_dm_forsker (no NPU catalogue), the register the page reads
+analysing-costs.qmd: the Gamma model in the bootstrap does not converge on fiktive's DRG-priced costs
