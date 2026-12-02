@@ -105,12 +105,11 @@ code_lists:
     codes: [B21-B24]
     published_as: "B21-B24"
 
-registers: [lpr_adm, lpr_diag]
+registers: [lpr_adm, lpr_diag, lpr_a_kontakt, lpr_a_diagnose]
 
 lpr2_lpr3: >-
-  The study covers 1998 to 2007, which is LPR2 only, and ICD-10 only. It
-  says nothing about the same codes in LPR3, where they are found in
-  `lpr_a_diagnose`, or about the ICD-8 years before 1994.
+  The study covers 1998 to 2007, which is LPR2 only, and ICD-10 only. It says
+  nothing about the same codes in LPR3 or about the ICD-8 years before 1994.
 
 validation:
   - study:
@@ -132,6 +131,10 @@ validation:
       against the discharge physician's description, not against diagnostic
       criteria. Sensitivity and negative predictive value could not be
       estimated.
+    searched: >-
+      LPR, which the paper calls the Danish National Registry of Patients
+      (NRP). Diagnoses were sampled from it for hospitals in the North Jutland
+      Region.
     population: >-
       All hospital contacts in the North Jutland Region with a Charlson
       condition as the first-listed diagnosis, which in Danish practice is

@@ -8,8 +8,8 @@ description: "ICD-10 codes for conditions in the Danish National Patient Registe
 
 Use this page when you need codes for a condition in LPR (the National
 Patient Register) and a published source for them. Each definition gives the
-codes as a Danish validation study used them, which registers it searched, the
-years and patients it covered, and what it found when it checked the codes
+codes as a Danish validation study used them, what data it searched and where
+the codes are at DST, the years and patients it covered, and what it found when it checked the codes
 against medical records. You end with a list of codes you can cite, and a CSV
 to read into R.
 

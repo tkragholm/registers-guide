@@ -24,11 +24,11 @@ code_lists:
     codes: [S722]
     published_as: "DS722"
 
-registers: [lpr_adm, lpr_diag]
+registers: [lpr_adm, lpr_diag, lpr_a_kontakt, lpr_a_diagnose]
 
 lpr2_lpr3: >-
   The study covers 2014 to 2017, which is LPR2 only. It says nothing about
-  the same codes in LPR3, where they are found in `lpr_a_diagnose`.
+  the same codes in LPR3.
 
 validation:
   - study:
@@ -50,6 +50,11 @@ validation:
       recorded in the Danish Multidisciplinary Hip Fracture Registry. The
       registry takes both from LPR. Sensitivity, specificity and negative
       predictive value were not studied.
+    searched: >-
+      The Danish Multidisciplinary Hip Fracture Registry (DMHFR), a clinical
+      quality database of patients aged 65 or over operated for a hip
+      fracture. Since 2010 it takes its diagnosis and procedure codes from
+      LPR, which the paper calls the Danish National Patient Registry (DNPR).
     population: >-
       A random sample of 750 patients over 65 years of age who were surgically
       treated for a hip fracture: 150 from each of five hospitals in the

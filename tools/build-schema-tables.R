@@ -590,6 +590,26 @@ page_title <- function(link) {
 MEASURE_LABEL <- c(ppv = "PPV", sensitivity = "Sensitivity",
                    specificity = "Specificity", npv = "NPV")
 
+FAMILY_LABEL <- c(lpr2_somatic = "LPR2", lpr2_psychiatric = "LPR2, psychiatry", lpr3 = "LPR3")
+
+family_of <- function(ids, schema) {
+  vapply(unlist(ids), function(r) schema$registers[[r]]$family %||% "", character(1))
+}
+
+# The DST tables of a definition, grouped by register family, each linked to
+# its register page: "`lpr_adm` and `lpr_diag` (LPR2), `lpr_a_kontakt` and
+# `lpr_a_diagnose` (LPR3)".
+dst_tables <- function(ids, schema) {
+  ids <- unlist(ids)
+  fam <- family_of(ids, schema)
+  groups <- vapply(unique(fam), function(f) {
+    links <- paste0("[`", ids[fam == f], "`](registers/", ids[fam == f], ".qmd)")
+    lab <- if (f %in% names(FAMILY_LABEL)) paste0(" (", FAMILY_LABEL[[f]], ")") else ""
+    paste0(paste(links, collapse = " and "), lab)
+  }, character(1))
+  paste(groups, collapse = ", ")
+}
+
 build_case_definitions <- function(schema = load_schema()) {
   # In the order of their labels, which is the order a reader scans for.
   ids <- names(schema$definitions)
@@ -654,9 +674,13 @@ build_case_definitions <- function(schema = load_schema()) {
                            "event was the first, not to find the event itself."), "")
     }
 
-    out <- c(out, paste0("**Registers the study searched:** ",
-                         paste0("`", unlist(d$registers), "`", collapse = ", "), "."), "")
-    if (!is.null(d$lpr2_lpr3)) out <- c(out, paste0("**LPR2 and LPR3:** ", squash(d$lpr2_lpr3)), "")
+    out <- c(out, paste0("**Where these codes are at DST:** ", dst_tables(d$registers, schema),
+                         ". [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) ",
+                         "reads them together. What the study itself searched is under ",
+                         "*Data searched* below."), "")
+    if (!is.null(d$lpr2_lpr3)) {
+      out <- c(out, paste0("**LPR2 and LPR3:** ", squash(d$lpr2_lpr3)), "")
+    }
     if (!is.null(d$no_danish_validation)) {
       out <- c(out, paste0("**No Danish validation study:** ", squash(d$no_danish_validation)), "")
     }
@@ -673,6 +697,7 @@ build_case_definitions <- function(schema = load_schema()) {
       if (!is.null(v$label)) title <- paste0(title, ": ", v$label)
       out <- c(out, paste0("**", title, "**"), "",
                paste0("- **What was validated:** ", squash(v$validated)),
+               paste0("- **Data searched:** ", squash(v$searched)),
                paste0("- **Population:** ", squash(v$population)),
                paste0("- **Period:** ", per),
                paste0("- **Diagnosis types:** ", dt),

@@ -361,7 +361,7 @@ code_lists:                  # one or more named groups of codes
     codes: [S720]            # prefixes; a range such as I60-I69 is expanded
     published_as: "DS720"    # the codes exactly as the paper prints them
     use: case                # case (default) or earlier_events
-registers: [lpr_adm, lpr_diag]   # ids from registers/ that the study searched
+registers: [lpr_adm, lpr_diag, lpr_a_kontakt, lpr_a_diagnose]  # where the codes are at DST
 lpr2_lpr3: >-                # required when the registers include LPR
   ...
 validation:                  # one entry per study, or per approach in a study
@@ -375,6 +375,7 @@ validation:                  # one entry per study, or per approach in a study
       doi: "10.2147/CLEP.S238722"
     danish: true
     validated: >-            # what was checked, in one or two sentences
+    searched: >-             # the data the study searched, named as in the paper
     population: >-
     period: {from: 2014, to: 2017}
     register_version: LPR2
@@ -431,6 +432,13 @@ interval, say so in `interval`, for example
 `diagnosis_types: [A]` says the study sampled action diagnoses only. It does
 not say that A is the right choice for a new study. A field the paper does not
 report stays `null`, and the page shows "not stated".
+
+**`registers` and `searched` are two different things.** `registers` lists
+the tables at DST where a researcher finds the codes today, LPR2 and LPR3
+alike, and the page links each to its register page. `searched` says what the
+study itself searched, in the paper's own words, such as LPR or a clinical
+quality database built on it. The papers do not name DST's tables, so the two
+are kept apart.
 
 **`danish: true`** means the study checked the codes in Danish registers. A
 definition with no such study must say so in `no_danish_validation`, with the

@@ -491,7 +491,7 @@ validate_definitions <- function(schema, add) {
     for (i in seq_along(vals)) {
       v <- vals[[i]]
       vw <- paste0(where, ", validation ", i)
-      for (f in c("study", "danish", "validated", "population", "period",
+      for (f in c("study", "danish", "validated", "searched", "population", "period",
                   "register_version", "reference_standard", "results")) {
         if (is.null(v[[f]])) add(vw, ": missing required field `", f, "`")
       }
