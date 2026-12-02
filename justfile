@@ -18,7 +18,8 @@ build-search-index:
 
 # Measure how well "Search by meaning" ranks: runs the queries in
 # tools/search-queries.csv through the page's own script and prints the rank of
-# the expected page for each. A measurement, not a pass/fail check.
+# the expected page for each. A measurement, not a pass/fail check, and optional:
+# only needed when tuning the search. Needs node.
 check-search: build-search-index
   node tools/search-quality.js
 
@@ -40,12 +41,6 @@ check-guide check="all":
 # --regenerate after a schema or fiktive change. One page: just run-on-fiktive joins.qmd
 run-on-fiktive *args:
   Rscript tools/run-on-fiktive.R {{args}}
-
-# Build the personal one-file code bundle for uploading to DST.
-# LOCAL ONLY: both the script and its output live in _ignore/ (gitignored), so
-# this recipe does nothing in a fresh clone. It is kept here for convenience.
-build-code-examples:
-  Rscript _ignore/build-code-examples.R
 
 # Run all build-related recipes
 build-all: build-contributors build-website build-readme
@@ -70,11 +65,6 @@ install-precommit:
   uvx pre-commit autoupdate
   uvx pre-commit run --all-files
 
-# TODO: If you want to use the sdca-theme, we can uncomment this.
-# Update (or add if not present) the Quarto sdca-theme extension
-# update-quarto-theme:
-#   quarto update steno-aarhus/sdca-theme --no-prompt
-
 # Check for spelling errors in files
 check-spelling:
   uvx typos --config .config/typos.toml
@@ -89,7 +79,7 @@ check-urls:
     --exclude-path "_badges.qmd" \
     --exclude-path "README.md"
 
-# Lint R code with jarl
+# Lint R code with jarl. Optional: not part of check-all or CI.
 check-r:
   uvx --from jarl-linter jarl check .
 
@@ -118,10 +108,7 @@ build-website:
 preview-website:
   uvx --from quarto quarto preview
 
-# Check for and apply updates from the template
+# Check for and apply updates from the template. Review the diff: the guide has
+# diverged from the template, so expect conflicts.
 update-from-template:
   uvx copier update --defaults
-
-# Reset repo changes to match the template
-reset-from-template:
-  uvx copier recopy --defaults
