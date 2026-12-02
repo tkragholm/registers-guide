@@ -2,9 +2,36 @@
 title: "The page you are looking for does not exist"
 ---
 
-This page does not exist. Check the address for typos, use the search at the
-top of the page, or start from one of these:
+This page does not exist. Check the address for typos, search for what you
+were looking for, or start from one of the links below.
+
+```{=html}
+<form action="/search.html" method="get" role="search" class="nf-search">
+  <label for="nf-q">Search the guide by meaning, in English or Danish</label>
+  <div class="nf-row">
+    <input id="nf-q" name="query" type="search" autocomplete="off"
+           placeholder="For example: people who move abroad">
+    <button type="submit">Search</button>
+  </div>
+</form>
+<style>
+.nf-search { margin: 1.25rem 0 1.5rem; max-width: 32rem; }
+.nf-search label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.nf-row { display: flex; gap: .5rem; }
+.nf-row input { flex: 1; min-width: 0; padding: .6rem .8rem; font-size: 1rem; border-radius: 6px;
+  border: 1px solid var(--bs-border-color, #6c757d); background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #111); }
+.nf-row button { padding: .6rem 1rem; border-radius: 6px; border: 1px solid #1558b0;
+  background: #1558b0; color: #fff; font-weight: 600; cursor: pointer; }
+/* The feedback box is for comments on a page, and there is no page here. */
+#dsthelp-fb, #dsthelp-fb-tab, #dsthelp-fb-panel { display: none !important; }
+</style>
+```
 
 - [Front page](/index.qmd): the phases of a register study, in order
+- [Search by meaning](/search.qmd): find a section by what you want to do
+- [Find a variable](/find-a-variable.qmd): look up a column in any register
 - [Overview of registers](/register-reference.qmd): registers and their columns
+- [Plan your study](/plan-your-study.qmd): phase 1, the start of the guide
+- [Log in to DST](/log-in-dst.qmd): from the first login to a running RStudio
 - [Troubleshooting](/troubleshooting.qmd): error messages and empty results
