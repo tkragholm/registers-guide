@@ -49,6 +49,35 @@ code_values <- function(cs) {
   }, character(1)), collapse = ", ")
 }
 
+# Years two registers both cover ------------------------------------------------
+#
+# Coverage is "YYYY" or "YYYY-MM". A bare end year means the whole year and a
+# bare start year the first month, so 2024 ends in December 2024 and 1985 starts
+# in January 1985. Returns the overlap as text ("1985-12 to 2024"), "no overlap"
+# when the ranges do not meet, or NA when either register has no documented
+# range, so a caller never shows a guess.
+
+coverage_bound <- function(x, end) {
+  m <- regmatches(as.character(x), regexec("^(\\d{4})(?:-(\\d{2}))?$", as.character(x)))[[1]]
+  if (length(m) != 3) return(NA_real_)
+  month <- if (nzchar(m[3])) as.integer(m[3]) else if (end) 12L else 1L
+  as.integer(m[2]) * 12 + month - 1
+}
+
+overlap_years <- function(a, b) {
+  bounds <- list(a$coverage$from, b$coverage$from, a$coverage$to, b$coverage$to)
+  if (any(vapply(bounds, is.null, logical(1)))) return(NA_character_)
+  from <- c(a$coverage$from, b$coverage$from)
+  to <- c(a$coverage$to, b$coverage$to)
+  from_n <- vapply(from, coverage_bound, numeric(1), end = FALSE)
+  to_n <- vapply(to, coverage_bound, numeric(1), end = TRUE)
+  if (anyNA(c(from_n, to_n))) return(NA_character_)
+  lo <- which.max(from_n)
+  hi <- which.min(to_n)
+  if (from_n[lo] > to_n[hi]) return("no overlap")
+  paste0(from[[lo]], " to ", to[[hi]])
+}
+
 # Build one register -----------------------------------------------------------
 
 build_register <- function(id, schema = load_schema()) {
@@ -420,6 +449,47 @@ build_variable_index <- function(schema = load_schema()) {
       paste0('"overlap_note":', json_string(if (is.null(r$overlap_note)) NULL
                                             else gsub("\\s+", " ", r$overlap_note))),
       paste0('"cadence":', json_string(r$update_cadence)),
+      paste0('"coverage_from":', json_string(r$coverage$from)),
+      paste0('"coverage_to":', json_string(r$coverage$to)),
+      # The joins as data: target, the key on each side, cardinality and the
+      # years both registers cover. A missing range gives "years":null, which
+      # the page shows as "not documented".
+      paste0('"relationships":', if (!length(r$relationships)) "[]" else paste0("[",
+        paste(vapply(r$relationships, function(x) {
+          target <- schema$registers[[x$to]]
+          yrs <- if (is.null(target)) NA_character_
+                 else overlap_years(r, get_register(x$to, schema))
+          paste0("{", paste(c(
+            paste0('"to":', json_string(x$to)),
+            paste0('"key":', json_string(x$key)),
+            paste0('"to_key":', json_string(x$to_key)),
+            paste0('"cardinality":', json_string(
+              if (is.null(x$cardinality)) NULL else gsub("_", "-", x$cardinality))),
+            paste0('"years":', json_string(yrs))
+          ), collapse = ","), "}")
+        }, character(1)), collapse = ","), "]")),
+      # Joins another register documents towards this one. Most joins are
+      # written once, on the side that holds the foreign key (nearly all point
+      # at BEF), so without this BEF would list a single join. A register
+      # already listed above is left out.
+      paste0('"joined_from":', {
+        own <- vapply(r$relationships, function(x) x$to, character(1))
+        inc <- list()
+        for (oid in setdiff(sort(names(schema$registers)), c(rid, own))) {
+          o <- get_register(oid, schema)
+          for (x in Filter(function(x) identical(x$to, rid), o$relationships)) {
+            inc[[length(inc) + 1]] <- paste0("{", paste(c(
+              paste0('"from":', json_string(oid)),
+              paste0('"key":', json_string(x$key)),
+              paste0('"to_key":', json_string(x$to_key)),
+              paste0('"cardinality":', json_string(
+                if (is.null(x$cardinality)) NULL else gsub("_", "-", x$cardinality))),
+              paste0('"years":', json_string(overlap_years(o, r)))
+            ), collapse = ","), "}")
+          }
+        }
+        paste0("[", paste(unlist(inc), collapse = ","), "]")
+      }),
       paste0('"joins":', if (!length(r$relationships)) "null" else json_string(
         paste(vapply(r$relationships, function(x)
           paste0(x$key, " to ", toupper(x$to),
