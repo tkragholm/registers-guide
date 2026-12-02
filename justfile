@@ -106,3 +106,10 @@ preview-website:
 # diverged from the template, so expect conflicts.
 update-from-template:
   uvx copier update --defaults
+
+# Check the rendered site (_site) against the size budget and run axe on five
+# pages. Render first. Set CHROME_PATH to use a browser pa11y did not download.
+check-site:
+  python3 tools/check-site-size.py --report
+  npm install --no-save --no-package-lock pa11y@10.0.0
+  node tools/check-a11y.mjs

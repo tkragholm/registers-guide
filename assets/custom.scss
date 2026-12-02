@@ -448,3 +448,14 @@ div.sourceCode code span.co {
   .quarto-navbar-tools a[href$="search.html"] { display: inline-block; }
   .navbar-nav a.nav-link[href$="search.html"] { display: none; }
 }
+
+/* The GitHub code theme draws argument names and keywords in #d73a49, which is
+   under 4.5:1 on the code block background. */
+code span.at, code span.cf { color: #b3202f; }
+
+/* On Find a variable the meta lines and source lines are faded with opacity,
+   which also fades the links inside them below 4.5:1. A solid grey gives the
+   same look and passes. */
+#varfind .vf-meta, #varfind .vf-src, #varfind .vf-cs > summary,
+#varfind .vf-rest > summary, #varfind .vf-count, #varfind .vf-multi,
+#varfind .vf-da, #varfind .vf-empty { opacity: 1; color: #595959; }
