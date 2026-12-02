@@ -18,6 +18,11 @@ on:
   # Lets you start the check by hand from the Actions tab.
   workflow_dispatch: {}
 
+# A new push to a pull request cancels the run for the previous push.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 # Limit token permissions for security
 permissions: read-all
 
@@ -40,18 +45,11 @@ jobs:
         uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
 
       # The search index is listed under resources in _quarto.yml, so it must
-      # exist before rendering, as in the real build. Same three steps as in
-      # build-website.yml.
-      - name: Set up R
-        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
-
-      - name: Install the yaml package
-        run: Rscript -e 'install.packages("yaml", repos = "https://cloud.r-project.org")'
-
-      - name: Build the search index
-        run: |
-          Rscript tools/build-search-index.R
-          test -s assets/search-index.json
+      # exist before rendering, as in the real build.
+      - name: Set up R and build the search index
+        uses: ./.github/actions/setup-guide
+        with:
+          build-search-index: "true"
 
       # Fails the check if any page does not render.
       - name: Render the site (not published)

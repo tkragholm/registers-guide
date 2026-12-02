@@ -20,6 +20,11 @@ on:
   # Lets you start the check by hand from the Actions tab.
   workflow_dispatch: {}
 
+# A new push to a pull request cancels the run for the previous push.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 # Limit token permissions for security. The check only reads the repository.
 permissions: read-all
 
@@ -39,16 +44,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # The checker is an R script.
+      # The checker is an R script. The yaml package it needs beyond base R is
+      # installed here: without it the schema, generated-files and search-index
+      # check is skipped without an error.
       - name: Set up R
-        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
-
-      # The only package the checker needs beyond base R. It reads the schema
-      # and the search synonyms. Without it the schema, generated-files and
-      # search-index check is skipped without an error, so this step must not
-      # be removed.
-      - name: Install the yaml package
-        run: Rscript -e 'install.packages("yaml", repos = "https://cloud.r-project.org")'
+        uses: ./.github/actions/setup-guide
 
       # All five sub-checks run. The packages the guide's examples use (osdc,
       # fastreg, heaven ...) are deliberately NOT installed here. The

@@ -34,12 +34,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # Only package needed beyond base R: schema/R/load_schema.R calls
+      # yaml::read_yaml().
       - name: Set up R
-        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
-
-      # Only dependency: schema/R/load_schema.R calls yaml::read_yaml().
-      - name: Install the yaml package
-        run: Rscript -e 'install.packages("yaml", repos = "https://cloud.r-project.org")'
+        uses: ./.github/actions/setup-guide
 
       - name: Run tools/check-dst-overview.R
         id: run_check

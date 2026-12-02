@@ -1,0 +1,37 @@
+name: Set up the guide's R tooling
+description: >-
+  Installs R and the yaml package, the only package the guide's R scripts need
+  beyond base R, with the package library cached between runs. Optionally
+  builds assets/search-index.json. Run actions/checkout first.
+
+inputs:
+  build-search-index:
+    description: Build assets/search-index.json and fail if it is empty.
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up R
+      uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+
+    # yaml is read by the schema loader, the search index builder and the
+    # contributor list. Without it the schema and search index checks in
+    # tools/check-guide.R are skipped without an error, so it must stay.
+    # Quarto and pandoc are set up elsewhere or not needed, so they are off.
+    - name: Install the yaml package (cached)
+      uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      with:
+        packages: any::yaml
+        install-quarto: false
+        install-pandoc: false
+
+    # Must run before rendering: Quarto copies the file into the site (it is
+    # listed under resources in _quarto.yml). The test stops the job if no
+    # file was written.
+    - name: Build the search index
+      if: inputs.build-search-index == 'true'
+      shell: bash
+      run: |
+        Rscript tools/build-search-index.R
+        test -s assets/search-index.json
