@@ -11,6 +11,8 @@ Statistics Denmark (DST) research servers and do the data work themselves in R.
 It is written with clinicians and PhD students in mind. You do not need
 experience with registers, and the R you need to begin with is in phase 2.
 
+New here? Start with [phase 1 - Plan your study](plan-your-study.qmd).
+
 It assumes that your project already has access to DST and that your registers
 have been delivered. It does not cover how to apply for data, and it does not
 teach statistical methods: the analysis pages show which R tools fit a register
@@ -73,3 +75,6 @@ specific question.
 If you have reusable code for register work, for example weighted medication
 use or building episodes, drafts are welcome. [Want to
 help?](contribute.qmd) says what is most useful and how to send it.
+
+The [About page](about.qmd) says who made the guide, how AI was used and how the
+code was tested.
