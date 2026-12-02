@@ -25,7 +25,7 @@ extraction](first-extraction.qmd), applied to each LPR period.
 Most examples extract for a cohort you already have: `cohort`, a data.frame
 with `row_id`, `pnr` and `index_date` per row, from [Build your study
 population](build-study-population.qmd). That page calls
-`get_lpr_diagnoses()` with everyone in BEF instead of a cohort, to find the
+`get_lpr_diagnoses()` with everyone in [BEF](registers/bef.qmd) instead of a cohort, to find the
 exposed and the prevalent cases. If you came here from it, the function is what
 you need now, and the cohort examples are for later. They also use `inner_join()` and `bind_rows()`, explained in [Link your
 extracts](joins.qmd).
@@ -41,8 +41,8 @@ ones up in [Overview of registers](register-reference.qmd).
 
 ::: {.callout-note title="Check that `lprindberetningssystem` is in your delivery"}
 Deliveries differ between projects, and `lprindberetningssystem` is not always
-included: it has been reported missing from `lpr_a_kontakt` in a delivery where
-`lpr_a_diagnose` had it. Check both tables before you rely on the filter:
+included: it has been reported missing from [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) in a delivery where
+[`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) had it. Check both tables before you rely on the filter:
 
 ```r
 # read_register()
@@ -176,7 +176,7 @@ CODES_REGEX <- "^DE1[0-4]"
 
 ### Step 1: LPR2 somatic {#step-1-lpr2-somatic}
 
-`lpr_adm` + `lpr_diag`, up to March 2019. This is the shape all four steps
+[`lpr_adm`](registers/lpr_adm.qmd) + [`lpr_diag`](registers/lpr_diag.qmd), up to March 2019. This is the shape all four steps
 follow: open both tables, keep your cohort, take
 `pnr` + key + date from the contact register, join the diagnosis register on the
 contact key, and only then `collect()`.
