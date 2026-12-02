@@ -97,8 +97,6 @@ jobs:
             . --config .config/lychee.toml --verbose
             --extensions md,qmd
             --exclude "github\.com"
-            --exclude-path "_badges.qmd"
-            --exclude-path "README.md"
           fail: false
           output: /tmp/lychee-report.md
           jobSummary: false

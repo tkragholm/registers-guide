@@ -43,7 +43,7 @@ run-on-fiktive *args:
   Rscript tools/run-on-fiktive.R {{args}}
 
 # Run all build-related recipes
-build-all: build-contributors build-website build-readme
+build-all: build-contributors build-website
 
 # List all TODO items in the repository
 list-todos:
@@ -75,9 +75,7 @@ check-urls:
     --config .config/lychee.toml \
     --verbose \
     --extensions md,qmd \
-    --exclude "github\.com" \
-    --exclude-path "_badges.qmd" \
-    --exclude-path "README.md"
+    --exclude "github\.com"
 
 # Lint R code with jarl. Optional: not part of check-all or CI.
 check-r:
@@ -91,10 +89,6 @@ check-r:
 # is verified clean on this repo. Do not drop the ==3.0.2.
 format-md:
   uvx --from panache-cli==3.0.2 panache format .
-
-# Re-build the README file from the Quarto version
-build-readme:
-  uvx --from quarto quarto render README.qmd --to gfm
 
 # Generate a Quarto include file with the contributors
 build-contributors:
