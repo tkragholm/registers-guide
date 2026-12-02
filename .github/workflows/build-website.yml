@@ -20,6 +20,7 @@ jobs:
     permissions:
       contents: write
       pages: write
+      actions: read
     steps:
       # This is a useful security step to check for unexpected outbound calls from the runner,
       # which could indicate a compromised token or runner.
@@ -73,6 +74,25 @@ jobs:
           else
             rm -f contributors.tmp
             echo "::warning::GitHub did not answer, so the committed contributor list was kept"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # The "Last run on synthetic data" line under each page reads
+      # _ignore/run-on-fiktive-status.json (tools/page-status.lua). The Run the
+      # guide's code workflow makes that file every Monday and uploads it. It is
+      # fetched here instead of being committed, so no bot commit lands on main
+      # and the date on a page is the date of the run that produced it. If there
+      # is no run yet, or the download fails, the build goes on and the pages
+      # show no date.
+      - name: Fetch the latest code-test status
+        continue-on-error: true
+        run: |
+          run_id=$(gh run list --workflow run-on-fiktive.yml --branch main --status completed --limit 1 --json databaseId --jq '.[0].databaseId')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --name run-on-fiktive-status --dir _ignore
+          else
+            echo "::notice::No completed code-test run on main yet, so pages show no run date"
           fi
         env:
           GH_TOKEN: ${{ github.token }}

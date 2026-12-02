@@ -4,3 +4,4 @@ end on real register data. See _code-status.qmd. -->
 to end on a DST project. Treat it as a starting point: check the column names
 against your own delivery and the logic against your analysis plan. [How the
 code is tested](about.qmd#how-the-code-has-been-tested).*
+{{< code-tested >}}
