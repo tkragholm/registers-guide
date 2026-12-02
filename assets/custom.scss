@@ -419,3 +419,26 @@ h1.title .title-icon {
     display: none !important;
   }
 }
+
+/* Quarto fixes the header to the top and pads the body by a guessed 82px,
+   then corrects the padding once its script has measured the header. With the
+   announcement bar the header is taller, so the content jumps down. A sticky
+   header sits in the document flow, so the content starts below it from the
+   first paint and the script's padding is not needed. */
+@media screen {
+  #quarto-header.fixed-top {
+    position: sticky;
+  }
+
+  body.nav-fixed {
+    padding-top: 0 !important;
+  }
+
+  /* Quarto renders the announcement bar with display:none and shows it after
+     the page has loaded. Keeping it in the layout, invisible, until then
+     avoids a second jump. */
+  #quarto-announcement.hidden {
+    display: flex !important;
+    visibility: hidden;
+  }
+}
