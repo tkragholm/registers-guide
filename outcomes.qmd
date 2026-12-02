@@ -32,8 +32,10 @@ library(dplyr)
 
 # your cohort from Build your study population: row_id, pnr, index_date
 cohort <- readRDS("path/to/full_cohort.rds")
-# hip fracture (example study): S72.0-S72.2, as in the case definition
-# "hip-fracture" (version 1) on the Case definitions page. Change to your outcome.
+# hip fracture (example study): S72.0-S72.2, the codes of the case definition
+# "hip-fracture" (version 1) on the Case definitions page. The validation
+# study used them in a narrower group; see the section below the code.
+# Change to your outcome.
 # get_lpr_diagnoses() matches from the start of the code, so "S720" also takes DS7200
 CODES <- c("S720", "S721", "S722")
 
@@ -69,6 +71,36 @@ contact and diagnosis tables together so that `pnr`, date and diagnosis sit in
 one table. Linking the finished extract onto your cohort is a separate step
 that comes later, in [Link your extracts](joins.qmd), once all your extractions
 are done.
+
+### What the hip-fracture codes were validated in {#hip-fracture-validation}
+
+The example takes its codes from a validation study, but uses them in a wider
+group than the one the study checked. [Hjelholt et al.
+2020](https://doi.org/10.2147/CLEP.S238722) (*Clin Epidemiol*) sampled 750
+patients from the Danish Multidisciplinary Hip Fracture Registry: people over
+65 who were operated for a hip fracture in 2014 to 2017, at five hospitals in
+the Central and North Denmark Regions. The registry takes its data from LPR
+and includes only patients with both a hip-fracture diagnosis and a procedure
+code for the operation (NOMESCO codes starting KNFB or KNFJ), so every patient
+in the study had both. The study measured the positive predictive value
+against the surgeon's description of the operation. It did not measure how
+many hip fractures the codes miss. The paper does not say whether the
+diagnosis had to be the action (A) diagnosis.
+
+The example's outcome differs in three ways:
+
+- It counts an A or B diagnosis on any contact, with no procedure code.
+- It counts people of any age, not only those over 65.
+- It runs to 2024, and the study covered LPR2 years only.
+
+So the predictive values on [Case
+definitions](case-definitions.qmd#hip-fracture) show that the codes are
+reliable in that group. They do not show how reliable the example's outcome
+is. To get closer to the validated definition, run a sensitivity analysis
+that counts a diagnosis only when the same contact also has an operation code
+starting KNFB or KNFJ. The procedure tables are read as in [Build your study
+population](build-study-population.qmd), Example A. Report which definition
+is the main one.
 
 ## Cause of death as an outcome {#cause-of-death}
 
