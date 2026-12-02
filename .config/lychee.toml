@@ -12,3 +12,11 @@ user_agent = "Mozilla/5.0 (compatible; lychee)"
 # those internal links properly, so skip only them here; the external links in
 # the generated tables are still checked.
 exclude = ['^file://.*/_generated/']
+
+# Slow hosts (esundhed.dk in particular) often time out from a CI runner while
+# the pages work for readers. Retry, wait longer, and do not count a timeout as
+# a broken link. Dead links still fail on 404 and 410.
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+accept_timeouts = true
