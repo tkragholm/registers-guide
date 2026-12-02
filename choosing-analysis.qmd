@@ -34,7 +34,7 @@ The estimand then points to the method:
 
   | You want                                         | Method                                                    | Page                                                       |
   | ------------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------- |
-  | Risk by a fixed time, as a difference or a ratio | Kaplan-Meier, or the cumulative incidence with competing risks | [Time-to-event](time-to-event.qmd)                     |
+  | Risk by a fixed time, as a difference or a ratio | Adjusted cumulative incidence, standardised from cause-specific Cox models (`riskRegression::ate()`). Unadjusted: Kaplan-Meier or the cumulative incidence | [Adjusted risk and risk difference](time-to-event.qmd#adjusted-risk) |
   | Hazard ratio over follow-up                      | Cox regression                                            | [Time-to-event](time-to-event.qmd)                         |
   | Rate per person-year, as a ratio                 | Poisson regression                                        | [Rates and rate ratios (Poisson)](rates-poisson.qmd)       |
   | Odds ratio in a matched case-control study       | Conditional logistic regression                           | [Regression](regression.qmd)                               |
@@ -42,7 +42,8 @@ The estimand then points to the method:
   | Mean or excess cost                              | Generalised linear or two-part model                      | [Analysing costs](analysing-costs.qmd#estimand)            |
 
 A hazard ratio is not a ratio of risks. If your question is about risk, report
-the risk, also when you fit a Cox model.
+the risk, also when you fit a Cox model: [Adjusted risk and risk
+difference](time-to-event.qmd#adjusted-risk) shows how.
 
 The design decides part of the analysis too. A matched comparison cohort has
 matched sets (`match_id`), and with replacement the same person is in it more

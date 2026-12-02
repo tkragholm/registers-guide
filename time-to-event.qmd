@@ -1,17 +1,17 @@
 ---
 title: "Time-to-event"
 subtitle: >-
-  Survival analysis: Kaplan-Meier, Cox regression, assumptions and competing
-  risks
+  Survival analysis: Kaplan-Meier, Cox regression, assumptions, competing
+  risks and adjusted absolute risk
 date: last-modified
 pagetitle: "Time-to-event: survival analysis in R"
-description: "Survival analysis in R: Kaplan-Meier curves, Cox regression, checking proportional hazards, and competing risks with cause-specific Cox and Fine-Gray."
+description: "Survival analysis in R: Kaplan-Meier curves, Cox regression, checking proportional hazards, competing risks with cause-specific Cox and Fine-Gray, and adjusted risk differences with riskRegression::ate()."
 ---
 
 Use this page when your cohort is built and you want to analyse the time until
 the outcome: Kaplan-Meier curves, a Cox model for the hazard ratio, the check of
-proportional hazards, and what to do when death (or another event) can come
-first. Time-to-event analysis (survival analysis) handles the fact that not
+proportional hazards, what to do when death (or another event) can come
+first, and how to report an adjusted risk and risk difference. Time-to-event analysis (survival analysis) handles the fact that not
 everyone reaches the event during follow-up (censoring). You need the
 analysis-ready dataset with follow-up time and event status from [Follow-up
 and censoring](follow-up.qmd#follow-up-time); when you are done you have curves and estimates
@@ -20,8 +20,8 @@ to take through [output control](export.qmd).
 {{< include /includes/_code-status.qmd >}}
 
 *Paths and variable names in the examples are generic - replace them with your own.*
-`survival`, `survminer` and `tidycmprsk` must be installed in your R environment
-on DST (Statistics Denmark).
+`survival`, `survminer`, `tidycmprsk`, `riskRegression`, `prodlim` and `WeightIt`
+must be installed in your R environment on DST (Statistics Denmark).
 
 ## Starting point
 
@@ -325,7 +325,8 @@ crr(Surv(time_days, status) ~ exposure + age + sex, data = df) %>%
 Neither hazard ratio is a risk ratio. The subdistribution hazard ratio tells
 you the direction in which the exposure shifts the cumulative incidence (if the
 model fits), but not by how much; for the absolute risk, report the cumulative incidence (CIF) at
-fixed time points, for example at 1 and 5 years.
+fixed time points, for example at 1 and 5 years, adjusted as in [Adjusted risk
+and risk difference](#adjusted-risk) below.
 
 <details>
 <summary>Rule of thumb: which one do I pick?</summary>
@@ -333,6 +334,127 @@ fixed time points, for example at 1 and 5 years.
 If you want to describe or predict risk (e.g. "what is the 5-year risk of the outcome?"), use the CIF and Fine-Gray. If you want to know whether the exposure changes the rate of the outcome in those still at risk, use the cause-specific Cox. Many studies report both.
 
 </details>
+
+## Adjusted risk and risk difference {#adjusted-risk}
+
+A hazard ratio does not tell the reader how many people get the outcome. For
+that, report the risk by a fixed time in each group, and the difference
+between the groups, adjusted for the same confounders as your Cox model. The
+cumulative incidence curves above are not adjusted.
+
+The usual way is standardisation, also called the g-formula: fit a model for
+the outcome, predict every person's risk once as if exposed and once as if
+unexposed, and average each over everyone ([Hernán & Robins, *What If*,
+chapter 13](https://miguelhernan.org/whatifbook)). With death as a competing
+event, the outcome model is the pair of cause-specific Cox models from step 3,
+one for the outcome and one for death, because the risk of the outcome depends
+on both. `CSC()` from `riskRegression` fits the pair, and `ate()` does the
+standardisation ([Ozenne et al. 2020](https://doi.org/10.1002/bimj.201800298),
+*Biom J*).
+
+```r
+library(riskRegression) # CSC(), ate()
+library(prodlim) # Hist(): time and a status with several event types
+
+# ate() compares the levels of a factor
+df$exposure <- factor(df$exposure)
+
+# Two cause-specific Cox models in one call, with the same covariates:
+#   status_code 1 = the outcome, 2 = death (competing), 0 = censored
+# (CSC() warns that it ignores the column named status: that is the factor
+# made for cuminc() above, and the warning is harmless)
+csc <- CSC(
+  Hist(time_days, status_code) ~
+    exposure + age + sex + education_cat + income_cat,
+  data = df
+)
+
+# Every person's risk as if exposed and as if unexposed,
+# averaged over everyone
+risk <- ate(
+  event = csc,
+  treatment = "exposure",
+  data = df,
+  # risk at 1 and 5 years, in days like time_days
+  times = 365.25 * c(1, 5),
+  # the outcome; death is the competing event
+  cause = 1
+)
+
+# adjusted risk per group, and the difference (exposed minus
+# unexposed), with 95% confidence intervals
+summary(risk, short = TRUE, type = c("meanRisk", "diffRisk"))
+```
+
+Read the output as: the 5-year risk of the outcome had everyone in the cohort
+been exposed, the same had nobody been exposed, and the difference between
+them. That is the effect in the population of the dataset. In a matched
+comparison cohort that is the exposed and their comparators, so it describes
+people like the exposed.
+
+- **Every covariate needs a value.** Rows with a missing covariate drop out of
+  the Cox models, and `ate()` then has rows it cannot predict for. Handle
+  missing values first ([Missing data](missing-data.qmd)).
+- **The confidence intervals treat rows as independent people.** If the same
+  person is in the data more than once (matching with replacement, or a
+  comparator who later becomes exposed), bootstrap persons, not rows, as in
+  [IP weighting](weighting-iptw.qmd#weighted-risk).
+- **The estimate is only as good as the two Cox models.** Check proportional
+  hazards as above, and model age flexibly if its effect is not linear.
+
+### Cross-check with weighting {#adjusted-risk-weighting}
+
+Weighting reaches the same quantity by another route: model the exposure
+instead of the outcome, weight each person by the inverse of the probability of
+the exposure they had, and estimate the cumulative incidence (Aalen-Johansen)
+in the weighted data. The two methods rely on different models, so if their
+risks are close, neither rests much on its own model. If they differ, look at
+the weights and the Cox models before you report either.
+
+```r
+library(WeightIt) # weightit()
+
+# propensity score weights with the same confounders as the Cox models
+W <- weightit(
+  exposure ~ age + sex + education_cat + income_cat,
+  data = df,
+  method = "glm",
+  estimand = "ATE"
+)
+df$w <- W$weights
+
+# weighted Aalen-Johansen: status as a factor with "censored"
+# first, as for cuminc()
+df$status <- factor(
+  df$status_code,
+  levels = c(0, 1, 2),
+  labels = c("censored", "outcome", "death")
+)
+aj_w <- survfit(
+  Surv(time_days, status) ~ exposure,
+  data = df,
+  weights = w,
+  id = row_id
+)
+
+# weighted risk of the outcome at 1 and 5 years, per exposure group
+aj_at <- summary(aj_w, times = 365.25 * c(1, 5))
+data.frame(
+  group = aj_at$strata,
+  years = aj_at$time / 365.25,
+  risk = aj_at$pstate[, "outcome"]
+)
+```
+
+Compare these risks with the `meanRisk` rows from `ate()`. The standard
+errors `survfit()` gives here treat the weights as known numbers. How to get a
+confidence interval for the weighted risk difference is in [IP
+weighting](weighting-iptw.qmd#weighted-risk).
+
+::: {.callout-warning}
+Adjusted risks and curves are output like any other: each risk rests on the
+events behind it, so check small cells before export ([Export](export.qmd)).
+:::
 
 ## Time-varying covariates (briefly)
 

@@ -18,7 +18,9 @@ single variable across all of them in [Find a variable](find-a-variable.qmd).
 The table says which register covers what at DST (Statistics Denmark). Which of its columns and
 years your project actually received was decided when the data was ordered, so
 check your own delivery before you plan around anything here ([Check your
-delivery](delivery-check.qmd)).
+delivery](delivery-check.qmd)). Some registers in the table, such as the
+Cancer Register, laboratory results and SMR, are not DST's and need their own
+application: see [Where your data come from](data-sources.qmd).
 
 ## Which register holds what {#what-am-i-looking-for---decision-table}
 

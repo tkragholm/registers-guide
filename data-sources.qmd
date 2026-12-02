@@ -1,0 +1,169 @@
+---
+title: "Where your data come from"
+subtitle: "Which data DST holds, which come from the Danish Health Data Authority or a clinical quality database, and how each reaches your project"
+date: last-modified
+pagetitle: "Where register data come from: DST, SDS Forskerservice, clinical quality databases"
+description: "Which Danish register data Statistics Denmark (DST) holds, which come from the Danish Health Data Authority (SDS Forskerservice) or the clinical quality databases on a separate application, and how each reaches a DST project."
+---
+
+Use this page while you plan which data a study needs, before you apply. Not
+everything a health study uses is a DST (Statistics Denmark) register. Some
+data come from the Danish Health Data Authority (Sundhedsdatastyrelsen, SDS) on
+a separate application, some from a clinical quality database, and some from
+other holders. Each has its own application and its own wait, and they reach
+your DST project by different routes. When you are done you know which
+applications your study needs and in which order. The applications themselves
+are not covered by this guide: follow the links to each data holder.
+
+The facts below are from the data holders' own pages, opened in December 2026.
+Rules and routes change, so check the linked page before you plan around one.
+
+## Who holds what, and how it reaches your project {#overview}
+
+  | Data | Held by | How it reaches your DST project | Source |
+  | ---- | ------- | ------------------------------- | ------ |
+  | DST's own registers: population, migration, education, income, labour market (BEF, VNDS, UDDA, IND, FAIK, AKM and others) | DST | You order them in DST's data order (*databestilling*), for the populations and periods in your approved project | [DST, databestilling](https://www.dst.dk/da/TilSalg/data-til-forskning/anmodning-om-data/oprettelse-af-databestilling) |
+  | LPR, the National Patient Register | SDS, with copies at DST | Ordered from DST like DST's own registers. DST holds LPR2 for 1977 to 2019 and LPR3 from 2019 (the `lpr_a_` tables, see [Understanding LPR](understand-lpr.qmd)) | [DST, data fra andre kilder](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/data-fra-andre-kilder); [DST, LPR_A_KONTAKT](https://www.dst.dk/extranet/ForskningVariabellister/LPR_A_KONTAKT%20-%20Landspatientregistret%20%28LPR3%29%20-Kontaktoplysninger%20omkring%20de%20enkelte%20kontakter.html) |
+  | LMDB, the prescription register | SDS | Available at DST by agreement with SDS, but you apply to SDS yourself. DST releases the data to your project only after SDS has approved the application | [DST, data fra andre kilder](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/data-fra-andre-kilder) |
+  | Other SDS registers, such as the Cancer Register, the laboratory database (LAB_F) and the Hospital Medication Register (SMR) | SDS | A separate application to SDS Forskerservice for delivery to a DST project. SDS sends the data to DST, which encrypts the CPR numbers and places the data in your project | [SDS, data til Danmarks Statistik](https://sundhedsdatastyrelsen.dk/data-og-registre/forskerservice/ansoeg-om-data/data-til-danmarks-statistik) |
+  | Clinical quality databases (RKKP, now anchored in Sundhedsvæsenets Kvalitetsinstitut, SundK) | The public authority, a region or a municipality, that is data controller for each database | An application to SundK for a research extract. The extract reaches a DST project as external data (next row) | [SundK, forskningsudtræk](https://www.sundk.dk/teknisk-dokumentation/forskningsudtraek/) |
+  | Other data: a database held by a region or a hospital department, a survey, your own data | The holder | Delivered to DST as external data, through DDV Upload or directly from the data holder. DST de-identifies the key variables and adds the data to your project | [DST, tilknytning af eksterne data](https://www.dst.dk/da/TilSalg/data-til-forskning/databestilling/tilknytning-af-eksterne-data) |
+  | Rigsarkivet (the Danish National Archives), for example the Multigenerational Register | Rigsarkivet | Ordered through DDV App, but Rigsarkivet must also approve the project application, which DST says can add 1 to 3 months. Some of its data need a permission for every researcher on the project | [DST, data fra andre kilder](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/data-fra-andre-kilder) |
+
+DST's page on [data from other
+sources](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/data-fra-andre-kilder)
+also lists other data available to DST projects, among them the DREAM database
+of public transfer payments and COVID-19 test and vaccination data from Statens
+Serum Institut.
+
+Which SDS registers are in this guide, and what is different about each, is on
+[Find your registers](find-your-registers.qmd) and [Overview of
+registers](register-reference.qmd): the [Cancer
+Register](register-reference.qmd#the-cancer-register), [laboratory
+results](laboratory-results.qmd), [hospital
+medication](hospital-medication.qmd) and the [Medical Birth
+Register](register-reference.qmd#mfr---medical-birth-register).
+
+## Data from the Danish Health Data Authority {#sds}
+
+An application to SDS for data to a DST project uses SDS's form for delivery
+to another data processing site, with the box for linkage with DST ticked and
+your DST contact person and project number filled in. It needs, as a minimum, a
+project description, an extraction description (*udtræksbeskrivelse*), an order
+sheet (*bestillingsark*), your data-controlling institution's approval to
+process personal data, the approved project application from DST
+(*projektindstilling*) and any other approvals the project needs ([SDS, data til
+Danmarks
+Statistik](https://sundhedsdatastyrelsen.dk/data-og-registre/forskerservice/ansoeg-om-data/data-til-danmarks-statistik)).
+
+Two things follow for the order you do things in:
+
+- **DST first.** SDS does not agree to deliver data to a DST project before DST
+  has approved the project, and it wants the approved project application as
+  documentation. You can submit to SDS while you wait, but SDS will normally
+  put the case on hold until it has DST's approval. If you agree with SDS to
+  continue anyway, SDS invoices the time spent even if DST does not approve the
+  project ([DST, data fra andre
+  kilder](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/data-fra-andre-kilder)).
+- **Your population can go to SDS and back.** If the extract should be based on
+  a population you have already defined at DST, DST can send the population to
+  SDS, which adds the data and sends the whole extract back to DST. You agree
+  this with your contact person at DST. SDS can also form the population from
+  its own registers ([SDS, data til Danmarks
+  Statistik](https://sundhedsdatastyrelsen.dk/data-og-registre/forskerservice/ansoeg-om-data/data-til-danmarks-statistik)).
+
+SDS states its own delivery time: a target of 30 working days on average for
+individual-level data, an answer about 4 to 5 weeks after you apply, and more
+than half of all applications handled within 3 to 4 months. July, the days
+between Christmas and New Year and the time SDS waits for your answers do not
+count as working days, and an incomplete application takes longer ([SDS,
+leveringstid](https://sundhedsdatastyrelsen.dk/data-og-registre/forskerservice/leveringsbetingelser/leveringstid)).
+
+SDS also has its own research platform, Forskermaskinen, where you work on the
+national health registers at SDS instead of at DST ([SDS, ansøg om
+data](https://sundhedsdatastyrelsen.dk/data-og-registre/forskerservice/ansoeg-om-data)).
+This guide is written for projects at DST.
+
+::: {.callout-note}
+Sundhedsdatastyrelsen's website says it is no longer updated, that its content
+has moved to [Digital Sundhed Danmark](https://www.digitalsundheddanmark.dk/),
+and that the old site closes on 1 January 2027. The SDS links on this page go to
+the old site.
+:::
+
+## Clinical quality databases {#clinical-quality-databases}
+
+The clinical quality databases (for example the Danish Diabetes Database or the
+database for treatment of severe obesity) collect information on the care
+patients receive, to measure and improve its quality. Health care staff
+register the data. SDS approves the databases, and they are anchored in
+Sundhedsvæsenets Kvalitetsinstitut (SundK) ([SDS, kliniske
+kvalitetsdatabaser](https://sundhedsdatastyrelsen.dk/data-og-registre/kliniske-kvalitetsdatabaser)).
+Each database has one data controller, a public authority such as a region
+([SDS, vejledning om kliniske kvalitetsdatabaser, version 2.2, June
+2026](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/639165079032518098/vejledning-til-bekendtgoerelser-om-kliniske-kvalitetsdatabaser.pdf),
+section 2.1).
+
+SDS receives a copy of each database, but researchers cannot yet get data from
+that copy through Forskerservice, and no process or timetable for it has been
+agreed (the same guidance, section 3.9). You apply to SundK instead, which
+publishes a variable list for each database to attach to the application
+([SundK,
+forskningsudtræk](https://www.sundk.dk/teknisk-dokumentation/forskningsudtraek/)).
+Each database's steering group assesses whether the data can be released.
+
+SundK's guidelines for research access describe that assessment and set time
+limits: an answer within six
+weeks if the application cannot be approved straight away, and the data within
+two months of a complete application if the steering group approves it, or
+three months if the application raises questions or needs special data work.
+The limits can be exceeded in holiday periods ([SundK, retningslinjer for
+forskningsadgang, version 6.03, September
+2022](https://www.sundk.dk/media/vfqp55dq/retningslinjer_forskning_version6_3.pdf)).
+
+## Data from other holders {#external-data}
+
+Anything that is not a DST register or an SDS delivery reaches a DST project as
+external data: an extract from a register held outside DST, a survey, or your
+own data. DST's requirements ([DST, tilknytning af eksterne
+data](https://www.dst.dk/da/TilSalg/data-til-forskning/databestilling/tilknytning-af-eksterne-data)):
+
+- The data must be covered by an approved project application, and you upload a
+  description of them (origin, content, variable names, which key variables to
+  de-identify) to DDV App.
+- No names, no free text, nothing that comes close to identifying a person or a
+  company. Only numeric variables and text variables in categories.
+- Only the key variables needed to link the data, and only the variables the
+  project needs.
+- DST charges for the time it spends on the delivery, under a framework
+  agreement it sets up when it has seen the files.
+
+When the data arrive, DST de-identifies the key variables in the same way as for
+the rest of the project, so the person key links to the DST registers.
+
+## What this means for planning {#planning}
+
+- **Count the applications.** A study of bariatric surgery and hip fracture
+  needs only the registers DST holds (BEF, LPR, DOD, VNDS, UDDA, FAIK, AKM). Add
+  prescriptions and you need an SDS application for LMDB. Add laboratory results
+  or cancer diagnoses and you need an SDS application for data to DST. Add
+  data from a clinical quality database and you need a SundK application as
+  well.
+- **Apply to DST first.** The SDS application needs DST's approved project
+  application, and Rigsarkivet must approve the same project application.
+- **Plan for the slowest source.** The deliveries arrive at different times.
+  Write the code so that a later delivery can be added without redoing the
+  rest, and check each delivery when it arrives ([Check your
+  delivery](delivery-check.qmd)).
+- **Expect a different person key.** Some SDS tables name the person column
+  differently, for example `k_cprnr` in the Cancer Register; rename it to `pnr`
+  before joining ([Find your registers](find-your-registers.qmd#join-keys)).
+
+## Next steps
+
+- **Which register holds each variable:** [Find your
+  registers](find-your-registers.qmd)
+- **Back to the plan:** [Plan your study](plan-your-study.qmd#which-registers-cover-what)
+- **DST's guidance on applying:** [Data til forskning og
+  analyse](https://www.dst.dk/da/TilSalg/data-til-forskning)
+- **SDS's guidance on applying:** [Forskerservice](https://sundhedsdatastyrelsen.dk/data-og-registre/forskerservice)

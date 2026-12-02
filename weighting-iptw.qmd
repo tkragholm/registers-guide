@@ -105,17 +105,103 @@ The goal is for all of them to sit close to 0 after weighting. If some are still
 skewed, or a few weights are very large, reconsider the model (more/other
 confounders) or consider stabilising/trimming the weights.
 
-### Step 3: weighted outcome model
+### Step 3: weighted risk over follow-up {#weighted-risk}
 
-Once balance is acceptable, fit the outcome model **with the weights**.
-Weighting requires **robust standard errors** (same idea as in
+Once balance is acceptable, estimate the outcome in the weighted data. The
+cohort has follow-up time and people are censored at different times, so the
+outcome is time to event, not yes or no. Draw the risk curves with the weights:
+they then estimate the risk had everyone been exposed and had nobody been
+exposed. Death competes with most outcomes in register cohorts, so use the
+cumulative incidence (Aalen-Johansen) estimator from
+[Time-to-event](time-to-event.qmd#competing-risks). With no competing event,
+the same call with a 0/1 status gives the weighted Kaplan-Meier curve.
+
+```r
+library(survival) # Surv(), survfit()
+
+df$w <- W$weights # add the weights as a column
+
+# status_code: 0 censored, 1 outcome, 2 death. As a factor with "censored"
+# first, survfit() estimates the cumulative incidence of each event.
+df$status <- factor(
+  df$status_code,
+  levels = c(0, 1, 2),
+  labels = c("censored", "outcome", "death")
+)
+
+aj <- survfit(
+  Surv(time_days, status) ~ exposure,
+  data = df,
+  weights = w,
+  # one id per row; add cluster = pnr if a person has several rows
+  id = row_id
+)
+
+# weighted 5-year risk of the outcome per group
+five <- summary(aj, times = 5 * 365.25)
+k <- match("outcome", aj$states) # the column that holds the outcome
+data.frame(
+  group = five$strata,
+  risk = five$pstate[, k],
+  lower = five$lower[, k],
+  upper = five$upper[, k]
+)
+```
+
+The confidence intervals above come from a robust variance that treats the
+weights as known numbers. The weights were estimated, and that uncertainty is
+left out. For weighted Cox models, [Austin
+(2016)](https://doi.org/10.1002/sim.7084) found in simulations that
+bootstrapping gave confidence intervals with the right coverage and the robust
+variance did not. For the risk difference, bootstrap the whole procedure,
+weights included, and resample persons so that a person's rows stay together:
+
+```r
+# the 5-year risk difference in one dataset, weights estimated afresh
+rd_5y <- function(d) {
+  w <- weightit(
+    exposure ~ age + sex + calendar_year + education_cat + income_cat,
+    data = d,
+    method = "glm",
+    estimand = "ATE"
+  )$weights
+  fit <- survfit(Surv(time_days, status) ~ exposure, data = d, weights = w)
+  at_5y <- summary(fit, times = 5 * 365.25, extend = TRUE)
+  risk <- at_5y$pstate[, match("outcome", fit$states)]
+  # exposed minus unexposed (strata follow the order of exposure)
+  risk[2] - risk[1]
+}
+
+# the row numbers of each person
+rows_of <- split(seq_len(nrow(df)), df$pnr)
+
+set.seed(2026)
+boot <- replicate(500, {
+  # draw persons with replacement
+  pick <- sample(names(rows_of), replace = TRUE)
+  rd_5y(df[unlist(rows_of[pick], use.names = FALSE), ])
+})
+
+# estimate and 95% percentile interval
+c(rd = rd_5y(df), quantile(boot, c(0.025, 0.975)))
+```
+
+Each bootstrap round refits the weight model, so on a large cohort the 500
+rounds take a while. A different route to the same risks, standardising
+cause-specific Cox models, is in [Time-to-event](time-to-event.qmd#adjusted-risk).
+The two make a good cross-check on each other.
+
+### Step 4: a binary outcome without censoring
+
+When everyone is followed for the same fixed window and nobody is censored
+before its end (death within 30 days of surgery, say), the outcome is yes or
+no, and a weighted logistic model is enough. Weighting requires **robust
+standard errors** (same idea as in
 [Regression](regression.qmd#clustered-standard-errors)).
 
 ```r
 library(sandwich) # vcovHC(): robust variance
 library(lmtest) # coeftest()
-
-df$w <- W$weights # add the weights as a column
 
 model <- glm(
   outcome ~ exposure, # weighted model: just the treatment (confounders are "weighted away")

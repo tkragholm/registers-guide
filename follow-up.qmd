@@ -209,6 +209,21 @@ exposed), leave the line out. The alternative to censoring is to let the person
 needs a dataset with several rows per person, see [Time-varying
 exposure](time-varying.qmd).
 
+Censoring at crossover changes the question. The comparison group now stands
+for people who stayed unexposed, so the estimate is close to a per-protocol
+effect (what if they had kept to no surgery), not the effect of being in the
+no-surgery group at index. The censoring is also informative if the comparison
+persons who later have surgery differ in their risk of the outcome from those
+who do not, and then the remaining comparison group is a selected one ([Hernán
+& Robins 2017](https://doi.org/10.1056/NEJMsm1605385), *N Engl J Med*). Two
+checks: weight the comparison persons who stay uncensored by the inverse
+probability of staying unexposed (IPCW; the idea is in [IP
+weighting](weighting-iptw.qmd#part-2-ipcw---weighting-against-censoring-and-missing-outcomes),
+but the weights here change over follow-up, which that page does not cover),
+and rerun the analysis
+without the crossover line, so comparison persons keep their group. If the two
+estimates differ, report both and say which question each answers.
+
 ## Zero or negative follow-up {#zero-follow-up}
 
 The outcome and emigration dates above are taken only *after* each row's index

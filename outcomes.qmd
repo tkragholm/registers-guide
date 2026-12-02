@@ -197,11 +197,18 @@ Applying a codelist (regex, `%in%`) is the easy part. Deciding which codes make
 up your condition is the hard part. Use a published, ideally validated list
 where one exists, and document and share your own so others can reproduce it.
 
-- **ICD-10:** for example
+- **ICD-10 diagnoses in LPR:** start with Table S1 of [Schmidt et al.
+  2015](https://doi.org/10.2147/CLEP.S91125), *Clinical Epidemiology*. It lists
+  the Danish validation studies of LPR diagnoses, with the codes or algorithm
+  each study checked and the positive predictive value and sensitivity it
+  found. A definition taken from one of them comes with its validation.
+- **Codelist repositories:** some groups publish their codelists with a
+  methods paper. One example, from the UK, is
   [mltc-codelists](https://github.com/rprigge-uoe/mltc-codelists), ICD-10
-  codelists for many chronic conditions, with the accompanying methods paper
-  ([Prigge et al. 2025](https://doi.org/10.1038/s43856-025-00995-4),
-  *Communications Medicine*).
+  codelists for many chronic conditions ([Prigge et al.
+  2025](https://doi.org/10.1038/s43856-025-00995-4), *Communications
+  Medicine*). A list made for another country's data needs checking against
+  the SKS codes Danish hospitals use before you rely on it.
 - **ATC (Anatomical Therapeutic Chemical codes, for medication):** define drug
   groups from the [WHO (World Health Organization) ATC/DDD index](https://atcddd.fhi.no/atc_ddd_index/) and
   published drug-class definitions. See [Medication (ATC)](medication.qmd).
