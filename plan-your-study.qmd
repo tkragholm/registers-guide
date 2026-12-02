@@ -128,7 +128,7 @@ this page. The last two are decisions this page leaves open.
   | ---------------- | ------------ | ---------------------- |
   | Eligibility | Adults living in Denmark, 2010–2024 | Adults in BEF at the index date; eligibility is applied at index ([Build your study population](build-study-population.qmd#step-4)) |
   | Treatment strategies | Bariatric surgery, or no bariatric surgery | Surgery: SKS procedure codes in LPR (`lpr_sksopr` to early 2019, `lpr_a_procregistrering` from 2019). No surgery: matched comparators from BEF |
-  | Assignment | Random | Not random: confounding by age, sex, comorbidity and SES is handled by matching and adjustment, chosen with the [DAG](#covariates-dag) |
+  | Assignment | Random | Not random: confounding by age, sex, comorbidity and SES is handled by matching and adjustment, chosen with the [DAG](#covariates-dag). Obesity, the reason for surgery, is not measured ([below](#example-comparison)) |
   | Time zero | The day of assignment | The date of surgery (index date). Each comparator gets the index date of the operated patient it is matched to |
   | Outcome | Hip fracture | First contact with `DS720`, `DS721` or `DS722` in LPR after the index date |
   | End of follow-up | Hip fracture, death, emigration or end of the study | First of hip fracture (LPR), death (DOD), emigration (VNDS) and 31 December 2024 |
@@ -141,6 +141,79 @@ is assigned to a treatment, and starts being followed. In a register study you
 choose that day yourself, so make it the same day for all three. In this guide
 that day is the index date. Eligibility at index is applied in [Build your
 study population](build-study-population.qmd#step-4).
+
+### What the example compares, and what it cannot estimate {#example-comparison}
+
+A trial of bariatric surgery would enrol people who could be offered the
+operation, that is, people with severe obesity. The example instead takes all
+adults in Denmark as eligible and draws the comparators from BEF, matched on
+age and sex. The two groups then differ in obesity, the reason for the
+surgery, and body mass index (BMI) is itself associated with hip fracture. In
+a meta-analysis of cohort studies, women with a BMI of 35 or more had a lower
+risk of hip fracture than women of normal weight, adjusted for age (hazard
+ratio 0.66; in men 0.91, with a wide confidence interval) ([Harvey et al.
+2025](https://doi.org/10.1093/jbmr/zjaf091), *J Bone Miner Res*). This is
+**confounding by indication**. BMI is not in BEF, LPR or the other registers
+the example uses, so adjusting for comorbidity and SES does not remove it.
+Most of the general population would also never be offered the operation,
+which breaks [positivity](#identifiability).
+
+What the example's comparison does estimate is how the risk of hip fracture
+after surgery compares with the risk in people of the same age and sex in the
+general population. That describes the operated patients. It is not the
+effect of surgery, and it should not be reported as one.
+
+An indication-based design takes both groups from people with the
+indication. In the registers the nearest proxy is a hospital diagnosis of
+obesity (ICD-10 E66, `DE66` in LPR). These rows of the protocol change:
+
+  | Protocol element | Target trial | Emulation in registers |
+  | ---------------- | ------------ | ---------------------- |
+  | Eligibility | Adults with severe obesity, no earlier bariatric surgery and no earlier hip fracture, 2010–2024 | Adults in BEF at the index date with an obesity diagnosis (`DE66`) in LPR, by the same rule in both groups |
+  | Treatment strategies | Bariatric surgery, or no bariatric surgery | Surgery: SKS procedure codes in LPR, as above. No surgery: matched comparators with an obesity diagnosis and no surgery by the index date |
+  | Assignment | Random | Not random: matching on age, sex and calendar time, and adjustment as above. How severe the obesity is remains unmeasured |
+
+This design has its own limits:
+
+- **A hospital diagnosis finds few people with obesity.** In the Central
+  Denmark Region, 88% of patients with an E66 diagnosis had a recorded BMI of
+  25 or more, but only 11% of patients with a recorded BMI of 25 or more had
+  the diagnosis ([Gribsholt et al.
+  2019](https://doi.org/10.2147/CLEP.S214909), *Clin Epidemiol*). The
+  comparators are people whose obesity reached a hospital and was coded, and
+  the estimate applies to people like them.
+- **The groups can still differ in BMI**, since it is not measured.
+- **Decide when the diagnosis must be recorded** relative to the index date,
+  and use the same rule in both groups.
+
+In the code, the change is one more date per person: the first obesity
+diagnosis, found with `get_lpr_diagnoses()` as the outcome is in [Build your
+study population](build-study-population.qmd), Step 3. The exposed must meet
+the rule at their index date, and the comparison pool keeps only people who
+meet it at the index date they are assigned ([Comparison
+cohort](comparison-cohort.qmd#example-comparison-group)). The rest of the
+guide's code is unchanged.
+
+<!-- DRAFT for Sara: switch the running example to the indication-based design?
+If yes:
+- In the protocol table above, replace the Eligibility, Treatment strategies
+  and Assignment rows with the three rows of the table in this section, and
+  drop the last sentence of the Assignment row.
+- Six-question table, "Who is my population?": "Adults with a hospital
+  diagnosis of obesity (ICD-10 E66), 2010–2024".
+- Section 5 overview: "Matched comparators with an obesity diagnosis (LPR),
+  drawn from BEF".
+- Build your study population: add the obesity date to Step 2 and the rule to
+  Step 4; Comparison cohort: use the fragment in #example-comparison-group in
+  the main code, Route A and Route B.
+- DAG: add Obesity -> Surgery and Obesity -> HipFracture; the adjustment set
+  becomes {Age, Obesity}, with obesity only partly measured by the diagnosis.
+- tools/run-on-fiktive.R: EXAMPLE_CODES plants the hip-fracture and surgery
+  codes but no DE66 code, so on synthetic data the pool would be almost empty.
+  Add DE66 codes to the diagnoses list before switching.
+If no: keep this section as the statement of what the example estimates, and
+consider naming the comparison "operated patients compared with the general
+population" in the Causal contrast row. -->
 
 ### Immortal time bias {#immortal-time-bias}
 
@@ -264,6 +337,11 @@ dag {
 ```
 
 For this DAG the minimal adjustment set is {Age}: you only need to adjust for age.
+
+The DAG is kept small to show the three roles. A full DAG for this question
+also has obesity, which leads to surgery and is itself associated with hip
+fracture, so it is a confounder the registers do not measure. [What the
+example compares](#example-comparison) says what follows from that.
 
 </details>
 
