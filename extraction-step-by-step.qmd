@@ -255,14 +255,14 @@ flowchart TD
     C -->|"only chosen rows + columns"| R
     R --> V
 
-    classDef store fill:#eef0f2,stroke:#8a94a6,color:#1f2733;
-    classDef lazy fill:#eaf2fb,stroke:#4a78b5,color:#173a5e;
-    classDef collect fill:#fff3e0,stroke:#e69500,color:#7a4f00;
-    classDef save fill:#e9f7ef,stroke:#3fae6b,color:#14532d;
+    classDef store fill:#f4f7fa,stroke:#4a5a6a,color:#1d2b3a;
+    classDef lazy fill:#e8eff9,stroke:#1558b0,color:#0d3d7a;
+    classDef collect fill:#fdf3dc,stroke:#8a5a00,color:#5c3c00;
+    classDef save fill:#e3f3ef,stroke:#0b6e5f,color:#07463c;
 ```
 
 The blue steps are lazy: they only build up a query. Data moves into R only at
-`collect()` (orange), which is why `filter()` and `select()` must come before
+`collect()` (amber), which is why `filter()` and `select()` must come before
 it.
 
 []{#arrow-vs-duckdb}

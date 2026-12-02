@@ -28,6 +28,33 @@ $grid-body-width: 1080px;
 // the 180 KB full font is never fetched.
 @import "icons";
 
+/* Colour tokens. Figures, the front page and Mermaid diagrams use the same
+   palette: teal is data kept or the old format, amber is new or needs care,
+   blue is a marker or a break, grey is context. */
+:root {
+  --ink: #1d2b3a;
+  --blue: #1558b0;
+  --blue-dark: #0d3d7a;
+  --blue-soft: #2869a4;
+  --blue-soft-dark: #1a4d7a;
+  --navy: #2c3e50;
+  --teal: #0b6e5f;
+  --teal-bg: #e3f3ef;
+  --amber: #8a5a00;
+  --amber-bg: #fdf3dc;
+  --line: #b8cfe0;
+  --bg-soft: #f8fafc;
+  --grey-text: #595959;
+  --grey-comment: #57606a;
+  --grey-note: #666;
+  --grey-body: #444;
+  --grey-strong: #333;
+  --grey-rule: #e3e3e3;
+  --ok: #1a7a3d;
+  --error: #b02a2a;
+}
+
+
 /* Striped tables */
 .table > tbody > tr:nth-of-type(odd) > * {
   --bs-table-bg-type: rgba(0, 0, 0, 0.025);
@@ -72,7 +99,7 @@ pre.sourceCode, code {
 /* Light border on code blocks (no shadow - less visual noise) */
 div.sourceCode {
   border-radius: 6px;
-  border: 1.5px solid #b8cfe0;
+  border: 1.5px solid var(--line);
   margin-top: 0.5rem;
   margin-bottom: 0.75rem;
 }
@@ -80,20 +107,20 @@ div.sourceCode {
 /* Disclosure link styled as clickable */
 details > summary {
   cursor: pointer;
-  color: #2869a4;
+  color: var(--blue-soft);
   font-weight: 500;
   padding: 0.2rem 0;
 }
 
 details > summary:hover {
-  color: #1a4d7a;
+  color: var(--blue-soft-dark);
   text-decoration: underline;
 }
 
 /* A11y: clear keyboard focus. The ring shows only during keyboard navigation,
    not on mouse click, so it does not get in the way of mouse users. */
 :focus-visible {
-  outline: 3px solid #1558b0;
+  outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
 
@@ -106,10 +133,10 @@ details > summary:hover {
 
 /* Code comments carry much of the teaching here. The github highlight theme
    draws them in #6a737d, which is about 4.4:1 on the grey code background,
-   under the 4.5:1 that WCAG AA asks for normal text. #57606a is a darker
-   grey in the same hue, about 5.8:1. */
+   under the 4.5:1 that WCAG AA asks for normal text. #57606a is a darker grey
+   in the same hue, about 5.8:1. */
 div.sourceCode code span.co {
-  color: #57606a;
+  color: var(--grey-comment);
 }
 
 /* More space above H2 headings (plain typographic separation, no callout-like border) */
@@ -203,7 +230,7 @@ div.sourceCode code span.co {
   bottom: 1.5rem;
   right: 1.5rem;
   z-index: 999;
-  background-color: #1558b0;
+  background-color: var(--blue);
   color: white;
   border: none;
   border-radius: 4px;
@@ -215,7 +242,7 @@ div.sourceCode code span.co {
 
 #quarto-back-to-top:hover {
   opacity: 1;
-  background-color: #0d3d7a;
+  background-color: var(--blue-dark);
 }
 
 /* ===== Feedback-widget, → Cloudflare Worker + D1 ===== */
@@ -228,7 +255,7 @@ div.sourceCode code span.co {
   z-index: 1001;
   writing-mode: vertical-rl;
   transform: rotate(180deg);          // text reads bottom-to-top along the edge
-  background-color: #1558b0;
+  background-color: var(--blue);
   color: #fff;
   border: none;
   border-radius: 0 6px 6px 0;
@@ -239,7 +266,7 @@ div.sourceCode code span.co {
   cursor: pointer;
   box-shadow: -1px 1px 6px rgba(0, 0, 0, 0.18);
 }
-#dsthelp-fb-tab:hover { background-color: #0d3d7a; }
+#dsthelp-fb-tab:hover { background-color: var(--blue-dark); }
 
 /* The feedback box itself - fixed in the right margin, expands on click */
 #dsthelp-fb-panel {
@@ -253,7 +280,7 @@ div.sourceCode code span.co {
   max-height: 85vh;
   overflow-y: auto;
   background: #fff;
-  border: 1px solid #b8cfe0;
+  border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
   padding: 1.1rem 1.2rem 1.2rem;
@@ -267,7 +294,7 @@ div.sourceCode code span.co {
 #dsthelp-fb-panel p {
   margin: 0 0 0.8rem;
   font-size: 0.85rem;
-  color: #444;
+  color: var(--grey-body);
 }
 #dsthelp-fb-panel label {
   display: block;
@@ -275,14 +302,14 @@ div.sourceCode code span.co {
   font-weight: 600;
   margin-bottom: 0.2rem;
 }
-/* #595959 rather than #777: #777 is 4.3:1 on the panel background, under
-   the 4.5:1 WCAG AA asks for. */
-#dsthelp-fb-panel .dsthelp-fb-opt { font-weight: 400; color: #595959; }
+/* #595959 rather than #777: #777 is 4.3:1 on the panel background, under the
+   4.5:1 WCAG AA asks for. */
+#dsthelp-fb-panel .dsthelp-fb-opt { font-weight: 400; color: var(--grey-text); }
 #dsthelp-fb-panel textarea,
 #dsthelp-fb-panel input[type="email"] {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid #b8cfe0;
+  border: 1px solid var(--line);
   border-radius: 5px;
   padding: 0.45rem 0.55rem;
   font: inherit;
@@ -290,7 +317,7 @@ div.sourceCode code span.co {
   margin-bottom: 0.8rem;
 }
 #dsthelp-fb-submit {
-  background-color: #1558b0;
+  background-color: var(--blue);
   color: #fff;
   border: none;
   border-radius: 5px;
@@ -299,7 +326,7 @@ div.sourceCode code span.co {
   font-weight: 600;
   cursor: pointer;
 }
-#dsthelp-fb-submit:hover { background-color: #0d3d7a; }
+#dsthelp-fb-submit:hover { background-color: var(--blue-dark); }
 #dsthelp-fb-submit:disabled { opacity: 0.6; cursor: default; }
 #dsthelp-fb-close {
   position: absolute;
@@ -309,19 +336,19 @@ div.sourceCode code span.co {
   border: none;
   font-size: 1.4rem;
   line-height: 1;
-  color: #595959;
+  color: var(--grey-text);
   cursor: pointer;
 }
-#dsthelp-fb-close:hover { color: #333; }
+#dsthelp-fb-close:hover { color: var(--grey-strong); }
 #dsthelp-fb-status { min-height: 1.2em; margin: 0.6rem 0 0; font-size: 0.85rem; }
-#dsthelp-fb-status.dsthelp-fb-ok { color: #1a7a3d; font-weight: 600; }
-#dsthelp-fb-status.dsthelp-fb-error { color: #b02a2a; font-weight: 600; }
+#dsthelp-fb-status.dsthelp-fb-ok { color: var(--ok); font-weight: 600; }
+#dsthelp-fb-status.dsthelp-fb-error { color: var(--error); font-weight: 600; }
 #dsthelp-fb-panel .dsthelp-fb-note {
   margin: 0.9rem 0 0;
   padding-top: 0.7rem;
-  border-top: 1px solid #e3e3e3;
+  border-top: 1px solid var(--grey-rule);
   font-size: 0.8rem;
-  color: #666;
+  color: var(--grey-note);
   line-height: 1.45;
 }
 #dsthelp-fb-panel .dsthelp-fb-note kbd {
@@ -331,7 +358,7 @@ div.sourceCode code span.co {
   border-bottom-width: 2px;
   border-radius: 4px;
   background: #f5f5f5;
-  color: #333;
+  color: var(--grey-strong);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: nowrap;
 }
@@ -346,7 +373,7 @@ div.sourceCode code span.co {
   overflow: visible;
   margin-top: 1.5rem;
   box-shadow: none;
-  background: #f8fafc;
+  background: var(--bg-soft);
 }
 #dsthelp-fb-panel.docked #dsthelp-fb-close { display: none; }
 #dsthelp-fb-panel.docked h2 { font-size: 0.95rem; }
@@ -447,4 +474,52 @@ div.sourceCode code span.co {
   .navbar .brand-short { display: inline; }
   .quarto-navbar-tools a[href$="search.html"] { display: inline-block; }
   .navbar-nav a.nav-link[href$="search.html"] { display: none; }
+}
+
+/* Mermaid diagrams in the site palette. The diagram theme is set in
+   _quarto.yml; these rules replace its colours where a diagram does not name
+   its own. Mermaid writes its colours with an id selector, so !important is
+   needed. Flowchart nodes that carry a classDef keep that class's colours. */
+.mermaid svg {
+  font-family: inherit;
+}
+.mermaid .node.default rect,
+.mermaid .node.default polygon,
+.mermaid .node.default circle,
+.mermaid .node.default path {
+  fill: var(--bg-soft) !important;
+  stroke: var(--blue) !important;
+}
+.mermaid .edgePath .path,
+.mermaid .flowchart-link {
+  stroke: var(--grey-note) !important;
+}
+.mermaid .marker {
+  fill: var(--grey-note) !important;
+  stroke: var(--grey-note) !important;
+}
+.mermaid .edgeLabel {
+  background-color: #fff !important;
+}
+.mermaid .entityBox {
+  fill: var(--bg-soft) !important;
+  stroke: var(--blue) !important;
+}
+.mermaid .relationshipLine {
+  stroke: var(--grey-note) !important;
+}
+.mermaid .done0, .mermaid .done1, .mermaid .done2, .mermaid .done3 {
+  fill: var(--teal-bg) !important;
+  stroke: var(--teal) !important;
+}
+.mermaid .active0, .mermaid .active1, .mermaid .active2, .mermaid .active3 {
+  fill: var(--amber-bg) !important;
+  stroke: var(--amber) !important;
+}
+.mermaid .crit0, .mermaid .crit1, .mermaid .crit2, .mermaid .crit3 {
+  fill: var(--blue) !important;
+  stroke: var(--blue-dark) !important;
+}
+.mermaid .sectionTitle, .mermaid .titleText {
+  fill: var(--ink) !important;
 }
