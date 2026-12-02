@@ -1,0 +1,28 @@
+name: Missing topic
+description: Something you looked for in the guide and did not find.
+title: "Missing topic: "
+body:
+  - type: textarea
+    id: topic
+    attributes:
+      label: What you were trying to do
+      description: The task or question, in a sentence or two.
+    validations:
+      required: true
+  - type: textarea
+    id: searched
+    attributes:
+      label: Where you looked
+      description: The pages or search terms you tried.
+  - type: textarea
+    id: help
+    attributes:
+      label: Material you can share
+      description: A paper, a documentation page or a method that covers it. Say if you would be willing to review a draft.
+  - type: checkboxes
+    id: no_data
+    attributes:
+      label: Confirmation
+      options:
+        - label: This issue contains no data, no counts and no project details from a DST server.
+          required: true

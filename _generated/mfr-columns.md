@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/mfr.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of MFR on one page](registers/mfr.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
 | `alder_moder` | numeric | value | Mother's age |  |

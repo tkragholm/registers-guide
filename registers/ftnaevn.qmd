@@ -1,0 +1,78 @@
+---
+title: "FTNAEVN"
+subtitle: "FTNAEVN - Fertilitet: Nævner"
+pagetitle: "FTNAEVN register: columns, joins and years covered"
+description: "One row per person per year, 1973-2025, giving that person's exposure time and status within reproductive age for that year - the denominator used to compute fertility..."
+---
+
+<!-- Generated from schema/registers/ftnaevn.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of FTNAEVN](../find-a-variable.html?register=ftnaevn).
+
+One row per person per year, 1973-2025, giving that person's exposure time and status within reproductive age for that year - the denominator used to compute fertility rates (ANDEL: proportion of the year spent in fertile age). Not restricted to parents in ftbarn/ftforael: this is a broader population-exposure table, not a birth-event table.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("ftnaevn")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | one row per person per period |
+| Join key | `PNR`, `AAR` |
+| Documented years | 1973 to 2025 |
+| Refreshed | event |
+| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/FTNAEVN%20-%20Fertilitet%20-%20N%C3%A6vner.html) |
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [BEF](bef.qmd) | `PNR` | many-to-one | 1985-12 to 2025 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`PNR`** | character | join key | Personal identifier |
+| `AAR` | numeric | date | Register or census year |
+
+<details>
+<summary>All other columns (13)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `FOED_DAG` | date | date | Date of birth |
+| `KOEN` | character | code | Sex |
+| `ALDER_START` | numeric | value | Age at the start of the year |
+| `ALDER_SLUT` | numeric | value | Age at the end of the year |
+| `ANDEL` | numeric | value | Share of the fertile age interval lived in the population (percent) |
+| `ANTAL_BOERN_START` | numeric | value | Number of children (as mor1/far1) at the start of the year |
+| `ANTAL_BOERN_SLUT` | numeric | value | Number of children (as mor1/far1) at the end of the year |
+| `ANTAL_DAGE_START` | numeric | value | Days in the population at the start-of-year age |
+| `ANTAL_DAGE_SLUT` | numeric | value | Days in the population at the end-of-year age |
+| `PRIMO_ULTIMO` | character | code | In the population at the start, end or both of the year |
+| `CPRTJEK` | character | code | CPR check |
+| `CPRTYPE` | character | code | CPR type |
+| `VERSION` | character | value | Module data version |
+
+- **`KOEN`:** Not confirmed against either `koen` (DST's numeric 1/2/9) or `mfr_koen` (SDS's letter K/M/Ukendt) - see ftbarn.yaml's own KOEN column for the same unresolved question.
+- **`ALDER_START`:** Age at the start of the reference year, by the variable name.
+- **`ALDER_SLUT`:** Age at the end of the reference year, by the variable name.
+- **`ANDEL`:** The proportion of the year this person spent within the fertile age range - the core denominator quantity this register exists to supply. Exact age bounds for "fertile age" are not given on DST's variable-list page.
+- **`ANTAL_BOERN_START`:** Number of children at the start of the reference year, by the variable name.
+- **`ANTAL_BOERN_SLUT`:** Number of children at the end of the reference year, by the variable name.
+- **`PRIMO_ULTIMO`:** "Primo" (start of period) vs "ultimo" (end of period), by the variable name - plausibly an indicator of which of the _START/_SLUT column pairs above a given row's other values line up with, but this is read from the name alone, not confirmed by any DST description text.
+
+</details>
+
+*No published source gives a data type for 15 of these 15 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+**Worth knowing:**
+
+- **`AAR`:** Together with PNR this is the row's key: one row per person per year.
+
+## Sources and verification
+
+Column facts: 15 from DST's variable list. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about FTNAEVN](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=ftnaevn) with a source.

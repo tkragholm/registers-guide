@@ -1,0 +1,118 @@
+---
+title: "CANCER"
+subtitle: "Cancerregisteret"
+pagetitle: "CANCER register: columns, joins and years covered"
+description: "One row per incident cancer diagnosis: a person appears once per tumour, not once in total."
+---
+
+<!-- Generated from schema/registers/cancer.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of CANCER](../find-a-variable.html?register=cancer).
+
+One row per incident cancer diagnosis: a person appears once per tumour, not once in total. Running since 1943, which makes it one of the longest continuous cancer registries in the world.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("cancer")` |
+| Held by | Sundhedsdatastyrelsen, not DST |
+| One row is | one row per event |
+| Join key | `k_cprnr` |
+| Documented years | 1943 to 2024 |
+| Refreshed | annual, event |
+| Source | [variable list](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=23) |
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [BEF](bef.qmd) | `k_cprnr` and `pnr` | many-to-one | 1985-12 to 2024 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
+
+## Columns
+
+| Column | Type | Role | Label | Years |
+| --- | --- | --- | --- | --- |
+| `c_icd10` | character | code | ICD10 diagnose | 1978 to 2024 |
+| `c_morfo03` | character | code | ICD3 - Histologi og morfologi | 1978 to 2024 |
+| `c_topo3` | character | code | Tumorens lokalisation | 1978 to 2024 |
+| `d_diagnosedato` | date | date | Diagnosedato |  |
+| **`k_cprnr`** | character | join key | CPR-nummer |  |
+| `k_tumornr` | character | code | Tumor løbenr. |  |
+| `v_diagnosealder` | numeric | value | Patientens alder |  |
+
+<details>
+<summary>All other columns (28)</summary>
+
+| Column | Type | Role | Label | Years |
+| --- | --- | --- | --- | --- |
+| `c_amtf07` | character | code | Amtskode | 1968 to 2006 |
+| `c_behandling` | character | code | Behandlingskode | 1943 to 2003 |
+| `c_diaggr` | character | code | Diagnosegruppering ICD7 |  |
+| `c_diaggr_kp` | character | code | Diagnosegruppering KP | 1978 to 2024 |
+| `c_diaggr_nordcan` | character | code | Diagnosegruppering NordCan |  |
+| `c_grad` | character | code | Gradering | 1943 to 2008 |
+| `c_idc7` | character | code | ICD7 diagnose | 1943 to 1977 |
+| `c_komf07` | character | code | Patientens bopælskommune | 1968 to 2006 |
+| `c_kommune` | character | code | Bopælskommune | 1978 to 2024 |
+| `c_lateral` | character | code | Lateralitet |  |
+| `c_makrogrundlag` | character | code | Makroskopisk grundlag |  |
+| `c_mikrogrundlag` | character | code | Mikroskopisk grundlag |  |
+| `c_orggr` | character | code | ICD7 diagnosegruppering |  |
+| `c_orggr_idc10` | character | code | ICD10 diagnosegruppering | 1978 to 2024 |
+| `c_region` | character | code | Patientens bopælsregion | 2006 to 2024 |
+| `c_sarc` | character | code | Sarcom. eller ej | 1943 to 2006 |
+| `c_sex` | character | code | Patientens køn |  |
+| `c_status` | character | code | Patientens status |  |
+| `c_tnm_m` | character | code | Angiver fjernmetastaser | 2004 to 2024 |
+| `c_tnm_n` | character | code | Angiver lymfeknudemetastaser | 2004 to 2024 |
+| `c_tmn_t` | character | code | Størrelse af tumor | 2004 to 2024 |
+| `c_udbred` | character | code | Tumorens udbredelse | 1943 to 2003 |
+| `c_udbred_klassifikation` | character | code | Anvendt udbredelsesklassifikation |  |
+| `c_aa` | character | code | Ann Arbour klassifikation | 2004 to 2024 |
+| `d_fdsdato` | date | date | Fødselsdato |  |
+| `d_statdato` | date | date | Status dato |  |
+| `v_diagmd` | numeric | value | Diagnosemåned |  |
+| `v_diagaar` | numeric | value | Diagnoseår |  |
+
+- **`c_grad`:** Only filled in for urinary tract tumours.
+- **`c_idc7`:** ICD-7, the coding used before ICD-10. A series running back before 1978 needs both this and c_icd10.
+- **`c_udbred`:** Replaced by the TNM columns and Ann Arbor from 2004, when the register moved from paper coding to electronic reporting through LPR. Nothing maps one to the other, so a stage variable across 2004 is two different things.
+
+</details>
+
+<details>
+<summary>Value sets for the coded columns (3)</summary>
+
+| Code system | Values |
+| --- | --- |
+| `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
+| `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
+| `reg` | `0` Uoplyst, `81` Region Nordjylland, `82` Region Midtjylland, `83` Region Syddanmark, `84` Region Hovedstaden, `85` Region Sjælland |
+
+- **`icd10`:** Do not strip a leading D from these codes. The habit comes from LPR, where the D is really there, and applying it here removes the first character of a real code: E119 becomes 119, which matches nothing and raises no error. The danger is worst where a code genuinely begins with D. ICD-10 chapter D covers in-situ and benign neoplasms, so D46 is myelodysplastic syndrome, a whole code. Strip its "prefix" and you get 46, which looks like a code and is not one.
+- **`kom`:** These codes are valid from 1 January 2007. A study reaching further back needs the pre-reform classification, where the same number can mean a different municipality - confirmed for two reused codes against a current-only DST source: 707 is Norddjurs today, not its pre-2007 meaning, and likewise 849 is Jammerbugt. `lookup:` below covers only this post-2007 set (99 entries), not the full 278-code `values_from` file. Christiansø (411) is included in `lookup:` even though it is not a municipality (see description above): it is a real value a `kom` column can hold, and DST's own current-only classification lists it as its own area code alongside the 98 municipalities. Excluding it would just move the "unhandled code" problem this fix is meant to solve onto that one value.
+- **`reg`:** DST's published classification writes these codes as text with a leading zero, "081" to "085". Check with `count(reg)` whether your delivery holds the number 81 or the text "081" before you filter on it. In R, `"081" == 81` is FALSE, so a filter written for one form returns nothing on the other. Code 0 for unknown is not in DST's published classification. Check with `count(reg)` whether your delivery uses it or leaves the value empty. Do not confuse these with AMT, the pre-2007 counties, which has 16 codes in the ranges 11-14, 21-24, 31-37 and 88. Different geography, different era.
+
+Where these values come from:
+
+- **`icd10`:** [WHO ICD-10 browser](https://icd.who.int/browse10/).
+- **`kom`:** [DST's municipality classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) ([the code list as CSV](https://www.dst.dk/klassifikationsbilag/e6e3c1d3-df3b-4e69-bc2b-c5d3f343833ccsv_da)).
+- **`reg`:** [DST's classification of regions, landsdele and municipalities](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/nuts) ([the code list as CSV](https://www.dst.dk/klassifikationsbilag/5d18d1e0-400b-4505-92ad-6782915980a3csv_da)).
+
+</details>
+
+**Worth knowing:**
+
+- **`c_icd10`:** The modern diagnosis code. Older years also carry ICD-7 in c_idc7, so a series running back before ICD-10 has to use both.
+- **`c_morfo03`:** Histology and morphology, ICD-O-3. Together with c_topo3 (site) this is what distinguishes tumour types; the ICD-10 code alone does not. M9999X is not an ordinary missing value: the cancer logic sets it as a temporary placeholder when it cannot match a tumour to a confirmed morphology from the Danish Pathology Register, or not within the expected time window of the diagnosis date. It is cleared later by manual review once the real morphology is found. Filtering out only blank/NA values will not catch it.
+- **`d_diagnosedato`:** The diagnosis date, which is the incidence date for this register.
+- **`k_cprnr`:** The person key. Named k_cprnr rather than pnr, so rename before joining to a DST register.
+- **`k_tumornr`:** One person can appear several times: the register counts incident tumours, not people. Deduplicating on the person alone collapses second primaries.
+- **`v_diagnosealder`:** Age at diagnosis, precomputed. Recompute from d_fdsdato if your index date differs.
+
+## Sources and verification
+
+Column facts: 35 from Sundhedsdatastyrelsen's documentation. Checked against the source between 2026-09-02 and 2026-09-11. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about CANCER](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=cancer) with a source.

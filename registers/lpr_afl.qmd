@@ -1,0 +1,66 @@
+---
+title: "LPR_AFL"
+subtitle: "Landspatientregistret - aflyste operationer"
+pagetitle: "LPR_AFL register: columns, joins and years covered"
+description: "One row per operation that was planned and then cancelled, so it was never actually carried out."
+---
+
+<!-- Generated from schema/registers/lpr_afl.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_AFL](../find-a-variable.html?register=lpr_afl).
+
+One row per operation that was planned and then cancelled, so it was never actually carried out. Carries no pnr: join to lpr_adm on recnum to reach the person.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("lpr_afl")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | several rows per record in the parent table |
+| Join key | `recnum` |
+| Documented years | 1999 to 2019 |
+| Refreshed | none, status period |
+| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+
+::: {.callout-warning}
+This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
+:::
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [LPR_ADM](lpr_adm.qmd) | `recnum` | many-to-one | 1999 to 2019-03 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`recnum`** | character | join key | Contact identifier |
+
+<details>
+<summary>All other columns (8)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `c_oafd` | character | code | Operating department code |
+| `c_opr` | character | code | Planned operation code |
+| `c_oprart` | character | code | Operation code type |
+| `c_osgh` | character | code | Operating hospital code |
+| `c_tilopr` | character | code | Supplementary operation code |
+| `d_odto` | date | date | Planned operation date |
+| `v_ominut` | numeric | value | Planned operation time, minutes |
+| `v_otime` | numeric | value | Planned operation time, hour |
+
+- **`c_opr`:** The operation that was cancelled - not a completed operation, so this table's rows should not be added to lpr_opr's or lpr_sksopr's counts.
+
+</details>
+
+*No published source gives a data type for 8 of these 9 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+## Sources and verification
+
+Column facts: 8 from DST's variable list; 1 from Sundhedsdatastyrelsen's documentation. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about LPR_AFL](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=lpr_afl) with a source.

@@ -21,6 +21,10 @@ OUT <- Sys.getenv("SCHEMA_TABLES_OUT",
                   unset = file.path(schema_root(), "..", "_generated"))
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 
+# The register pages and the join graph live in their own file.
+source(file.path(dirname(sub("--file=", "",
+  grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "schema-pages.R"), local = TRUE)
+
 # Helpers ----------------------------------------------------------------------
 
 md_table <- function(df, align = NULL) {
@@ -49,15 +53,60 @@ code_values <- function(cs) {
   }, character(1)), collapse = ", ")
 }
 
+# What one row is, in words. NULL for `unknown`.
+grain_text <- function(r) {
+  switch(r$one_row_per %||% "unknown",
+    person                = "one row per person",
+    person_reference_date = "one row per person per period",
+    event_from_person     = "one row per event",
+    expand_from_parent    = "several rows per record in the parent table",
+    household_year        = "one row per family per year",
+    NULL)
+}
+
+# Years two registers both cover ------------------------------------------------
+#
+# Coverage is "YYYY" or "YYYY-MM". A bare end year means the whole year and a
+# bare start year the first month, so 2024 ends in December 2024 and 1985 starts
+# in January 1985. Returns the overlap as text ("1985-12 to 2024"), "no overlap"
+# when the ranges do not meet, or NA when either register has no documented
+# range, so a caller never shows a guess.
+
+coverage_bound <- function(x, end) {
+  m <- regmatches(as.character(x), regexec("^(\\d{4})(?:-(\\d{2}))?$", as.character(x)))[[1]]
+  if (length(m) != 3) return(NA_real_)
+  month <- if (nzchar(m[3])) as.integer(m[3]) else if (end) 12L else 1L
+  as.integer(m[2]) * 12 + month - 1
+}
+
+overlap_years <- function(a, b) {
+  bounds <- list(a$coverage$from, b$coverage$from, a$coverage$to, b$coverage$to)
+  if (any(vapply(bounds, is.null, logical(1)))) return(NA_character_)
+  from <- c(a$coverage$from, b$coverage$from)
+  to <- c(a$coverage$to, b$coverage$to)
+  from_n <- vapply(from, coverage_bound, numeric(1), end = FALSE)
+  to_n <- vapply(to, coverage_bound, numeric(1), end = TRUE)
+  if (anyNA(c(from_n, to_n))) return(NA_character_)
+  lo <- which.max(from_n)
+  hi <- which.min(to_n)
+  if (from_n[lo] > to_n[hi]) return("no overlap")
+  paste0(from[[lo]], " to ", to[[hi]])
+}
+
 # Build one register -----------------------------------------------------------
 
-build_register <- function(id, schema = load_schema()) {
+# The body of a register's section: its columns, joins, value sets and notes.
+# `with_joins = FALSE` leaves the join key and the join list out, for the
+# register page, which has a table of joins of its own. `page_link` adds a link
+# to the register page at the top.
+register_body <- function(id, schema, with_joins = TRUE, page_link = FALSE) {
   reg <- get_register(id, schema)
-  out <- c(
-    paste0("<!-- Generated from schema/registers/", id,
-           ".yaml by tools/build-schema-tables.R. Do not edit by hand. -->"),
-    ""
-  )
+  out <- character()
+  if (page_link) {
+    out <- c(out, paste0(
+      "[All of ", toupper(id), " on one page](registers/", id, ".qmd): joins with the ",
+      "years both registers cover, sources, and where the guide uses it."), "")
+  }
 
   # 1. the columns
   cols <- data.frame(
@@ -132,11 +181,11 @@ build_register <- function(id, schema = load_schema()) {
   }
 
   # 2. joins - this is what "Household key - join to FAIK" used to say in a cell
-  if (length(reg$join_keys)) {
+  if (with_joins && length(reg$join_keys)) {
     out <- c(out, paste0("**Join key:** ",
                          paste0("`", unlist(reg$join_keys), "`", collapse = ", "), "."), "")
   }
-  if (length(reg$relationships)) {
+  if (with_joins && length(reg$relationships)) {
     lines <- vapply(reg$relationships, function(r) {
       card <- gsub("_", "-", r$cardinality %||% "")
       paste0("- `", r$key, "` joins to **", toupper(r$to), "**",
@@ -228,7 +277,16 @@ build_register <- function(id, schema = load_schema()) {
   # emitting them here would put the generator and the hook in permanent
   # disagreement and the drift check would never pass.
   while (length(out) && !nzchar(out[length(out)])) out <- out[-length(out)]
+  out
+}
 
+build_register <- function(id, schema = load_schema()) {
+  out <- c(
+    paste0("<!-- Generated from schema/registers/", id,
+           ".yaml by tools/build-schema-tables.R. Do not edit by hand. -->"),
+    "",
+    register_body(id, schema, page_link = id %in% register_page_ids(schema))
+  )
   path <- file.path(OUT, paste0(id, "-columns.md"))
   writeLines(out, path)
   cat("wrote", normalizePath(path, mustWork = FALSE), "\n")
@@ -402,14 +460,7 @@ build_variable_index <- function(schema = load_schema()) {
       # spent the most effort establishing, and a reader who has just found a
       # column needs it before anything else: it decides whether a join
       # multiplies their rows.
-      paste0('"grain":', json_string(switch(
-        r$one_row_per %||% "unknown",
-        person                = "one row per person",
-        person_reference_date = "one row per person per period",
-        event_from_person     = "one row per event",
-        expand_from_parent    = "several rows per record in the parent table",
-        household_year        = "one row per family per year",
-        NULL))),
+      paste0('"grain":', json_string(grain_text(r))),
       paste0('"scope":', json_string(r$scope)),
       paste0('"deprecated":', if (isTRUE(r$deprecated)) "true" else "false"),
       # Lets Find a variable prefer the register a reader already knows about
@@ -420,6 +471,48 @@ build_variable_index <- function(schema = load_schema()) {
       paste0('"overlap_note":', json_string(if (is.null(r$overlap_note)) NULL
                                             else gsub("\\s+", " ", r$overlap_note))),
       paste0('"cadence":', json_string(r$update_cadence)),
+      paste0('"page":', if (rid %in% register_page_ids(schema)) "true" else "false"),
+      paste0('"coverage_from":', json_string(r$coverage$from)),
+      paste0('"coverage_to":', json_string(r$coverage$to)),
+      # The joins as data: target, the key on each side, cardinality and the
+      # years both registers cover. A missing range gives "years":null, which
+      # the page shows as "not documented".
+      paste0('"relationships":', if (!length(r$relationships)) "[]" else paste0("[",
+        paste(vapply(r$relationships, function(x) {
+          target <- schema$registers[[x$to]]
+          yrs <- if (is.null(target)) NA_character_
+                 else overlap_years(r, get_register(x$to, schema))
+          paste0("{", paste(c(
+            paste0('"to":', json_string(x$to)),
+            paste0('"key":', json_string(x$key)),
+            paste0('"to_key":', json_string(x$to_key)),
+            paste0('"cardinality":', json_string(
+              if (is.null(x$cardinality)) NULL else gsub("_", "-", x$cardinality))),
+            paste0('"years":', json_string(yrs))
+          ), collapse = ","), "}")
+        }, character(1)), collapse = ","), "]")),
+      # Joins another register documents towards this one. Most joins are
+      # written once, on the side that holds the foreign key (nearly all point
+      # at BEF), so without this BEF would list a single join. A register
+      # already listed above is left out.
+      paste0('"joined_from":', {
+        own <- vapply(r$relationships, function(x) x$to, character(1))
+        inc <- list()
+        for (oid in setdiff(sort(names(schema$registers)), c(rid, own))) {
+          o <- get_register(oid, schema)
+          for (x in Filter(function(x) identical(x$to, rid), o$relationships)) {
+            inc[[length(inc) + 1]] <- paste0("{", paste(c(
+              paste0('"from":', json_string(oid)),
+              paste0('"key":', json_string(x$key)),
+              paste0('"to_key":', json_string(x$to_key)),
+              paste0('"cardinality":', json_string(
+                if (is.null(x$cardinality)) NULL else gsub("_", "-", x$cardinality))),
+              paste0('"years":', json_string(overlap_years(o, r)))
+            ), collapse = ","), "}")
+          }
+        }
+        paste0("[", paste(unlist(inc), collapse = ","), "]")
+      }),
       paste0('"joins":', if (!length(r$relationships)) "null" else json_string(
         paste(vapply(r$relationships, function(x)
           paste0(x$key, " to ", toupper(x$to),
@@ -448,4 +541,6 @@ build_variable_index <- function(schema = load_schema()) {
 schema <- load_schema()
 for (id in names(schema$registers)) build_register(id, schema)
 build_overview(schema)
+build_register_pages(schema)
+build_join_pages(schema)
 build_variable_index(schema)

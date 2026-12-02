@@ -1,0 +1,44 @@
+---
+title: "How the registers join"
+subtitle: "The joins the schema documents, with keys, cardinality and years both registers cover"
+date: last-modified
+pagetitle: "How the Danish registers join: keys and years covered"
+description: "Which Danish registers join to which, on which key, with what cardinality and over which years both exist. Built from the register schema; joins nobody has documented are not shown."
+---
+
+Use this page when you plan which registers to order together and need to know
+whether two of them can be linked, on which column, and over which years both
+exist. For how to write the join in R and what a many-to-many join does to your
+row counts, see [Joins](joins.qmd). For one register's columns, use
+[Overview of registers](register-reference.qmd) or [Find a
+variable](find-a-variable.qmd).
+
+::: {.callout-important}
+**Documented joins, not all joins.** The picture and the table are built from the
+joins written into the register schema, and the schema is incomplete. A join that
+is missing here may work. Most joins are written on one side only, so the same
+join can be absent when you look from the other register. Check a join on your
+own delivery before you rely on it.
+:::
+
+## The registers around BEF
+
+{{< include _generated/registers-join-graph.md >}}
+
+Each box links to that register's page.
+
+## Pick a register
+
+Choose a register to list the joins that involve it, on either side. **Written
+on** is the register whose schema entry records the join, and **Key** is the
+column on that side. Where the other register names the column differently, both
+names are shown.
+
+**Cardinality** is read from the register named under *Written on*. Many-to-one
+means many rows there match one row in the register it joins to. **Years both
+cover** is the overlap of the two documented coverage ranges, which is what DST
+documents that it holds and not what your project was delivered. It reads "not
+documented" where a range is missing and "no overlap" where the ranges do not
+meet.
+
+{{< include _generated/registers-join-table.md >}}

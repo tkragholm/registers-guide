@@ -1,0 +1,79 @@
+---
+title: "T_PSYK_SKSOPR"
+subtitle: "PSYK_SKSOPR - Landspatientregistret psykiatri - oplysninger om operationer"
+pagetitle: "T_PSYK_SKSOPR register: columns, joins and years covered"
+description: "One row per psychiatric operation/procedure coded under the modern SKS system (1996 onwards)."
+---
+
+<!-- Generated from schema/registers/t_psyk_sksopr.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of T_PSYK_SKSOPR](../find-a-variable.html?register=t_psyk_sksopr).
+
+One row per psychiatric operation/procedure coded under the modern SKS system (1996 onwards). Carries no pnr: join to t_psyk_adm on recnum to reach the person.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("t_psyk_sksopr")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | several rows per record in the parent table |
+| Join key | `recnum` |
+| Documented years | 1995 to 2019 |
+| Refreshed | none, course |
+| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/PSYK_SKSOPR%20-%20Landspatientregistret%20psykiatri%20-%20oplysninger%20om%20operationer.html) |
+
+::: {.callout-warning}
+This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
+:::
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [T_PSYK_ADM](t_psyk_adm.qmd) | `recnum` | many-to-one | 1995 to 2019 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`recnum`** | character | join key | Contact identifier |
+| `c_opr` | character | code | Procedure code |
+
+<details>
+<summary>All other columns (7)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `c_oafd` | character | code | Performing department |
+| `c_oprart` | character | code | Procedure code type |
+| `c_osgh` | character | code | Performing hospital |
+| `c_tilopr` | character | code | Supplementary procedure code |
+| `d_odto` | date | date | Procedure date |
+| `v_ominut` | numeric | value | Procedure time, minutes |
+| `v_otime` | numeric | value | Procedure time, hour |
+
+- **`c_oprart`:** '+' marks a supplementary code held in c_tilopr, the same add-on mechanism as lpr_diag.yaml's diagnosis add-on codes.
+
+</details>
+
+<details>
+<summary>Value sets for the coded columns (1)</summary>
+
+| Code system | Values |
+| --- | --- |
+| `sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
+
+- **`sks`:** The codes are hierarchical, so a prefix match selects a whole branch. That also makes it easy to select more than you meant: check how many characters your intended group actually needs before filtering with starts_with().
+
+Where these values come from:
+
+- **`sks`:** [SKS browser (medinfo.dk)](https://medinfo.dk/sks/brows.php).
+
+</details>
+
+## Sources and verification
+
+Column facts: 9 from DST's variable list. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about T_PSYK_SKSOPR](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=t_psyk_sksopr) with a source.

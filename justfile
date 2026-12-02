@@ -7,7 +7,8 @@ run-all: check-all format-md build-all
 # Run all check-related recipes
 check-all: check-spelling check-urls check-guide
 
-# Regenerate the guide's register tables from /schema/. Run after editing YAML.
+# Regenerate the register tables, the register pages (registers/) and the variable
+# index from /schema/. Run after editing YAML.
 build-schema-tables:
   Rscript tools/build-schema-tables.R
 

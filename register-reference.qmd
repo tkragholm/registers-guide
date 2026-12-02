@@ -11,7 +11,8 @@ after `rename_with(tolower)`, and which of them most studies use. You need it
 when you plan your study and order data, and again when you write the
 extraction code. The registers are grouped by topic, with the most used first.
 To search every column in every register at once, use [Find a
-variable](find-a-variable.qmd); for quirks that give a silently wrong result,
+variable](find-a-variable.qmd); to see which registers join and on which key,
+see [How the registers join](registers-join.qmd); for quirks that give a silently wrong result,
 see [Pitfalls](dst-pitfalls.qmd).
 
 {{< include /includes/_code-status.qmd >}}

@@ -1,0 +1,78 @@
+---
+title: "LPR_A_MOR_BARN_RELATION"
+subtitle: "LPR_A_MOR_BARN_RELATION - Landspatientregistret (LPR3) - mor/barn-relation"
+pagetitle: "LPR_A_MOR_BARN_RELATION register: columns, joins and years covered"
+description: "One row per linked mother-child pair of LPR3 course elements around a birth."
+---
+
+<!-- Generated from schema/registers/lpr_a_mor_barn_relation.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_A_MOR_BARN_RELATION](../find-a-variable.html?register=lpr_a_mor_barn_relation).
+
+One row per linked mother-child pair of LPR3 course elements around a birth. The DST-documented mechanism for finding the mother's course element that corresponds to a given child's, and vice versa.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("lpr_a_mor_barn_relation")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | one row per event |
+| Join key | `PNR_BARN`, `PNR_MOR` |
+| Documented years | 2019 to 2025 |
+| Refreshed | annual, course |
+| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [BEF](bef.qmd) | `PNR_BARN` and `pnr` | many-to-one | 2019 to 2025 |
+| [BEF](bef.qmd) | `PNR_MOR` and `pnr` | many-to-one | 2019 to 2025 |
+| [MFR_NYFOEDTE](mfr_nyfoedte.qmd) | `PNR_BARN` and `CPRnummer_Barn` | one-to-one | 2019 to 2025 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`DW_EK_MOR_BARN_RELATION`** | character | join key | Mother-child relation identifier |
+| **`PNR_BARN`** | character | join key | Child's personal identification number |
+| **`PNR_MOR`** | character | join key | Mother's personal identification number |
+
+<details>
+<summary>All other columns (13)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `DW_EK_BORGER_BARN` | character | code | Child's citizen identifier |
+| `DW_EK_BORGER_MOR` | character | code | Mother's citizen identifier |
+| `BORGER_KOEN_BARN` | character | code | Child's sex code |
+| **`DW_EK_FORLOEB_BARN`** | character | join key | Child's course identifier |
+| **`DW_EK_FORLOEB_MOR`** | character | join key | Mother's course identifier |
+| `FORL_LABEL_BARN` | character | code | Child's course label code |
+| `FORL_LABEL_BARN_TEKST` | character | derived | Child's course label, text |
+| `FORL_LABEL_MOR` | character | code | Mother's course label code |
+| `FORL_LABEL_MOR_TEKST` | character | derived | Mother's course label, text |
+| `FORL_REF_TYPE_BARN` | character | code | Child's course reference type code |
+| `FORL_REF_TYPE_BARN_TEKST` | character | derived | Child's course reference type, text |
+| `CPRTJEK` | character | code | CPR check code |
+| `CPRTYPE` | character | code | CPR type code |
+
+- **`DW_EK_BORGER_BARN`:** A citizen data-warehouse key for the child, alongside the plain PNR_BARN - LPR3's own internal identifier, not something to join other registers on directly.
+- **`BORGER_KOEN_BARN`:** The child's sex. Not confirmed to share `koen`'s numeric or `mfr_koen`'s letter encoding - DST gives no value definition here.
+- **`DW_EK_FORLOEB_BARN`:** The child's LPR3 course-element key - joins to lpr_a_kontakt's own course-element references.
+- **`DW_EK_FORLOEB_MOR`:** The mother's LPR3 course-element key.
+- **`FORL_LABEL_BARN`:** An SKS course-label code for the child's course element, the same concept as mfr_barn_forloeb.yaml's own ForloebLabel.
+- **`FORL_LABEL_BARN_TEKST`:** The text label for FORL_LABEL_BARN - this _TEKST-suffix pattern (a code column plus its own derived-text sibling) recurs across most other columns in this register and the rest of the LPR_A_* family newly found in this same pass.
+- **`FORL_REF_TYPE_BARN`:** How the child's course element is referenced, the same concept as mfr_barn_forloeb.yaml's own ForloebReferenceMaade.
+- **`CPRTJEK`:** Same name as ftbarn.yaml's own CPRTJEK - not confirmed to share its meaning or values, DST documents neither.
+
+</details>
+
+*No published source gives a data type for 16 of these 16 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+## Sources and verification
+
+Column facts: 16 from DST's variable list. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about LPR_A_MOR_BARN_RELATION](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=lpr_a_mor_barn_relation) with a source.

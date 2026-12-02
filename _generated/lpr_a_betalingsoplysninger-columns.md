@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/lpr_a_betalingsoplysninger.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of LPR_A_BETALINGSOPLYSNINGER on one page](registers/lpr_a_betalingsoplysninger.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | `BETALER` | character | code | Payer code |

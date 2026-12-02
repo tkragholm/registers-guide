@@ -1,0 +1,32 @@
+name: Share code
+description: R code or a recipe for register work that other people could reuse.
+title: "Share code: "
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What the code does
+      description: One or two sentences, and which registers it reads.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The code
+      description: Paste it here, or link to a public repository. It should run on made-up data.
+      render: r
+    validations:
+      required: true
+  - type: textarea
+    id: tested
+    attributes:
+      label: How you know it is right
+      description: What you compared it with, and the package versions. Do not include output from real data.
+  # DRAFT for Sara: a licence line for shared code belongs here once the wording is decided.
+  - type: checkboxes
+    id: no_data
+    attributes:
+      label: Confirmation
+      options:
+        - label: The code and this issue contain no data, no counts and no project details from a DST server.
+          required: true

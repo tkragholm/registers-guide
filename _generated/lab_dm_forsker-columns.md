@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/lab_dm_forsker.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of LAB_DM_FORSKER on one page](registers/lab_dm_forsker.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`patient_cpr`** | character | join key | Personal identifier |

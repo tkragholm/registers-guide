@@ -1,0 +1,68 @@
+name: Register fact
+description: A column, key, code, coverage period or join that is missing or wrong in the register tables.
+title: "Register fact: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The register tables are built from published documentation. Each fact needs a source someone else can open. Do not paste values, counts or file paths from a DST project, and do not describe individual records.
+  - type: input
+    id: register
+    attributes:
+      label: Register
+      description: The register name as the guide spells it, for example bef, lpr_adm or lmdb.
+    validations:
+      required: true
+  - type: input
+    id: variable
+    attributes:
+      label: Variable
+      description: The column the fact is about. Leave empty if it concerns the whole register.
+  - type: textarea
+    id: claim
+    attributes:
+      label: What the guide says and what it should say
+      description: One fact per issue. Quote the line on the page or in the table if you can.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the DST or Sundhedsdatastyrelsen page, or the name of the document and the section or page number.
+    validations:
+      required: true
+  - type: dropdown
+    id: source_type
+    attributes:
+      label: Kind of source
+      options:
+        - DST variable list
+        - DST documentation
+        - Sundhedsdatastyrelsen documentation (esundhed.dk or sundhedsdatastyrelsen.dk)
+        - Code sheet from esundhed.dk
+        - A paper or other publication
+        - Nothing published, this is what I see in my own delivery
+    validations:
+      required: true
+  - type: input
+    id: delivery_year
+    attributes:
+      label: Delivery year
+      description: The year of the delivery or data version the fact applies to. Write "not applicable" if it holds for the register in general.
+    validations:
+      required: true
+  - type: textarea
+    id: verified
+    attributes:
+      label: How you checked it
+      description: For example "read the variable list on the date below" or "colnames() on my own extract". Give the date. Do not include values or counts from the data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: no_data
+    attributes:
+      label: Confirmation
+      options:
+        - label: This issue contains no data, no counts and no project details from a DST server.
+          required: true

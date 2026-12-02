@@ -1,0 +1,94 @@
+---
+title: "LPR_A_DIAGNOSE"
+subtitle: "Landspatientregistret (LPR3) - diagnoseoplysning"
+pagetitle: "LPR_A_DIAGNOSE register: columns, joins and years covered"
+description: "One row per diagnosis on a contact."
+---
+
+<!-- Generated from schema/registers/lpr_a_diagnose.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_A_DIAGNOSE](../find-a-variable.html?register=lpr_a_diagnose).
+
+One row per diagnosis on a contact. Carries no pnr: join to lpr_a_kontakt on dw_ek_kontakt to reach the person.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("lpr_a_diagnose")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | several rows per record in the parent table |
+| Join key | `dw_ek_kontakt` |
+| Documented years | 2019 to 2025 |
+| Refreshed | annual, course |
+| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_A_DIAGNOSE%20-%20Landspatientregistret%20%28LPR3%29%20-Diagnoseoplysning.html) |
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [LPR_A_KONTAKT](lpr_a_kontakt.qmd) | `dw_ek_kontakt` | many-to-one | 2019 to 2025 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`dw_ek_kontakt`** | character | join key | Contact identifier |
+| `diag_kode` | character | code | Diagnosis code |
+| `diag_kode_type` | character | code | Diagnosis type |
+| `senere_afkraeftet` | character | code | Later retracted |
+| `diag_kode_tekst` | character | value | Diagnosis code, text |
+| `year` | integer | date | Register year |
+
+<details>
+<summary>All other columns (6)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `diag_parent_kode` | character | code | Parent diagnosis code |
+| `lprindberetningssystem` | character | code | Reporting system |
+| `diag_kode_type_tekst` | character | value | Diagnosis type, text |
+| `diag_parent_kode_tekst` | character | value | Parent diagnosis code, text |
+| `diag_parent_kode_type` | character | code | Parent diagnosis type |
+| `diag_parent_kode_type_tekst` | character | value | Parent diagnosis type, text |
+
+- **`lprindberetningssystem`:** Filter to "LPR3": the table holds rows from two reporting formats, and not doing so duplicates rows.
+
+</details>
+
+*DST publishes no labels for 11 of these columns. Where the Label column is filled in anyway, it is this guide's reading of the column name, not an official description.*
+
+<details>
+<summary>Value sets for the coded columns (3)</summary>
+
+| Code system | Values |
+| --- | --- |
+| `icd10_sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
+| `lpr3_diagtype` | `A` Aktionsdiagnose, `B` Bidiagnose |
+| `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
+
+- **`icd10_sks`:** The D prefix is a Danish addition, not part of the WHO code. Matching WHO codes directly against LPR without allowing for it returns nothing. Do not carry the habit across to the cause-of-death registers: they hold the plain code, so stripping a D there removes the first real character instead.
+- **`lpr3_diagtype`:** A (main) and B (secondary), plus add-on codes, which get their own rows and point to their diagnosis through diag_parent_kode and diag_parent_kode_type. G (grundmorbus) is LPR2 only and does not occur here. Run `count(diag_kode_type)` on your own delivery to see the exact strings before filtering.
+- **`lprindberetningssystem`:** Confirm the exact strings with `count(lprindberetningssystem)` before relying on "LPR2" or "LPR1" in a filter: they are well-established as concepts in this guide, but nobody has confirmed the literal value on a delivery the way it was done for "LPR3". "MiniPAS" is safe to rely on, since kont_type.yaml's coalescing logic already depends on it being exactly that string. This column is unrelated to LPR_F vs LPR_A: that choice is made before you open a file, this one lives inside the file you already chose.
+
+Where these values come from:
+
+- **`icd10_sks`:** [SKS browser (medinfo.dk)](https://medinfo.dk/sks/brows.php).
+- **`lpr3_diagtype`:** [Vejledning til LPR3_F (Sundhedsdatastyrelsen), section 3.3](https://sundhedsdatastyrelsen.dk/media/16364/Vejledning%20til%20LPR3_F.pdf).
+- **`lprindberetningssystem`:** [No DST/Sundhedsdatastyrelsen kodeark for this column exists; the value set below is reconstructed from what was seen on one project delivery and is described elsewhere in this guide (this pitfalls page, and kont_type.yaml), not from a published code list.](https://registerguide.org/dst-pitfalls.html#lpr-a-not-pure-lpr3).
+
+</details>
+
+**Worth knowing:**
+
+- **`dw_ek_kontakt`:** Diagnoses have no key of their own: each row hangs on the contact it was registered on (Vejledning til LPR3_F, section 3.3).
+- **`diag_kode_type`:** Add-on codes have their own row in this table. diag_parent_kode and diag_parent_kode_type show which diagnosis an add-on belongs to. Filter on the type before counting diagnoses, or add-on rows are counted as diagnoses (Vejledning til LPR3_F, section 3.3).
+- **`senere_afkraeftet`:** A diagnosis that was subsequently withdrawn. Keeping these counts conditions the patient turned out not to have.
+- **`diag_kode_tekst`:** The code spelled out. Convenient for reading, but do not group on it: the text can change between years while the code stays the same.
+- **`year`:** Not a DST variable. It is the partition the yearly deliveries were written into, so filtering on it stops the other years being read at all. Use it to limit how much is read, not to decide when something happened: for that, use the register's own date column.
+
+## Sources and verification
+
+Column facts: 11 from DST's variable list; 1 from no published source (unverified). Checked against the source between 2026-09-01 and 2026-09-01. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about LPR_A_DIAGNOSE](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=lpr_a_diagnose) with a source.

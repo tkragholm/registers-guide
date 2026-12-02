@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/cancer.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of CANCER on one page](registers/cancer.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
 | `c_icd10` | character | code | ICD10 diagnose | 1978 to 2024 |

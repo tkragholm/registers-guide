@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/drg_sghforlob.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of DRG_SGHFORLOB on one page](registers/drg_sghforlob.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | `adiag_drgsghf` | character | code | Action diagnosis of the hospital course |

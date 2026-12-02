@@ -225,6 +225,8 @@ website:
               href: register-reference.qmd
             - text: "Find a variable"
               href: find-a-variable.qmd
+            - text: "How the registers join"
+              href: registers-join.qmd
             - text: "Format tables"
               href: formatting-tables.qmd
 
@@ -254,7 +256,7 @@ website:
           href: about.qmd
 
   page-footer:
-    left: "Sara Schwartz · [saras@clin.au.dk](mailto:saras@clin.au.dk) · [About this guide](about.qmd)"
+    left: "Sara Schwartz · [saras@clin.au.dk](mailto:saras@clin.au.dk) · [About this guide](/about.qmd)"
     # Says openly that visits are counted. GoatCounter sets no cookies, so no
     # consent banner is needed, but readers should still be able to see it.
     center: "Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies."

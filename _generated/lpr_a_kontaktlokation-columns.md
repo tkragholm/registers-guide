@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/lpr_a_kontaktlokation.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of LPR_A_KONTAKTLOKATION on one page](registers/lpr_a_kontaktlokation.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | `KONT_LOK_ENH` | character | code | Location SOR unit code |

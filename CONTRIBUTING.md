@@ -44,7 +44,7 @@ Refer to it in the text as `@fig-name`.
 ## Changing a register table
 
 The register tables on the pages are generated from the YAML files in
-`schema/`. Do not edit the files in `_generated/`, they are overwritten. To
+`schema/`. Do not edit the files in `_generated/` or `registers/`, they are overwritten. To
 correct a column label, a type or a coverage period, edit the register's file,
 for example `schema/registers/bef.yaml`, and run:
 
@@ -52,7 +52,7 @@ for example `schema/registers/bef.yaml`, and run:
 just build-schema-tables
 ```
 
-Commit the YAML and the regenerated files in `_generated/` together. Every fact
+Commit the YAML and the regenerated files in `_generated/` and `registers/` together. Every fact
 in the YAML records where it came from. If you change a value, update its
 `provenance` as well, or write `unverified` if no published source states it.
 `schema/README.md` explains the layout, the provenance fields and the source
@@ -60,7 +60,7 @@ types.
 
 The schema part of `just check-guide` checks that the YAML is valid (references
 resolve, types are in the allowed set, nothing is duplicated) and that the files
-in `_generated/` are what the YAML produces. A failure on the second means the
+in `_generated/` and `registers/` are what the YAML produces. A failure on the second means the
 tables were not rebuilt. Run `just check-guide schema` to run only this part.
 
 ## Without installing anything

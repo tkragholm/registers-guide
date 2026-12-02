@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/lpr_a_procregistrering.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of LPR_A_PROCREGISTRERING on one page](registers/lpr_a_procregistrering.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`dw_ek_kontakt`** | character | join key | Contact identifier |

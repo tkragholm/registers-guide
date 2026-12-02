@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/udda.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of UDDA on one page](registers/udda.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
 | **`pnr`** | character | join key | Personal identifier | 1980 to 2025 |

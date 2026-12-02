@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/mfr_mor_procedurer.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of MFR_MOR_PROCEDURER on one page](registers/mfr_mor_procedurer.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`DW_EK_Foedsel`** | character | join key | Birth event key |

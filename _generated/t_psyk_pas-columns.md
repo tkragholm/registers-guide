@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/t_psyk_pas.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of T_PSYK_PAS on one page](registers/t_psyk_pas.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`recnum`** | character | join key | Contact identifier |

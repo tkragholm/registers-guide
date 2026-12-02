@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/lpr_a_henvisning_tillaeg.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of LPR_A_HENVISNING_TILLAEG on one page](registers/lpr_a_henvisning_tillaeg.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | `HENV_AARSAG_TILL` | character | code | Referral reason addendum code |

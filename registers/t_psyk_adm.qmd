@@ -1,0 +1,161 @@
+---
+title: "T_PSYK_ADM"
+subtitle: "Landspatientregistret psykiatri - administrative oplysninger"
+pagetitle: "T_PSYK_ADM register: columns, joins and years covered"
+description: "One row per psychiatric hospital contact, up to March 2019."
+---
+
+<!-- Generated from schema/registers/t_psyk_adm.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of T_PSYK_ADM](../find-a-variable.html?register=t_psyk_adm).
+
+One row per psychiatric hospital contact, up to March 2019. The psychiatric counterpart of lpr_adm, and separate from it: a study covering both somatic and psychiatric care has to read both registers and stack them.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("t_psyk_adm")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | one row per event |
+| Join key | `recnum` |
+| Documented years | 1995 to 2019 |
+| Refreshed | none, course |
+| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/PSYK_ADM%20-%20Landspatientregistret%20psykiatri%20-%20administrative%20oplysninger.html) |
+
+::: {.callout-warning}
+This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd). Check that it still covers your period.
+:::
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [T_PSYK_DIAG](t_psyk_diag.qmd) | `recnum` | one-to-many | 1995 to 2019 |
+
+<details>
+<summary>Joins documented on 10 other registers</summary>
+
+| Documented on | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [T_PSYK_AFL](t_psyk_afl.qmd) | `recnum` | many-to-one | 1996 to 2019 |
+| [T_PSYK_OPR](t_psyk_opr.qmd) | `recnum` | many-to-one | 1995 to 2019 |
+| [T_PSYK_PAS](t_psyk_pas.qmd) | `recnum` | many-to-one | 1995 to 2019 |
+| [T_PSYK_PERS](t_psyk_pers.qmd) | `recnum` | many-to-one | 1995 to 2019 |
+| `t_psyk_psykio` | `recnum` | many-to-one | 1995 to 2019 |
+| [T_PSYK_SKSOPR](t_psyk_sksopr.qmd) | `recnum` | many-to-one | 1995 to 2019 |
+| [T_PSYK_SKSUBE](t_psyk_sksube.qmd) | `recnum` | many-to-one | 1995 to 2019 |
+| `t_psyk_udtilsgh` | `recnum` | many-to-one | 1995 to 2019 |
+| `t_psyk_ulyk` | `recnum` | many-to-one | 1995 to 2019 |
+| `t_psyk_vente` | `recnum` | many-to-one | 1995 to 2019 |
+
+</details>
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`pnr`** | character | join key | Personal identifier |
+| **`recnum`** | character | join key | Contact identifier |
+| `c_pattype` | character | code | Contact type |
+| `c_adiag` | character | code | Primary diagnosis |
+| `d_inddto` | date | date | Admission date |
+| `d_uddto` | date | date | Discharge date |
+
+<details>
+<summary>All other columns (32)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `c_indm` | character | code | Admission mode |
+| `c_udm` | character | code | Discharge mode |
+| `c_sgh` | character | code | Hospital |
+| `c_afd` | character | code | Department |
+| `c_spec` | character | code | Specialty |
+| `v_indtime` | integer | value | Admission hour |
+| `v_indminut` | integer | value | Admission minute |
+| `v_udtime` | integer | value | Discharge hour |
+| `cprtjek` | character | code | CPR check |
+| `cprtype` | character | code | CPR type |
+| `c_amt` | character | code | Patient's county of residence |
+| `c_blok` | character | code | Specialty block |
+| `c_hafd` | character | code | Referring department |
+| `c_henm` | character | code | Referral mode |
+| `c_hsgh` | character | code | Referring hospital |
+| `c_kom` | character | code | Patient's municipality of residence |
+| `c_kontaars` | character | code | Reason for contact |
+| `c_nyafd` | character | code |  |
+| `c_sex` | character | code | Sex |
+| `c_sghamt` | character | code | Hospital county |
+| `d_ebhdto` | date | date | Date of final treatment |
+| `d_fusdto` | date | date | Date of preliminary examination |
+| `d_hendto` | date | date | Referral date |
+| `d_opdatdto` | date | date | Internal date the contact was last updated |
+| `k_afd` | character | code | Department code |
+| `leverancedato` | date | date |  |
+| `version` | character | code | Version |
+| `v_alddg` | numeric | value | Age in days at the start of the contact |
+| `v_alder` | numeric | value | Age in years at the start of the contact |
+| `v_aldmdr` | numeric | value | Age in months at the start of the contact |
+| `v_behdage` | numeric | value | Treatment days |
+| `v_sengdage` | numeric | value | Bed days |
+
+- **`c_amt`:** Called c_bopamt until 2005, when it was renamed c_amt; Sundhedsdatastyrelsen reports no break in the content.
+- **`c_henm`:** Codes change twice: in 1999 code 6 was replaced by B, C and D, and in 2004 codes 3, 5, B, C and D were replaced by F and G.
+- **`c_kom`:** Municipality codes changed substantially at the 2007 reform, and old codes can still appear on contacts that started after 2007.
+- **`c_sex`:** The coding changes in 2005, from 1/2 to M/K. Prefer koen from BEF for a study variable.
+- **`d_ebhdto`:** DST's label says it was discontinued after 31 December 2003, and Sundhedsdatastyrelsen gives it for 1999-2003 only.
+- **`d_fusdto`:** DST's label says it was discontinued after 31 December 2003; Sundhedsdatastyrelsen gives it for 1994-2003.
+- **`d_opdatdto`:** From 2005. Sundhedsdatastyrelsen keeps the update dates for 2000-2004 in a separate table (t_opdatdto).
+- **`v_behdage`:** DST's label says it was discontinued after 31 December 2001.
+
+</details>
+
+*No published source gives a data type for 6 of these 38 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+<details>
+<summary>Value sets for the coded columns (8)</summary>
+
+| Code system | Values |
+| --- | --- |
+| `pattype` | `0` Heldoegnspatient (to 2001), Indlagt patient (2002-), `1` Dagpatient (to 1986), Deldoegnspatient (1987-2001), `2` Natpatient (to 1986), Ambulant patient (1987-), `3` Skadestuepatient |
+| `icd10_sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
+| `indm` | `1` Akut, `2` Ikke akut, `9` Uoplyst |
+| `c_udm` | `1` Udskrevet/afsluttet til alment praktiserende læge, `2` Udskrevet/afsluttet til praktiserende speciallæge, `3` Udskrevet/afsluttet til eget heldøgnsafsnit eller eget deldøgnsafsnit, `4` Ingen lægelig opfølgning (må kun anvendes for psykiatriske afdelinger), `5` Udskrevet/afsluttet til andet heldøgnsafsnit eller andet deldøgnsafsnit, `6` Udskrevet/afsluttet til ambulatorium, `7` Udeblevet (kun ambulante patienter), `8` Død, `9` Uoplyst, `A` Andet, `B` Udskrevet/afsluttet til eget ambulatorium, `C` Udskrevet/afsluttet til andet ambulatorium, `E` Behandling i udlandet (hvor sygehus beslutter behandling i udlandet), `F` Afsluttet til sygehusafsnit, `G` Afsluttet til sygehusafsnit, venteforløb, `K` Afsluttet til sygehusafsnit (hjemmet), `L` Afsluttet til sygehusafsnit, venteforløb (hjemmet) |
+| `c_blok` | `1` Medicinsk blok, `2` Kirurgisk blok, `5` Psykiatrisk blok, `6` Laboratorie blok, `8` Øvrige specialer, `9` Andre specialer, `99` Uden for specialer |
+| `c_henm` | `0` Ingen henvisning, `1` Henvist fra alment praktiserende læge, `2` Henvist fra praktiserende speciallæge, `3` Henvist fra eget heldøgnsafsnit eller eget deldøgnsafsnit, `5` Henvist fra andet heldøgnsafsnit eller andet deldøgnsafsnit, `6` Henvist fra skadestue eller ambulatorium, `8` Herfødt, `9` Uoplyst, `A` Andet, `B` Eget ambulatorium, `C` Andet ambulatorium, `D` Skadestue, `E` Udlandet (kun direkte henvisninger), `F` Henvist fra sygehusafsnit, `G` Henvist fra sygehusafsnit, venteforløb |
+| `c_kontaars` | `1` Sygdom og tilstand uden direkte sammenhæng med udefra påført læsion, `2` Ulykke, `3` Voldshandling, `4` Selvmord/selvmordsforsøg, `5` Senfølge, `6` Komplet skaderegistrering foretages på efterfølgende kontakt, `7` Komplet skaderegistrering foretaget på tidligere kontakt, `8` Andet, `9` Uoplyst |
+| `sex_lpr` | `1` Mand (to 2004), `2` Kvinde (to 2004), `M` Mand (2005-), `K` Kvinde (2005-) |
+
+- **`pattype`:** There are four codes, not six, and three of them changed meaning. Code `1` was Dagpatient until 1986 and Deldoegnspatient from 1987, and then stops entirely at the end of 2001. Code `2` was Natpatient until 1986 and Ambulant from 1987. Code `0` was Heldoegnspatient until 2001 and Indlagt patient from 2002. The register only started using `1`, `2` and `3` in 1994, so before that essentially every contact is `0`. Code `3` was discontinued at the end of 2013, and from 2014 an emergency-room visit arrives as `2` with an acute admission mode in `c_indm`. Reading `2` as outpatient across the whole register therefore mislabels night patients before 1987 and emergency visits after 2013.
+- **`icd10_sks`:** The D prefix is a Danish addition, not part of the WHO code. Matching WHO codes directly against LPR without allowing for it returns nothing. Do not carry the habit across to the cause-of-death registers: they hold the plain code, so stripping a D there removes the first real character instead.
+- **`indm`:** From 2014 this is what separates an emergency-room visit from an ordinary outpatient one, because `c_pattype` code `3` was discontinued and both arrive as `2`. Code `9` (Uoplyst) stops at the end of 2003, so a missing value after that is genuinely missing rather than coded as unknown.
+- **`c_udm`:** Only codes 1, 8 and 9 reach back to 1987, and 9 stops in 2003. Discharge to another hospital unit is the trap: it was 3, 5, B or C until 2003 or 2004 and becomes F, G, K or L from 2004 onwards. Counting "discharged onwards to hospital" across the whole register therefore needs both sets, and either set alone gives a series with a hole in it. Codes 2, 4, 7 and A only begin in 1995, E in 2002, and K and L in 2006.
+- **`c_henm`:** Only four codes cover the whole register: 0, 1, 2 and 8. Everything else has a window. Codes 3, 5, 9, B, C and D stop at the end of 2003 and 6 stops at the end of 1998, while F and G only begin in 2004, A in 1995 and E in 2002. The end of 2003 is a break: referrals from a hospital unit were coded 3, 5, B, C or D before it and F or G after it. Counting any of those across the whole period gives a number that changes for administrative reasons alone.
+- **`c_kontaars`:** Code 4 was Selvtilføjet skade until the end of 1993 and Selvmord/selvmordsforsøg from 1994. Those are not the same population: self-inflicted injury is wider than an attempt at suicide, so a series that spans 1994 changes definition rather than changing level. Codes 5 and 9 stop at the end of 2013. Code 7 only starts in 2011 and code 6 only in 2014, so neither says anything about earlier contacts.
+- **`sex_lpr`:** The coding changed at the start of 2005: `1`/`2` until the end of 2004, `M`/`K` from 2005. A study spanning that year that filters on `c_sex == "2"` keeps only the women seen before 2005 and silently drops the rest, with no error and no empty result to warn you. Take sex from BEF instead, where it is `koen` coded `1`/`2` throughout, unless you specifically need what the hospital recorded.
+
+Where these values come from:
+
+- **`pattype`:** [Kodeark for Landspatientregisteret](https://www.esundhed.dk/-/media/Files/Dokumentation/Landspatientregisteret/5_Kodeark_LPR---pdf.ashx), published on [www.esundhed.dk](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5).
+- **`icd10_sks`:** [SKS browser (medinfo.dk)](https://medinfo.dk/sks/brows.php).
+- **`indm`:** [Kodeark for Landspatientregisteret](https://www.esundhed.dk/-/media/Files/Dokumentation/Landspatientregisteret/5_Kodeark_LPR---pdf.ashx), published on [www.esundhed.dk](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5).
+- **`c_udm`:** [Kodeark for Landspatientregisteret](https://www.esundhed.dk/-/media/Files/Dokumentation/Landspatientregisteret/5_Kodeark_LPR---pdf.ashx), published on [www.esundhed.dk](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5).
+- **`c_blok`:** [Kodeark for Landspatientregisteret](https://www.esundhed.dk/-/media/Files/Dokumentation/Landspatientregisteret/5_Kodeark_LPR---pdf.ashx), published on [www.esundhed.dk](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5).
+- **`c_henm`:** [Kodeark for Landspatientregisteret](https://www.esundhed.dk/-/media/Files/Dokumentation/Landspatientregisteret/5_Kodeark_LPR---pdf.ashx), published on [www.esundhed.dk](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5).
+- **`c_kontaars`:** [Kodeark for Landspatientregisteret](https://www.esundhed.dk/-/media/Files/Dokumentation/Landspatientregisteret/5_Kodeark_LPR---pdf.ashx), published on [www.esundhed.dk](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5).
+- **`sex_lpr`:** [Kodeark for Landspatientregisteret](https://www.esundhed.dk/-/media/Files/Dokumentation/Landspatientregisteret/5_Kodeark_LPR---pdf.ashx), published on [www.esundhed.dk](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5).
+
+</details>
+
+**Worth knowing:**
+
+- **`pnr`:** DST's variable list calls this column PNR. Some deliveries rename it: some deliveries hand it over as `v_cpr`. The name is a product of the data processing, not of the register, so check your own columns and rename.
+- **`recnum`:** DST's variable list calls this column RECNUM, the same name the somatic lpr_adm uses. Some deliveries rename it, and not consistently: the contact table can arrive as `k_recnum` and the diagnosis table as `v_recnum`. Rename both to recnum before joining.
+- **`c_pattype`:** Present here even where the somatic lpr_adm extract leaves it out, so the psychiatric side of a study can be classified when the somatic side cannot. Do not assume symmetry between the two extracts. Until 1993 only patient type 0 (inpatient) was recorded. Day patient (1) was discontinued in 2002, and hospitals then recorded those patients differently (some as outpatients, some as inpatients). Emergency room patient (3) was discontinued in 2014 and replaced by outpatient (2) with acute admission (c_indm = 1).
+
+## Sources and verification
+
+Column facts: 30 from DST's variable list; 8 from a Sundhedsdatastyrelsen code sheet. Checked against the source between 2026-09-01 and 2026-09-30. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about T_PSYK_ADM](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=t_psyk_adm) with a source.

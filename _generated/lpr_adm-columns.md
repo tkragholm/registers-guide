@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/lpr_adm.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of LPR_ADM on one page](registers/lpr_adm.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
 | **`recnum`** | character | join key | Contact identifier | 1977 to 2019 |

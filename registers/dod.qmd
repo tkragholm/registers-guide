@@ -1,0 +1,64 @@
+---
+title: "DOD"
+subtitle: "Døde i Danmark (deaths in Denmark)"
+pagetitle: "DOD register: columns, joins and years covered"
+description: "One row per deceased person."
+---
+
+<!-- Generated from schema/registers/dod.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of DOD](../find-a-variable.html?register=dod).
+
+One row per deceased person. This is the register to use for date of death, and it covers the whole period on its own.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("dod")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | one row per event |
+| Join key | `pnr` |
+| Documented years | 1970 to 2025 |
+| Refreshed | annual, event |
+| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DOD%20-%20D%C3%B8de%20i%20Danmark.html) |
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [BEF](bef.qmd) | `pnr` | many-to-one | 1985-12 to 2025 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`pnr`** | character | join key | Personal identifier |
+| `doddato` | date | date | Date of death |
+
+<details>
+<summary>All other columns (3)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `alder_haend` | integer | value | Age at the time of death |
+| `cprtjek` | character | value | CPR check |
+| `cprtype` | character | value | CPR type |
+
+</details>
+
+*No published source gives a data type for 5 of these 5 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+**Worth knowing:**
+
+- **`doddato`:** This is the column to censor on. Not `d_dodsdto`, which belongs to DODSAARS and stops in 2001.
+
+## Where the guide uses it
+
+- [Overview of registers](../register-reference.qmd): `pnr`, `doddato`.
+
+## Sources and verification
+
+Column facts: 5 from DST's variable list. Checked against the source between 2026-08-31 and 2026-08-31. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about DOD](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=dod) with a source.
