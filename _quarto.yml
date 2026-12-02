@@ -53,7 +53,12 @@ website:
   repo-actions: ["edit", "source", "issue"]
   # Adds og: tags, so a link shared in Teams, Slack or email shows the page
   # title and its description instead of a bare URL.
-  open-graph: true
+  open-graph:
+    image: assets/og-image.png
+  # Cards for links shared on X and similar. The image is the default for
+  # every page; made from tools/og-image.html.
+  twitter-card:
+    image: assets/og-image.png
   # Browser-tab icon, also the icon Google shows next to the site in search
   # results (without one it shows a grey globe). Kept in the repo root because
   # browsers and crawlers ask for /favicon.ico even when no page links to it.
@@ -279,6 +284,15 @@ format:
       - flatly
       - assets/custom.scss
     smooth-scroll: true
+    # citation_title, citation_publication_date and citation_public_url in the
+    # head, which Zotero and Google Scholar read. The visible "Citation" box
+    # (`citation: true`) is left off: it would print an empty author on every
+    # page.
+    # DRAFT for Sara: decide who the author of the guide is. Set `author:` here
+    # or on the pages, then switch `citation: true` on.
+    google-scholar: true
+    # rel=canonical and og:url for every page, built from site-url.
+    canonical-url: true
     toc: true
     toc-depth: 3
     toc-title: "On this page"
