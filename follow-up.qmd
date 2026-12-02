@@ -46,12 +46,13 @@ they could not have had the outcome in ([Time zero](plan-your-study.qmd#time-zer
 @fig-follow-up shows five example persons. Each bar is one cohort row's
 follow-up, from the index date to the date that ended it.
 
-![Follow-up from the index date to the first stopping date, for five example persons.](figures/follow-up-time.svg){#fig-follow-up fig-alt="Five horizontal bars that all start at the index date. Person A ends at the outcome. Persons B, C and D end at death, emigration and crossover, and are censored. Person E is followed until the end of the data."}
+![Follow-up from the index date to the first stopping date, for five example persons.](figures/follow-up-time.svg){#fig-follow-up fig-alt="Five horizontal bars that all start at the index date. Person A ends at the outcome. Person B ends at death, drawn as an open square for a competing event. Persons C and D end at emigration and crossover and are censored, drawn as crosses. Person E is followed until the end of the data."}
 
-Only person A has the outcome (blue dot, `outcome = 1`). B, C, D and E are
+Only person A has the outcome (blue dot, `outcome = 1`). C, D and E are
 censored (`outcome = 0`): their follow-up ended before an outcome was seen.
-Person B's death is also a competing event if death prevents the outcome, see
-[Competing events](#competing-events).
+Person B's death is a competing event (open square), because it prevents the
+outcome. A risk analysis keeps it as its own status, see [Competing
+events](#competing-events). A cause-specific hazard ratio censors B at death.
 
 ## Attach date of death and emigration {#death-emigration}
 
