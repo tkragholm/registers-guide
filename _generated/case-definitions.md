@@ -2,8 +2,49 @@
 
 | Condition | Codes | Validated in | Version |
 | --- | --- | --- | --- |
+| [Heart failure](#heart-failure) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
 | [Hip fracture](#hip-fracture) | ICD-10 | [Hjelholt et al. 2020](https://doi.org/10.2147/CLEP.S238722) | 1 |
 | [Acute myocardial infarction](#myocardial-infarction) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
+
+## Heart failure {#heart-failure}
+
+Version 1. [Download the codes as CSV](assets/case-definitions/heart-failure.csv).
+
+As published in [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832), *BMJ Open*: ICD-10 heart failure codes, including hypertensive heart disease with heart failure and cardiomyopathy codes, as a primary or secondary diagnosis on an inpatient contact, as validated for a first-time admission for heart failure in three hospitals in the Central Denmark Region in 2010 to 2012.
+
+| Code list | System | Codes | As printed |
+| --- | --- | --- | --- |
+| Heart failure | ICD-10 | `I500`, `I501`, `I502`, `I503`, `I508`, `I509`, `I110`, `I130`, `I132`, `I420`, `I426`, `I427`, `I428`, `I429` | I500, I501, I502, I503, I508, I509, I110, I130, I132, I420, I426, I427, I428, I429 |
+| Heart failure, ICD-8 (earlier events only) | ICD-8 | `42709`, `42710`, `42711`, `42719`, `42899`, `78249` | 42709, 42710, 42711, 42719, 42899, 78249 |
+
+Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S720` is `DS720`).
+
+Lists marked *earlier events only* were used to decide whether an event was the first, not to find the event itself.
+
+**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8 codes matter only when you look back before 1994 for an earlier event.
+
+**As published in Sundbøll et al. 2016**
+
+- **What was validated:** The positive predictive value of a first-time admission for heart failure, and of the first readmission for heart failure. Sensitivity could not be estimated, because patients were sampled on the codes.
+- **Population:** Up to 100 randomly sampled patients per diagnosis, discharged with a first-time primary or secondary diagnosis from departments of cardiology, internal medicine, acute medicine and neurology at Aarhus University Hospital and the regional hospitals of Randers and Herning. For heart failure only inpatient diagnoses were sampled.
+- **Period:** 2010 to 2012 (LPR2)
+- **Diagnosis types:** `A` (action diagnosis), `B` (secondary diagnosis)
+- **Contact types:** inpatient
+- **Lookback for earlier events:** Not given as a number of years. ICD-8 codes were used to identify first-time and recurrent ICD-10 diagnoses (Supplementary Table 1, footnote a).
+- **Reference standard:** The discharge summary, or the full medical record where the summary did not settle it, reviewed by one of three physicians, with a second review where in doubt. Descriptions of ECGs and other tests were used, not the recordings themselves.
+
+| Codes | Measure | Result | Count | From the paper |
+| --- | --- | --- | --- | --- |
+| Heart failure, first-time admission | PPV | 76% (95% CI 66 to 83) | 72/95 | Figure 1 |
+| Heart failure, first-time, primary diagnosis | PPV | 79% (95% CI 64 to 89) | 31/39 | Table 4 |
+| Heart failure, first-time, secondary diagnosis | PPV | 73% (95% CI 60 to 83) | 41/56 | Table 4 |
+| Heart failure, readmission, the first after the initial diagnosis | PPV | 76% (95% CI 67 to 83) | 73/96 | Figure 1 |
+
+*A readmission counted only if it was for a worsening of heart failure and the patient had been discharged for more than 24 hours. Confidence intervals are Wilson score intervals.*
+
+**How to cite:** Sundbøll J, Adelborg K, Munch T, Frøslev T, Sørensen HT, Bøtker HE, Schmidt M. Positive predictive value of cardiovascular diagnoses in the Danish National Patient Registry: a validation study. BMJ Open. 2016;6(11):e012832. doi:10.1136/bmjopen-2016-012832
 
 ## Hip fracture {#hip-fracture}
 
