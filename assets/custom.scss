@@ -23,6 +23,11 @@ $grid-body-width: 1080px;
 
 /*-- scss:rules --*/
 
+// A copy of the icon font with only the icons the site uses, see
+// tools/subset-icons.py. It redefines Quarto's bootstrap-icons font family, so
+// the 180 KB full font is never fetched.
+@import "icons";
+
 /* Striped tables */
 .table > tbody > tr:nth-of-type(odd) > * {
   --bs-table-bg-type: rgba(0, 0, 0, 0.025);
