@@ -63,7 +63,7 @@ to judge how far to trust a recipe. -->
 Cite the page you used, with its address and the date you read it, because the
 guide changes:
 
-> Register Guide contributors. *Page title*. https://registerguide.org/page-name.html. Accessed 2 December 2026.
+> Register Guide contributors. *Outcomes*. https://registerguide.org/outcomes.html. Accessed 2 December 2026.
 
 The "Last modified" date under each page title shows when that page last
 changed. The repository root has a `CITATION.cff` file that reference managers
