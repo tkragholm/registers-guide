@@ -24,10 +24,13 @@ You start from your analysis-ready dataset with one row per cohort row
 ([Assemble and prepare the dataset](data-manipulation.qmd)).
 
 ```r
-library(dplyr) # %>% (pipe)
-library(gtsummary) # tbl_summary() + export functions
+# %>% (pipe)
+library(dplyr)
+# tbl_summary() + export functions
+library(gtsummary)
 
-df <- readRDS("path/to/analysis.rds") # analysis-ready dataset, one row per cohort row (row_id)
+# analysis-ready dataset, one row per cohort row (row_id)
+df <- readRDS("path/to/analysis.rds")
 ```
 
 ## Build the table with `tbl_summary()` {#example}
@@ -38,22 +41,29 @@ the table into columns by a group (e.g. exposure).
 ```r
 table1 <- df %>%
   tbl_summary(
-    by = exposure, # one column per group (omit for an overall table)
-    include = c(age, sex, nmi), # variables to include
+    # one column per group (omit for an overall table)
+    by = exposure,
+    # variables to include
+    include = c(age, sex, nmi),
     statistic = list(
       all_continuous() ~ "{median} ({p25}, {p75})",
       all_categorical() ~ "{n} ({p}%)"
     ),
     digits = all_continuous() ~ 1, # number of decimals for continuous numbers
     label = list(age ~ "Age (years)", sex ~ "Sex", nmi ~ "NMI score"), # nice variable names
-    missing = "ifany", # show an "unknown" row if values are missing
-    missing_text = "Missing" # the text for that row
+    # show an "unknown" row if values are missing
+    missing = "ifany",
+    # the text for that row
+    missing_text = "Missing"
   ) %>%
-  add_overall() %>% # add an "Overall" column: ALL participants combined (both groups)
-  bold_labels() %>% # bold the variable names
+  # add an "Overall" column: ALL participants combined (both groups)
+  add_overall() %>%
+  # bold the variable names
+  bold_labels() %>%
   modify_header(label ~ "**Variable**") # text in the header of the variable column (your choice)
 
-table1 # print the table (display it)
+# print the table (display it)
+table1
 ```
 
 <details>
@@ -77,8 +87,10 @@ table1 # print the table (display it)
 You can add a p-value column with `add_p()`. You can either run it **afterwards** on the finished `table1` (as here), or insert `add_p()` into the chain above right after `tbl_summary()` - the result is the same. Note that hypothesis tests in a plain baseline table are often discouraged (with large register populations they do not test what people assume). Use them deliberately.
 
 ```r
-table1 %>%           # take the already-built table ...
-  add_p()            # ... and add a column of p-values
+# take the already-built table ...
+table1 %>%
+  # ... and add a column of p-values
+  add_p()
 ```
 
 </details>
@@ -95,9 +107,12 @@ censored) and `followup_years` from your analysis-ready dataset (built in
 df %>%
   group_by(exposure) %>% # one line per exposure group
   summarise(
-    events = sum(outcome), # number of outcomes in the group
-    person_years = sum(followup_years), # total follow-up time (person-years)
-    rate_per_1000 = sum(outcome) / sum(followup_years) * 1000 # crude rate per 1000 person-years
+    # number of outcomes in the group
+    events = sum(outcome),
+    # total follow-up time (person-years)
+    person_years = sum(followup_years),
+    # crude rate per 1000 person-years
+    rate_per_1000 = sum(outcome) / sum(followup_years) * 1000
   )
 ```
 
@@ -105,7 +120,8 @@ For a 95% confidence interval around one group's rate, put that group's events
 and person-years into `poisson.test()` (base R, exact Poisson interval):
 
 ```r
-poisson.test(x = 37, T = 4210)$conf.int * 1000 # 37 events, 4210 person-years -> CI per 1000 person-years
+# 37 events, 4210 person-years -> CI per 1000 person-years
+poisson.test(x = 37, T = 4210)$conf.int * 1000
 ```
 
 This is a descriptive rate with no adjustment. The number of events is a cell
@@ -133,17 +149,22 @@ check three things in the table:
 ```r
 # To Excel: as_hux_xlsx() requires the huxtable package to be INSTALLED
 # (you don't need to call library(huxtable) yourself - gtsummary uses it behind the scenes).
-table1 %>% as_hux_xlsx(file = "output/table1.xlsx") # write the table to a .xlsx file in output/
+# write the table to a .xlsx file in output/
+table1 %>% as_hux_xlsx(file = "output/table1.xlsx")
 
 # To Word: requires the flextable package installed
 table1 %>%
-  as_flex_table() %>% # convert to a flextable object ...
-  flextable::save_as_docx(path = "output/table1.docx") # ... and write it to a .docx file
+  # convert to a flextable object ...
+  as_flex_table() %>%
+  # ... and write it to a .docx file
+  flextable::save_as_docx(path = "output/table1.docx")
 
 # Works ALWAYS without extra packages (base R): turn the table into a data frame and save as CSV
 table1 %>%
-  as_tibble() %>% # the table as a plain data frame
-  write.csv("output/table1.csv", row.names = FALSE) # a CSV opens directly in Excel
+  # the table as a plain data frame
+  as_tibble() %>%
+  # a CSV opens directly in Excel
+  write.csv("output/table1.csv", row.names = FALSE)
 ```
 
 If `huxtable` or `flextable` is not available on DST, use the CSV route (base R,

@@ -15,7 +15,7 @@ repatriation tool, after you have checked them against DST's rules.
 
 {{< include /includes/_code-status.qmd >}}
 
-::: {.callout-important}
+::: {.callout-warning}
 **This page is an overview. DST's own rules take precedence, and they can
 change: read them before you export.**
 
@@ -229,8 +229,10 @@ Make a quick overview of missing values, so you see the small cells immediately
 instead of adding figures up in your head:
 
 ```r
-colSums(is.na(df)) # number of NAs per column - spot any 1-4 at a glance
-table(df$income_cat, useNA = "always") # one column at a time; shows NA as its own category (otherwise hidden)
+# number of NAs per column - spot any 1-4 at a glance
+colSums(is.na(df))
+# one column at a time; shows NA as its own category (otherwise hidden)
+table(df$income_cat, useNA = "always")
 ```
 
 `table()` hides NA by default; `useNA = "always"` shows the NA row. See

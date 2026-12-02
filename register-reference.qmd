@@ -222,12 +222,14 @@ match, and note that the two registers overlap for 1970-2001 - so without the
 `distinct()` every early death is counted twice:
 
 ```r
-deaths <- bind_rows(                                          # bind_rows() needs tables in R
+# bind_rows() needs tables in R
+deaths <- bind_rows(
   dod %>% select(pnr, death_date = doddato) %>% collect(),
   dodsaars %>% select(pnr, death_date = d_dodsdto) %>% collect()
 ) %>%
   mutate(death_date = as.Date(death_date)) %>%
-  distinct(pnr, .keep_all = TRUE) # keeps the DOD row, since it comes first
+  # keeps the DOD row, since it comes first
+  distinct(pnr, .keep_all = TRUE)
 ```
 
 </details>
@@ -336,7 +338,7 @@ yourself.
 
 </details>
 
-::: {.callout-warning}
+::: {.callout-important}
 **If you forget to query the psychiatric registers** for the period 1995--2019,
 you miss all dementia diagnoses (F00--F03) recorded at geriatric psychiatry
 outpatient clinics and memory clinics. Those patients will appear dementia-free
@@ -353,12 +355,15 @@ three names. That is data processing, not the register. Run `colnames()` first,
 and rename to `recnum` and `pnr` if yours differ:
 
 ```r
-library(fastreg) # read_register()
-library(dplyr) # %>%, rename_with(), rename(), any_of()
+# read_register()
+library(fastreg)
+# %>%, rename_with(), rename(), any_of()
+library(dplyr)
 
 psyk_adm <- read_register("t_psyk_adm") %>%
   rename_with(tolower) %>%
-  rename(any_of(c(pnr = "v_cpr", recnum = "k_recnum"))) # renames only if your delivery has these names
+  # renames only if your delivery has these names
+  rename(any_of(c(pnr = "v_cpr", recnum = "k_recnum")))
 ```
 
 {{< include _generated/t_psyk_adm-columns.md >}}
@@ -368,7 +373,8 @@ psyk_adm <- read_register("t_psyk_adm") %>%
 ```r
 psyk_diag <- read_register("t_psyk_diag") %>%
   rename_with(tolower) %>%
-  rename(any_of(c(recnum = "v_recnum"))) # renames only if your delivery has this name
+  # renames only if your delivery has this name
+  rename(any_of(c(recnum = "v_recnum")))
 ```
 
 {{< include _generated/t_psyk_diag-columns.md >}}
@@ -466,13 +472,17 @@ A few rows have no contact to join to, and DST flags them for you in
 :::
 
 ```r
-library(fastreg) # read_register()
-library(dplyr) # filter, select, inner_join, mutate, collect
+# read_register()
+library(fastreg)
+# filter, select, inner_join, mutate, collect
+library(dplyr)
 
 proc <- read_register("lpr_a_procregistrering") %>%
   rename_with(tolower) %>%
-  filter(lprindberetningssystem == "LPR3") %>% # same duplicate filter as the contacts
-  semi_join(tibble(proc_kode = MY_CODES), by = "proc_kode", copy = TRUE) %>% # your SKS codes (not %in%: see Extract from LPR)
+  # same duplicate filter as the contacts
+  filter(lprindberetningssystem == "LPR3") %>%
+  # your SKS codes (not %in%: see Extract from LPR)
+  semi_join(tibble(proc_kode = MY_CODES), by = "proc_kode", copy = TRUE) %>%
   select(dw_ek_kontakt, proc_starttidspunkt)
 
 surgery <- read_register("lpr_a_kontakt") %>%
@@ -481,8 +491,10 @@ surgery <- read_register("lpr_a_kontakt") %>%
   select(dw_ek_kontakt, pnr) %>% # pnr lives here
   inner_join(proc, by = "dw_ek_kontakt") %>%
   select(pnr, date_procedure = proc_starttidspunkt) %>%
-  collect() %>% # fetch into R first ...
-  mutate(date_procedure = as.Date(date_procedure)) # ... then datetime -> date (see DST pitfall 4)
+  # fetch into R first ...
+  collect() %>%
+  # ... then datetime -> date (see DST pitfall 4)
+  mutate(date_procedure = as.Date(date_procedure))
 ```
 
 ### lpr_sksube - SKS examinations and treatments (ZZ codes)
@@ -512,7 +524,8 @@ another. Run `colnames()` first.
 surg_lpr2 <- read_register("lpr_sksopr") %>%
   rename_with(tolower) %>%
   mutate(code = toupper(c_opr)) %>%
-  semi_join(tibble(code = SKS_CODES), by = "code", copy = TRUE) %>% # your codes (not %in%: see Extract from LPR)
+  # your codes (not %in%: see Extract from LPR)
+  semi_join(tibble(code = SKS_CODES), by = "code", copy = TRUE) %>%
   left_join(
     read_register("lpr_adm") %>%
       rename_with(tolower) %>%
@@ -525,7 +538,8 @@ surg_lpr2 <- read_register("lpr_sksopr") %>%
 # SKS from LPR3 (2019 and onwards) - join via dw_ek_kontakt
 surg_lpr3 <- read_register("lpr_a_procregistrering") %>%
   rename_with(tolower) %>%
-  filter(lprindberetningssystem == "LPR3") %>% # else 2017-2018 rows double-count surg_lpr2
+  # else 2017-2018 rows double-count surg_lpr2
+  filter(lprindberetningssystem == "LPR3") %>%
   mutate(code = toupper(proc_kode)) %>%
   semi_join(tibble(code = SKS_CODES), by = "code", copy = TRUE) %>%
   left_join(
@@ -536,8 +550,10 @@ surg_lpr3 <- read_register("lpr_a_procregistrering") %>%
     by = "dw_ek_kontakt"
   ) %>%
   select(pnr, surgery_date = proc_starttidspunkt, surgery_code = proc_kode) %>%
-  collect() %>%                                     # fetch into R first ...
-  mutate(surgery_date = as.Date(surgery_date))      # ... then datetime -> date (see DST pitfall 4)
+  # fetch into R first ...
+  collect() %>%
+  # ... then datetime -> date (see DST pitfall 4)
+  mutate(surgery_date = as.Date(surgery_date))
 
 # Combined
 surg_all <- bind_rows(surg_lpr2, surg_lpr3)
@@ -564,7 +580,7 @@ medicine and medicine given during a hospital admission are not in it
 
 </details>
 
-::: {.callout-warning}
+::: {.callout-important}
 **Filtering on `atc2` fails silently.** The level columns are shorter than the
 full code: `atc2` holds three characters, so `grepl("N02A", atc2)` matches
 nothing and returns zero rows without an error. Filter on `atc` and keep the
@@ -838,7 +854,7 @@ already carries a curated subset of medical facts (diagnosis, weight, Apgar
 score, smoking status) that Sundhedsdatastyrelsen resolves from the
 underlying LPR3 contacts.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Numeric fields use -1 as "not stated", not `NA`.** `Vaegt_Barn`,
 `Laengde_Barn`, `Hovedomfang`, `Abdominalomfang`, `Placentavaegt`, `Paritet`,
 `Apgarscore` and `BMI_Mor` (as `-1.0`) all use this sentinel. A mean computed
@@ -986,7 +1002,7 @@ for cancer than LPR diagnoses. Running since 1943, which makes it one of the
 longest continuous cancer registries anywhere. Use it for cancer as an outcome
 or an exclusion.
 
-::: {.callout-important}
+::: {.callout-warning}
 **It is not a DST register.** The Cancer Register is held by
 Sundhedsdatastyrelsen and does not appear in DST's register list at all: a
 project reaches it through Forskerservice, on a separate application. The person
@@ -1095,7 +1111,7 @@ Laboratory and blood test results: HbA1c, lipids, creatinine. A **very large
 register**, so filter with arrow or duckplyr **before**
 you `collect()` into R.
 
-::: {.callout-important}
+::: {.callout-warning}
 **It is not a DST register.** This is Laboratoriedatabasens Forskertabel (LAB_F),
 held by Sundhedsdatastyrelsen and reached through Forskerservice. It is not in
 DST's register list. The exact table name can still differ by project: `lab_forsker`

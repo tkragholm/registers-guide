@@ -145,22 +145,29 @@ counts the rows with dose 0, so you can see where and when they occur in your
 delivery.
 
 ```r
-library(dplyr)   # rename_with, filter, select, collect, mutate, count
-library(ggplot2) # ggplot, geom_col, facet_wrap
+# rename_with, filter, select, collect, mutate, count
+library(dplyr)
+# ggplot, geom_col, facet_wrap
+library(ggplot2)
 
 smr_counts <- smr %>%
   rename_with(tolower) %>%
-  filter(grepl("^L01XC|^L01F", c_atc)) %>%    # monoclonal antibodies: old code L01XC, current code L01F
-  select(k_region_id, d_adm, v_adm_dosis, c_slettet) %>% # no c_slettet in your delivery: drop it here
+  # monoclonal antibodies: old code L01XC, current code L01F
+  filter(grepl("^L01XC|^L01F", c_atc)) %>%
+  # no c_slettet in your delivery: drop it here
+  select(k_region_id, d_adm, v_adm_dosis, c_slettet) %>%
   collect() %>%
   filter(c_slettet == 0) %>%                  # ... and drop this line
   mutate(month = as.Date(format(as.Date(d_adm), "%Y-%m-01"))) %>%
   count(k_region_id, month,
-        dose_0 = v_adm_dosis == 0)            # administrations per region and month, dose 0 or not
+        # administrations per region and month, dose 0 or not
+        dose_0 = v_adm_dosis == 0)
 
 ggplot(smr_counts, aes(x = month, y = n, fill = dose_0)) +
-  geom_col() +                                 # stacked: the dose-0 rows show as their own colour
-  facet_wrap(~ k_region_id, scales = "free_y") # one panel per region
+  # stacked: the dose-0 rows show as their own colour
+  geom_col() +
+  # one panel per region
+  facet_wrap(~ k_region_id, scales = "free_y")
 ```
 
 A figure that leaves the research machine must be aggregated, as in [Figures

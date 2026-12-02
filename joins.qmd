@@ -91,16 +91,19 @@ afterwards (did the row count grow?).
 ### The joins you will use
 
 ```r
-library(dplyr) # left_join, inner_join, semi_join, anti_join
+# left_join, inner_join, semi_join, anti_join
+library(dplyr)
 
 # left_join: keep ALL rows from x, add columns from y
 # Persons in x without a match in y get NA.
 result <- cohort %>%
-  left_join(outcome, by = "row_id") # all cohort rows retained; outcome = NA if no event
+  # all cohort rows retained; outcome = NA if no event
+  left_join(outcome, by = "row_id")
 
 # inner_join: keep only rows with a match in BOTH tables
 result <- lpr_adm %>%
-  inner_join(lpr_diag, by = "recnum") # only contacts with at least one diagnosis
+  # only contacts with at least one diagnosis
+  inner_join(lpr_diag, by = "recnum")
 
 # right_join: keep all rows from y (rarely used)
 # full_join: keep all rows from both (rarely used)
@@ -114,11 +117,13 @@ result <- lpr_adm %>%
 
 # semi_join: keep rows in x THAT HAVE a match in y
 bef_in_cohort <- bef %>%
-  semi_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE) # only BEF rows for cohort members
+  # only BEF rows for cohort members
+  semi_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE)
 
 # anti_join: keep rows in x THAT DO NOT HAVE a match in y
 bef_not_in_cohort <- bef %>%
-  anti_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE) # only BEF rows for non-cohort members
+  # only BEF rows for non-cohort members
+  anti_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE)
 # also used for diagnostics - see "Validate your join" below
 ```
 
@@ -154,14 +159,15 @@ those 25 are filtered down to the 5 where the year also matches - 2018 against
 ```r
 # Join on pnr AND year: a row matches only when BOTH columns are equal
 bef_akm <- bef %>%
-  left_join(akm, by = c("pnr", "year")) # 2018 BEF joins only to 2018 AKM
+  # 2018 BEF joins only to 2018 AKM
+  left_join(akm, by = c("pnr", "year"))
 ```
 
 If instead you join a finished extract onto the cohort, each has **one row per
 `row_id`**, and `row_id` alone is enough - there is no extra dimension to keep
 track of.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Do not assume "one row per person per year" - check it.** A BEF delivery can
 contain duplicate `(pnr, year)` rows (the delivery this guide was written from
 did), and adding the year as a key does not save you from those: a person with
@@ -178,7 +184,8 @@ bef %>%
   count() %>%
   collect()
 
-bef <- bef %>% distinct(pnr, year, .keep_all = TRUE) # keep one row per person-year
+# keep one row per person-year
+bef <- bef %>% distinct(pnr, year, .keep_all = TRUE)
 ```
 
 `left_join()` will not warn you. It just returns more rows than you started
@@ -202,12 +209,16 @@ cohort2 <- cohort %>% left_join(outcome, by = "row_id")
 nrow(cohort2) # should still be 4,823
 
 # Check 2: how many got a match?
-sum(!is.na(cohort2$event_date)) # number with outcome
-sum(is.na(cohort2$event_date)) # number without - expected censored?
+# number with outcome
+sum(!is.na(cohort2$event_date))
+# number without - expected censored?
+sum(is.na(cohort2$event_date))
 
 # Check 3: who did NOT match? (diagnostic - not necessarily an error)
-missing <- anti_join(cohort, outcome, by = "row_id") # cohort rows not found in outcome
-nrow(missing) # 0 = all matched; > 0 = investigate
+# cohort rows not found in outcome
+missing <- anti_join(cohort, outcome, by = "row_id")
+# 0 = all matched; > 0 = investigate
+nrow(missing)
 ```
 
 ::: {.callout-tip}
@@ -236,10 +247,13 @@ sheets together vertically.
 ```r
 # bind_rows: LPR2 and LPR3 have the same columns (pnr, date_contact, icd3)
 # → stack them vertically into one combined diagnosis register
-lpr2_dx # 45,000 rows - diagnoses up to March 2019
-lpr3_dx # 32,000 rows - diagnoses from February/March 2019 onwards
+# 45,000 rows - diagnoses up to March 2019
+lpr2_dx
+# 32,000 rows - diagnoses from February/March 2019 onwards
+lpr3_dx
 
-all_dx <- bind_rows(lpr2_dx, lpr3_dx) # 77,000 rows - both periods combined
+# 77,000 rows - both periods combined
+all_dx <- bind_rows(lpr2_dx, lpr3_dx)
 ```
 
 Columns missing in one table (e.g. a column that only exists in LPR3) are
@@ -266,19 +280,24 @@ with zero or negative follow-up were counted and dropped there. Join it with
 `inner_join()`, which keeps only those rows:
 
 ```r
-library(dplyr) # %>%, select(), inner_join(), left_join()
+# %>%, select(), inner_join(), left_join()
+library(dplyr)
 
 # The cohort: one row per row_id, with the columns that identify a row and the
 # ones the cohort owns. Everything else comes from the extracts.
 cohort <- readRDS("path/to/full_cohort.rds") %>%
   select(row_id, pnr, index_date, exposed, sex, foed_dag,
-         any_of("match_id")) # any_of(): kept if the column exists
+         # any_of(): kept if the column exists
+         any_of("match_id"))
 
-followup <- readRDS("path/to/extract_followup.rds") # row_id, censor_date, time_days, followup_years, outcome, status_code
+# row_id, censor_date, time_days, followup_years, outcome, status_code
+followup <- readRDS("path/to/extract_followup.rds")
 
 cohort <- cohort %>%
-  inner_join(followup, by = "row_id") # keeps the rows with time at risk
-stopifnot(nrow(cohort) == nrow(followup)) # every follow-up row found its cohort row
+  # keeps the rows with time at risk
+  inner_join(followup, by = "row_id")
+# every follow-up row found its cohort row
+stopifnot(nrow(cohort) == nrow(followup))
 ```
 
 ## Attach covariates measured at index {#attach-covariates}
@@ -287,14 +306,17 @@ Socioeconomic position and the NMI (Nordic Multimorbidity Index) score are
 measured relative to the index date. Each extract has one row per `row_id`.
 
 ```r
-ses_data <- readRDS("path/to/extract_ses.rds")    # row_id, education_cat, occupation_cat, income_cat
-nmi_data <- readRDS("path/to/extract_nmi.rds")    # row_id, nmi - see nmi.qmd
+# row_id, education_cat, occupation_cat, income_cat
+ses_data <- readRDS("path/to/extract_ses.rds")
+# row_id, nmi - see nmi.qmd
+nmi_data <- readRDS("path/to/extract_nmi.rds")
 
 n_before <- nrow(cohort)
 cohort <- cohort %>%
   left_join(ses_data, by = "row_id") %>%
   left_join(nmi_data, by = "row_id")
-stopifnot(nrow(cohort) == n_before)   # a join that multiplied rows stops here
+# a join that multiplied rows stops here
+stopifnot(nrow(cohort) == n_before)
 ```
 
 ## Derived variables: create new columns {#derived-variables-create-new-columns}
@@ -349,28 +371,34 @@ this page only assembles the analysis dataset around it. Design choices
 study](plan-your-study.qmd#comparator-cohort).
 :::
 
-::: {.callout-important}
+::: {.callout-warning}
 **End with `select()` - keep only the columns the analysis requires.**
 
 ```r
 cohort_final <- cohort %>%
   select(
     row_id,
-    pnr, # the person: the cluster for clustered standard errors
+    # the person: the cluster for clustered standard errors
+    pnr,
     index_date,
-    exposure = exposed, # renamed: the analysis pages call it `exposure`
+    # renamed: the analysis pages call it `exposure`
+    exposure = exposed,
     censor_date,
     time_days,
     followup_years,
     outcome,
-    status_code, # the three-value status for competing risks
-    age, # from Derived variables above
+    # the three-value status for competing risks
+    status_code,
+    # from Derived variables above
+    age,
     sex,
-    nmi, # nmi and the three _cat columns: from Attach covariates above
+    # nmi and the three _cat columns: from Attach covariates above
+    nmi,
     occupation_cat,
     education_cat,
     income_cat,
-    any_of("match_id") # the matched set, if you matched (Time to event: strata(match_id))
+    # the matched set, if you matched (Time to event: strata(match_id))
+    any_of("match_id")
   )
 
 saveRDS(cohort_final, "path/to/analysis.rds") # save the final dataset
@@ -382,14 +410,16 @@ saveRDS(cohort_final, "path/to/analysis.rds") # save the final dataset
 
 ```r
 # Complete recipe: cohort -> analysis-ready dataset ----------------------------
-library(dplyr)   # left_join, inner_join, mutate, select
+# left_join, inner_join, mutate, select
+library(dplyr)
 
 # 0. Load your cohort ----------------------------------------------------------
 # One row per row_id. Keep only the columns that identify a row and the ones
 # the cohort owns; everything else is attached from the extracts below.
 cohort <- readRDS("path/to/full_cohort.rds") %>%
   select(row_id, pnr, index_date, exposed, sex, foed_dag,
-         any_of("match_id")) # any_of(): kept if the column exists
+         # any_of(): kept if the column exists
+         any_of("match_id"))
 
 # THE JOIN KEY. Every extract is keyed on row_id, because it is measured
 # relative to that row's index date.
@@ -400,33 +430,42 @@ cohort <- readRDS("path/to/full_cohort.rds") %>%
 # risk were dropped there, so inner_join() keeps only the rows at risk.
 followup <- readRDS("path/to/extract_followup.rds")
 cohort <- cohort %>% inner_join(followup, by = "row_id")
-stopifnot(nrow(cohort) == nrow(followup))   # every follow-up row found its cohort row
+# every follow-up row found its cohort row
+stopifnot(nrow(cohort) == nrow(followup))
 
 # 2. Link covariates (SES, comorbidity) ----------------------------------------
 # The extracts below are measured relative to the index date and have one row
 # per row_id.
-ses_data <- readRDS("path/to/extract_ses.rds")    # row_id, education_cat, occupation_cat, income_cat
-nmi_data <- readRDS("path/to/extract_nmi.rds")    # row_id, nmi - see nmi.qmd
+# row_id, education_cat, occupation_cat, income_cat
+ses_data <- readRDS("path/to/extract_ses.rds")
+# row_id, nmi - see nmi.qmd
+nmi_data <- readRDS("path/to/extract_nmi.rds")
 
 n_before <- nrow(cohort)
 cohort <- cohort %>%
   left_join(ses_data, by = "row_id") %>%
   left_join(nmi_data, by = "row_id")
-stopifnot(nrow(cohort) == n_before)   # same number of rows as before the joins
+# same number of rows as before the joins
+stopifnot(nrow(cohort) == n_before)
 
 # 3. Age at index --------------------------------------------------------------
 cohort <- cohort %>%
-  mutate(age = as.numeric(index_date - foed_dag) / 365.25)   # 365.25 = leap years
+  # 365.25 = leap years
+  mutate(age = as.numeric(index_date - foed_dag) / 365.25)
 
 # 4. Keep ONLY the columns the analysis requires -------------------------------
 cohort_final <- cohort %>%
   select(row_id, pnr, index_date, exposure = exposed, censor_date, time_days, followup_years,
          outcome, status_code, age, sex, nmi, occupation_cat, education_cat, income_cat,
-         any_of("match_id")) # the matched set, if you matched
+         # the matched set, if you matched
+         any_of("match_id"))
 
-saveRDS(cohort_final, "path/to/analysis.rds")  # save the final dataset
-nrow(cohort_final)   # the cohort rows with time at risk
-names(cohort_final)  # did every join actually add the columns you expected?
+# save the final dataset
+saveRDS(cohort_final, "path/to/analysis.rds")
+# the cohort rows with time at risk
+nrow(cohort_final)
+# did every join actually add the columns you expected?
+names(cohort_final)
 ```
 
 </details>

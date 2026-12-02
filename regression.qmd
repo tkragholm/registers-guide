@@ -58,8 +58,10 @@ environment on DST (Statistics Denmark).
 ## Starting point
 
 ```r
-library(dplyr) # %>% (pipe)
-library(gtsummary) # tbl_regression() for clean output
+# %>% (pipe)
+library(dplyr)
+# tbl_regression() for clean output
+library(gtsummary)
 
 df <- readRDS("path/to/analysis.rds") # analysis-ready dataset
 ```
@@ -71,10 +73,13 @@ model <- glm(
   outcome ~ exposure + age + sex, # outcome explained by exposure + covariates
   data = df,
   family = binomial
-) # family = binomial -> logistic regression
+# family = binomial -> logistic regression
+)
 
-model %>% # pass the model on to a table
-  tbl_regression(exponentiate = TRUE) # exponentiate = TRUE -> odds ratios (OR)
+# pass the model on to a table
+model %>%
+  # exponentiate = TRUE -> odds ratios (OR)
+  tbl_regression(exponentiate = TRUE)
 ```
 
 - `family = binomial` makes it logistic regression.
@@ -98,7 +103,8 @@ could have the outcome, use [Cox](time-to-event.qmd) or
 # bmi stands for any continuous outcome. The example analysis dataset has
 # none, so replace it with your own column.
 lm(bmi ~ exposure + age + sex, data = df) %>% # linear model for a continuous outcome
-  tbl_regression() # coefficients (no exponentiation)
+  # coefficients (no exponentiation)
+  tbl_regression()
 ```
 
 **Assumptions:** a linear relationship, constant variance (homoscedasticity),
@@ -120,8 +126,10 @@ library(survival) # clogit()
 clogit(
   case ~ exposure + education + strata(match_id), # strata() = the matched set
   data = cc
-) %>% # cc = your case-control dataset (from the Case-control page)
-  tbl_regression(exponentiate = TRUE) # -> odds ratios
+# cc = your case-control dataset (from the Case-control page)
+) %>%
+  # -> odds ratios
+  tbl_regression(exponentiate = TRUE)
 ```
 
 - `strata(match_id)` tells the model which rows belong to the same matched set
@@ -159,7 +167,8 @@ model <- glm(
 )
 
 model %>%
-  tbl_regression(exponentiate = TRUE) # OR for each term, including the interaction term
+  # OR for each term, including the interaction term
+  tbl_regression(exponentiate = TRUE)
 ```
 
 - `exposure * sex` means "both variables plus their interplay". It is the
@@ -217,7 +226,8 @@ may be (via the number of *degrees of freedom* - how many "bends" the curve may
 have).
 
 ```r
-library(splines) # ns() = "natural spline" (a smooth curve)
+# ns() = "natural spline" (a smooth curve)
+library(splines)
 
 glm(
   outcome ~ ns(age, df = 3) + exposure + sex, # age as a smooth curve instead of a straight line
@@ -279,12 +289,15 @@ or IPTW gives one - see [IP weighting](weighting-iptw.qmd).
 When the same person appears several times in the dataset - e.g. if the comparison cohort is matched **with replacement**, or a comparison person later becomes exposed (crossover, see [Comparison cohort](comparison-cohort.qmd)) - the rows are not independent. If you ignore this, the confidence intervals come out too narrow. The fix is **clustered (robust) standard errors**: a way of computing the uncertainty that accounts for rows from the same person being linked. If each person appears only once, you do not need this.
 
 ```r
-library(sandwich)                        # vcovCL(): "sandwich" estimator of the variance
-library(lmtest)                          # coeftest(): test the coefficients with a chosen variance
+# vcovCL(): "sandwich" estimator of the variance
+library(sandwich)
+# coeftest(): test the coefficients with a chosen variance
+library(lmtest)
 
 model <- glm(outcome ~ exposure + age + sex, data = df, family = binomial)
 
-coeftest(model,                          # show the coefficients ...
+# show the coefficients ...
+coeftest(model,
          vcov = vcovCL(model, cluster = ~ pnr))  # ... with SEs clustered on person id
 ```
 

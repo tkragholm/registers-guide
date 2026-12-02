@@ -33,16 +33,19 @@ emigration or end of study; see [Follow-up and
 censoring](follow-up.qmd#follow-up-time) for the construction itself.
 
 ```r
-library(survival) # Surv(), survfit(), coxph(), cox.zph()
+# Surv(), survfit(), coxph(), cox.zph()
+library(survival)
 
-df <- readRDS("path/to/analysis.rds") # analysis-ready dataset, one row per cohort row (row_id)
+# analysis-ready dataset, one row per cohort row (row_id)
+df <- readRDS("path/to/analysis.rds")
 
 # Surv() combines time + status into one "survival object" used by all the models:
 #   time_days = days from index to event OR censoring (whichever comes first)
 #   outcome   = 1 if the event occurred, 0 if the person was censored
 # We build the object here ONLY to see what Surv() produces:
 survival_obj <- Surv(time = df$time_days, event = df$outcome)
-survival_obj # view the object: a "+" marks a censored person (e.g. 12+)
+# view the object: a "+" marks a censored person (e.g. 12+)
+survival_obj
 
 # In practice you don't need to store it: in the models below you write
 # Surv(...) directly in the formula. It is shown here only for understanding.
@@ -64,10 +67,14 @@ fit <- survfit(
 ggsurvplot(
   fit,
   data = df,
-  pval = TRUE, # show the log-rank test p-value
-  conf.int = TRUE, # show confidence bands around the curves
-  risk.table = TRUE, # table below the figure: number at risk over time
-  xlab = "Days since index", # axis labels
+  # show the log-rank test p-value
+  pval = TRUE,
+  # show confidence bands around the curves
+  conf.int = TRUE,
+  # table below the figure: number at risk over time
+  risk.table = TRUE,
+  # axis labels
+  xlab = "Days since index",
   ylab = "Event-free proportion"
 )
 ```
@@ -103,8 +110,10 @@ library(gtsummary) # tbl_regression()
 # Without replacement (each person appears only once): an ordinary Cox model.
 cox <- coxph(Surv(time_days, outcome) ~ exposure + age + sex, data = df)
 
-cox %>% # pass the model on to a clean table
-  tbl_regression(exponentiate = TRUE) # exponentiate = TRUE -> hazard ratios
+# pass the model on to a clean table
+cox %>%
+  # exponentiate = TRUE -> hazard ratios
+  tbl_regression(exponentiate = TRUE)
 ```
 
 A hazard ratio is a ratio of rates (hazards) over follow-up: 1 = no difference,
@@ -126,8 +135,10 @@ coxph(
   Surv(time_days, outcome) ~ exposure + age + sex,
   data = df,
   cluster = pnr
-) %>% # <- the only change: cluster on person id
-  tbl_regression(exponentiate = TRUE) # HR unchanged; only the CIs become correct (usually wider)
+# <- the only change: cluster on person id
+) %>%
+  # HR unchanged; only the CIs become correct (usually wider)
+  tbl_regression(exponentiate = TRUE)
 ```
 
 Note the syntax: `coxph()` takes the cluster variable as an **argument** without
@@ -143,7 +154,8 @@ own baseline hazard.
 
 ```r
 coxph(Surv(time_days, outcome) ~ exposure + strata(match_id), data = df, cluster = pnr) %>% # cluster = pnr only if people repeat across sets
-  tbl_regression(exponentiate = TRUE) # factors matched on exactly are constant within a set, so the strata already handle them
+  # factors matched on exactly are constant within a set, so the strata already handle them
+  tbl_regression(exponentiate = TRUE)
 ```
 
 ::: {.callout-note}
@@ -168,7 +180,8 @@ index (**delayed entry**), so `Surv()` needs both entry and exit age -
 ```r
 df <- df %>%
   mutate(
-    age_at_exit = age + time_days / 365.25 # age = age at index, in years with decimals (from Link your extracts)
+    # age = age at index, in years with decimals (from Link your extracts)
+    age_at_exit = age + time_days / 365.25
   )
 coxph(Surv(age, age_at_exit, outcome) ~ exposure + sex, data = df) # age is the time axis, so not a covariate
 ```
@@ -182,9 +195,12 @@ an effect that changes over time. Check it with `cox.zph()`, which is based on
 the scaled Schoenfeld residuals (in short, whether the effect drifts over time).
 
 ```r
-ph <- cox.zph(cox) # formal PH test per variable + global
-print(ph) # small p-value = evidence against proportional hazards
-plot(ph) # residual curve per variable; a sloping curve
+# formal PH test per variable + global
+ph <- cox.zph(cox)
+# small p-value = evidence against proportional hazards
+print(ph)
+# residual curve per variable; a sloping curve
+plot(ph)
 #   indicates a non-proportional hazard
 ```
 
@@ -237,13 +253,18 @@ library(tidycmprsk) # cuminc(), crr()
 df <- df %>%
   mutate(
     status = factor(
-      status_code, # your raw code, one value per person (e.g. 0/1/2)
-      levels = c(0, 1, 2), # the order sets the meaning:
+      # your raw code, one value per person (e.g. 0/1/2)
+      status_code,
+      # the order sets the meaning:
+      levels = c(0, 1, 2),
       labels = c(
-        "censored", #   1st level = censored (MUST be first)
-        "outcome", #   2nd level = your outcome (the one crr models)
+        #   1st level = censored (MUST be first)
+        "censored",
+        #   2nd level = your outcome (the one crr models)
+        "outcome",
         "death"
-      ) #   3rd level = the competing risk
+      #   3rd level = the competing risk
+      )
     )
   )
 ```
@@ -267,7 +288,8 @@ outcomes, so death no longer "steals" risk from the outcome. (This is about the
 cuminc(
   Surv(time_days, status) ~ exposure, # one curve per exposure group
   data = df
-) # also gives Gray's test for a group difference
+# also gives Gray's test for a group difference
+)
 ```
 
 ### 3. Regression: pick the model to match your question
@@ -291,11 +313,13 @@ coxph(
   Surv(time_days, status == "outcome") ~ exposure + age + sex,
   data = df
 ) %>%
-  tbl_regression(exponentiate = TRUE) # -> cause-specific hazard ratio
+  # -> cause-specific hazard ratio
+  tbl_regression(exponentiate = TRUE)
 
 # Absolute risk - Fine-Gray: uses the factor status directly (outcome vs. competing)
 crr(Surv(time_days, status) ~ exposure + age + sex, data = df) %>%
-  tbl_regression(exponentiate = TRUE) # -> subdistribution hazard ratio
+  # -> subdistribution hazard ratio
+  tbl_regression(exponentiate = TRUE)
 ```
 
 Neither hazard ratio is a risk ratio. The subdistribution hazard ratio tells

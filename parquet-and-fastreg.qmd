@@ -93,7 +93,7 @@ The recommended tool is the [`fastreg`](https://dp-next.github.io/fastreg/)
 package (dp-next, on the Comprehensive R Archive Network, where R packages are published, CRAN). It converts SAS registers to Parquet (partitioned by
 year) and lets you read them back by **name**.
 
-::: {.callout-important}
+::: {.callout-note}
 **Use fastreg's own guide for the conversion code.** The exact commands are
 documented - and kept up to date by the maintainers - in fastreg's [Getting
 started vignette](https://dp-next.github.io/fastreg/articles/fastreg.html). We
@@ -131,7 +131,8 @@ sas_file  <- "E:/rawdata/[projectnumber]/rawdata/my_register.sas7bdat"
 parq_path <- "E:/workdata/[projectnumber]/[your-parquet-folder]/my_register/"
 
 # 1. Read the SAS file into R
-df <- read_sas(sas_file)            # reads the entire file into RAM - we call it "df", but you can use any name
+# reads the entire file into RAM - we call it "df", but you can use any name
+df <- read_sas(sas_file)
 
 # 2. Standardise column names
 df <- df %>% rename_with(tolower)
@@ -206,7 +207,7 @@ fastreg version: up to 0.14.2 (which includes the CRAN release, 0.14.1) it is a
 `class()` starts with `"prudent_duckplyr_df"`. Check yours with
 `packageVersion("fastreg")`.
 
-::: {.callout-important}
+::: {.callout-warning}
 **`read_parquet_dataset()` does not use your `options()` path.** Only
 `read_register()` looks names up under the folders you set. The two
 `read_parquet_*()` functions need the **full path**, including any subfolders

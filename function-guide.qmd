@@ -18,38 +18,38 @@ know the function name, search the page with Ctrl+F (Windows) or Cmd+F (Mac).
 
 {{< include /includes/_code-status.qmd >}}
 
-::: {.callout-note title="Jump directly to"}
-  | Topic                             | Section                                                                       |
-  | --------------------------------- | ----------------------------------------------------------------------------- |
-  | The pipe `%>%`                    | [The pipe](#the-pipe)                                                         |
-  | Load register / open parquet file | [Data loading](#data-loading)                                                 |
-  | Filter rows                       | [Rows: filter and deduplicate](#rows-filter-and-deduplicate)                  |
-  | Select or add columns             | [Columns: select, add, transform](#columns-select-add-transform)              |
-  | Rename columns                    | [Column names](#column-names)                                                 |
-  | Group, count and aggregate        | [Groups and aggregation](#groups-and-aggregation)                             |
-  | Join two tables                   | [Join - assemble tables](#join-assemble-tables)                               |
-  | Pivot (wide ↔ long format)        | [Reshaping](#reshaping)                                                       |
-  | `collect()` and lazy evaluation   | [Lazy query](#lazy-query)                                                     |
-  | Dates and text                    | [Text operations](#text-operations) · [Numbers and dates](#numbers-and-dates) |
-  | Debugging                         | [Diagnostics and debugging](#diagnostics-and-debugging)                       |
-:::
+**Jump directly to**
 
-::: {.callout-tip title="The most important functions - start here"}
+| Topic                             | Section                                                                       |
+| --------------------------------- | ----------------------------------------------------------------------------- |
+| The pipe `%>%`                    | [The pipe](#the-pipe)                                                         |
+| Load register / open parquet file | [Data loading](#data-loading)                                                 |
+| Filter rows                       | [Rows: filter and deduplicate](#rows-filter-and-deduplicate)                  |
+| Select or add columns             | [Columns: select, add, transform](#columns-select-add-transform)              |
+| Rename columns                    | [Column names](#column-names)                                                 |
+| Group, count and aggregate        | [Groups and aggregation](#groups-and-aggregation)                             |
+| Join two tables                   | [Join - assemble tables](#join-assemble-tables)                               |
+| Pivot (wide ↔ long format)        | [Reshaping](#reshaping)                                                       |
+| `collect()` and lazy evaluation   | [Lazy query](#lazy-query)                                                     |
+| Dates and text                    | [Text operations](#text-operations) · [Numbers and dates](#numbers-and-dates) |
+| Debugging                         | [Diagnostics and debugging](#diagnostics-and-debugging)                       |
+
+**The most important functions - start here**
+
 If you understand the 6 functions below, you can read most lines of register
 data code.
 
-  | Function                          | What it does                                                                    |
-  | --------------------------------- | ------------------------------------------------------------------------------- |
-  | `read_register("name")`           | Opens a lazy connection to a register (without fastreg: `open_dataset("path")`) |
-  | `filter(condition)`               | Keeps only the rows that satisfy the condition                                  |
-  | `select(col1, col2)`              | Keeps only the specified columns                                                |
-  | `mutate(new_col = ...)`           | Adds or changes a column                                                        |
-  | `left_join(other_df, by = "key")` | Joins two tables on a shared key                                                |
-  | `collect()`                       | Fetches data from parquet into R's memory                                       |
+| Function                          | What it does                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------- |
+| `read_register("name")`           | Opens a lazy connection to a register (without fastreg: `open_dataset("path")`) |
+| `filter(condition)`               | Keeps only the rows that satisfy the condition                                  |
+| `select(col1, col2)`              | Keeps only the specified columns                                                |
+| `mutate(new_col = ...)`           | Adds or changes a column                                                        |
+| `left_join(other_df, by = "key")` | Joins two tables on a shared key                                                |
+| `collect()`                       | Fetches data from parquet into R's memory                                       |
 
 The order is intentional: `read_register`/`open_dataset` → `filter` → `select` →
 `collect` is the pattern that appears in almost every script.
-:::
 
 ## What is a function?
 
@@ -170,7 +170,8 @@ instructions, before you finally say "send them now" - that is `collect()`.
 
 ```r
 library(fastreg)
-bef <- read_register("bef") %>% rename_with(tolower) # by name - fastreg knows the path
+# by name - fastreg knows the path
+bef <- read_register("bef") %>% rename_with(tolower)
 ```
 
 `read_register()` finds the path from your project config (set once) - see
@@ -190,7 +191,8 @@ register](parquet-and-fastreg.qmd#when-read-register-fails).
 bef <- open_dataset(
   "E:/workdata/[projectnumber]/[your-parquet-folder]/bef/"
 ) %>%
-  rename_with(tolower) # standardise column names to lowercase
+  # standardise column names to lowercase
+  rename_with(tolower)
 ```
 
 Replace the path with your own project's parquet folder; ask your data manager
@@ -199,7 +201,8 @@ if you do not know it.
 #### Local synthetic data (fiktive)
 
 ```r
-bef <- open_dataset("synth_data/bef/") %>% rename_with(tolower) # path to locally saved synthetic register
+# path to locally saved synthetic register
+bef <- open_dataset("synth_data/bef/") %>% rename_with(tolower)
 ```
 
 Generate and save synthetic data locally before use - see [First
@@ -219,7 +222,8 @@ because DuckDB supports almost all dplyr verbs. Pipe through `to_duckdb()`:
 ```r
 library(arrow) # open_dataset, to_duckdb
 bef <- open_dataset("path/to/bef/") %>%
-  to_duckdb() %>% # hand the data over to DuckDB
+  # hand the data over to DuckDB
+  to_duckdb() %>%
   rename_with(tolower)
 ```
 
@@ -239,9 +243,12 @@ moved.
 
 ```r
 result <- large_register %>%
-  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>% # only the cohort's pnr's
-  select(pnr, d_inddto) %>% # only the two columns we use
-  collect() # data is pulled into R's memory
+  # only the cohort's pnr's
+  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
+  # only the two columns we use
+  select(pnr, d_inddto) %>%
+  # data is pulled into R's memory
+  collect()
 ```
 
 ::: {.callout-note}
@@ -259,7 +266,8 @@ format is R's own save format - faster and more compact than CSV. It is used to
 pass data from one script to the next in the pipeline.
 
 ```r
-full_cohort <- readRDS("path/to/full_cohort.rds") # fetch saved dataset from disk
+# fetch saved dataset from disk
+full_cohort <- readRDS("path/to/full_cohort.rds")
 ```
 
 ### `saveRDS(object, "path/file.rds")`
@@ -330,7 +338,8 @@ computer treats them as three entirely different things. `rename_with(tolower)`
 fixes it in one second: all names become consistent.
 
 ```r
-bef <- open_dataset("path/to/bef") %>% rename_with(tolower) # all columns become lowercase: pnr, koen, foed_dag, ...
+# all columns become lowercase: pnr, koen, foed_dag, ...
+bef <- open_dataset("path/to/bef") %>% rename_with(tolower)
 ```
 
 **Important:** always call it right after `open_dataset()` or
@@ -342,7 +351,8 @@ will fail because the column might be called `PNR`.
 **What it does:** renames one or more specific columns.
 
 ```r {.fragment}
-rename(surgery_date = index_date) # index_date is renamed to surgery_date
+# index_date is renamed to surgery_date
+rename(surgery_date = index_date)
 ```
 
 ### `names(df)`
@@ -371,13 +381,14 @@ your project ordered, and LPR_A renamed a number of them.
 library(arrow) # open_dataset, schema
 
 lpr <- open_dataset("path/to/lpr_adm/")
-arrow::schema(lpr) # column names + types, nothing read into memory
+# column names + types, nothing read into memory
+arrow::schema(lpr)
 ```
 
 For the DuckDB-backed objects that `read_register()` (fastreg) returns, use
 `colnames()` instead.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Do not trust `colnames()` on a lazy Arrow query after `rename_with()`.** It
 can return an empty vector silently, so a column that exists is reported as
 missing. The operations themselves are fine - it is only the name check that
@@ -397,8 +408,10 @@ reduces the amount of data pulled from the server, and is one of the reasons the
 code is fast.
 
 ```r {.fragment}
-select(pnr, recnum, date = d_inddto) # keeps three columns; d_inddto is renamed to date
-select(-year) # removes the column year; keeps all others
+# keeps three columns; d_inddto is renamed to date
+select(pnr, recnum, date = d_inddto)
+# removes the column year; keeps all others
+select(-year)
 ```
 
 When renaming inside `select()`, the direction is `new_name = old_name` - the
@@ -418,7 +431,8 @@ step needs a bare vector, not a table - e.g. before `%in%`, or after
 last_contact_date <- lpr_adm %>%
   summarise(max_date = max(d_inddto, na.rm = TRUE)) %>%
   collect() %>%
-  pull(max_date) # a single Date value, not a 1x1 tibble
+  # a single Date value, not a 1x1 tibble
+  pull(max_date)
 ```
 
 ### `mutate(new_column = expression)`
@@ -433,8 +447,10 @@ library(dplyr)
 
 df <- df %>%
   mutate(
-    bmi = weight / (height^2), # new column computed from two existing ones
-    obesity = bmi >= 30 # TRUE/FALSE - a newly created column is usable right away
+    # new column computed from two existing ones
+    bmi = weight / (height^2),
+    # TRUE/FALSE - a newly created column is usable right away
+    obesity = bmi >= 30
   )
 ```
 
@@ -460,7 +476,7 @@ Note that `TRUE ~ "Obesity"` as the last line would also catch every row where
 that is `NA` as not met, so the row falls through to `TRUE`. Use `TRUE ~` for a
 catch-all such as "Unknown", not for a real category.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Check the units first.** BMI (body mass index) = weight (kg) / height (m)². If height is in
 **cm**, `weight / (height^2)` is wrong. Convert height to metres in a `mutate()`
 step *before* you compute BMI:
@@ -475,8 +491,10 @@ df <- df %>%
 `case_when()` has its own entry below. More examples of `mutate()`:
 
 ```r {.fragment}
-mutate(icd3 = substr(c_diag, 2, 4)) # new column: ICD code without D-prefix, 3 characters
-mutate(birth_year = lubridate::year(foed_dag)) # birth year from date of birth (after collect(), see year() below)
+# new column: ICD code without D-prefix, 3 characters
+mutate(icd3 = substr(c_diag, 2, 4))
+# birth year from date of birth (after collect(), see year() below)
+mutate(birth_year = lubridate::year(foed_dag))
 ```
 
 ### `transmute(new_column = expression)`
@@ -486,8 +504,10 @@ rest are dropped. Handy when you want a clean table with exactly the columns a
 function needs.
 
 ```r
-df %>% mutate(event = 1L) # keeps ALL columns + the new 'event'
-df %>% transmute(pnr, event = 1L) # keeps ONLY 'pnr' and 'event'
+# keeps ALL columns + the new 'event'
+df %>% mutate(event = 1L)
+# keeps ONLY 'pnr' and 'event'
+df %>% transmute(pnr, event = 1L)
 ```
 
 ### `case_when(condition1 ~ value1, condition2 ~ value2, TRUE ~ default)`
@@ -515,7 +535,8 @@ mutate(
 **What it does:** a simple two-way condition.
 
 ```r {.fragment}
-if_else(is.na(death_date), 0L, 1L) # 1 if the person has died, 0 if not
+# 1 if the person has died, 0 if not
+if_else(is.na(death_date), 0L, 1L)
 ```
 
 Stricter than base R's `ifelse()` - both values must have the same type.
@@ -535,7 +556,8 @@ mi_flag is NA, set it to 0 instead". Used systematically after each left join
 that produces flag columns.
 
 ```r {.fragment}
-coalesce(mi_flag, 0L) # NA (= not found) -> 0 (= absent)
+# NA (= not found) -> 0 (= absent)
+coalesce(mi_flag, 0L)
 ```
 
 ### `replace_na(x, replacement)` <small>- `tidyr`</small>
@@ -611,9 +633,12 @@ Used in two places:
 *and* woman", add parentheses: `filter((alder > 50 | alder < 18) & koen == 2)`.
 
 ```r {.fragment}
-filter(c_diagtype %in% c("A", "B")) # only main (A) and secondary (B) diagnoses
-filter(date_contact >= surgery_date) # only post-operative contacts
-filter(icd3 == "S72") # only hip fracture codes
+# only main (A) and secondary (B) diagnoses
+filter(c_diagtype %in% c("A", "B"))
+# only post-operative contacts
+filter(date_contact >= surgery_date)
+# only hip fracture codes
+filter(icd3 == "S72")
 ```
 
 ### `%in%` - "is in the list"
@@ -631,8 +656,10 @@ the cohort, use `semi_join` (see above).
 checking: "is this diagnosis code on the list?"
 
 ```r {.fragment}
-icd3 %in% c("G30", "F00", "F03") # TRUE for these three codes, FALSE for everything else
-atc %in% !!my_atc # TRUE for all ATC codes on your local list (!! - see below)
+# TRUE for these three codes, FALSE for everything else
+icd3 %in% c("G30", "F00", "F03")
+# TRUE for all ATC codes on your local list (!! - see below)
+atc %in% !!my_atc
 ```
 
 You will see `%in%` in almost every `filter()` call in the project.
@@ -679,9 +706,12 @@ person IDs.
 grouped with `group_by()`.
 
 ```r {.fragment}
-group_by(pnr) %>% # group per person
-  arrange(desc(year)) %>% # newest year first
-  slice(1) # keeps the newest record per person
+# group per person
+group_by(pnr) %>%
+  # newest year first
+  arrange(desc(year)) %>%
+  # keeps the newest record per person
+  slice(1)
 ```
 
 Use `slice()` on data that are already in R. On a lazy table (before
@@ -711,7 +741,8 @@ exactly one row per group:
 
 ```r {.fragment}
 group_by(pnr) %>%
-  slice_max(date_contact, n = 1, with_ties = FALSE) # one row per person, also if dates tie
+  # one row per person, also if dates tie
+  slice_max(date_contact, n = 1, with_ties = FALSE)
 ```
 
 When dates tie, the row that is kept is arbitrary. If the result must be
@@ -731,10 +762,14 @@ subsequent steps (`arrange`, `slice`, `summarise`) now happen one pile at a
 time.
 
 ```r {.fragment}
-group_by(pnr) %>% # group per person
-  arrange(date_contact) %>% # oldest date first
-  slice(1) %>% # earliest contact per person (after collect(), see slice())
-  ungroup() # remove the grouping afterwards
+# group per person
+group_by(pnr) %>%
+  # oldest date first
+  arrange(date_contact) %>%
+  # earliest contact per person (after collect(), see slice())
+  slice(1) %>%
+  # remove the grouping afterwards
+  ungroup()
 ```
 
 ### `ungroup()`
@@ -757,8 +792,10 @@ per person.
 **What it does:** reduces each group to one summary row.
 
 ```r {.fragment}
-group_by(pnr) %>% # group per person
-  summarise(first_e66 = min(date_contact, na.rm = TRUE)) # earliest E66 date per person
+# group per person
+group_by(pnr) %>%
+  # earliest E66 date per person
+  summarise(first_e66 = min(date_contact, na.rm = TRUE))
 ```
 
 `.groups = "drop"` removes the grouping automatically afterwards.
@@ -773,9 +810,11 @@ how many rows share each combination of values.
 `summarise()` yourself.
 
 ```r
-all_dx %>% # already collected into R, so year() is safe here (see year() below)
+# already collected into R, so year() is safe here (see year() below)
+all_dx %>%
   mutate(contact_year = year(date_contact)) %>%
-  count(contact_year) %>% # one row per year, with n = number of contacts
+  # one row per year, with n = number of contacts
+  count(contact_year) %>%
   arrange(contact_year)
 ```
 
@@ -828,7 +867,8 @@ get in. Used when a match is meaningful - e.g. `inner_join(cohort)` keeps
 only hospital contacts for persons who are actually in the study.
 
 ```r {.fragment}
-inner_join(cohort %>% select(pnr, surgery_date), by = "pnr") # only contacts from cohort members
+# only contacts from cohort members
+inner_join(cohort %>% select(pnr, surgery_date), by = "pnr")
 ```
 
 ### `semi_join(y, by = "key")` {#semi-join}
@@ -844,7 +884,8 @@ tables.
 
 ```r
 lpr_adm %>%
-  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) # keep only the cohort's rows
+  # keep only the cohort's rows
+  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE)
 ```
 
 **Where is the local list?** The list itself is the `tibble` you pass as the
@@ -873,8 +914,10 @@ with the finding have a date, those without have `NA`. Used everywhere when
 adding flags and covariates to the cohort.
 
 ```r
-full_cohort %>% # start with all cohort rows
-  left_join(hip_fracture, by = "row_id") # all retained; only those with a hip fracture get a date
+# start with all cohort rows
+full_cohort %>%
+  # all retained; only those with a hip fracture get a date
+  left_join(hip_fracture, by = "row_id")
 ```
 
 ### `bind_rows(df1, df2, ...)`
@@ -887,7 +930,8 @@ e.g. to combine LPR2 (the patient register up to 2019) + psychiatric LPR2 + LPR3
 table.
 
 ```r {.fragment}
-bind_rows(lpr2_results, lpr2_psyk_results, lpr3_results) # combine all three source tables
+# combine all three source tables
+bind_rows(lpr2_results, lpr2_psyk_results, lpr3_results)
 ```
 
 ## Reshaping {#reshaping}
@@ -932,7 +976,8 @@ if there is none. You can say: "find all with a code from *this* list" and hold
 the list up. `!!` is the equivalent of holding the list up.
 
 ```r {.fragment}
-filter(atc %in% !!my_atc) # !! says: "my_atc is an R vector, not a column name"
+# !! says: "my_atc is an R vector, not a column name"
+filter(atc %in% !!my_atc)
 ```
 
 You will see `!!` in front of local R variables (typically code and year lists)
@@ -946,7 +991,8 @@ not written directly in the code.
 Normally you write a fixed column name to the left of `=` in `mutate()`:
 
 ```r {.fragment}
-mutate(mi = 1L) # always creates a column called "mi"
+# always creates a column called "mi"
+mutate(mi = 1L)
 ```
 
 But in the NMI calculation (Nordic Multimorbidity Index) we loop over a list of
@@ -954,9 +1000,11 @@ chronic conditions (`"mi"`, `"stroke"`, `"diabetes"`, ...) and want to create
 one column per condition. The column name is therefore stored in a variable:
 
 ```r {.fragment}
-condition_name <- "mi" # the variable contains the name as a string
+# the variable contains the name as a string
+condition_name <- "mi"
 
-mutate(!!condition_name := 1L) # !! injects the variable's content: equivalent to mutate(mi = 1L)
+# !! injects the variable's content: equivalent to mutate(mi = 1L)
+mutate(!!condition_name := 1L)
 # Next iteration: condition_name <- "stroke" → mutate(stroke = 1L)
 ```
 
@@ -982,8 +1030,10 @@ not belong in standard ICD-10. `substr("DG30", 2, 4)` says: "give me characters
 from position 2 to 4" and returns `"G30"`.
 
 ```r {.fragment}
-substr(c_diag, 2, 4) # 3-digit code: "DG30" -> "G30"
-substr(c_diag, 2, 5) # 4-digit code: "DI110" -> "I110"
+# 3-digit code: "DG30" -> "G30"
+substr(c_diag, 2, 4)
+# 4-digit code: "DI110" -> "I110"
+substr(c_diag, 2, 5)
 ```
 
 **Register codes carry no decimal point.** F00.1 is stored as `DF001`, so the
@@ -1003,7 +1053,8 @@ tell F00.1 from F00.0 later without going back to the register.
 **What it does:** concatenates text strings without spaces.
 
 ```r
-paste0("C", 10:43) # creates "C10", "C11", "C12", ..., "C43"
+# creates "C10", "C11", "C12", ..., "C43"
+paste0("C", 10:43)
 ```
 
 Used for compact construction of ICD code lists.
@@ -1013,7 +1064,8 @@ Used for compact construction of ICD code lists.
 **What it does:** concatenates text strings with a chosen separator.
 
 ```r {.fragment}
-paste(koen, birth_year, sep = "_") # creates e.g. "1_1975" as a matching key
+# creates e.g. "1_1975" as a matching key
+paste(koen, birth_year, sep = "_")
 ```
 
 ### `toupper(x)` / `tolower(x)`
@@ -1021,7 +1073,8 @@ paste(koen, birth_year, sep = "_") # creates e.g. "1_1975" as a matching key
 **What it does:** converts text to upper or lower case respectively.
 
 ```r {.fragment}
-toupper(c_opr) # ensures procedure codes match regardless of capitalisation
+# ensures procedure codes match regardless of capitalisation
+toupper(c_opr)
 ```
 
 ### `grepl(pattern, x)`
@@ -1034,7 +1087,8 @@ columns at once. `grepl("^C34", icd4)` finds all 4-digit codes starting with
 `C34`.
 
 ```r {.fragment}
-grepl("^C34", icd4) # TRUE for "C340", "C341", "C342", etc.
+# TRUE for "C340", "C341", "C342", etc.
+grepl("^C34", icd4)
 ```
 
 Used e.g. to match ICD codes against diagnosis patterns in indices such as NMI
@@ -1048,7 +1102,8 @@ package instead of base R, with the arguments in the opposite order
 `TRUE`/`FALSE` per element.
 
 ```r {.fragment}
-str_detect(c_diag, "^DE1[0-4]") # TRUE for any diabetes code E10-E14 (with D-prefix)
+# TRUE for any diabetes code E10-E14 (with D-prefix)
+str_detect(c_diag, "^DE1[0-4]")
 ```
 
 Used throughout the guide's diagnosis- and ATC-matching code (e.g.
@@ -1067,7 +1122,8 @@ the data are in R - see [DST pitfall
 4](dst-pitfalls.qmd#4-date-columns-are-not-always-in-date-format) for why.
 
 ```r {.fragment}
-as.Date(kont_starttidspunkt) # "2021-03-15 14:32:00" -> 2021-03-15 (after collect())
+# "2021-03-15 14:32:00" -> 2021-03-15 (after collect())
+as.Date(kont_starttidspunkt)
 ```
 
 ### `ymd(x)` / `dmy(x)` (from `lubridate`)
@@ -1079,8 +1135,10 @@ lubridate parsers take the order from the name (`ymd` = year-month-day, `dmy` =
 day-month-year, `mdy` = month-day-year).
 
 ```r
-ymd("2021-03-15") # year-month-day -> 2021-03-15
-dmy("15/03/2021") # day-month-year -> 2021-03-15  (as.Date() gives 0015-03-20)
+# year-month-day -> 2021-03-15
+ymd("2021-03-15")
+# day-month-year -> 2021-03-15  (as.Date() gives 0015-03-20)
+dmy("15/03/2021")
 ```
 
 ### `year(date)` (from `lubridate`)
@@ -1101,7 +1159,8 @@ filter on the date column itself, and take the year in R afterwards.
 **What it does:** calculates the difference between two dates.
 
 ```r {.fragment}
-as.numeric(difftime(surgery_date, foed_dag, units = "days")) / 365.25 # age at surgery in years
+# age at surgery in years
+as.numeric(difftime(surgery_date, foed_dag, units = "days")) / 365.25
 ```
 
 ### `min(x, na.rm = TRUE)` / `max(x, na.rm = TRUE)`
@@ -1110,7 +1169,8 @@ as.numeric(difftime(surgery_date, foed_dag, units = "days")) / 365.25 # age at s
 `NA`.
 
 ```r {.fragment}
-summarise(first_date = min(date_contact, na.rm = TRUE)) # earliest contact date per person
+# earliest contact date per person
+summarise(first_date = min(date_contact, na.rm = TRUE))
 ```
 
 ### `pmin(x, y)` / `pmax(x, y)`
@@ -1122,7 +1182,8 @@ smallest/largest for each element.
 `pmin(death_date, study_end)` selects for each person what came first.
 
 ```r {.fragment}
-pmin(death_date, as.Date("2024-12-31"), na.rm = TRUE) # censoring date: either death date or study end date (na.rm: NA death = alive)
+# censoring date: either death date or study end date (na.rm: NA death = alive)
+pmin(death_date, as.Date("2024-12-31"), na.rm = TRUE)
 ```
 
 ::: {.callout-tip title="Dates across the guide"}
@@ -1153,8 +1214,10 @@ decimal. Flag columns are stored as integers (`1L`/`0L`) to save memory.
 **What it does:** returns `TRUE` for `NA` values (missing values).
 
 ```r {.fragment}
-filter(!is.na(pnr)) # remove rows without person ID
-filter(!is.na(date_hip_fracture)) # remove rows without hip fracture date
+# remove rows without person ID
+filter(!is.na(pnr))
+# remove rows without hip fracture date
+filter(!is.na(date_hip_fracture))
 ```
 
 ### `set.seed(n)`
@@ -1167,8 +1230,10 @@ same way - and can thus reproduce your results exactly. Always call it before
 matching loops to ensure reproducibility.
 
 ```r
-set.seed(42) # fix random seed for reproducibility
-sample(pool_pnrs, size = 5) # always selects the same 5 random pnr's
+# fix random seed for reproducibility
+set.seed(42)
+# always selects the same 5 random pnr's
+sample(pool_pnrs, size = 5)
 ```
 
 ### `sample(x, size)`
@@ -1258,15 +1323,18 @@ happens and the code continues. If it is `FALSE`, the code **stops** with an
 error. Use it for assumptions that MUST hold, e.g. "one row per person":
 
 ```r
-stopifnot(n_distinct(df$pnr) == nrow(df)) # errors if there are duplicates
+# errors if there are duplicates
+stopifnot(n_distinct(df$pnr) == nrow(df))
 ```
 
 **What do you do if it stops?** Then the assumption does not hold - e.g. there
 is more than one row per person. Find the duplicates and fix the cause:
 
 ```r
-df %>% count(pnr) %>% filter(n > 1) # see which pnr's recur
-df <- df %>% distinct(pnr, .keep_all = TRUE) # keep one row per person (if that is correct)
+# see which pnr's recur
+df %>% count(pnr) %>% filter(n > 1)
+# keep one row per person (if that is correct)
+df <- df %>% distinct(pnr, .keep_all = TRUE)
 ```
 
 Duplicates often come from a join that multiplied rows, or from duplicate

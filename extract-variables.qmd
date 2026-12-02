@@ -26,17 +26,24 @@ never pulled into R. Why this matters for speed and memory is explained in
 [Extracting data step by step](extraction-step-by-step.qmd).
 
 ```r {.fragment}
-library(fastreg) # read_register()
-library(dplyr)   # %>%, rename_with(), semi_join(), select(), collect()
+# read_register()
+library(fastreg)
+# %>%, rename_with(), semi_join(), select(), collect()
+library(dplyr)
 
 cohort <- readRDS("path/to/full_cohort.rds")
-cohort_pnrs <- unique(cohort$pnr) # vector with ALL pnr (exposed + comparator cohort)
+# vector with ALL pnr (exposed + comparator cohort)
+cohort_pnrs <- unique(cohort$pnr)
 
-register <- read_register("registername") %>% # without fastreg: arrow::open_dataset("path/to/register/")
+# without fastreg: arrow::open_dataset("path/to/register/")
+register <- read_register("registername") %>%
   rename_with(tolower) %>%
-  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>% # keep only the cohort's rows - runs in the database (lazy), see Extracting data step by step
-  select(pnr, ...) %>% # select only the columns you need
-  collect() # ONLY now is data pulled into R
+  # keep only the cohort's rows - runs in the database (lazy), see Extracting data step by step
+  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
+  # select only the columns you need
+  select(pnr, ...) %>%
+  # ONLY now is data pulled into R
+  collect()
 ```
 
 ## Which page for which variable? {#which-variables}

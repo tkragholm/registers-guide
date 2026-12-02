@@ -81,17 +81,21 @@ top, take the first row per group.
 # BEF: keep only the newest record per person (one snapshot per quarter; check which dates your delivery has)
 # bef is a table in R here (fetched with collect()): slice() does not run on a lazy register
 bef_one_per_person <- bef %>%
-  group_by(pnr) %>% # group: all rows with the same pnr are treated together
-  arrange(desc(year)) %>% # sort within group: newest year first (desc = descending)
-  slice(1) %>% # take only the first row per group - i.e. the newest year
-  ungroup() # IMPORTANT: release grouping when done
+  # group: all rows with the same pnr are treated together
+  group_by(pnr) %>%
+  # sort within group: newest year first (desc = descending)
+  arrange(desc(year)) %>%
+  # take only the first row per group - i.e. the newest year
+  slice(1) %>%
+  # IMPORTANT: release grouping when done
+  ungroup()
 ```
 
 For baseline covariates you usually want the snapshot that applied at the index
 date, not the newest one: join on the index date and keep only snapshots on or
 before it before you take the first row.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Always remember `ungroup()`.** `group_by()` puts a "grouped_df" tag on your
 data.frame, which *all* subsequent operations inherit. That means:
 
@@ -110,15 +114,22 @@ data.frame normal again. Rule of thumb: always end a `group_by()` chain with
 # A diagnosis on or before index is a prevalent case (excluded in Build your study population), not an outcome.
 # Group by row_id, the cohort's row id: each cohort row has its own index date
 # (see Comparison cohort for why not pnr).
-first_hip_fracture <- cohort %>% # the cohort has row_id, pnr + index_date
+# the cohort has row_id, pnr + index_date
+first_hip_fracture <- cohort %>%
   select(row_id, pnr, index_date) %>%
   inner_join(all_dx, by = "pnr", relationship = "many-to-many") %>%
-  filter(icd3 == "S72") %>% # only hip fracture codes (after removing the leading D - see Extract from LPR)
-  filter(date_contact > index_date) %>% # only diagnoses after index
-  group_by(row_id) %>% # group per cohort row
-  arrange(date_contact) %>% # oldest date first (ascending - no desc)
-  slice(1) %>% # first diagnosis per cohort row
-  ungroup() %>% # release grouping
+  # only hip fracture codes (after removing the leading D - see Extract from LPR)
+  filter(icd3 == "S72") %>%
+  # only diagnoses after index
+  filter(date_contact > index_date) %>%
+  # group per cohort row
+  group_by(row_id) %>%
+  # oldest date first (ascending - no desc)
+  arrange(date_contact) %>%
+  # first diagnosis per cohort row
+  slice(1) %>%
+  # release grouping
+  ungroup() %>%
   select(row_id, event_date = date_contact)
 # → ready for join: cohort %>% left_join(first_hip_fracture, by = "row_id")
 ```
@@ -128,10 +139,13 @@ first_hip_fracture <- cohort %>% # the cohort has row_id, pnr + index_date
 # Do NOT just take the first exit ever: a person may have left and come back, and
 # an exit before index censors nothing. Whether the person was resident at index
 # is decided in Build your study population (source population).
-first_emigration <- cohort %>% # the cohort has row_id, pnr + index_date
+# the cohort has row_id, pnr + index_date
+first_emigration <- cohort %>%
   select(row_id, pnr, index_date) %>%
-  inner_join(vnds, by = "pnr", relationship = "many-to-many") %>% # vnds is a table in R here (the cohort's rows, fetched with collect())
-  filter(indud_kode == "U", haend_dato > index_date) %>% # only exits after index
+  # vnds is a table in R here (the cohort's rows, fetched with collect())
+  inner_join(vnds, by = "pnr", relationship = "many-to-many") %>%
+  # only exits after index
+  filter(indud_kode == "U", haend_dato > index_date) %>%
   group_by(row_id) %>%
   arrange(haend_dato) %>%
   slice(1) %>%
@@ -149,8 +163,10 @@ library(tidyr) # pivot_wider, pivot_longer
 
 df_wide <- df_long %>%
   pivot_wider(
-    names_from = "timepoint", # which column should become column names?
-    values_from = "weight" # which column contains the values?
+    # which column should become column names?
+    names_from = "timepoint",
+    # which column contains the values?
+    values_from = "weight"
   )
 ```
 
@@ -179,7 +195,8 @@ library(tidyr)   # pivot_wider
 akm_long <- data.frame(
   pnr   = c("001", "001", "002", "002", "003", "003"),
   year   = c(2015, 2020, 2015, 2020, 2015, 2020),
-  socio = c(110, 110, 210, 310, 330, 330)   # employment codes from AKM (socio13)
+  # employment codes from AKM (socio13)
+  socio = c(110, 110, 210, 310, 330, 330)
 )
 
 # Convert to wide - one column per year:
@@ -187,7 +204,8 @@ akm_wide <- akm_long %>%
   pivot_wider(
     names_from   = year,
     values_from  = socio,
-    names_prefix = "socio_"   # gives columns: socio_2015, socio_2020
+    # gives columns: socio_2015, socio_2020
+    names_prefix = "socio_"
   )
 
 # Result:
@@ -206,9 +224,12 @@ In practice you would typically not pivot AKM - you filter to one specific year 
 ```r
 df_long <- df_wide %>%
   pivot_longer(
-    cols = c(weight_baseline, weight_6mo), # columns to "fold in"
-    names_to = "timepoint", # name for the new timepoint column
-    values_to = "weight" # name for the new value column
+    # columns to "fold in"
+    cols = c(weight_baseline, weight_6mo),
+    # name for the new timepoint column
+    names_to = "timepoint",
+    # name for the new value column
+    values_to = "weight"
   )
 ```
 

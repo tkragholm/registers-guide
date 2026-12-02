@@ -81,9 +81,12 @@ Mac). On the DST server it is Ctrl+Enter also when you connect from a Mac, see
 Write these three lines and run them one at a time with Ctrl+Enter:
 
 ```r
-x <- 5 # assign the value 5 to the variable x
-x # type the variable name to see the contents
-x * 2 # use the variable in a calculation
+# assign the value 5 to the variable x
+x <- 5
+# type the variable name to see the contents
+x
+# use the variable in a calculation
+x * 2
 ```
 
 ### What is an object? {#what-is-an-object}
@@ -102,7 +105,8 @@ When you fetch (part of) a register with `collect()`, for example, you typically
 in an object so you can keep working with it:
 
 ```r
-bef_data <- bef %>% filter(year == 2020) %>% collect() # store the fetched rows in the object bef_data
+# store the fetched rows in the object bef_data
+bef_data <- bef %>% filter(year == 2020) %>% collect()
 ```
 
 The objects you create appear in the **Environment** panel in the top right of
@@ -136,8 +140,10 @@ such as `dplyr` and `arrow`.
 **`library()`** loads a package so its functions are available in your session.
 
 ```r
-install.packages("dplyr") # install the package once (or after a server reset)
-library(dplyr) # load the package at the start of each session
+# install the package once (or after a server reset)
+install.packages("dplyr")
+# load the package at the start of each session
+library(dplyr)
 ```
 
 You will see `library(dplyr)` at the top of almost every script.

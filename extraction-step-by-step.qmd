@@ -88,13 +88,17 @@ right after `read_register()` or `open_dataset()`, before you filter or select.
 ```r
 # CORRECT - filter rows and select columns BEFORE collect
 result <- large_register %>%
-  filter(year == 2020) %>% # keep only the rows you need
-  select(pnr, koen, foed_dag) %>% # keep only the columns you use
-  collect() # only now is data moved into R
+  # keep only the rows you need
+  filter(year == 2020) %>%
+  # keep only the columns you use
+  select(pnr, koen, foed_dag) %>%
+  # only now is data moved into R
+  collect()
 
 # WRONG - fetches all rows and all columns into RAM first, then filters
 result <- large_register %>%
-  collect() %>% # everything into RAM - can crash the session
+  # everything into RAM - can crash the session
+  collect() %>%
   filter(year == 2020)
 ```
 
@@ -116,14 +120,18 @@ several later queries. Then end the pipe with `compute()` instead of
 `collect()`:
 
 ```r
-library(fastreg) # read_register(): returns a DuckDB-backed table
-library(dplyr) # filter, select, compute, collect
+# read_register(): returns a DuckDB-backed table
+library(fastreg)
+# filter, select, compute, collect
+library(dplyr)
 
 # compute(): run the query and keep the result as a table inside DuckDB
 lmdb_cohort <- read_register("lmdb") %>%
   rename_with(tolower) %>%
-  filter(year >= 2010) %>% # reduce rows first - compute() is not a shortcut
-  select(pnr, atc, eksd) %>% # reduce columns first
+  # reduce rows first - compute() is not a shortcut
+  filter(year >= 2010) %>%
+  # reduce columns first
+  select(pnr, atc, eksd) %>%
   compute()
 
 # lmdb_cohort is still lazy: you can keep filtering and joining on it,
@@ -169,8 +177,10 @@ most likely to show a colleague or bring home.
 Sometimes you filter on a **list you defined in R yourself** - typically a set of ICD (International Classification of Diseases) or year codes:
 
 ```r
-my_codes <- c("DE10", "DE11", "DE14")   # local R vector you created
-register %>% filter(substr(c_diag, 1, 4) %in% !!my_codes)   # first 4 characters, so DE109, DE112 ... also match
+# local R vector you created
+my_codes <- c("DE10", "DE11", "DE14")
+# first 4 characters, so DE109, DE112 ... also match
+register %>% filter(substr(c_diag, 1, 4) %in% !!my_codes)
 ```
 
 The lazy query is not executed by R, but by the database engine (Arrow/DuckDB), which runs *separately* from R and does not know your local variables. When the query is built, dplyr checks each name: if the register has a *column* called `my_codes`, it uses the column; if not, it looks up the R vector `my_codes` and copies its values into the query. So the code above usually works without `!!` too. The risk is a name clash: if your local variable has the same name as a column (e.g. a local `year` and the register's `year` column), the column silently wins. `!!` removes that ambiguity - it means: *"this is an R object, not a column name - look up its values in R and use them in the query."*
@@ -214,8 +224,10 @@ that is already in memory, which you rarely meet in this guide.)
 On DST all users share the server's memory. When the memory bar in RStudio turns red, it slows everyone's sessions.
 
 ```r
-rm(large_register)   # removes the object from your R session (disappears from the list in the top right of RStudio)
-gc()                 # frees memory R no longer uses, so it can be handed back
+# removes the object from your R session (disappears from the list in the top right of RStudio)
+rm(large_register)
+# frees memory R no longer uses, so it can be handed back
+gc()
 ```
 
 `rm()` removes the object from your active session - it can no longer be used in code and disappears from the Environment panel (top right in RStudio).

@@ -78,25 +78,35 @@ your registers](parquet-and-fastreg.qmd#fastreg-paths)).
 **Date of death (DOD)**
 
 ```r
-library(fastreg) # read_register()
-library(dplyr) # %>%, semi_join(), left_join(), collect()
-library(tibble) # tibble()
+# read_register()
+library(fastreg)
+# %>%, semi_join(), left_join(), collect()
+library(dplyr)
+# tibble()
+library(tibble)
 
 # The cohort: one row per row_id. Only the columns that identify a row, plus
 # crossover_date if the matching made one.
 cohort <- readRDS("path/to/full_cohort.rds") %>%
-  select(row_id, pnr, index_date, any_of("crossover_date")) # any_of(): kept if the column exists
+  # any_of(): kept if the column exists
+  select(row_id, pnr, index_date, any_of("crossover_date"))
 
 # Death dates from DOD:
-dod <- read_register("dod") %>% # without fastreg: open_dataset("E:/workdata/[projectnumber]/[your-parquet-folder]/dod/")
-  rename_with(tolower) %>%               # standardise column names
-  semi_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE) %>%   # only the cohort's pnr's
-  select(pnr, death_date = doddato) %>%   # rename doddato to death_date
-  collect()                              # fetch into R
+# without fastreg: open_dataset("E:/workdata/[projectnumber]/[your-parquet-folder]/dod/")
+dod <- read_register("dod") %>%
+  # standardise column names
+  rename_with(tolower) %>%
+  # only the cohort's pnr's
+  semi_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE) %>%
+  # rename doddato to death_date
+  select(pnr, death_date = doddato) %>%
+  # fetch into R
+  collect()
 
 # Join: all cohort rows retained; the living get death_date = NA
 cohort <- cohort %>%
-  left_join(dod, by = "pnr")       # attach death date - NA = still alive
+  # attach death date - NA = still alive
+  left_join(dod, by = "pnr")
 ```
 
 ::: {.callout-note}
@@ -124,22 +134,33 @@ all is decided in [Build your study population](build-study-population.qmd#step-
 
 ```r
 # Emigration dates from VNDS:
-vnds <- read_register("vnds") %>%              # without fastreg: open_dataset("E:/workdata/[projectnumber]/[your-parquet-folder]/vnds/")
-  rename_with(tolower) %>%                       # standardise column names
-  semi_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE) %>%   # only the cohort's pnr's
-  filter(indud_kode == "U") %>%                  # "U" = udvandring/emigration (VNDS holds both in- and out-migration)
+# without fastreg: open_dataset("E:/workdata/[projectnumber]/[your-parquet-folder]/vnds/")
+vnds <- read_register("vnds") %>%
+  # standardise column names
+  rename_with(tolower) %>%
+  # only the cohort's pnr's
+  semi_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE) %>%
+  # "U" = udvandring/emigration (VNDS holds both in- and out-migration)
+  filter(indud_kode == "U") %>%
   select(pnr, haend_dato) %>%
   collect()
 
 emigration <- cohort %>%
   select(row_id, pnr, index_date) %>%
-  inner_join(vnds, by = "pnr", relationship = "many-to-many") %>% # every exit of the person, on each of their cohort rows
-  filter(haend_dato > index_date) %>%            # only exits AFTER index - those are the ones that censor
-  group_by(row_id) %>%                           # per cohort row: the answer depends on the index date
-  arrange(haend_dato) %>%                        # oldest date first
-  slice(1) %>%                                   # first exit after that index date
-  ungroup() %>%                                  # release grouping
-  select(row_id, emigration_date = haend_dato)   # rename haend_dato to emigration_date
+  # every exit of the person, on each of their cohort rows
+  inner_join(vnds, by = "pnr", relationship = "many-to-many") %>%
+  # only exits AFTER index - those are the ones that censor
+  filter(haend_dato > index_date) %>%
+  # per cohort row: the answer depends on the index date
+  group_by(row_id) %>%
+  # oldest date first
+  arrange(haend_dato) %>%
+  # first exit after that index date
+  slice(1) %>%
+  # release grouping
+  ungroup() %>%
+  # rename haend_dato to emigration_date
+  select(row_id, emigration_date = haend_dato)
 
 # Join: all cohort rows retained; non-emigrants get emigration_date = NA
 cohort <- cohort %>%
@@ -162,7 +183,8 @@ the extract you saved on [Outcomes](outcomes.qmd).
 hip_fracture <- readRDS("path/to/extract_hip_fracture.rds")
 cohort <- cohort %>% left_join(hip_fracture, by = "row_id") # NA = no event
 
-study_end <- as.Date("2024-12-31") # replace with the last date your data cover (the same date as STUDY_END if you matched a comparison cohort)
+# replace with the last date your data cover (the same date as STUDY_END if you matched a comparison cohort)
+study_end <- as.Date("2024-12-31")
 # format: "yyyy-mm-dd" (ISO 8601 - R's standard)
 
 cohort <- cohort %>%
@@ -172,7 +194,8 @@ cohort <- cohort %>%
       event_date,
       death_date,
       emigration_date,
-      crossover_date, # comparison person becomes exposed (NA for everyone else)
+      # comparison person becomes exposed (NA for everyone else)
+      crossover_date,
       study_end,
       na.rm = TRUE
     ),
@@ -214,8 +237,10 @@ Poisson, meaningless Cox time). Count them, look at them, then drop them:
 ```r
 # Rows with no time at risk: count and look before you drop them
 no_time <- cohort %>% filter(time_days <= 0)
-nrow(no_time)               # how many rows go
-summary(no_time$death_date) # a death on or before index points to a problem in the cohort or in DOD
+# how many rows go
+nrow(no_time)
+# a death on or before index points to a problem in the cohort or in DOD
+summary(no_time$death_date)
 
 cohort <- cohort %>% filter(time_days > 0)
 ```
@@ -261,7 +286,8 @@ extract so you can check a row later.
 followup <- cohort %>%
   select(row_id, censor_date, time_days, followup_years, outcome, status_code)
 
-saveRDS(followup, "path/to/extract_followup.rds") # joined onto the cohort in Link your extracts
+# joined onto the cohort in Link your extracts
+saveRDS(followup, "path/to/extract_followup.rds")
 ```
 
 The file has one row per cohort row that has time at risk. [Link your

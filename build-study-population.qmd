@@ -149,12 +149,17 @@ pool.
 
 ```r
 # Step 1: the registers eligibility depends on (BEF, VNDS, DOD) ----------------
-library(fastreg)   # read_register()
-library(dplyr)     # the verbs are translated to SQL and run in DuckDB
-library(lubridate) # year()
+# read_register()
+library(fastreg)
+# the verbs are translated to SQL and run in DuckDB
+library(dplyr)
+# year()
+library(lubridate)
 
-YEAR_FROM <- 2005L   # we choose: first BEF year of the study window
-YEAR_TO   <- 2022L   # we choose: last BEF year of the study window
+# we choose: first BEF year of the study window
+YEAR_FROM <- 2005L
+# we choose: last BEF year of the study window
+YEAR_TO   <- 2022L
 
 # 1.1 Demographics: one row per person -----------------------------------------
 # Everyone in BEF in the study window, all snapshots combined. Using a single
@@ -168,10 +173,12 @@ demographics <- read_register("bef") %>%
   slice_max(referencetid, n = 1, with_ties = FALSE) %>%
   ungroup() %>%
   select(pnr, foed_dag, koen) %>%
-  collect() %>%                                   # one row per person, now in R
+  # one row per person, now in R
+  collect() %>%
   mutate(
     foed_dag   = as.Date(foed_dag),
-    birth_year = year(foed_dag),                  # a matching variable on Comparison cohort
+    # a matching variable on Comparison cohort
+    birth_year = year(foed_dag),
     sex        = if_else(koen == 1L, "Male", "Female")
   ) %>%
   select(pnr, foed_dag, birth_year, sex)
@@ -197,9 +204,11 @@ eligibility_at_index <- function(persons, vnds_ev) {
   last_event <- persons %>%
     distinct(pnr, index_date) %>%
     inner_join(vnds_ev, by = "pnr", relationship = "many-to-many") %>%
-    filter(haend_dato <= index_date) %>%                     # events on or before index
+    # events on or before index
+    filter(haend_dato <= index_date) %>%
     group_by(pnr, index_date) %>%
-    slice_max(haend_dato, n = 1, with_ties = FALSE) %>%      # the latest of them
+    # the latest of them
+    slice_max(haend_dato, n = 1, with_ties = FALSE) %>%
     ungroup() %>%
     select(pnr, index_date, last_code = indud_kode, last_date = haend_dato)
 
@@ -260,8 +269,10 @@ registers](parquet-and-fastreg.qmd#fastreg-paths).
 
 ```r
 # Step 2A: identify the exposed via SKS codes ----------------------------------
-library(fastreg) # read_register - read a register by name
-library(dplyr)   # filter, select, group_by, slice, ungroup, bind_rows, mutate
+# read_register - read a register by name
+library(fastreg)
+# filter, select, group_by, slice, ungroup, bind_rows, mutate
+library(dplyr)
 # without fastreg: open_dataset("E:/workdata/[projectnumber]/[your-parquet-folder]/<register>/") %>% rename_with(tolower) for each register
 
 # Adapt these codes to your study
@@ -269,8 +280,10 @@ library(dplyr)   # filter, select, group_by, slice, ungroup, bind_rows, mutate
 # dates for your study period in SKS: KJDF40/KJDF41 are not in the 2005 edition of the
 # SKS operation classification, so they cannot catch sleeve operations before
 # they were introduced.
-RYGB     <- c("KJDF10", "KJDF11") # "Gastric bypass", "Laparoskopisk gastric bypass"
-SG       <- c("KJDF40", "KJDF41") # "Sleeve gastrektomi", "Laparoskopisk sleeve gastrektomi"
+# "Gastric bypass", "Laparoskopisk gastric bypass"
+RYGB     <- c("KJDF10", "KJDF11")
+# "Sleeve gastrektomi", "Laparoskopisk sleeve gastrektomi"
+SG       <- c("KJDF40", "KJDF41")
 # KJDF96/KJDF97 are "Anden (laparoskopisk) volumenindskrænkende operation på
 # mavesæk" (other volume-reducing stomach operation), not sleeve codes as such.
 # Add them only if "other" belongs in your exposure definition.
@@ -283,10 +296,13 @@ lpr_adm    <- read_register("lpr_adm") %>%
   rename_with(tolower)
 
 exp_lpr2 <- lpr_sksopr %>%
-  semi_join(tibble(c_opr = BS_CODES), by = "c_opr", copy = TRUE) %>% # only bariatric procedures (not filter(%in%): see Extract from LPR)
-  select(recnum, sks_code = c_opr) %>%                      # recnum is the join key to lpr_adm
+  # only bariatric procedures (not filter(%in%): see Extract from LPR)
+  semi_join(tibble(c_opr = BS_CODES), by = "c_opr", copy = TRUE) %>%
+  # recnum is the join key to lpr_adm
+  select(recnum, sks_code = c_opr) %>%
   inner_join(
-    lpr_adm %>% select(pnr, recnum, index_date = d_inddto), # attach pnr and date
+    # attach pnr and date
+    lpr_adm %>% select(pnr, recnum, index_date = d_inddto),
     by = "recnum"
   ) %>%
   collect()
@@ -296,11 +312,14 @@ proc <- read_register("lpr_a_procregistrering") %>%
   rename_with(tolower)
 lpr_a_k  <- read_register("lpr_a_kontakt") %>%
   rename_with(tolower) %>%
-  filter(lprindberetningssystem == "LPR3")                  # only genuine LPR3 contacts, see Understand LPR
+  # only genuine LPR3 contacts, see Understand LPR
+  filter(lprindberetningssystem == "LPR3")
 
 exp_lpr3 <- proc %>%
-  semi_join(tibble(proc_kode = BS_CODES), by = "proc_kode", copy = TRUE) %>% # only bariatric procedures
-  select(dw_ek_kontakt, sks_code = proc_kode) %>%           # dw_ek_kontakt joins to the contact
+  # only bariatric procedures
+  semi_join(tibble(proc_kode = BS_CODES), by = "proc_kode", copy = TRUE) %>%
+  # dw_ek_kontakt joins to the contact
+  select(dw_ek_kontakt, sks_code = proc_kode) %>%
   inner_join(
     lpr_a_k %>% select(pnr, dw_ek_kontakt, index_date = kont_starttidspunkt),
     by = "dw_ek_kontakt"
@@ -311,13 +330,19 @@ exp_lpr3 <- proc %>%
 # 1A.3 Combine and take one procedure per person (the first) -------------------
 # The result is called "exposed" - only the exposed group, NOT the full cohort yet
 exposed <- bind_rows(exp_lpr2, exp_lpr3) %>%
-  group_by(pnr) %>%                                        # group per person
-  arrange(index_date) %>%                                   # oldest date first
-  slice(1) %>%                                              # one procedure per person (the first)
-  ungroup() %>%                                             # release grouping
-  mutate(exposed = 1L)                                      # mark as exposed (1 = yes)
+  # group per person
+  group_by(pnr) %>%
+  # oldest date first
+  arrange(index_date) %>%
+  # one procedure per person (the first)
+  slice(1) %>%
+  # release grouping
+  ungroup() %>%
+  # mark as exposed (1 = yes)
+  mutate(exposed = 1L)
 
-nrow(exposed)                                              # number of unique operated individuals
+# number of unique operated individuals
+nrow(exposed)
 ```
 
 Note that `exposed` holds only the operated individuals. The full cohort
@@ -343,7 +368,8 @@ exposed <- lpr_adm %>%
   inner_join(
     lpr_diag %>%
       semi_join(tibble(c_diagtype = c("A", "B")), by = "c_diagtype", copy = TRUE) %>%
-      filter(substr(c_diag, 2, 4) == "E11") %>%             # T2D: "DE11" → strip D-prefix
+      # T2D: "DE11" → strip D-prefix
+      filter(substr(c_diag, 2, 4) == "E11") %>%
       select(recnum, c_diag),
     by = "recnum"
   ) %>%
@@ -351,7 +377,8 @@ exposed <- lpr_adm %>%
   collect() %>%
   group_by(pnr) %>%
   arrange(index_date) %>%
-  slice(1) %>%                                              # first diagnosis per person
+  # first diagnosis per person
+  slice(1) %>%
   ungroup() %>%
   mutate(exposed = 1L)
 ```
@@ -386,14 +413,17 @@ practice](good-coding-practice.qmd).
 
 ```r
 # Step 3: exclude prevalent cases ----------------------------------------------
-OUTCOME_CODES <- c("S72")   # hip fracture (example study) - ICD-10 for your outcome, adapt
+# hip fracture (example study) - ICD-10 for your outcome, adapt
+OUTCOME_CODES <- c("S72")
 
 # diagnoses = every contact with an outcome code, for EVERYONE in BEF (not only
 # the exposed), so the same table can be reused for the comparison pool later.
 # get_lpr_diagnoses() is the helper from Extract from LPR: define it first.
 diagnoses <- get_lpr_diagnoses(
-  pnr_vector = demographics$pnr,   # everyone in BEF from Step 1, not only the exposed
-  icd_codes  = OUTCOME_CODES       # only the outcome codes are fetched
+  # everyone in BEF from Step 1, not only the exposed
+  pnr_vector = demographics$pnr,
+  # only the outcome codes are fetched
+  icd_codes  = OUTCOME_CODES
 )
 # Columns: source | pnr | c_pattype | date_contact | date_end | c_diag | c_diagtype | icd3
 
@@ -406,23 +436,28 @@ prior_outcome <- function(diagnoses, codes, persons) {
   diagnoses %>%
     filter(icd3 %in% codes) %>%
     inner_join(persons %>% distinct(pnr, index_date), by = "pnr",
-               relationship = "many-to-many") %>%                    # attach each index date
-    filter(date_contact <= index_date) %>%                           # contacts ON or BEFORE index
+               # attach each index date
+               relationship = "many-to-many") %>%
+    # contacts ON or BEFORE index
+    filter(date_contact <= index_date) %>%
     distinct(pnr, index_date)
 }
 
 prevalent <- prior_outcome(diagnoses, OUTCOME_CODES, exposed)
 
-n_before <- nrow(exposed)                     # nrow() = number of rows (here: number of persons)
+# nrow() = number of rows (here: number of persons)
+n_before <- nrow(exposed)
 exposed <- exposed %>%
-  anti_join(prevalent, by = c("pnr", "index_date"))   # keep only those WITHOUT a prevalent outcome
+  # keep only those WITHOUT a prevalent outcome
+  anti_join(prevalent, by = c("pnr", "index_date"))
 
 # cat() simply prints a readable line in the console so you can follow the attrition.
 cat("After prevalence exclusion:", nrow(exposed),
     "| excluded:", n_before - nrow(exposed), "\n")
 # If the message is only for yourself, you can settle for:  nrow(exposed)   # number remaining
 
-stopifnot(n_distinct(exposed$pnr) == nrow(exposed))   # check: one row per person
+# check: one row per person
+stopifnot(n_distinct(exposed$pnr) == nrow(exposed))
 ```
 
 The function works on person and index date, so it gives the right answer
@@ -443,17 +478,23 @@ in the flow diagram below.
 
 ```r
 # Step 4: eligibility at index -------------------------------------------------
-MIN_AGE            <- 18   # we choose: adults only - adapt
-MIN_YEARS_RESIDENT <- 5    # we choose: continuous residence before index - adapt
+# we choose: adults only - adapt
+MIN_AGE            <- 18
+# we choose: continuous residence before index - adapt
+MIN_YEARS_RESIDENT <- 5
 
 exposed <- exposed %>%
-  left_join(demographics, by = "pnr") %>%        # foed_dag, birth_year, sex
-  left_join(death, by = "pnr") %>%               # death_date; NA = no registered death
-  eligibility_at_index(vnds_ev)                  # the function from Step 1
+  # foed_dag, birth_year, sex
+  left_join(demographics, by = "pnr") %>%
+  # death_date; NA = no registered death
+  left_join(death, by = "pnr") %>%
+  # the function from Step 1
+  eligibility_at_index(vnds_ev)
 
 flow <- tibble(step = "Exposed without prevalent outcome", n = nrow(exposed))
 
-exposed <- exposed %>% filter(alive, resident)   # alive and resident in Denmark ON the index date
+# alive and resident in Denmark ON the index date
+exposed <- exposed %>% filter(alive, resident)
 flow <- add_row(flow, step = "Alive and resident at index", n = nrow(exposed))
 
 exposed <- exposed %>% filter(years_resident >= MIN_YEARS_RESIDENT)
@@ -462,8 +503,10 @@ flow <- add_row(flow, step = "Continuous residence before index", n = nrow(expos
 exposed <- exposed %>% filter(age_at_index >= MIN_AGE)
 flow <- add_row(flow, step = "Age at index", n = nrow(exposed))
 
-flow   # the numbers for the flow diagram
-stopifnot(n_distinct(exposed$pnr) == nrow(exposed))   # still one row per person
+# the numbers for the flow diagram
+flow
+# still one row per person
+stopifnot(n_distinct(exposed$pnr) == nrow(exposed))
 ```
 
 `exposed` is now the eligible cohort: one row per person with `pnr`,
@@ -476,7 +519,8 @@ an id and save it:
 
 ```r
 cohort <- exposed %>%
-  mutate(row_id = row_number())   # the row key every later page joins on
+  # the row key every later page joins on
+  mutate(row_id = row_number())
 
 saveRDS(cohort, "path/to/full_cohort.rds")
 ```

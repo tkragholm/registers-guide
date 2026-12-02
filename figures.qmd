@@ -34,17 +34,24 @@ df <- readRDS("path/to/analysis.rds")  # analysis-ready dataset
 
 # Aggregate FIRST - the figure must show numbers, not individuals
 counts <- df %>%
-  count(exposure, outcome = factor(outcome)) # number of people per combination; factor() so 0/1 become two colours
+  # number of people per combination; factor() so 0/1 become two colours
+  count(exposure, outcome = factor(outcome))
 
-p <- ggplot(counts, aes(x = exposure, y = n, fill = outcome)) +  # map columns to axes/colour
-  geom_col(position = "dodge") +       # bars from the counted numbers, side by side per group
-  labs(                                # all text on the figure:
-    title = "Number of outcomes by exposure",                 # title
-    x = "Exposure", y = "Number of people", fill = "Outcome"  # x-axis, y-axis, legend
+# map columns to axes/colour
+p <- ggplot(counts, aes(x = exposure, y = n, fill = outcome)) +
+  # bars from the counted numbers, side by side per group
+  geom_col(position = "dodge") +
+  # all text on the figure:
+  labs(
+    # title
+    title = "Number of outcomes by exposure",
+    # x-axis, y-axis, legend
+    x = "Exposure", y = "Number of people", fill = "Outcome"
   ) +
   theme_minimal()                      # clean, light look
 
-p                                      # print the figure (show it in the Plots pane)
+# print the figure (show it in the Plots pane)
+p
 ```
 
 With simulated numbers the figure looks like this:
@@ -72,13 +79,20 @@ the whole code again. (This requires that you have run the first code block, so
 `p` exists in your session.)
 
 ```r
-p +                                                       # the figure from before
-  labs(                                                   # new text (overrides what p already has):
-    title = "Number of people per group",                 #   new title
-    x = "Group", y = "Count", fill = "Outcome") +         #   x-axis, y-axis, legend
-  scale_fill_manual(values = c("#4C72B0", "#DD8452")) +   # pick the bar colours yourself
-  theme_minimal(base_size = 14) +                         # clean theme, slightly larger text
-  theme(legend.position = "bottom")                       # move the legend to the bottom
+# the figure from before
+p +
+  # new text (overrides what p already has):
+  labs(
+    #   new title
+    title = "Number of people per group",
+    #   x-axis, y-axis, legend
+    x = "Group", y = "Count", fill = "Outcome") +
+  # pick the bar colours yourself
+  scale_fill_manual(values = c("#4C72B0", "#DD8452")) +
+  # clean theme, slightly larger text
+  theme_minimal(base_size = 14) +
+  # move the legend to the bottom
+  theme(legend.position = "bottom")
 ```
 
 Each line is one layer. The order mostly does not matter, with one exception:
@@ -112,19 +126,27 @@ Aggregate first again: one row per group with count, proportion and interval.
 Here we assume `outcome` is coded 0/1.
 
 ```r
-library(ggplot2)                       # ggplot(), geom_col(), geom_errorbar()
-library(dplyr)                         # %>%, group_by(), summarise()
+# ggplot(), geom_col(), geom_errorbar()
+library(ggplot2)
+# %>%, group_by(), summarise()
+library(dplyr)
 
-df <- readRDS("path/to/analysis.rds")  # analysis-ready dataset; outcome is 0/1
+# analysis-ready dataset; outcome is 0/1
+df <- readRDS("path/to/analysis.rds")
 
 # Aggregate to one row per group: count, proportion with outcome and a 95% CI
 props <- df %>%
-  group_by(exposure) %>%                           # one group per exposure level
+  # one group per exposure level
+  group_by(exposure) %>%
   summarise(
-    n    = n(),                                    # number of people in the group
-    x    = sum(outcome),                           # number with outcome (outcome coded 0/1)
-    prop = x / n,                                  # proportion with outcome
-    se   = sqrt(prop * (1 - prop) / n),            # standard error of the proportion
+    # number of people in the group
+    n    = n(),
+    # number with outcome (outcome coded 0/1)
+    x    = sum(outcome),
+    # proportion with outcome
+    prop = x / n,
+    # standard error of the proportion
+    se   = sqrt(prop * (1 - prop) / n),
     .groups = "drop"
   ) %>%
   mutate(
@@ -132,11 +154,16 @@ props <- df %>%
     upper = prop + 1.96 * se                       # upper bound of the 95% CI
   )
 
-p2 <- ggplot(props, aes(x = exposure, y = prop)) +        # proportion on the y-axis
-  geom_col(fill = "steelblue") +                          # bar for the proportion
-  geom_errorbar(aes(ymin = lower, ymax = upper),          # error bars = 95% CI
-                width = 0.2) +                            # width of the "cap" on the bar
-  scale_y_continuous(labels = scales::percent) +          # show the y-axis as percentages
+# proportion on the y-axis
+p2 <- ggplot(props, aes(x = exposure, y = prop)) +
+  # bar for the proportion
+  geom_col(fill = "steelblue") +
+  # error bars = 95% CI
+  geom_errorbar(aes(ymin = lower, ymax = upper),
+                # width of the "cap" on the bar
+                width = 0.2) +
+  # show the y-axis as percentages
+  scale_y_continuous(labels = scales::percent) +
   labs(
     title = "Proportion with outcome by exposure",
     x = "Exposure", y = "Proportion with outcome (95% CI)"
@@ -179,20 +206,30 @@ The code below pulls the estimates out of a fitted model with `broom::tidy()`
 and plots them. To show only the exposure, filter on its term.
 
 ```r
-library(broom)                         # tidy() - model results as a tidy table
-library(ggplot2)                       # the figure
-library(dplyr)                         # %>%
+# tidy() - model results as a tidy table
+library(broom)
+# the figure
+library(ggplot2)
+# %>%
+library(dplyr)
 
 # `model` is a fitted regression model, e.g. coxph() (survival) or glm() (logistic)
-est <- tidy(model, conf.int = TRUE, exponentiate = TRUE) %>%  # exponentiate: log scale -> HR/OR
-  filter(term != "(Intercept)") %>%                           # drop the intercept
-  mutate(term = factor(term, levels = rev(term)))             # keep the order, first on top
+# exponentiate: log scale -> HR/OR
+est <- tidy(model, conf.int = TRUE, exponentiate = TRUE) %>%
+  # drop the intercept
+  filter(term != "(Intercept)") %>%
+  # keep the order, first on top
+  mutate(term = factor(term, levels = rev(term)))
 
 ggplot(est, aes(x = estimate, y = term)) +
-  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +    # 1 = no effect
-  geom_errorbar(aes(xmin = conf.low, xmax = conf.high), orientation = "y", width = 0.15) +  # 95% CI (geom_errorbarh() is deprecated since ggplot2 4.0)
-  geom_point(size = 2.6, colour = "steelblue") +                          # the estimate itself
-  scale_x_log10() +                                                       # HR/OR read on a log scale
+  # 1 = no effect
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  # 95% CI (geom_errorbarh() is deprecated since ggplot2 4.0)
+  geom_errorbar(aes(xmin = conf.low, xmax = conf.high), orientation = "y", width = 0.15) +
+  # the estimate itself
+  geom_point(size = 2.6, colour = "steelblue") +
+  # HR/OR read on a log scale
+  scale_x_log10() +
   labs(x = "Hazard ratio (95% CI)", y = NULL,
        title = "Hazard ratio (95% CI)") +
   theme_minimal()
@@ -222,9 +259,12 @@ The key parts:
 output control.
 
 ```r
-ggsave("output/figure1.png", plot = p, # save the figure p to a file in output/
-       width = 16, height = 10, units = "cm",  # physical size
-       dpi = 300)                       # resolution (300 = print quality)
+# save the figure p to a file in output/
+ggsave("output/figure1.png", plot = p,
+       # physical size
+       width = 16, height = 10, units = "cm",
+       # resolution (300 = print quality)
+       dpi = 300)
 ```
 
 - `width` / `height` + `units` (`"cm"`, `"mm"`, `"in"` or `"px"`) set the

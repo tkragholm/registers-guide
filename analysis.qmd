@@ -38,7 +38,7 @@ figures page can be used at any point; it sits after Table 1 in the menu. Read t
   | [Analysing costs](analysing-costs.qmd)                   | `glm` (two-part model, GLM with log link; skewed costs with zeros)                  |
   | [Sensitivity analyses](sensitivity-analyses.qmd)         | `survival` (robustness checks, negative control outcome, active comparator)         |
 
-::: {.callout-important}
+::: {.callout-warning}
 **Output control decides what you can compute, not just what you can send.**
 Only aggregated results leave DST (Statistics Denmark), and cells below the threshold (3 or 5
 observations, depending on your project) may not be repatriated at all. That
