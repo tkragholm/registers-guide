@@ -610,6 +610,24 @@ dst_tables <- function(ids, schema) {
   paste(groups, collapse = ", ")
 }
 
+# The guide's sections on what differs in LPR3. None of them is a validated
+# rule, so the text says that the reader decides and reports it.
+lpr3_pointer <- function(d) {
+  restricted <- any(vapply(d$validation, function(v) {
+    ct <- unlist(v$contact_types)
+    length(ct) > 0 && !all(c("inpatient", "outpatient", "emergency") %in% ct)
+  }, logical(1)))
+  steps <- c("[how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3)",
+             "[which diagnosis types LPR3 has](understand-lpr.qmd#diagtype)",
+             if (restricted) paste0("[how to tell an admission from other contacts, which LPR3 ",
+                                    "has no field for](understand-lpr.qmd#patienttype)"),
+             "[how to check your counts across 2019](understand-lpr.qmd#lpr3-spike)")
+  paste0(" To use the codes in LPR3, the guide shows ",
+         paste(steps[-length(steps)], collapse = ", "), " and ", steps[length(steps)],
+         ". None of these steps was part of the validation, so say in your methods how ",
+         "you carried the definition into LPR3.")
+}
+
 build_case_definitions <- function(schema = load_schema()) {
   # In the order of their labels, which is the order a reader scans for.
   ids <- names(schema$definitions)
@@ -679,7 +697,8 @@ build_case_definitions <- function(schema = load_schema()) {
                          "reads them together. What the study itself searched is under ",
                          "*Data searched* below."), "")
     if (!is.null(d$lpr2_lpr3)) {
-      out <- c(out, paste0("**LPR2 and LPR3:** ", squash(d$lpr2_lpr3)), "")
+      out <- c(out, paste0("**LPR2 and LPR3:** ", squash(d$lpr2_lpr3),
+                           if (any(family_of(d$registers, schema) == "lpr3")) lpr3_pointer(d)), "")
     }
     if (!is.null(d$no_danish_validation)) {
       out <- c(out, paste0("**No Danish validation study:** ", squash(d$no_danish_validation)), "")
