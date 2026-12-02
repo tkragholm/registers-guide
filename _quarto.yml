@@ -269,6 +269,7 @@ format:
       - text: |
           <script data-goatcounter="https://dsthelp.goatcounter.com/count"
                   async src="//gc.zgo.at/count.js"></script>
+      - file: includes/_speculation.html
       # Larger versions of the favicon: 192 px for Google and Android, and a
       # square 180 px icon for iPhone/iPad home screens (iOS rounds the corners
       # itself, so this one has none). Both files are listed under resources.

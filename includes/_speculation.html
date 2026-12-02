@@ -1,0 +1,25 @@
+<!-- Chromium fetches the HTML of a link a reader is about to open, so the next
+page opens at once. Other browsers ignore the block. Only HTML is fetched, no
+script runs, so GoatCounter counts a page when it is opened, not when it is
+fetched. Left out: the search page, links that stay on the page, and files
+that are not pages. -->
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/search.html" } },
+          { "not": { "href_matches": "/assets/*" } },
+          { "not": { "href_matches": "/site_libs/*" } },
+          { "not": { "href_matches": "/*.xml" } },
+          { "not": { "selector_matches": "[href^='#']" } },
+          { "not": { "selector_matches": "[rel~='nofollow']" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
