@@ -6,60 +6,6 @@ pagetitle: "Find a variable in the Danish registers"
 description: "Search columns across Danish registers such as BEF, LPR and LMDB by name or meaning: R type, register, join key, years covered and value sets for coded columns."
 ---
 
-Use this page when you know what you need but not where it is: which register
-has the variable, what it is called there, its R type and the codes it takes.
-You need it while you plan which registers to order and when you write code
-against an unfamiliar register. Search by column name, by what it means, or by
-register. [Overview of registers](register-reference.qmd) goes the other way,
-from a register to its columns. Both pages are generated from the same schema,
-so they show the same information.
-
-For more than half of the columns no published source gives a data type, so the
-type shown is our assumption and is marked *unverified* (see below).
-
-::: {.callout-important}
-**This is a starting point, not an authority.** The names, types and value sets
-here are collected from Statistics Denmark's (DST's) and Sundhedsdatastyrelsen's published
-documentation, and they can be out of date or simply wrong. Codes change
-meaning, columns are retired, and what is documented is the register, not what
-your project ordered.
-
-Found something wrong? [Open an
-issue](https://github.com/register-guide/registers-guide/issues) or use the
-feedback box on this page. A mistake spotted once is a morning nobody else loses.
-:::
-
-::: {.callout-note collapse="true" title="What a result shows you"}
-**Type** is the R type you get after loading. Where it says *unverified*, no
-published source gives a type for that column, so the one shown is our own
-assumption: DST publishes data types for none of its registers, and only
-Sundhedsdatastyrelsen does, for the health registers. Confirm with `sapply(class)` before relying on
-it, especially for code columns, which lose their leading zeros if they arrive
-as numbers.
-
-**Years** is what DST or Sundhedsdatastyrelsen documents that they hold, not
-what your project was delivered. It is shown only when a column covers a
-different period from its register, which is the case worth noticing: a column
-that stops in 2003 is a silent hole in a series that runs to 2024.
-
-**Same name, several registers** is the reason this page exists. `koen` in BEF (the population register)
-is a number, `c_sex` in LPR2 (the patient register up to 2019) changed coding in 2005, `borger_koen` in LPR3 is
-text with an unknown value set. Three answers to one question, and the register
-pages show them one at a time.
-
-**The value set** is folded under each coded column: what `U` means in `civst`,
-what `3` meant in `c_pattype` before 2014. Working that out is normally the slow
-part, and where the codes are too many to list, the fold-out links to the
-classification instead.
-
-**Under the register name** you get how to join it, what period it covers, and a
-warning if it is closed. A column in `dodsaars` is fine for causes of death and
-wrong for censoring, and the search says so before you use it.
-
-**Replaced by** marks a column with a successor, like `van_vtil`. Using it alone
-leaves a silent hole in the middle of a series.
-:::
-
 ```{=html}
 <div id="varfind">
   <div class="vf-controls">
@@ -72,7 +18,10 @@ leaves a silent hole in the middle of a series.
       <label><input type="checkbox" id="vf-inf"> Only unverified types</label>
       <label><input type="checkbox" id="vf-part"> Only columns that start or stop mid-register</label>
     </div>
-    <p id="vf-count" class="vf-count"></p>
+    <p id="vf-count" class="vf-count" role="status"></p>
+    <p class="vf-count">A starting point, not an authority: the names, types and value sets
+      come from published documentation and can be wrong or out of date.
+      <a href="#about-these-results">More below</a>.</p>
   </div>
   <div id="vf-results"></div>
 </div>
@@ -568,3 +517,60 @@ leaves a silent hole in the middle of a series.
 })();
 </script>
 ```
+
+## About these results
+
+Use this page when you know what you need but not where it is: which register
+has the variable, what it is called there, its R type and the codes it takes.
+You need it while you plan which registers to order and when you write code
+against an unfamiliar register. Search by column name, by what it means, or by
+register. [Overview of registers](register-reference.qmd) goes the other way,
+from a register to its columns. Both pages are generated from the same schema,
+so they show the same information.
+
+For more than half of the columns no published source gives a data type, so the
+type shown is our assumption and is marked *unverified* (see below).
+
+::: {.callout-important}
+**This is a starting point, not an authority.** The names, types and value sets
+here are collected from Statistics Denmark's (DST's) and Sundhedsdatastyrelsen's published
+documentation, and they can be out of date or simply wrong. Codes change
+meaning, columns are retired, and what is documented is the register, not what
+your project ordered.
+
+Found something wrong? [Open an
+issue](https://github.com/register-guide/registers-guide/issues) or use the
+feedback box on this page. A mistake spotted once is a morning nobody else loses.
+:::
+
+::: {.callout-note collapse="true" title="What a result shows you"}
+**Type** is the R type you get after loading. Where it says *unverified*, no
+published source gives a type for that column, so the one shown is our own
+assumption: DST publishes data types for none of its registers, and only
+Sundhedsdatastyrelsen does, for the health registers. Confirm with `sapply(class)` before relying on
+it, especially for code columns, which lose their leading zeros if they arrive
+as numbers.
+
+**Years** is what DST or Sundhedsdatastyrelsen documents that they hold, not
+what your project was delivered. It is shown only when a column covers a
+different period from its register, which is the case worth noticing: a column
+that stops in 2003 is a silent hole in a series that runs to 2024.
+
+**Same name, several registers** is the reason this page exists. `koen` in BEF (the population register)
+is a number, `c_sex` in LPR2 (the patient register up to 2019) changed coding in 2005, `borger_koen` in LPR3 is
+text with an unknown value set. Three answers to one question, and the register
+pages show them one at a time.
+
+**The value set** is folded under each coded column: what `U` means in `civst`,
+what `3` meant in `c_pattype` before 2014. Working that out is normally the slow
+part, and where the codes are too many to list, the fold-out links to the
+classification instead.
+
+**Under the register name** you get how to join it, what period it covers, and a
+warning if it is closed. A column in `dodsaars` is fine for causes of death and
+wrong for censoring, and the search says so before you use it.
+
+**Replaced by** marks a column with a successor, like `van_vtil`. Using it alone
+leaves a silent hole in the middle of a series.
+:::
+
