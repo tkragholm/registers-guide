@@ -103,7 +103,7 @@ want to search in Danish.
 
 What each step covers.
 
-::: nowrap-first-col
+::: {.ref-table .nowrap-first-col}
   | Step                                                               | Contents                                                                        |
   | ------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
   | [1 - Plan your study](plan-your-study.qmd)                         | Research question, time zero, key concepts, covariates from a causal diagram (DAG), the comparison group and an analysis plan |
@@ -129,28 +129,34 @@ specific question.
 
 **When something goes wrong**
 
+::: {.ref-table .nowrap-first-col}
   | Page                                                   | Use it when you want to...                                                                         |
   | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
   | [Troubleshooting](troubleshooting.qmd)                 | work out a red error message, or an empty result, and find where to ask                            |
   | [DST pitfalls](dst-pitfalls.qmd)                       | check the traps where your code runs and the answer is quietly wrong                               |
+:::
 
 **Look up registers**
 
+::: {.ref-table .nowrap-first-col}
   | Page                                                   | Use it when you want to...                                                                         |
   | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
   | [Search by meaning](search.qmd)                        | find a section by synonym or by the Danish word, when the exact-word search comes up empty         |
   | [Overview of registers](register-reference.qmd)        | look up column names, types and join keys for the most used registers (check them against your delivery) |
   | [Find a variable](find-a-variable.qmd)                 | look up which register a given variable lives in                                                   |
   | [Format tables](formatting-tables.qmd)                 | translate codes to text (municipality, education and employment codes) with DST's SAS (a statistics program) format files |
+:::
 
 **R and code**
 
+::: {.ref-table .nowrap-first-col}
   | Page                                                   | Use it when you want to...                                                                         |
   | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
   | [Functions: overview](function-guide.qmd)              | look up a single function - what do `filter()`, `collect()`, `%>%`, `left_join()` do?              |
   | [Good coding practice](good-coding-practice.qmd)       | write code you can still trust in six months: structure, naming, reproducibility                   |
   | [Algorithms & special packages](packages-overview.qmd) | use a ready-made algorithm, such as the OSDC (Open Source Diabetes Classifier) diabetes classifier or the Nordic Multimorbidity Index (NMI) |
   | [Learning resources](learning-resources.qmd)           | find courses and books on R, epidemiology and statistics                                           |
+:::
 
 ## Want to help?
 

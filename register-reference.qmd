@@ -91,7 +91,7 @@ delivered. Confirm against your own files with `colnames()`.
 
 ## Overview - all registers
 
-::: {.register-overview .column-page-right}
+::: {.register-overview .ref-table .nowrap-first-col .column-page-right}
 {{< include _generated/register-overview.md >}}
 :::
 

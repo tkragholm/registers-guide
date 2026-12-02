@@ -82,10 +82,6 @@ $grid-body-width: 1080px;
   white-space: nowrap;
 }
 
-/* On narrow screens the margin is gone and the table scrolls sideways. */
-.register-overview {
-  overflow-x: auto;
-}
 
 /* Tables where the first column needs room (e.g. full algorithm names) */
 .wide-first-col td:first-child {
@@ -608,4 +604,59 @@ div.sourceCode code span.co {
 .task-list li {
   margin: 0;
   max-width: none;
+}
+
+/* Look-up tables (.ref-table): names in the first column break at spaces and
+   never in the middle of a word, rules between rows, and a header that stays
+   at the top of the window while a long table scrolls. Add .nowrap-first-col for short
+   names that should stay on one line. Below the width where the page margin
+   disappears the table scrolls sideways inside itself, with a shadow on the
+   edge that has more to show. */
+.ref-table table {
+  table-layout: auto;
+}
+.ref-table td:first-child,
+.ref-table th:first-child {
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+}
+.ref-table td {
+  border-bottom: 1px solid var(--grey-rule);
+}
+.ref-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+}
+@media (max-width: 991.98px) {
+  .ref-table {
+    overflow-x: auto;
+  }
+  .ref-table table {
+    display: table;
+    min-width: 100%;
+  }
+  .ref-table thead th {
+    position: static;
+  }
+}
+@media (max-width: 768px) {
+  .ref-table {
+    background:
+      linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) 0 0,
+      linear-gradient(to right, rgba(255, 255, 255, 0), #fff 70%) 100% 0,
+      radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0)) 0 0,
+      radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0)) 100% 0;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    background-size: 40px 100%, 40px 100%, 12px 100%, 12px 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+  /* The wrapper scrolls, not the table, so the shadow stays on the edge. */
+  #quarto-document-content .ref-table table {
+    display: table;
+    overflow-x: visible;
+  }
 }
