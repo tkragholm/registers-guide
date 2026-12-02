@@ -13,8 +13,8 @@ the outcome: Kaplan-Meier curves, a Cox model for the hazard ratio, the check of
 proportional hazards, and what to do when death (or another event) can come
 first. Time-to-event analysis (survival analysis) handles the fact that not
 everyone reaches the event during follow-up (censoring). You need the
-analysis-ready dataset with follow-up time and event status from [Phase
-12](joins.qmd#follow-up-time); when you are done you have curves and estimates
+analysis-ready dataset with follow-up time and event status from [Link your
+extracts](joins.qmd#follow-up-time); when you are done you have curves and estimates
 to take through [output control](export.qmd).
 
 *Paths and variable names in the examples are generic - replace them with your own.*
@@ -28,13 +28,12 @@ followed) and **event status** (whether the event/outcome occurred in that time:
 1 = yes, 0 = censored, i.e. not seen during follow-up). Follow-up time is **stop
 date minus index date**, where the stop date is the first of outcome, death,
 emigration or end of study; see [Calculate follow-up time and event
-variable](joins.qmd#follow-up-time) in Phase 12 for the construction
-itself.
+variable](joins.qmd#follow-up-time) for the construction itself.
 
 ```r
 library(survival) # Surv(), survfit(), coxph(), cox.zph()
 
-df <- readRDS("path/to/analysis.rds") # analysis-ready dataset from Phase 12, one row per cohort row (row_id)
+df <- readRDS("path/to/analysis.rds") # analysis-ready dataset, one row per cohort row (row_id)
 
 # Surv() combines time + status into one "survival object" used by all the models:
 #   time_days = days from index to event OR censoring (whichever comes first)
@@ -167,7 +166,7 @@ index (**delayed entry**), so `Surv()` needs both entry and exit age -
 ```r
 df <- df %>%
   mutate(
-    age_at_exit = age + time_days / 365.25 # age = age at index, in years with decimals (from Phase 12)
+    age_at_exit = age + time_days / 365.25 # age = age at index, in years with decimals (from Link your extracts)
   )
 coxph(Surv(age, age_at_exit, outcome) ~ exposure + sex, data = df) # age is the time axis, so not a covariate
 ```
@@ -250,7 +249,7 @@ df <- df %>%
 You build `status_code` (0/1/2) from the dates - what happened *first*: 0 =
 censored (e.g. end of follow-up, emigrated or otherwise lost), 1 = outcome, 2 =
 death. The construction lives in [Calculate follow-up time and event
-variable](joins.qmd#follow-up-time) (Phase 12). The *number* you give
+variable](joins.qmd#follow-up-time). The *number* you give
 censoring does not matter - what matters is that the censored level is listed
 **first** in `levels =` (which is why it is 0 here).
 

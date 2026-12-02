@@ -10,8 +10,8 @@ description: "Join register extracts on pnr in R with left_join() and filter joi
 
 Use this page to turn your cohort and your separate extracts into the one
 analysis-ready dataset that every analysis page starts from. Your extracts from
-[Phase 6](first-extraction.qmd), [Extract from LPR (the National Patient Register)](extract-from-lpr.qmd) and
-[Phase 11](extract-variables.qmd) are stored as separate RDS (R's own file format, .rds) files. Once each
+[First extraction](first-extraction.qmd), [Extract from LPR (the National Patient Register)](extract-from-lpr.qmd) and
+[Extract variables](extract-variables.qmd) are stored as separate RDS (R's own file format, .rds) files. Once each
 extract is down to one row per cohort row ([Long ↔ wide format](long-wide.qmd)),
 you join them onto the cohort, check the joins, and calculate follow-up time and
 the event variable. When you are done you have `analysis.rds`.
@@ -21,8 +21,8 @@ the event variable. When you are done you have `analysis.rds`.
 ::: {.callout-important}
 **First get each extract down to one row per key.** `left_join()` only
 behaves predictably when the table you join on has **one row per key**: one
-row per `row_id`, the cohort's row id from [Phase
-10](comparison-cohort.qmd#row-id). Many register extracts have multiple rows
+row per `row_id`, the cohort's row id from [Comparison
+cohort](comparison-cohort.qmd#row-id). Many register extracts have multiple rows
 per person (long format). Reduce them with `group_by() + slice()` or
 `pivot_wider()` - explained in [Long ↔ wide format](long-wide.qmd). This page
 assumes your extracts are already in that shape.
@@ -269,8 +269,8 @@ library(dplyr) # %>%, semi_join(), left_join(), collect()
 library(tibble) # tibble()
 
 # Attach date of death (DOD) to the cohort -------------------------------------
-# Cohort data from Phase 10. Keep only the columns that identify a row and the
-# ones Phase 10 owns. The file also holds working columns from the matching
+# Cohort data from Build your study population. Keep only the columns that
+# identify a row and the ones the cohort owns. The file also holds working columns from the matching
 # (death_date, first_outcome_date ...); attach those fresh here, so no column
 # ends up twice (death_date.x / death_date.y).
 cohort <- readRDS("path/to/full_cohort.rds") %>%
@@ -295,7 +295,7 @@ Emigration censors just like death - the person leaves the study on the day they
 VNDS contains one row per migration event. Take the first exit **after the index
 date**, not simply the first ever: a person may have left and come back, and an
 exit *before* index censors nothing. Whether the person was resident at index at
-all is decided in [Phase 10](build-study-population.qmd#step-1).
+all is decided in [Build your study population](build-study-population.qmd#step-1).
 
 ```r
 # Attach emigration date (VNDS) to the cohort ----------------------------------
@@ -392,11 +392,11 @@ end of study period. `death_date` and `emigration_date` were joined on
 
 ```r
 # Calculate follow-up time and event variable ----------------------------------
-# The outcome extract from Phase 9/11: row_id + event_date, one row per cohort row
+# The outcome extract from Outcomes: row_id + event_date, one row per cohort row
 hip_fracture <- readRDS("path/to/extract_hip_fracture.rds")
 cohort <- cohort %>% left_join(hip_fracture, by = "row_id") # NA = no event
 
-study_end <- as.Date("2024-12-31") # replace with your actual study end date (the same date as STUDY_END if you matched a comparison cohort in Phase 10)
+study_end <- as.Date("2024-12-31") # replace with your actual study end date (the same date as STUDY_END if you matched a comparison cohort)
 # format: "yyyy-mm-dd" (ISO 8601 - R's standard)
 
 cohort <- cohort %>%
@@ -429,7 +429,7 @@ that a missing death date (= alive) does not make the censoring date `NA`.
 
 **Crossover.** A comparison person who later becomes exposed stops being a
 comparison person on that day, so follow-up is censored at `crossover_date`
-(made in [Phase 10](comparison-cohort.qmd), `NA` for the exposed and for
+(made in [Comparison cohort](comparison-cohort.qmd), `NA` for the exposed and for
 comparison persons who never become exposed). Without that line, time after
 their own exposure is counted as unexposed time. If your cohort has no
 `crossover_date` column (no comparison group, or one that can never become
@@ -449,8 +449,8 @@ in the cohort or the death register.
 
 The `filter()` does not catch prevalent cases. A person who had the outcome
 before index has no event after index in the extract, so they stay in the cohort
-as at risk, with no warning. Remove prevalent cases in [Phase
-10](build-study-population.qmd), and check by counting the people in the cohort
+as at risk, with no warning. Remove prevalent cases in [Build your study
+population](build-study-population.qmd), and check by counting the people in the cohort
 with an outcome code on or before index in LPR.
 
 **Competing risks?** If a competing event (typically death) must be handled
@@ -473,21 +473,21 @@ cohort <- cohort %>%
 
 ## Assemble the final analysis dataset
 
-By now your **cohort** is built in [Phase 10](build-study-population.qmd): a
+By now your **cohort** is built in [Build your study population](build-study-population.qmd): a
 table with `row_id`, `pnr` and `index_date` (and `exposed`/`case` if you have a
 comparison group - renamed to `exposure` in the final `select()`). Your
 **outcomes, covariates and censoring variables**
-are extracted as separate RDS files ([Phase 9](extract-from-lpr.qmd), [Phase
-11](extract-variables.qmd)). This last step joins them onto the cohort with
+are extracted as separate RDS files ([Extract from LPR](extract-from-lpr.qmd),
+[Extract variables](extract-variables.qmd)). This last step joins them onto the cohort with
 `left_join()`, calculates follow-up time, and keeps only the columns the
 analysis needs.
 
 ::: {.callout-note}
-**Cohort construction - including the matching - belongs to [Phase
-10](build-study-population.qmd).** Here we assume the cohort already exists;
+**Cohort construction - including the matching - belongs to [Build your study
+population](build-study-population.qmd).** Here we assume the cohort already exists;
 this page only assembles the analysis dataset around it. Design choices
-(comparator, immortal time, matching ratio) are decided back in [Phase
-1](plan-your-study.qmd#comparator-cohort).
+(comparator, immortal time, matching ratio) are decided back in [Plan your
+study](plan-your-study.qmd#comparator-cohort).
 :::
 
 ::: {.callout-important}
@@ -529,7 +529,7 @@ library(tibble)  # tibble()
 
 # 0. Load your cohort ----------------------------------------------------------
 # One row per row_id. Keep only the columns that identify a row and the ones
-# Phase 10 owns; everything else is attached fresh below, so no column ends up
+# the cohort owns; everything else is attached fresh below, so no column ends up
 # twice (death_date.x / death_date.y).
 cohort <- readRDS("path/to/full_cohort.rds") %>%
   select(row_id, pnr, index_date, exposed, sex, foed_dag,
@@ -542,7 +542,7 @@ n_start <- nrow(cohort)   # to check below that no join adds or loses rows
 
 # 1. Prevalent cases are already excluded --------------------------------------
 # People who already had the outcome before index are not at risk of getting it.
-# They were removed in Phase 10 (build-study-population.qmd, Step 3: the
+# They were removed in Build your study population (Step 3: the
 # `prevalent` object and anti_join()), so full_cohort.rds holds
 # only people at risk at index. The filter in step 4 does not catch a prevalent
 # case that slipped through, so count the people with an outcome code on or
@@ -589,11 +589,11 @@ stopifnot(nrow(cohort) == n_start)   # a join that multiplied rows stops here
 # na.rm = TRUE takes the earliest date that actually exists, so someone who never
 # died, never emigrated and never had the event simply ends at study_end.
 # crossover_date = the day a comparison person becomes exposed themselves (from
-# Phase 10; NA for everyone else). Leave that line out if your cohort has no such column.
+# Comparison cohort; NA for everyone else). Leave that line out if your cohort has no such column.
 # outcome = 1 only if the outcome happened at or before that date: a diagnosis
 # recorded after the person emigrated does not count. status_code adds death as
 # a competing event (0 = censored, 1 = outcome, 2 = death; outcome wins a tie).
-study_end <- as.Date("2024-12-31")   # replace with your actual study end date (the last date your data cover; the same date as STUDY_END in Phase 10)
+study_end <- as.Date("2024-12-31")   # replace with your actual study end date (the last date your data cover; the same date as STUDY_END in Comparison cohort)
 cohort <- cohort %>%
   mutate(
     censor_date    = pmin(event_date, death_date, emigration_date, crossover_date,
@@ -640,7 +640,7 @@ names(cohort_final)  # did every join actually add the columns you expected?
 You now have one analysis-ready dataset with one row per cohort row. The next
 step is the analysis:
 
-→ [Phase 13 - Analysis](analysis.qmd)
+→ [Analysis](analysis.qmd)
 
 ## See also
 

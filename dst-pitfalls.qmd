@@ -387,7 +387,7 @@ split by year and filters correctly.
 
 Why four reporting systems end up in one file, and how to filter them, is
 explained in [Understand LPR](understand-lpr.qmd#lpr-a-format). How the `year`
-column is made is in [Phase 4 - Reading a register that is split by
+column is made is in [Reading a register that is split by
 year](file-formats.qmd#year-column).
 
 ## 12. Published totals for the same thing do not agree {#published-totals}

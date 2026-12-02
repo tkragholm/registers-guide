@@ -8,7 +8,7 @@ description: "R recipes for education (UDDA, HFAUDD), employment (AKM, SOCIO13) 
 
 Use this page when you need socioeconomic position as a covariate (or an
 exposure): educational level, labour market affiliation or household income at
-baseline. You need your cohort from [Phase 10](build-study-population.qmd), one
+baseline. You need your cohort from [Build your study population](build-study-population.qmd), one
 row per person and index date. The page gives you three stand-alone recipes,
 one per dimension, and you end with `extract_ses.rds`: one category per cohort
 row in `education_cat`, `occupation_cat` and `income_cat`. Run the
@@ -81,7 +81,7 @@ your index dates fall on or after 1 October, you may include the index year
 
 ### The cohort: a row id and a baseline year {#row-id}
 
-Every recipe starts from `cohort` from [Phase 10](build-study-population.qmd),
+Every recipe starts from `cohort` from [Build your study population](build-study-population.qmd),
 with `row_id`, `pnr` and `index_date`. One column is added once and used
 everywhere:
 
@@ -165,8 +165,8 @@ When you are done with all recipes, close the connection with
 
 ::: {.callout-warning}
 **`year` is the folder a row came from.** It comes from the parquet folder
-names, not from DST, so check the name in your own files ([Phase
-4](file-formats.qmd#year-column)). Never assign to it (`mutate(year = ...)`):
+names, not from DST, so check the name in your own files ([File types and how
+to open them](file-formats.qmd#year-column)). Never assign to it (`mutate(year = ...)`):
 every recipe joins on person plus year, and overwriting it breaks those joins
 without an error.
 :::
@@ -873,7 +873,7 @@ cohort_ses %>% count(education_cat)
 cohort_ses %>% count(occupation_cat)
 cohort_ses %>% count(income_cat)
 
-# Save for Phase 12 (Assemble and prepare the dataset), keyed on row_id
+# Save for Assemble and prepare the dataset, keyed on row_id
 saveRDS(
   cohort_ses %>% select(row_id, education_cat, occupation_cat, income_cat),
   "path/to/extract_ses.rds"
@@ -897,6 +897,5 @@ saveRDS(
 You now have socioeconomic covariates in `extract_ses.rds`. Immigrant status
 and country of origin are on the next page, [Immigrants and
 descendants](immigrants-and-descendants.qmd). Extract any other
-variables you need ([Phase 11](extract-variables.qmd)), then join them onto
-the cohort in [Phase 12, Assemble and prepare the
-dataset](data-manipulation.qmd).
+variables you need ([Extract variables](extract-variables.qmd)), then join them
+onto the cohort in [Assemble and prepare the dataset](data-manipulation.qmd).

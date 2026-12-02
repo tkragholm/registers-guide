@@ -8,7 +8,7 @@ description: "R commands to inspect a register extract: column types, glimpse, t
 
 Use this page every time you have pulled data into R and before you build
 anything on it: it collects the commands for checking what an extract actually
-contains. You need an extract to look at, so do [Phase 6 - First
+contains. You need an extract to look at, so do [First
 extraction](first-extraction.qmd) first. When you are done you know the size,
 column types, values, missing values and date ranges of your extract. Whether
 each register you use reaches the end of your follow-up is a check of the
@@ -25,11 +25,11 @@ your own column name. You will see `$` everywhere in R code.
 **Want to practise the commands in RStudio?** All examples on the page use
 `bef_data` - a BEF (the population register) extract with columns such as `koen`, `alder` and `foed_dag`.
 You can generate it with two lines, provided you have run the preparation block
-in [Phase
-6](first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data):
+in [First
+extraction](first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data):
 
 ```r
-# Continuing from Phase 6 - bef_data is already opened as a lazy Arrow connection
+# Continuing from First extraction - bef_data is already opened as a lazy Arrow connection
 bef_data <- bef_data %>% filter(year == 2015) %>% collect() # filter and fetch into R
 ```
 :::
@@ -106,7 +106,7 @@ different kinds of return value:
 strangely, or does your code fail with a mysterious message? Run
 `class(your_object)` - if it is not `"data.frame"`, or it still includes
 `"prudent_duckplyr_df"`, you are probably missing a `collect()`. The full table of what `class()` can return - and why - is in
-[Phase 5 - Extracting data step by
+[Extracting data step by
 step](extraction-step-by-step.qmd#check-do-you-have-data-or-just-a-connection).
 :::
 
@@ -127,7 +127,7 @@ work**
 **1. Give your extraction a name.** If you just write `open_dataset(...)` or
 `read_register(...)` without storing it in an object, R only prints a
 quick preview and throws the result away - there is nothing to inspect
-afterwards. Assign it a name with `<-` (see [Phase 2 - What is an
+afterwards. Assign it a name with `<-` (see [What is an
 object?](r-intro.qmd#what-is-an-object)) so you can reuse it.
 
 **2. Pull the data into R with `collect()` first.** Every command that uses `$`
@@ -340,7 +340,7 @@ what:
 
 - [Check your delivery](delivery-check.qmd): six checks to run once on your
   own delivery before you build a cohort, if you have not done them yet
-- [Phase 8 - Find your registers](find-your-registers.qmd): decision table:
+- [Find your registers](find-your-registers.qmd): decision table:
   which register contains what
 - [Functions: overview](function-guide.qmd): `filter()`, `select()`, `mutate()`,
   `left_join()` and more

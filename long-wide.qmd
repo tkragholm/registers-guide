@@ -105,7 +105,7 @@ data.frame normal again. Rule of thumb: always end a `group_by()` chain with
 
 ```r
 # LPR / all_dx: find first diagnosis AFTER index per person (for outcome definition)
-# A diagnosis on or before index is a prevalent case (excluded in Phase 10), not an outcome.
+# A diagnosis on or before index is a prevalent case (excluded in Build your study population), not an outcome.
 # Group by row_id, the cohort's row id: each cohort row has its own index date
 # (see Comparison cohort for why not pnr).
 first_hip_fracture <- cohort %>% # the cohort has row_id, pnr + index_date
@@ -125,7 +125,7 @@ first_hip_fracture <- cohort %>% # the cohort has row_id, pnr + index_date
 # VNDS: find the first exit AFTER the index date - that is the one that censors.
 # Do NOT just take the first exit ever: a person may have left and come back, and
 # an exit before index censors nothing. Whether the person was resident at index
-# is decided in Phase 10 (source population).
+# is decided in Build your study population (source population).
 first_emigration <- cohort %>% # the cohort has row_id, pnr + index_date
   select(row_id, pnr, index_date) %>%
   inner_join(vnds, by = "pnr", relationship = "many-to-many") %>% # vnds is a table in R here (the cohort's rows, fetched with collect())

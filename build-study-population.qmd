@@ -12,8 +12,8 @@ have entered the study at all (the source population), find the exposed people
 or cases, give each of them an index date, and exclude those who already had the
 outcome or did not meet the eligibility criteria on that date. When you are
 done you have the eligible cohort: a table with `pnr` and `index_date` per
-person, which every later phase builds on ([Phase
-11](extract-variables.qmd) to [Phase 13](analysis.qmd)).
+person, which everything after it builds on, from [Extract
+variables](extract-variables.qmd) to [Analysis](analysis.qmd).
 
 Finding exposed people or cases in hospital data uses the LPR (the National Patient Register) extraction pattern
 from [Extract from LPR](extract-from-lpr.qmd), so read that page first. What you
@@ -25,7 +25,7 @@ page](#what-now-choose-your-design).
 
 **Index date** is the point in time that marks the start of follow-up for a
 given person (the definition is under [Key
-concepts](plan-your-study.qmd#key-concepts)). In this phase:
+concepts](plan-your-study.qmd#key-concepts)). On this page:
 
 - **Exposed:** the date the person received the exposure (e.g. surgery date, diagnosis date, first prescription dispensed)
 - **Comparator cohort:** the index date assigned from the matched exposed person
@@ -321,7 +321,7 @@ exposed <- bind_rows(exp_lpr2, exp_lpr3) %>%
   group_by(pnr) %>%                                        # group per person
   arrange(index_date) %>%                                   # oldest date first
   slice(1) %>%                                              # one procedure per person (the first)
-  ungroup() %>%                                             # release grouping (see Phase 12)
+  ungroup() %>%                                             # release grouping
   mutate(exposed = 1L)                                      # mark as exposed (1 = yes)
 
 nrow(exposed)                                              # number of unique operated individuals
@@ -330,7 +330,7 @@ nrow(exposed)                                              # number of unique op
 Note that `exposed` holds only the operated individuals. The full cohort
 (exposed + comparison group) is built on [Comparison
 cohort](comparison-cohort.qmd) and saved as `cohort` - and it is `cohort`, not
-`exposed`, that the later phases use as `cohort_pnrs`.
+`exposed`, that the later pages use as `cohort_pnrs`.
 
 </details>
 
@@ -339,7 +339,7 @@ cohort](comparison-cohort.qmd) and saved as `cohort` - and it is `cohort`, not
 
 ```r
 # Step 2B: identify the exposed via ICD diagnosis ------------------------------
-# Same LPR pattern as Phase 9 - but without semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE),
+# Same LPR pattern as in Extract from LPR, but without semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE),
 # as the cohort does not yet exist. You query the full population to identify the exposed.
 lpr_diag <- read_register("lpr_diag") %>%
   rename_with(tolower)
@@ -382,7 +382,7 @@ Count how many drop out at each exclusion step, so you can describe the
 attrition and later draw a STROBE (Strengthening the Reporting of Observational Studies in Epidemiology) flow diagram (also called a participant or
 attrition diagram; see the [STROBE
 checklist](https://www.strobe-statement.org/checklists/)). The generic
-N-counting template is in [Phase 6](first-extraction.qmd).
+N-counting template is in [First extraction](first-extraction.qmd).
 
 ### Code: exclude prevalent cases with a function
 
@@ -397,7 +397,7 @@ OUTCOME_CODES <- c("S72")   # hip fracture (example study) - ICD-10 for your out
 
 # diagnoses = every contact with an outcome code, for EVERYONE in BEF (not only
 # the exposed), so the same table can be reused for the comparison pool later.
-# get_lpr_diagnoses() is the helper from Phase 9 (Extract from LPR): define it first.
+# get_lpr_diagnoses() is the helper from Extract from LPR: define it first.
 diagnoses <- get_lpr_diagnoses(
   pnr_vector = demographics$pnr,   # everyone in BEF from Step 1, not only the exposed
   icd_codes  = OUTCOME_CODES       # only the outcome codes are fetched
@@ -540,23 +540,23 @@ How each step maps to the data:
   index date) are found in the LPR diagnoses and removed.
 - **Step 4:** the eligibility criteria at index, one box per criterion. The
   counts are the differences between the rows of `flow`.
-- **Eligible cohort:** `exposed`, ready for [Phase 11 - Extract
+- **Eligible cohort:** `exposed`, ready for [Extract
   variables](extract-variables.qmd). If you build a comparison cohort,
   [Comparison cohort](comparison-cohort.qmd) adds it before you extract.
 
 ::: {.callout-warning}
 **Output control:** the exclusion boxes show raw counts. Small numbers (e.g. an
 exclusion group with very few people) can be disclosive. What to do about them
-before the diagram leaves DST is in [Phase 14 - A hidden number must not be
-possible to work out](export.qmd#back-calculation).
+before the diagram leaves DST is in [A hidden number must not be possible to
+work out](export.qmd#back-calculation).
 :::
 
 ## Next step depends on your design {#what-now-choose-your-design}
 
 - **Prevalence study / cohort without a comparison group:** after this page you
   are done: you have saved your eligible cohort with an index date. Continue to
-  [Phase 11 - Extract variables](extract-variables.qmd) and [Phase 12 -
-  Assemble and prepare the dataset](data-manipulation.qmd).
+  [Extract variables](extract-variables.qmd) and [Assemble and prepare the
+  dataset](data-manipulation.qmd).
 - **Cohort study with a comparison cohort:** continue to [Comparison
   cohort](comparison-cohort.qmd), where you build a match pool
   and risk-set match a comparison group.
@@ -581,7 +581,7 @@ possible to work out](export.qmd#back-calculation).
 
 ## See also
 
-- [Phase 1 - Plan your study](plan-your-study.qmd): design choices behind
+- [Plan your study](plan-your-study.qmd): design choices behind
   cohort, matching and case-control
 - [Extract from LPR](extract-from-lpr.qmd): diagnosis pattern for
   exposure/case identification

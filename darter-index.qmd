@@ -19,9 +19,10 @@ registers applied for in the project are collected in a searchable table:
 →](https://steno-aarhus.github.io/darter-project/)
 :::
 
-New to the project? Start with the general guide and return here: → [Phase 1 -
-Plan your study](https://registerguide.org/plan-your-study.html) → [Phase 2 - R: the bare
-essentials](https://registerguide.org/r-intro.html) → [Phase 3 - Log in to DST](https://registerguide.org/log-in-dst.html)
+New to the project? Start with the general guide and return here: [Plan your
+study](https://registerguide.org/plan-your-study.html), [R: the bare
+essentials](https://registerguide.org/r-intro.html) and [Log in to
+DST](https://registerguide.org/log-in-dst.html).
 
 ### In this section
 
@@ -97,7 +98,7 @@ get_lpr_diagnoses <- function(pnr_vector, icd_codes, diagtypes = c("A", "B")) {
   # LPR2 somatic
   #-------------------------------------------------------------
   lpr2_dx <- lpr_adm %>%
-    semi_join(tibble(pnr = pnr_vector), by = "pnr", copy = TRUE) %>%   # only the cohort - the pattern is explained in Phase 9 (Hospital contacts)
+    semi_join(tibble(pnr = pnr_vector), by = "pnr", copy = TRUE) %>%   # only the cohort - the pattern is explained in Extract from LPR
     select(pnr, recnum, date_contact = d_inddto) %>%
     inner_join(
       lpr_diag %>% filter(c_diagtype %in% !!diagtypes) %>% select(recnum, c_diag, c_diagtype),
@@ -111,7 +112,7 @@ get_lpr_diagnoses <- function(pnr_vector, icd_codes, diagtypes = c("A", "B")) {
   # LPR2 psychiatric
   #-------------------------------------------------------------
   lpr2_psyk_dx <- psyk_adm %>%
-    semi_join(tibble(pnr = pnr_vector), by = "pnr", copy = TRUE) %>%   # only the cohort - see Phase 9
+    semi_join(tibble(pnr = pnr_vector), by = "pnr", copy = TRUE) %>%   # only the cohort - see Extract from LPR
     select(pnr, recnum, date_contact = d_inddto) %>%
     inner_join(
       psyk_diag %>% filter(c_diagtype %in% !!diagtypes) %>% select(recnum, c_diag, c_diagtype),
@@ -125,7 +126,7 @@ get_lpr_diagnoses <- function(pnr_vector, icd_codes, diagtypes = c("A", "B")) {
   # LPR3
   #-------------------------------------------------------------
   lpr3_dx <- lpr3_k %>%
-    semi_join(tibble(pnr = pnr_vector), by = "pnr", copy = TRUE) %>%   # only the cohort - see Phase 9
+    semi_join(tibble(pnr = pnr_vector), by = "pnr", copy = TRUE) %>%   # only the cohort - see Extract from LPR
     select(pnr, dw_ek_kontakt, date_contact = kont_starttidspunkt) %>%
     inner_join(
       lpr3_d %>%

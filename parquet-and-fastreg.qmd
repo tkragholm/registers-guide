@@ -13,8 +13,9 @@ sections are for the person who converts SAS files to parquet (once per
 register, usually one person for the whole project), for registers that
 `read_register()` cannot find by name, and for heavy whole-population joins
 that must stay inside DuckDB. Which file types you meet on the server, and what
-opens each one, is [Phase 4 - File types and loading](file-formats.qmd); the
-extraction pattern itself is [Phase 5](extraction-step-by-step.qmd).
+opens each one, is [File types and how to open them](file-formats.qmd); the
+extraction pattern itself is [Extracting data step by
+step](extraction-step-by-step.qmd).
 
 ## What is parquet, and why use it? {#what-is-parquet}
 
@@ -27,8 +28,8 @@ lets you open a *connection* and read only what you actually ask for.
 That is why a filtered, cohort-sized extract from a register with tens of
 millions of rows can come back in seconds, without ever loading the whole
 register into RAM, and why almost every register on DST (Statistics Denmark) is worth converting to
-parquet once. The lazy pattern itself is explained in [Phase 5 - Extracting
-data step by step](extraction-step-by-step.qmd).
+parquet once. The lazy pattern itself is explained in [Extracting data step by
+step](extraction-step-by-step.qmd).
 
 ## Point fastreg at your registers {#fastreg-paths}
 
@@ -167,8 +168,8 @@ registers that sit in fastreg's own format:
 ```
 
 That `year=` level is what produces the `year` column you filter on later. It is
-a partition marker, not a DST variable and not a date - see [Phase 4 - reading a
-register split by year](file-formats.qmd#year-column).
+a partition marker, not a DST variable and not a date - see [Reading a register
+split by year](file-formats.qmd#year-column).
 
 Both halves count: the `year=` subfolder and the `part-` filename. This is not a
 bug but a deliberate choice. The function is built for data converted with
@@ -317,7 +318,7 @@ LMDB (the prescription register).
 
 ## See also
 
-- [Phase 4 - File types and loading](file-formats.qmd): which file types you
+- [File types and how to open them](file-formats.qmd): which file types you
   meet, and what opens each one
-- [Phase 5 - Extracting data step by step](extraction-step-by-step.qmd): the
+- [Extracting data step by step](extraction-step-by-step.qmd): the
   pattern you use once the registers are readable

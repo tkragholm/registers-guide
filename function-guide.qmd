@@ -10,7 +10,7 @@ Use this page to look up what a function in the guide's code does, when you meet
 it in an example and are not sure what it does or why it is there. It covers the
 functions for handling data (extract, clean, reshape, prepare), each with a
 plain explanation and a short example. Statistical models (`glm`, `coxph`, `lm`)
-are explained in [Phase 13 - Analysis](analysis.qmd), where they are used. If you
+are explained in [Analysis](analysis.qmd), where they are used. If you
 know the function name, search the page with Ctrl+F (Windows) or Cmd+F (Mac).
 
 ::: {.callout-note title="Jump directly to"}
@@ -197,7 +197,7 @@ if you do not know it.
 bef <- open_dataset("synth_data/bef/") %>% rename_with(tolower) # path to locally saved synthetic register
 ```
 
-Generate and save synthetic data locally before use - see [Phase 6 - First
+Generate and save synthetic data locally before use - see [First
 extraction](first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data).
 :::
 
@@ -220,7 +220,7 @@ bef <- open_dataset("path/to/bef/") %>%
 
 You do not need this step with `read_register()` (fastreg) - they hand you a
 DuckDB connection already, so the `to_duckdb()` conversion is built in. For when
-to use which, see [Phase 5 - Arrow vs.
+to use which, see [Arrow vs.
 DuckDB](extraction-step-by-step.qmd#arrow-vs-duckdb).
 :::
 
@@ -686,8 +686,8 @@ Use `slice()` on data that are already in R. On a lazy table (before
   database backends".
 - An arrow table (`open_dataset()`) stops too.
 - A duckplyr table can run it without an error, by pulling the table into R
-  first. On a whole register that is the RAM problem in [Phase
-  5](extraction-step-by-step.qmd).
+  first. On a whole register that is the RAM problem in [Extracting data step
+  by step](extraction-step-by-step.qmd).
 
 Before `collect()` on a DuckDB or duckplyr table, use `slice_min()` or
 `slice_max()` with `with_ties = FALSE` instead (see below). On an arrow table

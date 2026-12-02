@@ -147,7 +147,7 @@ The four that catch people out in ordinary daily work:
 - **No images of the screen:** the ban covers photos and screenshots alike, so
   you cannot snap a console output to paste into a message to a colleague.
 - **Nothing leaves except through repatriation:** not by email, not on paper,
-  not by retyping it. See [Phase 14 - Export and repatriation](export.qmd).
+  not by retyping it. See [Export and repatriation](export.qmd).
 - **Never put real data in a written question:** when you describe a dataset or
   a problem to a colleague, a data manager or DST, use made-up examples. A
   pasted error message with a real `pnr` in it is a rule breach.
@@ -180,4 +180,4 @@ Log off in this order:
 ## Next steps
 
 You are logged in and set up. Next is the data itself, which files you meet and
-what opens them: [Phase 4 - File types and loading](file-formats.qmd).
+what opens them: [File types and how to open them](file-formats.qmd).

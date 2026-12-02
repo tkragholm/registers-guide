@@ -10,7 +10,7 @@ Use this page when you plan which data a study needs, or meet a variable and
 wonder where it comes from: a decision table from the question you have ("when
 did this person die?") to the register and key columns that answer it, and a
 table of the keys that link the registers. It assumes you can open and inspect
-a register ([Phase 7 - Inspect your data](inspect-data.qmd)). When you know
+a register ([Inspect your data](inspect-data.qmd)). When you know
 which register to use, you find its exact column names, types and code
 examples in [Overview of registers](register-reference.qmd), or search for a
 single variable across all of them in [Find a variable](find-a-variable.qmd).
@@ -90,8 +90,8 @@ duplicate them.
   | `lpr_a_diagnose`                                                                             | `dw_ek_kontakt` | `lpr_a_kontakt`                          |
 
 Confirmed column names and join examples for each register are in [Overview of
-registers](register-reference.qmd). The mechanics of joins are covered in [Phase
-12 - Assemble and prepare the dataset](data-manipulation.qmd).
+registers](register-reference.qmd). The mechanics of joins are covered in
+[Assemble and prepare the dataset](data-manipulation.qmd).
 
 ## Next steps
 

@@ -140,7 +140,7 @@ grouping, define it in the methods.
 
 Which register holds the migration events, and how to use them to decide residence
 on an index date, are covered in
-[Phase 10](build-study-population.qmd#step-1) and in the [VNDS section of the
+[Build your study population](build-study-population.qmd#step-1) and in the [VNDS section of the
 register reference](register-reference.qmd).
 
 For the reason for migration, the registers say little. The ground of residence
@@ -197,7 +197,7 @@ library(dplyr) # select, collect, inner_join, filter, arrange, distinct, left_jo
 library(lubridate) # year
 library(fastreg) # read_register
 
-cohort <- readRDS("path/to/full_cohort.rds") # row_id, pnr, index_date (Phase 10)
+cohort <- readRDS("path/to/full_cohort.rds") # row_id, pnr, index_date (from Build your study population)
 
 # BEF, lazily; lower-case column names
 bef <- read_register("bef") %>%
@@ -253,4 +253,4 @@ classification above. Do not type the list of countries by hand.
 - [DST, IE_TYPE](https://www.dst.dk/da/Statistik/dokumentation/Times/cpr-oplysninger/ie-type)
   and [OPR_LAND](https://www.dst.dk/da/Statistik/dokumentation/Times/cpr-oplysninger/opr-land):
   the variable pages
-- Next page in this phase: [Comorbidity](comorbidity.qmd)
+- Next: [Comorbidity](comorbidity.qmd)
