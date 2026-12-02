@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 258" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 292" role="img" aria-labelledby="t d">
   <title id="t">Follow-up time for five persons</title>
-  <desc id="d">Five horizontal bars, one per person, all starting at the index date on the left. Person A is followed until the outcome. Person B is censored at death, person C at emigration and person D at crossover to the exposed group. Person E is followed until the end of the data.</desc>
+  <desc id="d">Five horizontal bars, one per person, all starting at the index date on the left. Person A is followed until the outcome. Person B ends at death, drawn as an open square because death is a competing event that prevents the outcome. Person C is censored at emigration and person D at crossover to the exposed group, both drawn as crosses. Person E is followed until the end of the data. A legend below the bars explains the dot, the open square and the cross.</desc>
   <style>
-    text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #1d2b3a); }
+    text { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #1d2b3a); }
     .mut { fill: var(--mut, #4a5a6a); }
     .strong { font-weight: 600; }
     .ctx { fill: var(--bg-soft, #f8fafc); stroke: var(--mut, #4a5a6a); stroke-width: 1; }
@@ -12,8 +12,8 @@
     .marktext { fill: var(--blue, #1558b0); font-weight: 600; }
     .axis { stroke: var(--mut, #4a5a6a); stroke-width: 1; fill: none; }
   </style>
-  <line class="axis" x1="60" y1="14" x2="60" y2="208"/>
-  <text x="60" y="226" text-anchor="middle" class="mut">index date</text>
+  <line class="axis" x1="60" y1="14" x2="60" y2="212"/>
+  <text x="60" y="232" text-anchor="middle" class="mut">index date</text>
   <g stroke-width="6" stroke-linecap="round" stroke="var(--teal, #0b6e5f)" fill="none">
     <line x1="60" y1="36" x2="300" y2="36"/>
     <line x1="60" y1="76" x2="360" y2="76"/>
@@ -25,14 +25,19 @@
   <circle cx="300" cy="36" r="8" fill="var(--blue, #1558b0)"/>
   <text x="316" y="41" class="marktext">outcome</text>
   <g stroke="var(--amber, #8a5a00)" stroke-width="2.5" stroke-linecap="round">
-    <path d="M354 70 l12 12 m0 -12 l-12 12"/>
     <path d="M204 110 l12 12 m0 -12 l-12 12"/>
     <path d="M264 150 l12 12 m0 -12 l-12 12"/>
   </g>
-  <text x="378" y="81" fill="var(--amber, #8a5a00)" style="fill: var(--amber, #8a5a00)">death, censored</text>
+  <rect x="353" y="69" width="14" height="14" fill="#fff" stroke="var(--amber, #8a5a00)" stroke-width="2.5"/>
+  <text x="378" y="81" style="fill: var(--amber, #8a5a00)">death, competing event</text>
   <text x="228" y="121" style="fill: var(--amber, #8a5a00)">emigration, censored</text>
   <text x="288" y="161" style="fill: var(--amber, #8a5a00)">crossover, censored</text>
   <line class="mark" x1="480" y1="184" x2="480" y2="208"/>
   <text x="492" y="201" class="marktext">end of data</text>
-  <text x="60" y="248" class="mut">Time since the index date. Teal is time at risk.</text>
+  <g class="mut">
+    <circle cx="68" cy="253" r="6" fill="var(--blue, #1558b0)"/><text x="82" y="258">outcome</text>
+    <path d="M168 247 l12 12 m0 -12 l-12 12" stroke="var(--amber, #8a5a00)" stroke-width="2.5" stroke-linecap="round"/><text x="188" y="258">censored</text>
+    <rect x="277" y="247" width="12" height="12" fill="#fff" stroke="var(--amber, #8a5a00)" stroke-width="2.5"/><text x="297" y="258">competing event</text>
+  </g>
+  <text x="60" y="282" class="mut">Time since the index date. Teal is time at risk.</text>
 </svg>

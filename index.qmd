@@ -41,6 +41,7 @@ stage you are at.
 7. [Extracting data step by step](extraction-step-by-step.qmd)
 8. [First extraction](first-extraction.qmd)
 9. [Check and inspect your data](delivery-check.qmd)
+   [Inspect each extract](inspect-data.qmd)
 :::
 
 ::: {.stage-card}
@@ -98,29 +99,6 @@ DST](log-in-dst.qmd). The look-up pages further down are for use as you go.
 To find something, use the search box in the top bar for exact words, or
 [Search by meaning](search.qmd) when you do not know what the guide calls it or
 want to search in Danish.
-
-## The steps of the guide
-
-What each step covers.
-
-::: {.ref-table .nowrap-first-col}
-  | Step                                                               | Contents                                                                        |
-  | ------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-  | [1 - Plan your study](plan-your-study.qmd)                         | Research question, time zero, key concepts, covariates from a causal diagram (DAG), the comparison group and an analysis plan |
-  | [2 - Find your registers](find-your-registers.qmd)                 | Which registers hold your exposure, outcome and covariates, and how they link   |
-  | [3 - R: the bare essentials](r-intro.qmd)                          | The minimum of R you need to get going                                          |
-  | [4 - Log in to DST](log-in-dst.qmd)                                | From the first login to a running RStudio                                       |
-  | [5 - File types and how to open them](file-formats.qmd)            | Which file type opens with what, and lazy vs full loading                       |
-  | [6 - Parquet and fastreg](parquet-and-fastreg.qmd)                 | Point fastreg at your registers, once per project, and convert SAS files to parquet |
-  | [7 - Extracting data step by step](extraction-step-by-step.qmd)    | The extraction pattern used throughout: open, filter, select, collect           |
-  | [8 - First extraction](first-extraction.qmd)                       | A complete extraction to a saved dataset, run on synthetic data on your own computer |
-  | [9 - Check and inspect your data](delivery-check.qmd)              | [Check your delivery](delivery-check.qmd) once per delivery, then [inspect each extract](inspect-data.qmd) before analysis |
-  | [10 - Build your study population](build-study-population.qmd)     | Cohort, index date, in/exclusion; hospital contacts (LPR); comparison cohort, case-control, family links, other designs |
-  | [11 - Extract variables](extract-variables.qmd)                    | Outcomes, follow-up and censoring, socioeconomics, origin, comorbidity, medication (prescriptions and hospital), lab results, pregnancy and birth, and healthcare costs for the cohort |
-  | [12 - Assemble and prepare the dataset](data-manipulation.qmd)     | Long and wide format, and joins into one analysis dataset                       |
-  | [13 - Analysis](analysis.qmd)                                      | Choosing a method, Table 1, figures, regression, survival, rates, weighting, missing data, time-varying variables, costs and sensitivity analyses |
-  | [14 - Export and repatriation](export.qmd)                         | Get your results safely out of DST                                              |
-:::
 
 ## Look-ups
 

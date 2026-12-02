@@ -606,6 +606,21 @@ div.sourceCode code span.co {
   max-width: none;
 }
 
+/* Bootstrap lets a link in a table break at any letter, which splits words
+   such as "databestilling" in a narrow column. Links and cells break at
+   spaces and hyphens only, and no cell is narrower than a short code such as
+   "ICD-10". */
+.table a,
+#quarto-document-content table td {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+#quarto-document-content table td,
+#quarto-document-content table th {
+  min-width: 4.5em;
+}
+
 /* Look-up tables (.ref-table): names in the first column break at spaces and
    never in the middle of a word, rules between rows, and a header that stays
    at the top of the window while a long table scrolls. Add .nowrap-first-col for short

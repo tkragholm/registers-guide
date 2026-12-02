@@ -541,7 +541,7 @@ were excluded at each step and why, and how many ended up in the study
 population. @fig-cohort-flow shows the shape. You put the counts from your
 `flow` table in the boxes.
 
-![The shape of a participant flow diagram. Each arrow to the right removes a group, and the last box is the eligible cohort.](figures/cohort-flow.svg){#fig-cohort-flow fig-alt="Flow diagram with six boxes in a column. Source population, exposed, no prevalent outcome, alive and resident at index, enough residence and age, and the eligible cohort. Arrows to the right show the groups removed at each step, and an optional matched comparison cohort follows the eligible cohort."}
+![The shape of a participant flow diagram. Each arrow to the right removes a group, and the last box is the eligible cohort.](figures/cohort-flow.svg){#fig-cohort-flow fig-alt="Flow diagram with six boxes in a column. Source population, exposed, no prevalent outcome, alive and resident at index, enough residence and age, and the eligible cohort. Arrows to the right show the groups removed at each of the first four arrows, starting with people who are not exposed, and an optional matched comparison cohort follows the eligible cohort."}
 
 How each step maps to the data:
 
