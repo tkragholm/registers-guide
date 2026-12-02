@@ -98,6 +98,15 @@ build-contributors:
 build-website:
   uvx --from quarto quarto render
 
+# Build a copy of the site that opens from disk with no network, in
+# _site-offline, and zip it as registerguide-offline.zip. See
+# tools/offline-postprocess.py for what file:// needs.
+build-offline: build-search-index
+  uvx --from quarto quarto render --profile offline
+  python3 tools/offline-postprocess.py
+  rm -f registerguide-offline.zip
+  cd _site-offline && zip -qr ../registerguide-offline.zip .
+
 # Preview the website with automatic reload on changes
 preview-website:
   uvx --from quarto quarto preview

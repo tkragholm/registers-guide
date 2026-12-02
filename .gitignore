@@ -60,3 +60,5 @@ schema/REVIEW.md
 # Node tools (npm install --no-save pa11y, see tools/check-a11y.mjs)
 node_modules/
 package-lock.json
+_site-offline/
+registerguide-offline.zip

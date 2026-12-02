@@ -1,0 +1,51 @@
+name: Offline bundle
+
+# When a release is published, builds a copy of the site that opens from disk
+# with no network (see _quarto-offline.yml and tools/offline-postprocess.py)
+# and attaches it to the release as a zip. It never creates a release itself.
+
+on:
+  release:
+    types: [published]
+
+permissions: read-all
+
+jobs:
+  offline-bundle:
+    name: Build and attach the offline zip
+    runs-on: ubuntu-latest
+    # Needs write access to attach a file to the release.
+    permissions:
+      contents: write
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        with:
+          egress-policy: audit
+
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
+
+      - name: Set up R and build the search index
+        uses: ./.github/actions/setup-guide
+        with:
+          build-search-index: "true"
+
+      - name: Render the offline site
+        run: |
+          quarto render --profile offline
+          python3 tools/offline-postprocess.py
+
+      - name: Zip the site
+        run: |
+          name="registerguide-site-${GITHUB_REF_NAME//\//-}.zip"
+          (cd _site-offline && zip -qr "../$name" .)
+          echo "ZIP=$name" >> "$GITHUB_ENV"
+
+      - name: Attach the zip to the release
+        run: gh release upload "$GITHUB_REF_NAME" "$ZIP" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

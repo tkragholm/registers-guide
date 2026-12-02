@@ -1,0 +1,24 @@
+# The parts of the site that need the network. Read by default; the offline
+# profile (_quarto-offline.yml) replaces this file, so a copy opened from disk
+# has no visit counting, announcement or feedback form.
+website:
+  # A dated line reads as a maintained guide; "under active development" read
+  # as unfinished. Change the month when the guide is reviewed again.
+  announcement:
+    content: "Last reviewed November 2026. Found something wrong or out of date? Use the feedback box on the page."
+    type: light
+    dismissable: true
+    position: below-navbar
+
+format:
+  html:
+    # Visitor statistics via GoatCounter
+    # Dashboard: https://dsthelp.goatcounter.com
+    include-in-header:
+      - text: |
+          <script data-goatcounter="https://dsthelp.goatcounter.com/count"
+                  async src="//gc.zgo.at/count.js"></script>
+    # Feedback widget -> Cloudflare Worker + D1.
+    # Markup/JS in assets/_feedback.html, styling in assets/custom.scss.
+    include-after-body:
+      - file: assets/_feedback.html

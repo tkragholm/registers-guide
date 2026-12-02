@@ -1,3 +1,10 @@
+# _quarto-online.yml is read unless the offline profile is chosen:
+# quarto render --profile offline (see `just build-offline`).
+profile:
+  default: online
+  group:
+    - [online, offline]
+
 project:
   type: website
   output-dir: _site
@@ -65,14 +72,6 @@ website:
   # The file holds three sizes (16, 32, 48 px); the 16 px one is drawn pixel by
   # pixel so it stays sharp, and the browser picks the size it needs.
   favicon: favicon.ico
-
-  # A dated line reads as a maintained guide; "under active development" read
-  # as unfinished. Change the month when the guide is reviewed again.
-  announcement:
-    content: "Last reviewed November 2026. Found something wrong or out of date? Use the feedback box on the page."
-    type: light
-    dismissable: true
-    position: below-navbar
 
   navbar:
     # The full name on wide screens, the short site name on narrow ones, where
@@ -263,12 +262,9 @@ website:
 
 format:
   html:
-    # Visitor statistics via GoatCounter
-    # Dashboard: https://dsthelp.goatcounter.com
+    # GoatCounter, the announcement and the feedback form are in
+    # _quarto-online.yml, which is left out of the offline build.
     include-in-header:
-      - text: |
-          <script data-goatcounter="https://dsthelp.goatcounter.com/count"
-                  async src="//gc.zgo.at/count.js"></script>
       - file: includes/_speculation.html
       # Larger versions of the favicon: 192 px for Google and Android, and a
       # square 180 px icon for iPhone/iPad home screens (iOS rounds the corners
@@ -276,10 +272,7 @@ format:
       - text: |
           <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
           <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    # Feedback widget -> Cloudflare Worker + D1.
-    # Markup/JS in assets/_feedback.html, styling in assets/custom.scss.
     include-after-body:
-      - file: assets/_feedback.html
       - file: assets/_open-details.html
     theme:
       - flatly
