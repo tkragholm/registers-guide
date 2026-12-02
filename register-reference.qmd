@@ -1203,7 +1203,7 @@ Examples are **private hospitals** (`priv_adm`, `priv_diag`, `priv_skspor` -
 structured in parallel with LPR) and various clinical quality registers.
 Availability varies from project to project.
 
-## Data resource profiles and reporting
+## Data resource profiles and reporting {#data-resource-profiles}
 
 **Data resource profiles** are the papers you cite when you describe a register
 in your methods section: they document the register's content, coverage and
@@ -1212,13 +1212,19 @@ validity. Cite the profile for each register you use.
   | Register                                                              | Data resource profile                                                                                                             |
   | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
   | The Danish health-care system and epidemiological research (overview) | [Schmidt et al. 2019](https://doi.org/10.2147/CLEP.S179083), *Clin Epidemiol*                          |
-  | CPR (Civil Registration System)                                       | [Schmidt, Pedersen & Sørensen 2014](https://doi.org/10.1007/s10654-014-9930-3), *Eur J Epidemiol* |
+  | Strengths and limitations of register-based epidemiology              | [Thygesen & Ersbøll 2014](https://doi.org/10.1007/s10654-013-9873-0), *Eur J Epidemiol* |
+  | The Nordic health registers compared                                  | [Laugesen et al. 2021](https://doi.org/10.2147/CLEP.S314959), *Clin Epidemiol* |
+  | CPR (Civil Registration System)                                       | [Schmidt, Pedersen & Sørensen 2014](https://doi.org/10.1007/s10654-014-9930-3), *Eur J Epidemiol*; [Pedersen 2011](https://doi.org/10.1177/1403494810387965), *Scand J Public Health* |
   | LPR (National Patient Registry)                                       | [Schmidt et al. 2015](https://doi.org/10.2147/CLEP.S91125), *Clin Epidemiol*                            |
   | LMDB (Prescription Registry)                                          | [Pottegård et al. 2017](https://doi.org/10.1093/ije/dyw213), *Int J Epidemiol*                           |
+  | Psychiatric Central Research Register (psychiatric LPR)               | [Mors, Perto & Mortensen 2011](https://doi.org/10.1177/1403494810395825), *Scand J Public Health* |
   | Cause of Death Register                                               | [Helweg-Larsen 2011](https://doi.org/10.1177/1403494811399958), *Scand J Public Health*            |
   | Cancer Register                                                       | [Gjerstorff 2011](https://doi.org/10.1177/1403494810393562), *Scand J Public Health*               |
   | MFR (Medical Birth Register)                                          | [Bliddal et al. 2018](https://doi.org/10.1007/s10654-018-0356-1), *Eur J Epidemiol*               |
   | sysi/sssy (National Health Service Register)                          | [Sahl Andersen et al. 2011](https://doi.org/10.1177/1403494810394718), *Scand J Public Health*     |
+  | Education registers (UDDA)                                            | [Jensen & Rasmussen 2011](https://doi.org/10.1177/1403494810394715), *Scand J Public Health* |
+  | Income Statistics Register (IND) and transfer payments                | [Baadsgaard & Quitzau 2011](https://doi.org/10.1177/1403494811405098), *Scand J Public Health* |
+  | Labour market affiliation registers                                   | [Petersson, Baadsgaard & Thygesen 2011](https://doi.org/10.1177/1403494811408483), *Scand J Public Health* |
   | Laboratory results (overview of Danish laboratory databases)          | [Arendt et al. 2020](https://doi.org/10.2147/CLEP.S245060), *Clin Epidemiol*                           |
 
 **Reporting:** report observational studies following
