@@ -54,6 +54,19 @@ abstract). Use it as:
   logistic model.
 - **A summary variable:** for mortality risk in Table 1.
 
+### A count of conditions is not the NMI {#nmi-count}
+
+If your dataset has both a Nordic Multimorbidity Index (NMI) score and a count
+of conditions, they are not the same variable and are not interchangeable:
+
+  | Variable    | What it is                                                                                                                                                                                                 | Source                  |
+  | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+  | `nmi`       | Weighted score that predicts mortality: the Nordic Multimorbidity Index (Kristensen et al., *Clin Epidemiol* 2022). 50 predictors with individual weights; lung cancer counts e.g. 19 points, type 2 diabetes 2. | This page              |
+  | `nmi_count` | Unweighted count of the number of conditions a person has been diagnosed with                                                                                                                              | Calculated separately   |
+
+If you use `nmi_count` in your regression model instead of `nmi`, you are
+adjusting for something different than you think - and you get no error message.
+
 ## Leave out predictors that are your exposure or outcome {#when-to-use-it-and-when-not}
 
 Your own exposure or outcome should not be one of the score's predictors. The

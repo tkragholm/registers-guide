@@ -97,6 +97,22 @@ cohort <- cohort %>%
   left_join(dod, by = "pnr")       # attach death date - NA = still alive
 ```
 
+::: {.callout-note}
+**Two things to check on your own project before you rely on this.**
+
+- **Is `dod` in your delivery, and does it reach far enough back?** Your project
+  received the years it ordered, not necessarily all of 1970-2025. Check with
+  `read_register("dod") %>% summarise(min(doddato), max(doddato)) %>% collect()`.
+- **Is it converted to parquet?** On some projects `dod` sits only as a raw SAS (a statistics program)
+  file, so `read_register()` will not find it and you read it with
+  `haven::read_sas()` instead. Ask your data manager for the path.
+
+Only if `dod` turns out not to cover your early years do you need `dodsaars` as
+well, and then you stack the two and rename so the date columns match. Do not do
+it by default: both registers cover 1970 to 2001, so stacking them can count
+those deaths twice.
+:::
+
 **Emigration date (VNDS)**
 
 VNDS has one row per migration event. Take the first exit **after the index

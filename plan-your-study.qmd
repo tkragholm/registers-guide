@@ -167,23 +167,13 @@ person having survived to see it. Background: [Hernán & Robins, *What If*,
 
 ## 2. Which registers cover what?
 
-These are the registers most cohort studies draw on, with the short names the
-guide uses for them.
-
-  | What do you need to find?          | Register                                      |
-  | ---------------------------------- | --------------------------------------------- |
-  | Demographics (age, sex, residence) | BEF - Population Register                     |
-  | Hospital diagnoses and contacts    | LPR - National Patient Register (LPR2 + LPR3) |
-  | Dispensed prescriptions            | LMDB - Prescription Register                  |
-  | Date of death (for censoring)      | DOD - Death Register                          |
-  | Emigration (for censoring)         | VNDS - Migration Register                     |
-  | Education                          | UDDA - Education Register                     |
-  | Income                             | FAIK - Family Income Register                 |
-  | Employment                         | AKM - Labour Classification Module            |
-
-Column names and join keys for each register are in [Overview of
-registers](register-reference.qmd). Which register answers which question is
-[Find your registers](find-your-registers.qmd).
+Most cohort studies draw on the same few registers: BEF for demographics, LPR
+for hospital diagnoses, LMDB for prescriptions, DOD and VNDS for death and
+emigration, and UDDA, FAIK and AKM for education, income and employment.
+Which register answers which question, with the key columns and how the
+registers link, is in [Find your registers](find-your-registers.qmd). Column
+names and join keys for each register are in [Overview of
+registers](register-reference.qmd).
 
 ## 3. Choose your covariates using a DAG {#covariates-dag}
 
