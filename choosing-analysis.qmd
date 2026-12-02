@@ -21,8 +21,8 @@ method. Write down four things:
   If you only describe a difference between groups, say so.
 - **On what scale:** absolute (risk difference, rate difference, mean
   difference) or relative (risk ratio, rate ratio, hazard ratio, odds ratio).
-  The absolute scale tells the reader how many are affected; the relative scale
-  how strong the association is. Many studies report both.
+  The absolute scale tells the reader how many are affected. The relative scale
+  tells how strong the association is. Many studies report both.
 - **In whom:** the population the number is about. A comparison cohort matched
   to the exposed describes people like the exposed. Weighting can target the
   whole eligible population or the exposed (`estimand = "ATE"` or

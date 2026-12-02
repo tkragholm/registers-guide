@@ -95,7 +95,7 @@ and otherwise with complete-case analysis. So:
 - **The variable is your exposure:** the "Missing" group gets an estimate of
   its own. Report it, but do not read it as a level of the exposure.
 
-<!-- DRAFT for Sara: the three bullets are the guide's default; check that they
+<!-- DRAFT for Sara: the three bullets are the guide's default. Check that they
 match how you want the socioeconomic recipes used. -->
 
 ## Approach 2: multiple imputation (mice)
