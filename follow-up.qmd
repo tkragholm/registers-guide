@@ -268,6 +268,12 @@ The file has one row per cohort row that has time at risk. [Link your
 extracts](joins.qmd#follow-up-time) joins it onto the cohort and keeps only
 those rows.
 
+## Next step
+
+Extract the covariates your analysis plan needs, from the list in [Extract
+variables](extract-variables.qmd#which-variables). Then join everything onto
+the cohort in [Link your extracts](joins.qmd).
+
 ## See also
 
 - [Time-to-event](time-to-event.qmd): Kaplan-Meier, Cox and competing risks

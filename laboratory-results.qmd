@@ -214,3 +214,4 @@ time. Keep `unit` in the extract.
   cohort you filter to
 - [Assemble and prepare the dataset](data-manipulation.qmd): the
   next step, joining the extract onto the cohort
+- Next: [Pregnancy and birth variables](pregnancy-and-birth.qmd)

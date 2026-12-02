@@ -538,3 +538,4 @@ exposure.
   reporting standard for pharmacoepidemiology on routinely collected data
   (extends STROBE, Strengthening the Reporting of Observational Studies in
   Epidemiology, and its extension for routinely collected data, RECORD)
+- Next: [Hospital medication (SMR)](hospital-medication.qmd)

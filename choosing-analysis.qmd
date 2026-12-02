@@ -397,3 +397,8 @@ actually means)? See [*Learning Statistics with R*
 (Navarro)](https://learningstatisticswithr.com/) - a beginner-friendly
 walkthrough of the theory behind them.
 :::
+
+## Next step
+
+Describe your study population first: [Descriptive tables (Table
+1)](descriptive-tables.qmd). Then fit the model you chose here.

@@ -6,7 +6,7 @@ pagetitle: "Your first register extraction in R"
 description: "A first register extraction in R on synthetic DST data from the fiktive package: define a population from BEF, extract LPR contacts, build variables, save."
 ---
 
-On this page you run one complete extraction yourself, on synthetic register
+Use this page to run one complete extraction yourself, on synthetic register
 data on your own computer: pick a small population from BEF, pull their
 hospital contacts from `lpr_adm`, add two variables and save the result. Do it
 after [Extracting data step by step](extraction-step-by-step.qmd),

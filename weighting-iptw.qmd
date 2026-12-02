@@ -225,3 +225,9 @@ For missing outcomes, IPCW is an alternative to multiple imputation, see
   [`cobalt`](https://CRAN.R-project.org/package=cobalt) - the weighting methods
   and the balance diagnostics, both with worked vignettes.
 :::
+
+## Next step
+
+Once the main analysis runs, test how much it depends on your choices in
+[Sensitivity analyses](sensitivity-analyses.qmd). Results leave DST only
+through [Export and repatriation](export.qmd).

@@ -254,3 +254,9 @@ Further depth in *The Epidemiologist R Handbook*:
 
 - [Missing data](https://www.epirhandbook.com/en/new_pages/missing_data.html)
 :::
+
+## Next step
+
+Once the main analysis runs, test how much it depends on your choices in
+[Sensitivity analyses](sensitivity-analyses.qmd). Results leave DST only
+through [Export and repatriation](export.qmd).

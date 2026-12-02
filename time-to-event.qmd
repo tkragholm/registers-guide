@@ -324,3 +324,9 @@ Further depth in *The Epidemiologist R Handbook*:
 - [Survival
   analysis](https://www.epirhandbook.com/en/new_pages/survival_analysis.html)
 :::
+
+## Next step
+
+Once the main analysis runs, test how much it depends on your choices in
+[Sensitivity analyses](sensitivity-analyses.qmd). Results leave DST only
+through [Export and repatriation](export.qmd).

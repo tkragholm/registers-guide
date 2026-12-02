@@ -125,3 +125,8 @@ designs](special-designs.qmd).
   *Epidemiology*: an introduction to negative controls (uses exactly the influenza vaccine
   example above).
 :::
+
+## Next step
+
+The last step is to take your results out of DST: [Export and
+repatriation](export.qmd).

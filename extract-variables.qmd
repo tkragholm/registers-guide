@@ -60,6 +60,13 @@ Most pages follow the same pattern: open the register, filter to the cohort,
 select or derive the variable, `collect()`, save as `.rds`. Start with
 [Outcomes](outcomes.qmd) if you are working through these pages in order.
 
+## Next step
+
+Start with [Outcomes](outcomes.qmd) and [Follow-up and
+censoring](follow-up.qmd), then the covariates your analysis plan needs. When
+your extracts are saved, join them in [Assemble and prepare the
+dataset](data-manipulation.qmd).
+
 ## See also
 
 - [Build your study population](build-study-population.qmd): the

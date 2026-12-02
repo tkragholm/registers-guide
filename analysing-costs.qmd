@@ -467,3 +467,9 @@ For a guide to how cost-of-illness studies are read and judged, see [Larg & Moss
 - [Healthcare costs](healthcare-costs.qmd):
   where the unit costs come from.
 :::
+
+## Next step
+
+Once the main analysis runs, test how much it depends on your choices in
+[Sensitivity analyses](sensitivity-analyses.qmd). Results leave DST only
+through [Export and repatriation](export.qmd).

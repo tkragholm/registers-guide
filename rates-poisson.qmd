@@ -198,3 +198,9 @@ choose according to your question.
   (Statistical Practice in Epidemiology) - a thorough walkthrough of
   person-time, age/period splitting and Poisson rates.
 :::
+
+## Next step
+
+Once the main analysis runs, test how much it depends on your choices in
+[Sensitivity analyses](sensitivity-analyses.qmd). Results leave DST only
+through [Export and repatriation](export.qmd).

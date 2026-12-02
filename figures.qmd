@@ -251,3 +251,8 @@ Further depth in *The Epidemiologist R Handbook*:
 - [ggplot basics](https://www.epirhandbook.com/en/new_pages/ggplot_basics.html)
 - [ggplot tips](https://www.epirhandbook.com/en/new_pages/ggplot_tips.html)
 :::
+
+## Next step
+
+Check each figure against the rules in [Export and
+repatriation](export.qmd#figures-and-curves) before it leaves DST.

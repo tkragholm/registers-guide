@@ -6,6 +6,14 @@ pagetitle: "LPR: Danish National Patient Register"
 description: "How the Danish National Patient Register (LPR) is built: LPR2 vs LPR3 from 2019, the D-prefix on ICD codes, the diagnosis types, and patient type."
 ---
 
+Use this page before you write code against LPR, the National Patient
+Register. It explains how the register
+is laid out: the two periods (LPR2 up to 2019 and LPR3 from 2019), which tables hold what, how the
+diagnosis codes and diagnosis types work, and the breaks in 1994, 1995 and 2019
+that change what a count means. When you are done you know which tables your
+study period needs and which filters to apply. The code is on the next page,
+[Extract from LPR](extract-from-lpr.qmd).
+
 The National Patient Register (Landspatientregisteret, LPR) is where hospital
 diagnoses, contacts and procedures come from. It holds inpatient contacts from
 1977, and outpatient, emergency department and psychiatric contacts from 1995.
@@ -13,13 +21,6 @@ Private hospitals and clinics report through a separate system, see [Private
 hospitals](extract-from-lpr.qmd#private-hospitals).
 
 {{< include /includes/_code-status.qmd >}}
-
-Read this page before you write code against LPR. It explains how the register
-is laid out: the two periods (LPR2 up to 2019 and LPR3 from 2019), which tables hold what, how the
-diagnosis codes and diagnosis types work, and the breaks in 1994, 1995 and 2019
-that change what a count means. When you are done you know which tables your
-study period needs and which filters to apply. The code is on the next page,
-[Extract from LPR](extract-from-lpr.qmd).
 
 ::: {.callout-tip}
 **In short:** LPR changed format in 2019: use LPR2 (up to March 2019) and LPR3

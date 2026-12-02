@@ -6,7 +6,7 @@ pagetitle: "Extract diagnoses from LPR2 and LPR3 in R"
 description: "R code to extract diagnoses from the Danish National Patient Register (LPR2 and LPR3): one or several outcomes, a reusable function and one row per person."
 ---
 
-This page has the code for pulling diagnoses out of LPR (the National Patient Register): for one outcome, for
+Use this page for the code that pulls diagnoses out of LPR (the National Patient Register): for one outcome, for
 several outcomes at once, and as a reusable function, `get_lpr_diagnoses()`,
 that the later pages call. You need it whenever an outcome, an exposure or a
 comorbidity is defined by hospital diagnoses. When you are done you have one

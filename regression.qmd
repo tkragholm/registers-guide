@@ -330,3 +330,9 @@ On mediation (when you want to split an effect into a **direct** part and an
 
 - [`CMAverse`](https://bs1125.github.io/CMAverse/): causal mediation analysis in R.
 :::
+
+## Next step
+
+Once the main analysis runs, test how much it depends on your choices in
+[Sensitivity analyses](sensitivity-analyses.qmd). Results leave DST only
+through [Export and repatriation](export.qmd).

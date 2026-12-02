@@ -6,7 +6,7 @@ pagetitle: "R: the bare essentials for DST register work"
 description: "The minimum R to start register research at Statistics Denmark (DST): RStudio panels, running a script, functions, packages, library() and keyboard shortcuts."
 ---
 
-Read this page if you have never used R, before you log in to Statistics
+Use this page if you have never used R, before you log in to Statistics
 Denmark (DST). It covers the RStudio window, running a line of code, what an
 object, a function and a package are, and the six functions that appear in
 almost every extraction. It is the minimum for following the code in the rest
