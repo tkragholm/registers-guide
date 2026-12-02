@@ -116,6 +116,20 @@ compared, how people are assigned to them, when follow-up starts and ends, the
 outcome, the effect you want to estimate, and the analysis. For each part you
 write down how the registers give it to you.
 
+For the example study the protocol looks like this. Every entry comes from
+this page. The last two are decisions this page leaves open.
+
+  | Protocol element | Target trial | Emulation in registers |
+  | ---------------- | ------------ | ---------------------- |
+  | Eligibility | Adults living in Denmark, 2010–2024 | Adults in BEF at the index date; eligibility is applied at index ([Build your study population](build-study-population.qmd#step-4)) |
+  | Treatment strategies | Bariatric surgery, or no bariatric surgery | Surgery: SKS procedure codes in LPR (`lpr_sksopr` to early 2019, `lpr_a_procregistrering` from 2019). No surgery: matched comparators from BEF |
+  | Assignment | Random | Not random: confounding by age, sex, comorbidity and SES is handled by matching and adjustment, chosen with the [DAG](#covariates-dag) |
+  | Time zero | The day of assignment | The date of surgery (index date). Each comparator gets the index date of the operated patient it is matched to |
+  | Outcome | Hip fracture | First contact with `DS720`, `DS721` or `DS722` in LPR after the index date |
+  | End of follow-up | Hip fracture, death, emigration or end of the study | First of hip fracture (LPR), death (DOD), emigration (VNDS) and 31 December 2024 |
+  | Causal contrast | Fixed in the protocol, for example the effect of being assigned to surgery | Open: decide what happens to a comparator who has surgery later ([Comparison cohort](#comparator-cohort)) |
+  | Analysis | Fixed in the protocol | Open: chosen from the estimand in [Choosing an analysis](choosing-analysis.qmd#estimand) |
+
 The part that goes wrong most often is **time zero**, the start of follow-up.
 In a trial, three things happen on the same day: the person is found eligible,
 is assigned to a treatment, and starts being followed. In a register study you
@@ -377,7 +391,12 @@ decisions.
   collected data, RECORD (REporting of studies Conducted using Observational
   Routinely-collected health Data) extends STROBE, and
   [RECORD-PE](https://www.equator-network.org/reporting-guidelines/record-pe/)
-  covers pharmacoepidemiology.
+  covers pharmacoepidemiology. If your study emulates a target trial, the
+  [TARGET guideline](https://www.equator-network.org/reporting-guidelines/target/)
+  (Transparent Reporting of Observational Studies Emulating a Target Trial)
+  lists what to report about the protocol and its emulation ([Cashin et al.
+  2025](https://doi.org/10.1136/bmj-2025-087179), *BMJ* 390:e087179; also
+  published in *JAMA* 334:1084-1093).
 - **Pre-registration:** you can register the plan publicly before you start,
   for example on the [Open Science
   Framework](https://help.osf.io/article/330-welcome-to-registrations).
