@@ -1,0 +1,113 @@
+id: venous-thromboembolism
+label: Venous thromboembolism
+version: 1
+summary: >-
+  ICD-10 I80.1-I80.3 (deep venous thrombosis) and I26 (pulmonary embolism) as
+  a primary or secondary diagnosis on an inpatient or outpatient contact, as
+  validated for first-time venous thromboembolism in three hospitals in the
+  Central Denmark Region in 2010 to 2012.
+
+code_lists:
+  - id: dvt
+    label: Deep venous thrombosis
+    code_system: icd10
+    codes: [I801-I803]
+    published_as: "I801-I803"
+  - id: pe
+    label: Pulmonary embolism
+    code_system: icd10
+    codes: [I26]
+    published_as: "I26"
+  - id: dvt-icd8
+    label: Deep venous thrombosis, ICD-8
+    code_system: icd8
+    codes: ["45100", "45108", "45109"]
+    published_as: "45100, 45108, 45109"
+    use: earlier_events
+  - id: pe-icd8
+    label: Pulmonary embolism, ICD-8
+    code_system: icd8
+    codes: ["45099"]
+    published_as: "45099"
+    use: earlier_events
+
+registers: [lpr_adm, lpr_diag]
+
+lpr2_lpr3: >-
+  The study covers 2010 to 2012, which is LPR2 only. It says nothing about the
+  same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8
+  codes matter only when you look back before 1994 for an earlier event.
+
+validation:
+  - study:
+      authors: "Sundbøll J, Adelborg K, Munch T, Frøslev T, Sørensen HT, Bøtker HE, Schmidt M"
+      year: 2016
+      title: >-
+        Positive predictive value of cardiovascular diagnoses in the Danish
+        National Patient Registry: a validation study
+      journal: "BMJ Open"
+      volume: "6"
+      issue: "11"
+      pages: "e012832"
+      doi: "10.1136/bmjopen-2016-012832"
+      pmcid: "PMC5129042"
+    danish: true
+    validated: >-
+      The positive predictive value of a first-time diagnosis of venous
+      thromboembolism, of deep venous thrombosis and pulmonary embolism
+      separately, and of recurrent events. Sensitivity could not be estimated,
+      because patients were sampled on the codes.
+    population: >-
+      Up to 100 randomly sampled patients per diagnosis, discharged with a
+      first-time primary or secondary diagnosis from departments of cardiology,
+      internal medicine, acute medicine and neurology at Aarhus University
+      Hospital and the regional hospitals of Randers and Herning. For a
+      first-time event both inpatient and outpatient diagnoses were sampled.
+    period: {from: 2010, to: 2012}
+    register_version: LPR2
+    diagnosis_types: [A, B]
+    contact_types: [inpatient, outpatient]
+    lookback: >-
+      Not given as a number of years. ICD-8 codes were used to identify
+      first-time and recurrent ICD-10 diagnoses (Supplementary Table 1,
+      footnote a).
+    other_criteria: null
+    reference_standard: >-
+      The discharge summary, or the full medical record where the summary did
+      not settle it, reviewed by one of three physicians, with a second review
+      where in doubt. Descriptions of ECGs and other tests were used, not the
+      recordings themselves.
+    results:
+      - {code_list: [dvt, pe], measure: ppv, estimate: 88, ci_low: 80, ci_high: 93,
+         confirmed: 87, total: 99, subgroup: "first-time", table: "Figure 1"}
+      - {code_list: dvt, measure: ppv, estimate: 86, ci_low: 74, ci_high: 93,
+         confirmed: 43, total: 50, subgroup: "first-time", table: "Figure 1"}
+      - {code_list: pe, measure: ppv, estimate: 90, ci_low: 78, ci_high: 96,
+         confirmed: 44, total: 49, subgroup: "first-time", table: "Figure 1"}
+      - {code_list: [dvt, pe], measure: ppv, estimate: 91, ci_low: 82, ci_high: 96,
+         confirmed: 70, total: 77,
+         subgroup: "first-time, with an ultrasound or CT scan recorded during the admission",
+         table: "Table 1"}
+      - {code_list: [dvt, pe], measure: ppv, estimate: 72, ci_low: 62, ci_high: 80,
+         confirmed: 67, total: 93,
+         subgroup: "recurrent, inpatient, more than 3 months after the first", table: "Figure 1"}
+    results_note: >-
+      The scans were found by the procedure codes UXCA (CT) and UXUG
+      (ultrasound) in LPR. Confidence intervals are Wilson score intervals.
+
+no_danish_validation: null
+
+provenance:
+  source_url: https://doi.org/10.1136/bmjopen-2016-012832
+  source_type: validation_study
+  verified_on: 2026-12-02
+  verified_against: >-
+    Sundbøll et al. 2016, full text on PubMed Central (PMC5129042) and the
+    online supplement. ICD-10, ICD-8, scan procedure codes and contact types
+    from Supplementary Table 1 and its footnote a. Population and the
+    3-month rule for recurrence from Methods, Study population. PPVs from
+    Figure 1; with and without scans from Table 1.
+  guide_page: null
+  credit: null
+
+reviewed: null

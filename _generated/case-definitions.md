@@ -6,6 +6,7 @@
 | [Heart failure](#heart-failure) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
 | [Hip fracture](#hip-fracture) | ICD-10 | [Hjelholt et al. 2020](https://doi.org/10.2147/CLEP.S238722) | 1 |
 | [Acute myocardial infarction](#myocardial-infarction) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
+| [Venous thromboembolism](#venous-thromboembolism) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
 
 ## Atrial fibrillation or flutter {#atrial-fibrillation}
 
@@ -168,5 +169,48 @@ Lists marked *earlier events only* were used to decide whether an event was the 
 | Acute myocardial infarction, recurrent, the first readmission after the initial diagnosis | PPV | 88% (95% CI 80 to 93) | 88/100 | Figure 1 |
 
 *A recurrent infarction counted only if the patient had been discharged for more than 24 hours, so that a transfer between departments was not taken for a new event. Confidence intervals are Wilson score intervals.*
+
+**How to cite:** Sundbøll J, Adelborg K, Munch T, Frøslev T, Sørensen HT, Bøtker HE, Schmidt M. Positive predictive value of cardiovascular diagnoses in the Danish National Patient Registry: a validation study. BMJ Open. 2016;6(11):e012832. doi:10.1136/bmjopen-2016-012832
+
+## Venous thromboembolism {#venous-thromboembolism}
+
+Version 1. [Download the codes as CSV](assets/case-definitions/venous-thromboembolism.csv).
+
+As published in [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832), *BMJ Open*: ICD-10 I80.1-I80.3 (deep venous thrombosis) and I26 (pulmonary embolism) as a primary or secondary diagnosis on an inpatient or outpatient contact, as validated for first-time venous thromboembolism in three hospitals in the Central Denmark Region in 2010 to 2012.
+
+| Code list | System | Codes | As printed |
+| --- | --- | --- | --- |
+| Deep venous thrombosis | ICD-10 | `I801-I803` | I801-I803 |
+| Pulmonary embolism | ICD-10 | `I26` | I26 |
+| Deep venous thrombosis, ICD-8 (earlier events only) | ICD-8 | `45100`, `45108`, `45109` | 45100, 45108, 45109 |
+| Pulmonary embolism, ICD-8 (earlier events only) | ICD-8 | `45099` | 45099 |
+
+Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S720` is `DS720`).
+
+Lists marked *earlier events only* were used to decide whether an event was the first, not to find the event itself.
+
+**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8 codes matter only when you look back before 1994 for an earlier event.
+
+**As published in Sundbøll et al. 2016**
+
+- **What was validated:** The positive predictive value of a first-time diagnosis of venous thromboembolism, of deep venous thrombosis and pulmonary embolism separately, and of recurrent events. Sensitivity could not be estimated, because patients were sampled on the codes.
+- **Population:** Up to 100 randomly sampled patients per diagnosis, discharged with a first-time primary or secondary diagnosis from departments of cardiology, internal medicine, acute medicine and neurology at Aarhus University Hospital and the regional hospitals of Randers and Herning. For a first-time event both inpatient and outpatient diagnoses were sampled.
+- **Period:** 2010 to 2012 (LPR2)
+- **Diagnosis types:** `A` (action diagnosis), `B` (secondary diagnosis)
+- **Contact types:** inpatient, outpatient
+- **Lookback for earlier events:** Not given as a number of years. ICD-8 codes were used to identify first-time and recurrent ICD-10 diagnoses (Supplementary Table 1, footnote a).
+- **Reference standard:** The discharge summary, or the full medical record where the summary did not settle it, reviewed by one of three physicians, with a second review where in doubt. Descriptions of ECGs and other tests were used, not the recordings themselves.
+
+| Codes | Measure | Result | Count | From the paper |
+| --- | --- | --- | --- | --- |
+| Deep venous thrombosis + Pulmonary embolism, first-time | PPV | 88% (95% CI 80 to 93) | 87/99 | Figure 1 |
+| Deep venous thrombosis, first-time | PPV | 86% (95% CI 74 to 93) | 43/50 | Figure 1 |
+| Pulmonary embolism, first-time | PPV | 90% (95% CI 78 to 96) | 44/49 | Figure 1 |
+| Deep venous thrombosis + Pulmonary embolism, first-time, with an ultrasound or CT scan recorded during the admission | PPV | 91% (95% CI 82 to 96) | 70/77 | Table 1 |
+| Deep venous thrombosis + Pulmonary embolism, recurrent, inpatient, more than 3 months after the first | PPV | 72% (95% CI 62 to 80) | 67/93 | Figure 1 |
+
+*The scans were found by the procedure codes UXCA (CT) and UXUG (ultrasound) in LPR. Confidence intervals are Wilson score intervals.*
 
 **How to cite:** Sundbøll J, Adelborg K, Munch T, Frøslev T, Sørensen HT, Bøtker HE, Schmidt M. Positive predictive value of cardiovascular diagnoses in the Danish National Patient Registry: a validation study. BMJ Open. 2016;6(11):e012832. doi:10.1136/bmjopen-2016-012832
