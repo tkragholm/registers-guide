@@ -7,9 +7,13 @@ description: "One row per psychiatric operation coded under the pre-1996 (ICD8-e
 
 <!-- Generated from schema/registers/t_psyk_opr.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of T_PSYK_OPR](../find-a-variable.html?register=t_psyk_opr).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of T_PSYK_OPR](../find-a-variable.html?register=t_psyk_opr) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per psychiatric operation coded under the pre-1996 (ICD8-era) classification. Carries no pnr: join to t_psyk_adm on recnum to reach the person. Structurally identical to lpr_opr.yaml, its somatic counterpart.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,33 +25,47 @@ One row per psychiatric operation coded under the pre-1996 (ICD8-era) classifica
 | Refreshed | none, course |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/PSYK_OPR%20-%20Landspatientregistret%20psykiatri%20-%20operationer%20efter%20ICD8%20klassifikationen.html) |
 
+:::
+
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
 :::
 
 ## Joins
 
+::: {.ref-table .nowrap-first-col .nowrap-cells}
+
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [T_PSYK_ADM](t_psyk_adm.qmd) | `recnum` | many-to-one | 1995 to 2019 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`recnum`** | character | join key | Contact identifier |
 | `c_opr` | character | code | Operation code |
 
+:::
+
 <details>
 <summary>All other columns (3)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | `c_komb` | character | code | Combination code |
 | `c_oafd` | character | code | Operating department |
 | `c_osgh` | character | code | Operating hospital |
+
+:::
 
 - **`c_komb`:** Same bare label as lpr_opr.yaml's own c_komb - DST does not define what is being combined.
 

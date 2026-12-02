@@ -1,0 +1,3 @@
+# Written by hand, not generated. Attaches the guide's sidebar to the register
+# pages, which are not listed in it.
+sidebar: guide

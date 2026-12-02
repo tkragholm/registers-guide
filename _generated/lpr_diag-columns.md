@@ -4,9 +4,9 @@
 
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier | 1977 to 2019 |
-| `c_diag` | character | code | Diagnosis code | 1977 to 2019 |
-| `c_diagtype` | character | code | Diagnosis type | 1977 to 2019 |
+| **`recnum`** | character | join key | Contact identifier |  |
+| `c_diag` | character | code | Diagnosis code |  |
+| `c_diagtype` | character | code | Diagnosis type |  |
 | `c_tildiag` | character | code | Supplementary diagnosis | 1995 to 2019 |
 | `year` | integer | date | Register year |  |
 
@@ -16,8 +16,8 @@
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
 | `c_diagmod` | character | code | Diagnosis modification | 1977 to 1994 |
-| `leverancedato` | date | date | Delivery date | 1977 to 2019 |
-| `version` | character | code | Version | 1977 to 2019 |
+| `leverancedato` | date | date | Delivery date |  |
+| `version` | character | code | Version |  |
 
 - **`c_diagmod`:** Modifier for the ICD-8 era, for example 'obs. pro.' or 'ej befundet' (not found). A diagnosis with such a modifier was suspected and not confirmed, so check this column before counting pre-1994 diagnoses as cases.
 

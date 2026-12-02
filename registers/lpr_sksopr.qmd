@@ -7,9 +7,13 @@ description: "One row per surgical procedure."
 
 <!-- Generated from schema/registers/lpr_sksopr.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_SKSOPR](../find-a-variable.html?register=lpr_sksopr).
+Part of [Overview of registers](../register-reference.qmd#lpr_sksopr---lpr2-sks-procedures-1996-to-31-march-2019). [Search the columns of LPR_SKSOPR](../find-a-variable.html?register=lpr_sksopr) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per surgical procedure. Carries no pnr and no admission date: join to lpr_adm on recnum to reach the person.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,19 +25,27 @@ One row per surgical procedure. Carries no pnr and no admission date: join to lp
 | Refreshed | none, status period |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_SKSOPR%20-%20Landspatientregistret%20-%20operationer.html) |
 
+:::
+
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
 :::
 
 ## Joins
 
+::: {.ref-table .nowrap-first-col .nowrap-cells}
+
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [LPR_ADM](lpr_adm.qmd) | `recnum` | many-to-one | 1996 to 2019-03 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -45,8 +57,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | `d_odto` | date | date | Procedure date |
 | `year` | integer | date | Register year |
 
+:::
+
 <details>
 <summary>All other columns (5)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -55,6 +71,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `version` | character | code | Version |
 | `v_ominut` | numeric | value | Procedure start, minute |
 | `v_otime` | numeric | value | Procedure start, hour |
+
+:::
 
 - **`c_oafd`:** Not unique on its own: combine it with c_osgh to get the 7-character hospital-department code (SHAK). Department names change over time, so look up the name valid on d_odto.
 - **`v_ominut`:** Minute (0-59) of the start time, from 1998. Combine with v_otime; before 1998 only the date exists.
@@ -67,10 +85,14 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (2)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
 | `oprart` | `V` Vigtigste operation i afsluttet kontakt, `P` Vigtigste operation i operativt indgreb, `D` Deloperation, `+` Tillaegskode |
+
+:::
 
 - **`sks`:** The codes are hierarchical, so a prefix match selects a whole branch. That also makes it easy to select more than you meant: check how many characters your intended group actually needs before filtering with starts_with().
 - **`oprart`:** Counting rows in the procedure table counts add-on codes and sub-procedures as procedures. If you want one row per operation, filter to `V` or `P` first. All four codes run from 1996, but Sundhedsdatastyrelsen's variable documentation (DocumentationExtended?id=5, t_sksopr, c_oprart) notes that `V` was no longer mandatory for contacts completed in 2004, so `V` does not give one main operation per contact in every year. The same column name in lpr_sksube is only a `+`/blank add-on marker and does not use this code system.

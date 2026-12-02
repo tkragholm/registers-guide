@@ -7,9 +7,13 @@ description: "One row per parent-child link in Denmark, 1973-2025: up to two row
 
 <!-- Generated from schema/registers/ftforael.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of FTFORAEL](../find-a-variable.html?register=ftforael).
+Part of [Overview of registers](../register-reference.qmd#ftbarn). [Search the columns of FTFORAEL](../find-a-variable.html?register=ftforael) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per parent-child link in Denmark, 1973-2025: up to two rows per child in ftbarn (mother and father), distinguished by MOR_FAR. Carries four different parity and birth-spacing measures per parent (DEMOGRAFISK_/ENKELT_/FAMILIE_/MEDICINSK_), a demography-specific distinction DST's own page does not further define - see the reader_note.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,16 +25,24 @@ One row per parent-child link in Denmark, 1973-2025: up to two rows per child in
 | Refreshed | event |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/FTFORAEL%20-%20Fertilitet%20-%20for%C3%A6lder.html) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [FTBARN](ftbarn.qmd) | `PNR` | many-to-one | 1973 to 2025 |
 | [BEF](bef.qmd) | `FORAELDER_PNR` and `pnr` | many-to-one | 1985-12 to 2025 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -38,8 +50,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | **`FORAELDER_PNR`** | character | join key | Parent's personal identifier |
 | `MOR_FAR` | character | code | Whether the parent is the mother or the father |
 
+:::
+
 <details>
 <summary>All other columns (17)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -60,6 +76,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `CPRTJEK` | character | code | CPR check |
 | `CPRTYPE` | character | code | CPR type |
 | `VERSION` | character | value | Module data version |
+
+:::
 
 - **`FOED_DAG`:** The child's birth date, not the parent's.
 - **`ADOP`:** Adoption indicator, by the variable name - not confirmed by any DST description text, and no code values given.

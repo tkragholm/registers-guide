@@ -7,9 +7,13 @@ description: "Status register with one snapshot per person per reference time po
 
 <!-- Generated from schema/registers/bef.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of BEF](../find-a-variable.html?register=bef).
+Part of [Overview of registers](../register-reference.qmd#bef---population-register). [Search the columns of BEF](../find-a-variable.html?register=bef) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 Status register with one snapshot per person per reference time point. Delivered quarterly since 2008 (March, June, September, December); December only before that, so the cadence is not constant across the coverage.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,14 +25,22 @@ Status register with one snapshot per person per reference time point. Delivered
 | Refreshed | quarterly, status |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/BEF%20-%20Befolkningen.html) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [FAIK](faik.qmd) | `familie_id` | many-to-one | 1987 to 2025 |
 
+:::
+
 <details>
 <summary>Joins documented on 35 other registers</summary>
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Documented on | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -68,61 +80,71 @@ Status register with one snapshot per person per reference time point. Delivered
 | [VNDS_IND](vnds_ind.qmd) | `pnr` | many-to-one | 2005 to 2025 |
 | [VNDS_UD](vnds_ud.qmd) | `pnr` | many-to-one | 2005 to 2025 |
 
+:::
+
 </details>
 
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 
-| Column | Type | Role | Label | Years |
-| --- | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier | 1985 to 2026 |
-| `koen` | numeric | code | Sex | 1985 to 2026 |
-| `foed_dag` | date | date | Date of birth | 1985 to 2026 |
-| **`familie_id`** | character | join key | Household key | 1985 to 2026 |
-| `reg` | character | code | Region | 1985 to 2026 |
-| `civst` | character | code | Marital status | 1985 to 2026 |
-| `kom` | character | code | Municipality code | 1985 to 2026 |
-| `year` | integer | date | Register year |  |
-| `alder` | numeric | value | Age at the reference time point | 1985 to 2026 |
-| `opr_land` | numeric | code | Country of origin | 1985 to 2026 |
-| `referencetid` | date | date | Reference time point | 1985 to 2026 |
+::: {.ref-table .nowrap-first-col}
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`pnr`** | character | join key | Personal identifier |
+| `koen` | numeric | code | Sex |
+| `foed_dag` | date | date | Date of birth |
+| **`familie_id`** | character | join key | Household key |
+| `reg` | character | code | Region |
+| `civst` | character | code | Marital status |
+| `kom` | character | code | Municipality code |
+| `year` | integer | date | Register year |
+| `alder` | numeric | value | Age at the reference time point |
+| `opr_land` | numeric | code | Country of origin |
+| `referencetid` | date | date | Reference time point |
+
+:::
 
 <details>
 <summary>All other columns (30)</summary>
 
+::: {.ref-table .nowrap-first-col .nowrap-last-col}
+
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
-| `mor_id` | character | identifier | Mother's person id | 1985 to 2026 |
-| `far_id` | character | identifier | Father's person id | 1985 to 2026 |
-| `aegte_id` | character | identifier | Spouse id | 1985 to 2026 |
-| `e_faelle_id` | character | identifier | Cohabiting partner id | 1985 to 2026 |
+| `mor_id` | character | identifier | Mother's person id |  |
+| `far_id` | character | identifier | Father's person id |  |
+| `aegte_id` | character | identifier | Spouse id |  |
+| `e_faelle_id` | character | identifier | Cohabiting partner id |  |
 | `fdato` | date | date | Date of birth, CPR form |  |
-| `antboernf` | numeric | value | Number of children in the family | 1985 to 2026 |
-| `antboernh` | numeric | value | Number of children in the household | 1985 to 2026 |
-| `antpersf` | numeric | value | Number of people in the family | 1985 to 2026 |
-| `antpersh` | numeric | value | Number of people in the household | 1985 to 2026 |
-| `antefam` | numeric | value | Number of E-families in the household | 1985 to 2026 |
-| `familie_type` | numeric | code | Family type | 1985 to 2026 |
-| `fam_koen` | numeric | code | Sex of the family's reference person | 1985 to 2026 |
-| `plads` | numeric | code | Position in the family | 1985 to 2026 |
-| `hustype` | numeric | code | Household type | 1985 to 2026 |
-| `fm_mark` | numeric | code | Parent marker | 1985 to 2026 |
-| `civ_vfra` | date | date | Date the marital status took effect | 1985 to 2026 |
-| `bop_vfra` | date | date | Date of moving in or immigrating | 1985 to 2026 |
-| `ie_type` | numeric | code | Immigrant, descendant or Danish origin | 1985 to 2026 |
-| `foedreg_kode` | numeric | code | Place of birth registration | 1985 to 2026 |
-| `statsb` | numeric | code | Citizenship | 1985 to 2026 |
-| `opholdmd_dk` | numeric | value | Months of residence in Denmark | 1985 to 2026 |
+| `antboernf` | numeric | value | Number of children in the family |  |
+| `antboernh` | numeric | value | Number of children in the household |  |
+| `antpersf` | numeric | value | Number of people in the family |  |
+| `antpersh` | numeric | value | Number of people in the household |  |
+| `antefam` | numeric | value | Number of E-families in the household |  |
+| `familie_type` | numeric | code | Family type |  |
+| `fam_koen` | numeric | code | Sex of the family's reference person |  |
+| `plads` | numeric | code | Position in the family |  |
+| `hustype` | numeric | code | Household type |  |
+| `fm_mark` | numeric | code | Parent marker |  |
+| `civ_vfra` | date | date | Date the marital status took effect |  |
+| `bop_vfra` | date | date | Date of moving in or immigrating |  |
+| `ie_type` | numeric | code | Immigrant, descendant or Danish origin |  |
+| `foedreg_kode` | numeric | code | Place of birth registration |  |
+| `statsb` | numeric | code | Citizenship |  |
+| `opholdmd_dk` | numeric | value | Months of residence in Denmark |  |
 | `van_vtil` | date | date | Immigration date | 1985-12 to 2003-12 |
 | `foerste_indvandring` | date | date | First immigration date | 2004-12 to 2026-09 |
 | `seneste_indvandring` | date | date | Most recent immigration date | 2004-12 to 2026-09 |
-| `adresse_id` | character | identifier | Address id | 1985 to 2026 |
+| `adresse_id` | character | identifier | Address id |  |
 | `fkirk` | character | code | Membership of the Danish National Church | 2004-12 to 2026-09 |
 | `cprtjek` | character | code | CPR check |  |
 | `cprtype` | character | code | CPR type |  |
 | `version` | numeric | code | Module data version | 2004-12 to 2026-09 |
-| `betalingskom` | character | code | Betalingskommune | 1985 to 2026 |
+| `betalingskom` | character | code | Betalingskommune |  |
+
+:::
 
 - **`mor_id`:** The mother's person id, from the parental link in CPR. It is the legal parent, not necessarily the biological one, and missing where no link is registered: for many people born before 1960, for many people born abroad, and for a second parent not yet registered on a newborn. BEF is a snapshot register, so the value can differ between snapshots. See [Family links](../family-links.qmd).
 - **`far_id`:** The father's person id, from the parental link in CPR. See mor_id.
@@ -147,6 +169,8 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (9)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `koen` | `1` Mand, `2` Kvinde, `9` Uoplyst |
@@ -158,6 +182,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `hustype` | `1` Enlig mand, `2` Enlig kvinde, `3` Ægtepar, `4` Par i øvrigt, `5` Ikke hjemmeboende børn (under 18 år), `6` Andre husstande bestående af flere familier |
 | `fm_mark` | `1` Bor sammen med begge forældrene, `2` For børn: Bor hos mor, der er i nyt par. For voksne: Bor sammen med mor, `3` For børn: Bor hos enlig mor. For voksne: Værdien findes ikke, `4` For børn: Bor hos far, der er i nyt par. For voksne: Bor sammen med far, `5` For børn: Bor hos enlig far. For voksne: Værdien findes ikke, `6` Bor ikke hos forældrene |
 | `herkomst` | `1` Personer med dansk oprindelse, `2` Indvandrere, `3` Efterkommere, `9` Uoplyst |
+
+:::
 
 - **`koen`:** DST's classification KOEN_V1_1980 also defines `9` for not stated, which a delivery may not contain but a value set should. Sex is taken from the tenth digit of the CPR number: even is female, odd is male.
 - **`reg`:** DST's published classification writes these codes as text with a leading zero, "081" to "085". Check with `count(reg)` whether your delivery holds the number 81 or the text "081" before you filter on it. In R, `"081" == 81` is FALSE, so a filter written for one form returns nothing on the other. Code 0 for unknown is not in DST's published classification. Check with `count(reg)` whether your delivery uses it or leaves the value empty. Do not confuse these with AMT, the pre-2007 counties, which has 16 codes in the ranges 11-14, 21-24, 31-37 and 88. Different geography, different era.

@@ -113,6 +113,9 @@ website:
 
   sidebar:
     - title: "Contents"
+      # The generated register pages in registers/ are not listed here. Their
+      # _metadata.yml attaches this sidebar to them by id.
+      id: guide
       style: "floating"
       # 2 = the stages start expanded; the step sub-lists inside them
       # (9 to 13, Algorithms) start folded. All of them can be folded and

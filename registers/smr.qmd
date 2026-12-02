@@ -7,9 +7,13 @@ description: "One row per medicine given or dispensed at a public hospital, repo
 
 <!-- Generated from schema/registers/smr.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of SMR](../find-a-variable.html?register=smr).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of SMR](../find-a-variable.html?register=smr) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per medicine given or dispensed at a public hospital, reported by the five regions. A mixture can have one row per component. Private hospitals, hospices and independent specialist hospitals are not reported.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,15 +25,23 @@ One row per medicine given or dispensed at a public hospital, reported by the fi
 | Refreshed | event |
 | Source | [variable list](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/639178923683784980/datadeklaration-smr-v2-juni-2026.pdf) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `v_cpr` and `pnr` | many-to-one | 2018-05 to 2026-06 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -41,8 +53,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | `c_atc` | character | code | ATC code |
 | `c_slettet` | integer | code | Deleted |
 
+:::
+
 <details>
 <summary>All other columns (26)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -73,6 +89,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `d_aendret` | datetime | date | Changed |
 | `d_oprettet` | datetime | date | Created |
 
+:::
+
 - **`k_ord_id`:** One order (ordination) covers one or more administrations. New in reporting guide 2.0, so empty for a region still reporting under 1.x.
 - **`c_sor`:** The unit that gave or dispensed the medicine, from the Sundhedsvæsenets Organisationsregister (SOR). Not always the unit responsible for the contact. Missing for Hovedstaden and Sjælland and partly for Nordjylland, which did not use SOR codes until March 2022.
 - **`d_ord_slut`:** Syddanmark has many orders that were never ended, so an empty end does not mean the order is still running.
@@ -100,9 +118,13 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `atc` | Not listed here - see [DST's classification](https://atcddd.fhi.no/atc/structure_and_principles/) |
+
+:::
 
 - **`atc`:** As a rule, filter on the full 7-character code rather than on the level columns: `atc2` holds three characters, so a longer pattern matched against it can never match, and it returns nothing at all with no error. The level columns are well suited to grouping, and to filtering when every code you want is the same length as the column.
 

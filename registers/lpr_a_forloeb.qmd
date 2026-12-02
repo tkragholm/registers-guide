@@ -7,9 +7,13 @@ description: "One row per LPR3 course element ('forloebselement') for the whole 
 
 <!-- Generated from schema/registers/lpr_a_forloeb.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_A_FORLOEB](../find-a-variable.html?register=lpr_a_forloeb).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_A_FORLOEB](../find-a-variable.html?register=lpr_a_forloeb) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per LPR3 course element ("forloebselement") for the whole population, not restricted to birth-related courses the way mfr_barn_forloeb/mfr_mor_forloeb are. Contacts (lpr_a_kontakt) reference a course element from this table via DW_EK_FORLOEB.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,15 +25,23 @@ One row per LPR3 course element ("forloebselement") for the whole population, no
 | Refreshed | annual, course |
 | Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `PNR` | many-to-one | 2019 to 2025 |
 | [LPR_A_KONTAKT](lpr_a_kontakt.qmd) | `DW_EK_FORLOEB` | one-to-many | 2019 to 2025 |
 
+:::
+
 <details>
 <summary>Joins documented on 4 other registers</summary>
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Documented on | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -38,19 +50,27 @@ One row per LPR3 course element ("forloebselement") for the whole population, no
 | [LPR_A_PROCREGISTRERING_AFLYS](lpr_a_procregistrering_aflys.qmd) | `DW_EK_FORLOEB` | many-to-one | 2019 to 2023 |
 | [LPR_A_RESULTATER](lpr_a_resultater.qmd) | `DW_EK_FORLOEB` | many-to-one | 2019 to 2025 |
 
+:::
+
 </details>
 
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 
+::: {.ref-table .nowrap-first-col}
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`DW_EK_FORLOEB`** | character | join key | Course identifier |
 | **`PNR`** | character | join key | Personal identification number |
 
+:::
+
 <details>
 <summary>All other columns (33)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -88,6 +108,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `FORL_LPR_ENTITY_ID` | character | code | LPR entity ID |
 | `LPRINDBERETNINGSSYSTEM` | character | code | Reporting system |
 
+:::
+
 - **`DW_EK_BORGER`:** A citizen data-warehouse key alongside the plain PNR - LPR3's own internal identifier.
 - **`DW_EK_FORLOEB_FORRIGE`:** The previous course element in a chain, by the variable name (forrige = previous) - lets course elements be linked into one longer episode.
 - **`DW_EK_HELBREDSFORLOEB`:** A higher-level 'health course' grouping above the individual course element (helbredsforloeb = health course), with its own start/end below.
@@ -111,10 +133,14 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (2)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
 | `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
+
+:::
 
 - **`icd10`:** Do not strip a leading D from these codes. The habit comes from LPR, where the D is really there, and applying it here removes the first character of a real code: E119 becomes 119, which matches nothing and raises no error. The danger is worst where a code genuinely begins with D. ICD-10 chapter D covers in-situ and benign neoplasms, so D46 is myelodysplastic syndrome, a whole code. Strip its "prefix" and you get 46, which looks like a code and is not one.
 - **`lprindberetningssystem`:** Confirm the exact strings with `count(lprindberetningssystem)` before relying on "LPR2" or "LPR1" in a filter: they are well-established as concepts in this guide, but nobody has confirmed the literal value on a delivery the way it was done for "LPR3". "MiniPAS" is safe to rely on, since kont_type.yaml's coalescing logic already depends on it being exactly that string. This column is unrelated to LPR_F vs LPR_A: that choice is made before you open a file, this one lives inside the file you already chose.

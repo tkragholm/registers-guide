@@ -121,11 +121,13 @@ register_body <- function(id, schema, with_joins = TRUE, page_link = FALSE) {
   # ordinary case and a value in it always means "read this".
   reg_from <- as.character(reg$coverage$from %||% "")
   reg_to   <- as.character(reg$coverage$to %||% "")
+  # Compared by calendar year, so "1985" counts as the register's "1985-12".
+  yr <- function(x) sub("^(\\d{4}).*$", "\\1", x)
   years <- vapply(reg$columns, function(x) {
     from <- as.character(x$coverage$from %||% "")
     to   <- as.character(x$coverage$to %||% "")
     if (!nzchar(from) && !nzchar(to)) return("")
-    if (from == reg_from && to == reg_to) return("")
+    if (yr(from) == yr(reg_from) && yr(to) == yr(reg_to)) return("")
     # " to ", not a dash: the values are themselves dashed (1985-12, 2004-Q2)
     if (!nzchar(to)) paste0("from ", from)
     else if (!nzchar(from)) paste0("until ", to)
@@ -307,6 +309,7 @@ build_overview <- function(schema = load_schema()) {
   # "Another editorial field: what belongs on the overview page".
   hidden <- Filter(function(id) isTRUE(get_register(id, schema)$hide_from_overview), all_ids)
   ids <- setdiff(all_ids, hidden)
+  pages <- register_page_ids(schema)
   rows <- lapply(ids, function(id) {
     r <- get_register(id, schema)
     per <- {
@@ -322,6 +325,7 @@ build_overview <- function(schema = load_schema()) {
       `Join key` = paste0("`", paste(unlist(r$join_keys), collapse = "`, `"), "`"),
       Period = per,
       `Often used` = if (length(keys)) paste0("`", paste(head(keys, 3), collapse = "`, `"), "`") else "",
+      Page = if (id %in% pages) paste0("[", toupper(id), " page](registers/", id, ".qmd)") else "",
       check.names = FALSE, stringsAsFactors = FALSE
     )
   })

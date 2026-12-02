@@ -7,9 +7,13 @@ description: "Cause of death from 2022."
 
 <!-- Generated from schema/registers/dodsaarsager.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of DODSAARSAGER](../find-a-variable.html?register=dodsaarsager).
+Part of [Overview of registers](../register-reference.qmd#dodsaarsager---the-current-register-2022-2024). [Search the columns of DODSAARSAGER](../find-a-variable.html?register=dodsaarsager) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 Cause of death from 2022. The current register, and the third naming scheme the chain has used.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,15 +25,23 @@ Cause of death from 2022. The current register, and the third naming scheme the 
 | Refreshed | annual, event |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DODSAARSAGER%20-%20D%C3%B8ds%C3%A5rsagsregister.html) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `pnr` | many-to-one | 2022 to 2024 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -39,8 +51,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | `doedsaarsag_kode_1` | character | code | Cause of death, code 1 |
 | `doedsmaade_kode` | character | code | Manner of death |
 
+:::
+
 <details>
 <summary>All other columns (34)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -79,6 +95,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `sygehus_shaksghkode` | character | code |  |
 | `sygehus_sorkode` | character | code |  |
 
+:::
+
 - **`dw_ek_borger`:** An LPR3-style surrogate key alongside pnr. Not present in the two older cause-of-death registers.
 
 </details>
@@ -90,9 +108,13 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
+
+:::
 
 - **`icd10`:** Do not strip a leading D from these codes. The habit comes from LPR, where the D is really there, and applying it here removes the first character of a real code: E119 becomes 119, which matches nothing and raises no error. The danger is worst where a code genuinely begins with D. ICD-10 chapter D covers in-situ and benign neoplasms, so D46 is myelodysplastic syndrome, a whole code. Strip its "prefix" and you get 46, which looks like a code and is not one.
 

@@ -32,6 +32,62 @@ guide_page_title <- function(file) {
   gsub("^[\"']|[\"']\\s*$", "", sub("^title:\\s*", "", t))
 }
 
+# The section of register-reference.qmd that includes a register's columns, as
+# an anchor, read from that page's headings. NA when the page has no section
+# for the register.
+reference_anchors <- function() {
+  lines <- readLines(file.path(REPO_ROOT, "register-reference.qmd"), warn = FALSE)
+  anchors <- character()
+  current <- NA_character_
+  for (ln in lines) {
+    if (grepl("^#{2,4} ", ln)) {
+      h <- sub("^#+ ", "", ln)
+      explicit <- regmatches(h, regexpr("\\{#[^}]+\\}\\s*$", h))
+      if (length(explicit)) {
+        current <- sub("^\\{#([^}]+)\\}\\s*$", "\\1", explicit)
+      } else {
+        # Pandoc's automatic identifier: lower case, spaces to hyphens, and
+        # only letters, digits, underscores, hyphens and dots kept.
+        h <- gsub("[`*]", "", h)
+        h <- tolower(gsub(" ", "-", trimws(h)))
+        h <- gsub("[^[:alnum:]_.-]", "", h)
+        current <- sub("^[^[:alpha:]]+", "", h)
+      }
+    }
+    m <- regmatches(ln, regexec("include _generated/([a-z0-9_]+)-columns\\.md", ln))[[1]]
+    if (length(m) == 2 && !is.na(current) && is.na(anchors[m[2]])) anchors[m[2]] <- current
+  }
+  anchors
+}
+
+# Wrap every table in the .ref-table div, so the register pages share the look
+# of the hand-written look-up tables: names that do not break mid-word, a table
+# that scrolls inside itself on a phone. The cells of a join table, and the
+# years column of a column table, stay on one line.
+wrap_tables <- function(lines) {
+  out <- character()
+  i <- 1
+  while (i <= length(lines)) {
+    if (!startsWith(lines[i], "| ")) {
+      out <- c(out, lines[i])
+      i <- i + 1
+      next
+    }
+    j <- i
+    while (j < length(lines) && startsWith(lines[j + 1], "| ")) j <- j + 1
+    join_table <- grepl("^\\| (Joins to|Documented on) ", lines[i])
+    years_last <- !join_table && grepl("Years \\|$", lines[i])
+    out <- c(out,
+             if (length(out) && nzchar(out[length(out)])) "",
+             paste0("::: {.ref-table .nowrap-first-col",
+                    if (join_table) " .nowrap-cells" else if (years_last) " .nowrap-last-col" else "", "}"),
+             "", lines[i:j], "", ":::")
+    i <- j + 1
+    if (i <= length(lines) && nzchar(lines[i])) out <- c(out, "")
+  }
+  out
+}
+
 cell <- function(x) gsub("\\|", "\\\\|", x)
 
 # A register's name as a link to its page when it has one, else plain code.
@@ -63,7 +119,7 @@ SOURCE_LABEL <- c(
   unknown = "no source recorded"
 )
 
-register_page <- function(id, schema, pages) {
+register_page <- function(id, schema, pages, anchors = reference_anchors()) {
   reg <- get_register(id, schema)
   up <- "../"
 
@@ -80,10 +136,13 @@ register_page <- function(id, schema, pages) {
     paste0("<!-- Generated from schema/registers/", id,
            ".yaml by tools/build-schema-tables.R. Do not edit by hand. -->"),
     "",
+    paste0("Part of [Overview of registers](", up, "register-reference.qmd",
+           if (!is.na(anchors[id])) paste0("#", anchors[id]) else "",
+           "). [Search the columns of ", toupper(id), "](", up, "find-a-variable.html?register=", id,
+           ") or see [how the registers join](", up, "registers-join.qmd)."),
+    "",
     paste0("This page is generated from the schema and describes the register as ",
-           "documented, not your delivery. See [Overview of registers](", up,
-           "register-reference.qmd) for all registers, or [search the ",
-           "columns of ", toupper(id), "](", up, "find-a-variable.html?register=", id, ")."),
+           "documented, not your delivery."),
     "",
     gsub("\\s+", " ", reg$description),
     ""
@@ -204,13 +263,14 @@ register_page <- function(id, schema, pages) {
                   "](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=",
                   id, ") with a source."))
   while (length(out) && !nzchar(out[length(out)])) out <- out[-length(out)]
-  out
+  wrap_tables(out)
 }
 
 build_register_pages <- function(schema = load_schema()) {
   pages <- register_page_ids(schema)
   dir.create(PAGES_OUT, showWarnings = FALSE, recursive = TRUE)
-  for (id in pages) writeLines(register_page(id, schema, pages), file.path(PAGES_OUT, paste0(id, ".qmd")))
+  anchors <- reference_anchors()
+  for (id in pages) writeLines(register_page(id, schema, pages, anchors), file.path(PAGES_OUT, paste0(id, ".qmd")))
   cat("wrote", length(pages), "register pages to", normalizePath(PAGES_OUT, mustWork = FALSE), "\n")
 }
 
@@ -387,7 +447,7 @@ build_join_pages <- function(schema = load_schema()) {
     "<select id=\"jp-reg\"><option value=\"\">All registers</option>",
     paste0("<option value=\"", inv, "\">", toupper(inv), "</option>"),
     "</select> <span id=\"jp-count\" role=\"status\"></span></p>",
-    "<div class=\"table-responsive\">",
+    "<div class=\"ref-table nowrap-cells\">",
     "<table class=\"table table-sm\" id=\"jp-table\">",
     "<thead><tr><th>Written on</th><th>Joins to</th><th>Key</th><th>Cardinality</th><th>Years both cover</th></tr></thead>",
     "<tbody>", unlist(rows), "</tbody></table></div></div>",

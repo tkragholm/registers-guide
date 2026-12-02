@@ -7,9 +7,13 @@ description: "Cause of death for 1970-2001."
 
 <!-- Generated from schema/registers/dodsaars.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of DODSAARS](../find-a-variable.html?register=dodsaars).
+Part of [Overview of registers](../register-reference.qmd#dodsaars---cause-of-death-register-ends-2001). [Search the columns of DODSAARS](../find-a-variable.html?register=dodsaars) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 Cause of death for 1970-2001. Closed. It also carries a date of death, which is why it is so often used for censoring, but that use is a mistake for any study running past 2001.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,19 +25,27 @@ Cause of death for 1970-2001. Closed. It also carries a date of death, which is 
 | Refreshed | none, event |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DODSAARS%20-%20D%C3%B8ds%C3%A5rssagsregistret.html) |
 
+:::
+
 ::: {.callout-warning}
 This register is closed and replaced by [DODSAASG](dodsaasg.qmd). Check that it still covers your period.
 :::
 
 ## Joins
 
+::: {.ref-table .nowrap-first-col .nowrap-cells}
+
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `pnr` | many-to-one | 1985-12 to 2001 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -46,8 +58,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | `c_dod4` | character | code | Contributing cause of death 4 |
 | `year` | integer | date | Register year |
 
+:::
+
 <details>
 <summary>All other columns (27)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -79,6 +95,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `v_dodsamt` | numeric | value | County of death |
 | `v_klok` | numeric | value | Time of death |
 
+:::
+
 - **`c_attart`:** Sundhedsdatastyrelsen gives it for 1971-1996 and 2000 only.
 - **`c_aldertim`:** Only 1980-1996 per Sundhedsdatastyrelsen. 1980 differs from the other years: besides the values 0-9 it holds values above 10.
 - **`c_atckode1`:** Only filled in 1999-2001.
@@ -98,6 +116,8 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (5)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `c_dodsmaade` | `1` Naturlig død, `2` Ulykke, `3` Selvmord, `4` Drab/vold, `5` Uoplyst |
@@ -105,6 +125,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
 | `atc` | Not listed here - see [DST's classification](https://atcddd.fhi.no/atc/structure_and_principles/) |
 | `icd8` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer) |
+
+:::
 
 - **`c_dodsmaade`:** Two separate traps. First, this code set is NOT the one used from 2002: in dodsaasg the same column holds `c_dodsmaade_2002`, where 1 is Voldshandling rather than Naturlig død. Second, code 4 changed meaning. It was Selvmord until 31 December 1990 and Drab/vold from 1 January 1991. dodsaars runs from 1970 to 2001 and so contains both, in one column, with nothing to tell them apart except the date of death. Reading code 4 as one thing across the whole register counts homicides as suicides or the reverse. Codes 6 (Drab/vold) and 9 (Uoplyst) belong only to the old set and stop at the end of 1990; codes 3 and 5 only start in 1991.
 - **`kom`:** These codes are valid from 1 January 2007. A study reaching further back needs the pre-reform classification, where the same number can mean a different municipality - confirmed for two reused codes against a current-only DST source: 707 is Norddjurs today, not its pre-2007 meaning, and likewise 849 is Jammerbugt. `lookup:` below covers only this post-2007 set (99 entries), not the full 278-code `values_from` file. Christiansø (411) is included in `lookup:` even though it is not a municipality (see description above): it is a real value a `kom` column can hold, and DST's own current-only classification lists it as its own area code alongside the 98 municipalities. Excluding it would just move the "unhandled code" problem this fix is meant to solve onto that one value.

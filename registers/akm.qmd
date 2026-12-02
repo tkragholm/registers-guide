@@ -7,9 +7,13 @@ description: "One record per person per year with their socioeconomic classifica
 
 <!-- Generated from schema/registers/akm.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of AKM](../find-a-variable.html?register=akm).
+Part of [Overview of registers](../register-reference.qmd#akm---labour-classification-module). [Search the columns of AKM](../find-a-variable.html?register=akm) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One record per person per year with their socioeconomic classification: employed, self-employed, student, unemployed, pensioner, outside the labour market.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,15 +25,23 @@ One record per person per year with their socioeconomic classification: employed
 | Refreshed | annual, status |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/AKM%20-%20Arbejdsklassifikationsmodulet.html) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `pnr` | many-to-one | 1985-12 to 2024 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col .nowrap-last-col}
 
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
@@ -40,8 +52,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | `socio_gl` | integer | code | Socioeconomic classification, 1976-1990 version | 1976 to 1990 |
 | `year` | integer | date | Register year |  |
 
+:::
+
 <details>
 <summary>All other columns (41)</summary>
+
+::: {.ref-table .nowrap-first-col .nowrap-last-col}
 
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
@@ -87,6 +103,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `virkfa` | numeric | value | Ownership type of the workplace with the highest wage income or hours | 2001 to 2024 |
 | `virkf_13` | numeric | value | Ownership type of the workplace with the highest earnings, 2013 definition | 2001 to 2024 |
 
+:::
+
 - **`beskst13`:** A different question from socio13: where the money came from, rather than what the person's labour market position was. A source does now exist (https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/ dokumentation-af-data/hoejkvalitetsvariable/ Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/BESKST13, checked 2026-09-09), a large classification with its own PDF supplement for edge cases, linked rather than transcribed. beskst13 differs from beskst02 in named ways (net rather than gross income for the self-employed, price-adjusted thresholds), which DST calls a difference rather than a break: see `beskst02`'s reader_note for the sharper break, between beskst02 and the older `beskst`.
 - **`disco08_alle_indk_13`:** Occupation, not socioeconomic position. DISCO-08 only starts in 2010; 1991-2009 uses the older disco_alle_indk_13 with a different code set, so an occupation series across 2010 is not continuous.
 - **`nace_db07_13`:** Industry classification from 2007. The pre-2007 series uses nace_13, which is a different classification rather than a renamed one.
@@ -110,6 +128,8 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (11)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `socio13` | `11` Selvstændige, `110` Selvstændige, `111` Selvstændige erhvervsdrivende med 10 eller flere ansatte, `112` Selvstændige erhvervsdrivende med 5-9 ansatte, `113` Selvstændige erhvervsdrivende med 1-4 ansatte, `114` Selvstændige erhvervsdrivende uden ansatte, `12` Medarbejdende ægtefælle, `120` Medarbejdende ægtefælle, `13` Lønmodtagere, `131` Lønmodtagere med ledelsesarbejde, `132` Lønmodtager i arbejde der forudsætter færdigheder på højeste niveau, `133` Lønmodtager i arbejde der forudsætter færdigheder på mellemniveau, `134` Lønmodtager i arbejde der forudsætter færdigheder på grundniveau, `135` Andre lønmodtagere, `139` Lønmodtager uden nærmere angivelse, `21` Arbejdsløs mindst halvdelen af året, `210` Arbejdsløse mindst halvdelen af året, `22` Sygedagpenge, orlov mv., `220` Modtager af sygedagpenge, uddannelsesgodtgørelse, orlovsydelser mv., `31` Uddannelsessøgende, `310` Under uddannelse, inkl. skoleelever på min. 15 år, `32` Pensionist/efterløn, `321` Førtidspensionister, `322` Folkepensionister, `323` Efterlønsmodtagere mv., `33` Kontanthjælp, `330` Kontanthjælpsmodtagere, `41` Andre, `410` Andre, `42` Børn, `420` Børn under 15 år, ultimo året |
@@ -123,6 +143,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `nace_old` | Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/NACE) |
 | `nystgr` | Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/NYSTGR) |
 | `omfang` | `0` Børn under 15 år og uden indkomst og formue (1998-2001), `1` Fuldt skattepligtig og har bopæl både primo og ultimo året, `2` Har ikke boet i Danmark hele året, eller er død i løbet af året, `3` Findes i oplysningsseddelregisteret men ikke i slutligningsregisteret (fra 2002), `4` Personer under 15 år uden indkomst, samt personer der ikke er skattepligtige, `5` Er død (bobehandlingskode) og ingen indkomst i slutligningsregisteret, `6` Indkomst usandsynlig for mindst en person i familien, kan ikke rettes konsistent |
+
+:::
 
 - **`socio13`:** Two codes are easy to misread. `410` is **Andre** (other), not unemployed: the unemployed are `210`. And `420` is **children under 15**, a known category rather than a missing value, so it appearing in an adult cohort means the index date is wrong rather than the data being incomplete.
 - **`beskst02`:** Not comparable with beskst (see beskst's own reader_note): DST states this directly, not just a difference of degree. Comparable with beskst13 with named exceptions: self-employment income is measured net of capital income in beskst13 rather than gross, and beskst13's amount thresholds are price-adjusted where beskst02's are not. A study spanning both should read DST's own change note before treating them as one continuous series.
