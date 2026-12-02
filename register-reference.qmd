@@ -91,7 +91,9 @@ delivered. Confirm against your own files with `colnames()`.
 
 ## Overview - all registers
 
+::: {.register-overview .column-page-right}
 {{< include _generated/register-overview.md >}}
+:::
 
 The **Often used** column is the handful of columns most studies reach for, not
 the full list: follow the register link for every column DST documents, or the

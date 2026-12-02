@@ -26,6 +26,27 @@ $grid-body-width: 1080px;
   white-space: nowrap;
 }
 
+/* Register overview (register-reference): wider than the text column, so it
+   extends into the right margin (column-page-right in the page). Register
+   names stay on one line, and the generated equal column widths give way to
+   widths that fit the content. */
+.register-overview table {
+  table-layout: auto;
+}
+
+.register-overview col {
+  width: auto !important;
+}
+
+.register-overview td:first-child {
+  white-space: nowrap;
+}
+
+/* On narrow screens the margin is gone and the table scrolls sideways. */
+.register-overview {
+  overflow-x: auto;
+}
+
 /* Tables where the first column needs room (e.g. full algorithm names) */
 .wide-first-col td:first-child {
   min-width: 18em;
