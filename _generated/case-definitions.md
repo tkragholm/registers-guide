@@ -2,9 +2,51 @@
 
 | Condition | Codes | Validated in | Version |
 | --- | --- | --- | --- |
+| [Atrial fibrillation or flutter](#atrial-fibrillation) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
 | [Heart failure](#heart-failure) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
 | [Hip fracture](#hip-fracture) | ICD-10 | [Hjelholt et al. 2020](https://doi.org/10.2147/CLEP.S238722) | 1 |
 | [Acute myocardial infarction](#myocardial-infarction) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
+
+## Atrial fibrillation or flutter {#atrial-fibrillation}
+
+Version 1. [Download the codes as CSV](assets/case-definitions/atrial-fibrillation.csv).
+
+As published in [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832), *BMJ Open*: ICD-10 I48 as a primary or secondary diagnosis on an inpatient or outpatient contact, as validated in three hospitals in the Central Denmark Region in 2010 to 2012.
+
+| Code list | System | Codes | As printed |
+| --- | --- | --- | --- |
+| Atrial fibrillation or flutter | ICD-10 | `I48` | I48 |
+| Atrial fibrillation or flutter, ICD-8 (earlier events only) | ICD-8 | `42793`, `42794` | 42793, 42794 |
+
+Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S720` is `DS720`).
+
+Lists marked *earlier events only* were used to decide whether an event was the first, not to find the event itself.
+
+**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8 codes matter only when you look back before 1994 for an earlier event.
+
+**As published in Sundbøll et al. 2016**
+
+- **What was validated:** The positive predictive value of a first-time diagnosis of atrial fibrillation or flutter. Sensitivity could not be estimated, because patients were sampled on the codes.
+- **Population:** Up to 100 randomly sampled patients per diagnosis, discharged with a first-time primary or secondary diagnosis from departments of cardiology, internal medicine, acute medicine and neurology at Aarhus University Hospital and the regional hospitals of Randers and Herning. Both inpatient and outpatient diagnoses were sampled.
+- **Period:** 2010 to 2012 (LPR2)
+- **Diagnosis types:** `A` (action diagnosis), `B` (secondary diagnosis)
+- **Contact types:** inpatient, outpatient
+- **Lookback for earlier events:** Not given as a number of years. ICD-8 codes were used to identify first-time and recurrent ICD-10 diagnoses (Supplementary Table 1, footnote a).
+- **Reference standard:** The discharge summary, or the full medical record where the summary did not settle it, reviewed by one of three physicians, with a second review where in doubt. Descriptions of ECGs and other tests were used, not the recordings themselves.
+
+| Codes | Measure | Result | Count | From the paper |
+| --- | --- | --- | --- | --- |
+| Atrial fibrillation or flutter | PPV | 95% (95% CI 89 to 98) | 92/97 | Figure 1 |
+| Atrial fibrillation or flutter, primary diagnosis | PPV | 95% (95% CI 86 to 98) | 55/58 | Table 4 |
+| Atrial fibrillation or flutter, secondary diagnosis | PPV | 95% (95% CI 83 to 99) | 37/39 | Table 4 |
+| Atrial fibrillation or flutter, inpatient | PPV | 100% (95% CI 95 to 100) | 75/75 | Table 4 |
+| Atrial fibrillation or flutter, outpatient | PPV | 77% (95% CI 57 to 90) | 17/22 | Table 4 |
+
+*Confidence intervals are Wilson score intervals.*
+
+**How to cite:** Sundbøll J, Adelborg K, Munch T, Frøslev T, Sørensen HT, Bøtker HE, Schmidt M. Positive predictive value of cardiovascular diagnoses in the Danish National Patient Registry: a validation study. BMJ Open. 2016;6(11):e012832. doi:10.1136/bmjopen-2016-012832
 
 ## Heart failure {#heart-failure}
 

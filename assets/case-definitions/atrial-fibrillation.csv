@@ -1,0 +1,4 @@
+"definition","version","code_list","label","use","code_system","code","code_lpr","published_as"
+"atrial-fibrillation","1","af","Atrial fibrillation or flutter","case","icd10","I48","DI48","I48"
+"atrial-fibrillation","1","af-icd8","Atrial fibrillation or flutter, ICD-8","earlier_events","icd8","42793","42793","42793, 42794"
+"atrial-fibrillation","1","af-icd8","Atrial fibrillation or flutter, ICD-8","earlier_events","icd8","42794","42794","42793, 42794"

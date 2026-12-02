@@ -1,0 +1,95 @@
+id: atrial-fibrillation
+label: Atrial fibrillation or flutter
+version: 1
+summary: >-
+  ICD-10 I48 as a primary or secondary diagnosis on an inpatient or outpatient
+  contact, as validated in three hospitals in the Central Denmark Region in
+  2010 to 2012.
+
+code_lists:
+  - id: af
+    label: Atrial fibrillation or flutter
+    code_system: icd10
+    codes: [I48]
+    published_as: "I48"
+  - id: af-icd8
+    label: Atrial fibrillation or flutter, ICD-8
+    code_system: icd8
+    codes: ["42793", "42794"]
+    published_as: "42793, 42794"
+    use: earlier_events
+
+registers: [lpr_adm, lpr_diag]
+
+lpr2_lpr3: >-
+  The study covers 2010 to 2012, which is LPR2 only. It says nothing about the
+  same codes in LPR3, where they are found in `lpr_a_diagnose`. The ICD-8
+  codes matter only when you look back before 1994 for an earlier event.
+
+validation:
+  - study:
+      authors: "Sundbøll J, Adelborg K, Munch T, Frøslev T, Sørensen HT, Bøtker HE, Schmidt M"
+      year: 2016
+      title: >-
+        Positive predictive value of cardiovascular diagnoses in the Danish
+        National Patient Registry: a validation study
+      journal: "BMJ Open"
+      volume: "6"
+      issue: "11"
+      pages: "e012832"
+      doi: "10.1136/bmjopen-2016-012832"
+      pmcid: "PMC5129042"
+    danish: true
+    validated: >-
+      The positive predictive value of a first-time diagnosis of atrial
+      fibrillation or flutter. Sensitivity could not be estimated, because
+      patients were sampled on the codes.
+    population: >-
+      Up to 100 randomly sampled patients per diagnosis, discharged with a
+      first-time primary or secondary diagnosis from departments of cardiology,
+      internal medicine, acute medicine and neurology at Aarhus University
+      Hospital and the regional hospitals of Randers and Herning. Both
+      inpatient and outpatient diagnoses were sampled.
+    period: {from: 2010, to: 2012}
+    register_version: LPR2
+    diagnosis_types: [A, B]
+    contact_types: [inpatient, outpatient]
+    lookback: >-
+      Not given as a number of years. ICD-8 codes were used to identify
+      first-time and recurrent ICD-10 diagnoses (Supplementary Table 1,
+      footnote a).
+    other_criteria: null
+    reference_standard: >-
+      The discharge summary, or the full medical record where the summary did
+      not settle it, reviewed by one of three physicians, with a second review
+      where in doubt. Descriptions of ECGs and other tests were used, not the
+      recordings themselves.
+    results:
+      - {code_list: af, measure: ppv, estimate: 95, ci_low: 89, ci_high: 98,
+         confirmed: 92, total: 97, table: "Figure 1"}
+      - {code_list: af, measure: ppv, estimate: 95, ci_low: 86, ci_high: 98,
+         confirmed: 55, total: 58, subgroup: "primary diagnosis", table: "Table 4"}
+      - {code_list: af, measure: ppv, estimate: 95, ci_low: 83, ci_high: 99,
+         confirmed: 37, total: 39, subgroup: "secondary diagnosis", table: "Table 4"}
+      - {code_list: af, measure: ppv, estimate: 100, ci_low: 95, ci_high: 100,
+         confirmed: 75, total: 75, subgroup: "inpatient", table: "Table 4"}
+      - {code_list: af, measure: ppv, estimate: 77, ci_low: 57, ci_high: 90,
+         confirmed: 17, total: 22, subgroup: "outpatient", table: "Table 4"}
+    results_note: >-
+      Confidence intervals are Wilson score intervals.
+
+no_danish_validation: null
+
+provenance:
+  source_url: https://doi.org/10.1136/bmjopen-2016-012832
+  source_type: validation_study
+  verified_on: 2026-12-02
+  verified_against: >-
+    Sundbøll et al. 2016, full text on PubMed Central (PMC5129042) and the
+    online supplement. ICD-10, ICD-8 and contact types from Supplementary
+    Table 1 and its footnote a. Population from Methods, Study population.
+    PPV from Figure 1; by diagnosis type and contact type from Table 4.
+  guide_page: null
+  credit: null
+
+reviewed: null
