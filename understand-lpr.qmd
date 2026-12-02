@@ -347,8 +347,10 @@ code list reads like the ICD-10 codes in a paper and can be reused across
 registers:
 
 ```r {.fragment}
-mutate(icd3 = substr(c_diag, 2, 4)) # "DG30" → "G30" (3-digit code)
-mutate(icd4 = substr(c_diag, 2, 5)) # "DI219" → "I219" (4-digit code)
+# "DG30" → "G30" (3-digit code)
+mutate(icd3 = substr(c_diag, 2, 4))
+# "DI219" → "I219" (4-digit code)
+mutate(icd4 = substr(c_diag, 2, 5))
 ```
 
 `substr(x, start, stop)` keeps characters from position `start` up to and
@@ -427,7 +429,8 @@ secondary diagnosis (B) ([reporting guideline for LPR 2025, section
 filter(c_diagtype %in% c("A", "B"))
 
 # For baseline comorbidity:
-filter(c_diagtype %in% c("A", "B", "G")) # note: "G" only exists 1995-2003
+# note: "G" only exists 1995-2003
+filter(c_diagtype %in% c("A", "B", "G"))
 ```
 
 ::: {.callout-tip}
@@ -507,11 +510,14 @@ shorter than 8 hours is the closest it gets to an emergency-room visit:
 ```r
 library(dplyr) # filter, mutate, case_when
 
-lpr3_type <- lpr3_k %>% # your lpr_a_kontakt extract, already fetched into R with collect() - datetime arithmetic is not reliable on a lazy table
-  filter(kont_type == "ALCA00") %>% # physical attendances only; drops home visits, virtual, death and diagnosis-only contacts
+# your lpr_a_kontakt extract, already fetched into R with collect() - datetime arithmetic is not reliable on a lazy table
+lpr3_type <- lpr3_k %>%
+  # physical attendances only; drops home visits, virtual, death and diagnosis-only contacts
+  filter(kont_type == "ALCA00") %>%
   mutate(
     duration_hours = as.numeric(
-      difftime(kont_sluttidspunkt, kont_starttidspunkt, units = "hours") # verify the end-time column name
+      # verify the end-time column name
+      difftime(kont_sluttidspunkt, kont_starttidspunkt, units = "hours")
     ),
     patienttype = case_when(
       duration_hours >= 8 ~ "inpatient", # >= 8 hours ~ admission
@@ -606,7 +612,8 @@ library(lubridate) # year
 all_dx %>%
   # not `year`: that name belongs to the parquet partition column, and
   # assigning to it would overwrite it
-  mutate(contact_year = lubridate::year(date_contact)) %>% # date_contact from your extract
+  # date_contact from your extract
+  mutate(contact_year = lubridate::year(date_contact)) %>%
   count(contact_year) %>%
   arrange(contact_year)
 # plot n against contact_year and look for a jump around 2019-2020

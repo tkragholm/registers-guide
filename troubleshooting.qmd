@@ -161,8 +161,10 @@ occur:
 ```r
 library(dplyr) # count, filter, collect
 
-lmdb %>% count() %>% collect() # rows before
-lmdb %>% count(atc2) %>% head(20) %>% collect() # what the column really contains
+# rows before
+lmdb %>% count() %>% collect()
+# what the column really contains
+lmdb %>% count(atc2) %>% head(20) %>% collect()
 ```
 
 If the second line shows three-character values and your pattern is longer, you

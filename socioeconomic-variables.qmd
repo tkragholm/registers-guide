@@ -88,11 +88,15 @@ with `row_id`, `pnr` and `index_date`. One column is added once and used
 everywhere:
 
 ```r
-library(dplyr) # mutate, left_join, group_by, summarise
-library(lubridate) # year()
+# mutate, left_join, group_by, summarise
+library(dplyr)
+# year()
+library(lubridate)
 
-cohort <- readRDS("path/to/full_cohort.rds") %>% # row_id, pnr, index_date
-  mutate(year_baseline = year(index_date) - 1) # the year before index, see the timing table above
+# row_id, pnr, index_date
+cohort <- readRDS("path/to/full_cohort.rds") %>%
+  # the year before index, see the timing table above
+  mutate(year_baseline = year(index_date) - 1)
 ```
 
 Every join uses `row_id` (to attach a finished category back to the cohort) or
@@ -135,8 +139,10 @@ are a deviation from SEPLINE's "general population", so report it.
 :::
 
 ```r
-library(DBI) # dbConnect, dbExecute
-library(duckdb) # the database engine every query below runs in
+# dbConnect, dbExecute
+library(DBI)
+# the database engine every query below runs in
+library(duckdb)
 
 con <- dbConnect(duckdb())
 
@@ -235,7 +241,8 @@ udda <- open_register("udda")
 #    cohort. All years, not just the baseline year: step 3 needs each row's
 #    history to fall back on when its baseline year has no record.
 udda_data <- udda %>%
-  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>% # only the cohort; copy = TRUE sends the pnr list into DuckDB
+  # only the cohort; copy = TRUE sends the pnr list into DuckDB
+  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
   filter(year <= !!max(cohort$year_baseline)) %>%
   select(pnr, year, hfaudd) %>%
   collect()
@@ -245,10 +252,13 @@ udda_data <- udda %>%
 #    record is the right fallback when the baseline year is missing (Table 2).
 cohort_udda <- cohort %>%
   select(row_id, pnr, year_baseline) %>%
-  left_join(udda_data, by = "pnr", relationship = "many-to-many") %>% # every row x every record of that pnr, on purpose
-  filter(is.na(year) | year <= year_baseline) %>% # keep only records up to this row's baseline
+  # every row x every record of that pnr, on purpose
+  left_join(udda_data, by = "pnr", relationship = "many-to-many") %>%
+  # keep only records up to this row's baseline
+  filter(is.na(year) | year <= year_baseline) %>%
   group_by(row_id) %>%
-  slice_max(year, n = 1, with_ties = FALSE) %>% # this row's most recent record
+  # this row's most recent record
+  slice_max(year, n = 1, with_ties = FALSE) %>%
   ungroup() %>%
   select(-pnr, -year_baseline) %>%
   # back onto the full cohort: a row whose records ALL fall after its baseline
@@ -276,11 +286,14 @@ library(haven) # read_sas()
 fmt_dir <- "E:/Formater/SAS formater i Danmarks Statistik/SAS_datasaet/Disced/"
 list.files(fmt_dir, pattern = "hoved", ignore.case = TRUE)
 
-edu_format <- read_sas(paste0(fmt_dir, "c_audd2023_hoved_l1l5_k.sas7bdat")) # (example) EDIT to the newest file
-names(edu_format) # expect START (the four-digit code) and one label column
+# (example) EDIT to the newest file
+edu_format <- read_sas(paste0(fmt_dir, "c_audd2023_hoved_l1l5_k.sas7bdat"))
+# expect START (the four-digit code) and one label column
+names(edu_format)
 
 edu_lookup <- edu_format %>%
-  select(hfaudd = 1, main_area = 2) %>% # 1st column: the code; 2nd: its main area
+  # 1st column: the code; 2nd: its main area
+  select(hfaudd = 1, main_area = 2) %>%
   mutate(hfaudd = as.character(hfaudd), main_area = as.numeric(main_area))
 ```
 
@@ -288,12 +301,16 @@ edu_lookup <- edu_format %>%
 
 ```r
 # 4. The lookup, from heaven (for testing outside DST)
-library(heaven) # pre-installed on DST; elsewhere pak::pak("tagteam/heaven")
-data(edu_code) # one row per education code
+# pre-installed on DST; elsewhere pak::pak("tagteam/heaven")
+library(heaven)
+# one row per education code
+data(edu_code)
 
 edu_lookup <- edu_code %>%
-  as_tibble() %>% # edu_code is a data.table
-  transmute(hfaudd = as.character(hfaudd), main_area = as.numeric(number)) # number = the two-digit main area
+  # edu_code is a data.table
+  as_tibble() %>%
+  # number = the two-digit main area
+  transmute(hfaudd = as.character(hfaudd), main_area = as.numeric(number))
 ```
 
 `edu_code` is a copy of the classification made at one point in time. SEPLINE
@@ -352,7 +369,8 @@ out, but less reliable for single people. Not every delivery has `hf_kilde`, so 
 yours:
 
 ```r
-"hf_kilde" %in% colnames(udda) # TRUE: use the first tab. FALSE: the second
+# TRUE: use the first tab. FALSE: the second
+"hf_kilde" %in% colnames(udda)
 ```
 
 ::: {.panel-tabset}
@@ -376,7 +394,8 @@ education_ses <- cohort_udda %>%
     imputed = as.numeric(hf_kilde) %in% c(9, 10, 18),
     education_cat = if_else(imputed, "Missing", education_cat)
   ) %>%
-  select(row_id, education_cat) # replaces education_ses from step 6
+  # replaces education_ses from step 6
+  select(row_id, education_cat)
 
 stopifnot(nrow(education_ses) == nrow(cohort))
 ```
@@ -414,8 +433,10 @@ bef <- open_register("bef")
 
 immigrants <- bef %>%
   semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
-  filter(as.numeric(ie_type) == 2) %>% # 2 = immigrant (DST's ie_type)
-  distinct(pnr) %>% # registered as an immigrant in any year: broad on purpose
+  # 2 = immigrant (DST's ie_type)
+  filter(as.numeric(ie_type) == 2) %>%
+  # registered as an immigrant in any year: broad on purpose
+  distinct(pnr) %>%
   collect()
 
 # 8. Sensitivity version: immigrants' education set to Missing. Keep
@@ -490,7 +511,8 @@ akm <- open_register("akm")
 baseline_years <- unique(cohort$year_baseline)
 
 akm_data <- akm %>%
-  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>% # only the cohort
+  # only the cohort
+  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
   filter(year %in% !!baseline_years) %>%
   select(pnr, year, socio13) %>%
   collect()
@@ -653,10 +675,13 @@ cohort_income_years <- bind_rows(
 # 4. Fetch the cohort's families and their income for those years. The join
 #    runs inside DuckDB, so only the cohort's rows reach R, not all of FAIK.
 cohort_family_income <- bef %>%
-  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>% # only the cohort
+  # only the cohort
+  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
   filter(year %in% !!income_years) %>%
-  select(pnr, year, familie_id, koen, foed_dag) %>% # koen + foed_dag for the sex x age strata in step 8
-  left_join(faik %>% filter(year %in% !!income_years), by = c("familie_id", "year")) %>% # that family's income
+  # koen + foed_dag for the sex x age strata in step 8
+  select(pnr, year, familie_id, koen, foed_dag) %>%
+  # that family's income
+  left_join(faik %>% filter(year %in% !!income_years), by = c("familie_id", "year")) %>%
   collect()
 
 # 5. Each cohort row's 3-year mean. na.rm = TRUE gives exactly SEPLINE's
@@ -664,14 +689,16 @@ cohort_family_income <- bef %>%
 #    year is usually migration: FAIK only has income for families with a
 #    member living in Denmark the whole calendar year (Table 7).
 income_mean <- cohort_income_years %>%
-  left_join(cohort_family_income, by = c("pnr", "year")) %>% # this row's family income in that year
+  # this row's family income in that year
+  left_join(cohort_family_income, by = c("pnr", "year")) %>%
   group_by(row_id) %>%
   summarise(
     n_years = sum(!is.na(famaekvivadisp_13)),
     mean_income = mean(famaekvivadisp_13, na.rm = TRUE),
     .groups = "drop"
   ) %>%
-  mutate(mean_income = if_else(n_years == 0L, NA_real_, mean_income)) # mean() of nothing is NaN, not NA
+  # mean() of nothing is NaN, not NA
+  mutate(mean_income = if_else(n_years == 0L, NA_real_, mean_income))
 
 # At most 3 years per row. More means a join repeated rows: one of the
 # registers is not one row per person or family per year in your delivery.
@@ -695,7 +722,8 @@ income_mean %>% summarise(n_negative = sum(mean_income < 0, na.rm = TRUE), total
 #    birthday inside the window cannot split one person across two age bands.
 #    SEPLINE does not say when age is measured; step 8 must use the same rule.
 population <- bef %>%
-  filter(year %in% !!income_years) %>% # everyone, not just the cohort
+  # everyone, not just the cohort
+  filter(year %in% !!income_years) %>%
   select(pnr, year, familie_id, koen, foed_dag) %>%
   left_join(faik %>% filter(year %in% !!income_years), by = c("familie_id", "year"))
 
@@ -706,13 +734,16 @@ cutpoints <- Reduce(union_all, list(
   population %>% mutate(ref_year = year + 1L),
   population %>% mutate(ref_year = year + 2L)
 )) %>%
-  semi_join(ref_years, by = "ref_year", copy = TRUE) %>% # only the reference years the cohort uses
+  # only the reference years the cohort uses
+  semi_join(ref_years, by = "ref_year", copy = TRUE) %>%
   group_by(ref_year, pnr, koen, foed_dag) %>%
-  summarise(mean_income = mean(famaekvivadisp_13, na.rm = TRUE), .groups = "drop") %>% # each person's 3-year mean
+  # each person's 3-year mean
+  summarise(mean_income = mean(famaekvivadisp_13, na.rm = TRUE), .groups = "drop") %>%
   # year() runs inside DuckDB here: dbplyr turns it into SQL (EXTRACT(year ...)).
   # That holds for this plain DuckDB connection, not necessarily for a
   # duckplyr table such as read_register() from newer fastreg versions.
-  mutate(age_group = floor((ref_year - year(foed_dag)) / 5) * 5) %>% # 5-year bands: 0, 5, 10, ...
+  # 5-year bands: 0, 5, 10, ...
+  mutate(age_group = floor((ref_year - year(foed_dag)) / 5) * 5) %>%
   group_by(koen, age_group, ref_year) %>%
   summarise(
     q20 = quantile(mean_income, 0.2, na.rm = TRUE),
@@ -734,7 +765,8 @@ person_info <- cohort_family_income %>%
 cohort_income <- cohort %>%
   select(row_id, pnr, year_baseline) %>%
   left_join(person_info, by = "pnr") %>%
-  mutate(age_group = floor((year_baseline - year(foed_dag)) / 5) * 5) %>% # same rule as step 7
+  # same rule as step 7
+  mutate(age_group = floor((year_baseline - year(foed_dag)) / 5) * 5) %>%
   left_join(income_mean, by = "row_id") %>%
   left_join(cutpoints, by = c("koen", "age_group", "year_baseline" = "ref_year")) %>%
   mutate(

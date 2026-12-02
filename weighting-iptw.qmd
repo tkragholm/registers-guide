@@ -61,17 +61,23 @@ for any causal estimate, see [Plan your study](plan-your-study.qmd#identifiabili
 ### Step 1: estimate the weights
 
 ```r
-library(WeightIt) # weightit(): computes the weights
-library(cobalt) # bal.tab(), love.plot(): check balance
+# weightit(): computes the weights
+library(WeightIt)
+# bal.tab(), love.plot(): check balance
+library(cobalt)
 
-df <- readRDS("path/to/analysis.rds") # analysis-ready dataset, one row per cohort row (row_id)
-df$calendar_year <- as.integer(format(df$index_date, "%Y")) # year of the index date
+# analysis-ready dataset, one row per cohort row (row_id)
+df <- readRDS("path/to/analysis.rds")
+# year of the index date
+df$calendar_year <- as.integer(format(df$index_date, "%Y"))
 
 W <- weightit(
   exposure ~ age + sex + calendar_year + education_cat + income_cat, # treatment ~ confounders (NOT the outcome)
   data = df,
-  method = "glm", # propensity score via logistic regression
-  estimand = "ATE" # target: average effect in the whole population
+  # propensity score via logistic regression
+  method = "glm",
+  # target: average effect in the whole population
+  estimand = "ATE"
 )
 ```
 
@@ -87,8 +93,10 @@ The weights are only good if they actually balance the confounders. Check that
 before looking at the outcome.
 
 ```r
-bal.tab(W) # standardised differences (SMD) before and after weighting
-love.plot(W) # same as a figure; rule of thumb: |SMD| < 0.1 after weighting
+# standardised differences (SMD) before and after weighting
+bal.tab(W)
+# same as a figure; rule of thumb: |SMD| < 0.1 after weighting
+love.plot(W)
 ```
 
 `bal.tab()` / `love.plot()` show how far each confounder is from being balanced
@@ -116,7 +124,8 @@ model <- glm(
   family = binomial
 )
 
-coeftest(model, vcov = vcovHC(model, type = "HC0")) # robust (sandwich) standard errors; HC0 - the default is HC3
+# robust (sandwich) standard errors; HC0 - the default is HC3
+coeftest(model, vcov = vcovHC(model, type = "HC0"))
 ```
 
 ::: {.callout-tip}
@@ -174,13 +183,16 @@ library(lmtest) # coeftest()
 # For data where the outcome is MISSING for some people (loss to follow-up, a
 # measurement that was never taken). In the example analysis dataset the
 # outcome is never NA, so there every weight would be 1.
-df$observed <- as.integer(!is.na(df$outcome)) # 1 = outcome observed, 0 = censored/missing
+# 1 = outcome observed, 0 = censored/missing
+df$observed <- as.integer(!is.na(df$outcome))
 
 # model WHO is observed, from predictors of both dropout AND outcome
 cens <- glm(observed ~ exposure + age + sex + education_cat + income_cat, data = df, family = binomial)
 
-df$p_obs <- predict(cens, type = "response") # Pr(observed | predictors)
-df$w_cens <- 1 / df$p_obs # censoring weight = 1 / Pr(observed)
+# Pr(observed | predictors)
+df$p_obs <- predict(cens, type = "response")
+# censoring weight = 1 / Pr(observed)
+df$w_cens <- 1 / df$p_obs
 
 # fit the outcome model on the observed ONLY, weighted (robust SE as for IPTW)
 fit <- glm(
@@ -190,7 +202,8 @@ fit <- glm(
   family = binomial
 )
 
-coeftest(fit, vcov = vcovHC(fit, type = "HC0")) # same harmless non-integer warning as above
+# same harmless non-integer warning as above
+coeftest(fit, vcov = vcovHC(fit, type = "HC0"))
 ```
 
 This code handles an outcome that is missing for some people. For censoring in
