@@ -7,9 +7,13 @@ description: "One row per LPR contact for the child, starting within 42 days of 
 
 <!-- Generated from schema/registers/mfr_barn_kontakter.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of MFR_BARN_KONTAKTER](../find-a-variable.html?register=mfr_barn_kontakter).
+Part of [Overview of registers](../register-reference.qmd#barn_kontakter--mor_kontakter---contacts). [Search the columns of MFR_BARN_KONTAKTER](../find-a-variable.html?register=mfr_barn_kontakter) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per LPR contact for the child, starting within 42 days of birth. Satellite table of mfr_nyfoedte, structurally the same idea as lpr_a_kontakt but scoped to birth-related contacts only.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,15 +25,23 @@ One row per LPR contact for the child, starting within 42 days of birth. Satelli
 | Refreshed | continuous, event |
 | Source | [variable list](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/foedselsregisteret) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [MFR_NYFOEDTE](mfr_nyfoedte.qmd) | `DW_EK_Nyfoedt` | many-to-one | 2019 to 2026 |
 | [MFR_BARN_FORLOEB](mfr_barn_forloeb.qmd) | `DW_EK_Forloeb` | many-to-one | 2019 to 2026 |
 
+:::
+
 <details>
 <summary>Joins documented on 3 other registers</summary>
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Documented on | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -37,19 +49,27 @@ One row per LPR contact for the child, starting within 42 days of birth. Satelli
 | [MFR_BARN_PROCEDURER](mfr_barn_procedurer.qmd) | `DW_EK_Kontakt` | many-to-one | 2019 to 2026 |
 | [MFR_BARN_RESULTATER](mfr_barn_resultater.qmd) | `DW_EK_Kontakt` | many-to-one | 2019 to 2026 |
 
+:::
+
 </details>
 
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 
+::: {.ref-table .nowrap-first-col}
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`DW_EK_Nyfoedt`** | character | join key | Newborn key |
 | `StartDato_Kontakt` | date | date | Contact start date |
 
+:::
+
 <details>
 <summary>All other columns (37)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -91,6 +111,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | **`DW_EK_Kontakt`** | character | join key | LPR contact key |
 | `DW_EK_Forloeb` | character | code | LPR course-element key this contact belongs to |
 
+:::
+
 - **`AnsvarligRegion_Geo_Kode`:** Not DST's `reg` numbering - see mfr_nyfoedte.yaml's AnsvarligRegion_Geo_Kode.
 - **`AnsvarligInstitution_Kode`:** SHAK before the LPR3 cutover, SOR from it - see mfr_nyfoedte.yaml's AnsvarligInstitution_Kode.
 - **`PrioriteretFoedselsanmeldelse`:** Filter to `== 1` to reproduce Nyfoedte's own choice of birth contact when a child has more than one candidate. Same logic as mfr_barn_forloeb.yaml's column of the same name.
@@ -101,11 +123,15 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (3)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
 | `kont_type` | Not listed here - see [DST's classification](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/media/15700/LPR_indberetningsvejledning_v.1.2.pdf) |
 | `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
+
+:::
 
 - **`icd10`:** Do not strip a leading D from these codes. The habit comes from LPR, where the D is really there, and applying it here removes the first character of a real code: E119 becomes 119, which matches nothing and raises no error. The danger is worst where a code genuinely begins with D. ICD-10 chapter D covers in-situ and benign neoplasms, so D46 is myelodysplastic syndrome, a whole code. Strip its "prefix" and you get 46, which looks like a code and is not one.
 - **`kont_type`:** `ALCA00` means physical attendance, which is the closest LPR3 gets to LPR2's inpatient flag. It marks attendance, not admission, so a study that treats it as "was admitted" will include outpatient visits. Check what your own delivery holds before filtering: single digits and SKS codes have been seen side by side in the same year, so `kont_type == "ALCA00"` can silently drop rows that are the same kind of contact recorded in the other form. Cross-tabulate it against `lprindberetningssystem` first. MiniPAS was the route private providers reported through, so the two forms are not only two notations, they are also two different parts of the health service.

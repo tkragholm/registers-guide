@@ -141,7 +141,7 @@ bef_not_in_cohort <- bef %>%
 | `right_join(x, y)` | All from y | Rarely |
 | `full_join(x, y)` | All from both | Rarely |
 | `semi_join(x, y)` | Only x with match in y | Filter a register to only cohort members |
-| `anti_join(x, y)` | Only x without match in y | Find everyone in BEF (the population register) NOT in the cohort |
+| `anti_join(x, y)` | Only x without match in y | Find everyone in [BEF](registers/bef.qmd) (the population register) NOT in the cohort |
 
 </details>
 
@@ -153,7 +153,7 @@ the listed columns must agree before two rows count as a match (`pnr` *and*
 `year`, not `pnr` *or* `year`).
 
 The typical case is **panel data: registers with one row per person per year**.
-BEF, AKM (the labour classification module) and so on have a `pnr` row for every calendar year. Join two of
+[BEF](registers/bef.qmd), [AKM](registers/akm.qmd) (the labour classification module) and so on have a `pnr` row for every calendar year. Join two of
 them on `pnr` alone and each of the person's rows is paired with *all* of the
 person's rows in the other table: with 5 years in BEF and 5 in AKM you get every
 combination, 5 × 5 = 25 rows instead of 5. Add the year as an extra key and

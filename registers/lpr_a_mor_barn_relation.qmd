@@ -7,9 +7,13 @@ description: "One row per linked mother-child pair of LPR3 course elements aroun
 
 <!-- Generated from schema/registers/lpr_a_mor_barn_relation.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_A_MOR_BARN_RELATION](../find-a-variable.html?register=lpr_a_mor_barn_relation).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_A_MOR_BARN_RELATION](../find-a-variable.html?register=lpr_a_mor_barn_relation) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per linked mother-child pair of LPR3 course elements around a birth. The DST-documented mechanism for finding the mother's course element that corresponds to a given child's, and vice versa.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,7 +25,11 @@ One row per linked mother-child pair of LPR3 course elements around a birth. The
 | Refreshed | annual, course |
 | Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -29,9 +37,13 @@ One row per linked mother-child pair of LPR3 course elements around a birth. The
 | [BEF](bef.qmd) | `PNR_MOR` and `pnr` | many-to-one | 2019 to 2025 |
 | [MFR_NYFOEDTE](mfr_nyfoedte.qmd) | `PNR_BARN` and `CPRnummer_Barn` | one-to-one | 2019 to 2025 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -39,8 +51,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | **`PNR_BARN`** | character | join key | Child's personal identification number |
 | **`PNR_MOR`** | character | join key | Mother's personal identification number |
 
+:::
+
 <details>
 <summary>All other columns (13)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -57,6 +73,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `FORL_REF_TYPE_BARN_TEKST` | character | derived | Child's course reference type, text |
 | `CPRTJEK` | character | code | CPR check code |
 | `CPRTYPE` | character | code | CPR type code |
+
+:::
 
 - **`DW_EK_BORGER_BARN`:** A citizen data-warehouse key for the child, alongside the plain PNR_BARN - LPR3's own internal identifier, not something to join other registers on directly.
 - **`BORGER_KOEN_BARN`:** The child's sex. Not confirmed to share `koen`'s numeric or `mfr_koen`'s letter encoding - DST gives no value definition here.

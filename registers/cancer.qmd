@@ -7,9 +7,13 @@ description: "One row per incident cancer diagnosis: a person appears once per t
 
 <!-- Generated from schema/registers/cancer.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of CANCER](../find-a-variable.html?register=cancer).
+Part of [Overview of registers](../register-reference.qmd#the-cancer-register). [Search the columns of CANCER](../find-a-variable.html?register=cancer) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per incident cancer diagnosis: a person appears once per tumour, not once in total. Running since 1943, which makes it one of the longest continuous cancer registries in the world.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,15 +25,23 @@ One row per incident cancer diagnosis: a person appears once per tumour, not onc
 | Refreshed | annual, event |
 | Source | [variable list](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=23) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `k_cprnr` and `pnr` | many-to-one | 1985-12 to 2024 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col .nowrap-last-col}
 
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
@@ -41,8 +53,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | `k_tumornr` | character | code | Tumor løbenr. |  |
 | `v_diagnosealder` | numeric | value | Patientens alder |  |
 
+:::
+
 <details>
 <summary>All other columns (28)</summary>
+
+::: {.ref-table .nowrap-first-col .nowrap-last-col}
 
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
@@ -75,6 +91,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `v_diagmd` | numeric | value | Diagnosemåned |  |
 | `v_diagaar` | numeric | value | Diagnoseår |  |
 
+:::
+
 - **`c_grad`:** Only filled in for urinary tract tumours.
 - **`c_idc7`:** ICD-7, the coding used before ICD-10. A series running back before 1978 needs both this and c_icd10.
 - **`c_udbred`:** Replaced by the TNM columns and Ann Arbor from 2004, when the register moved from paper coding to electronic reporting through LPR. Nothing maps one to the other, so a stage variable across 2004 is two different things.
@@ -84,11 +102,15 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (3)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
 | `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
 | `reg` | `0` Uoplyst, `81` Region Nordjylland, `82` Region Midtjylland, `83` Region Syddanmark, `84` Region Hovedstaden, `85` Region Sjælland |
+
+:::
 
 - **`icd10`:** Do not strip a leading D from these codes. The habit comes from LPR, where the D is really there, and applying it here removes the first character of a real code: E119 becomes 119, which matches nothing and raises no error. The danger is worst where a code genuinely begins with D. ICD-10 chapter D covers in-situ and benign neoplasms, so D46 is myelodysplastic syndrome, a whole code. Strip its "prefix" and you get 46, which looks like a code and is not one.
 - **`kom`:** These codes are valid from 1 January 2007. A study reaching further back needs the pre-reform classification, where the same number can mean a different municipality - confirmed for two reused codes against a current-only DST source: 707 is Norddjurs today, not its pre-2007 meaning, and likewise 849 is Jammerbugt. `lookup:` below covers only this post-2007 set (99 entries), not the full 278-code `values_from` file. Christiansø (411) is included in `lookup:` even though it is not a municipality (see description above): it is a real value a `kom` column can hold, and DST's own current-only classification lists it as its own area code alongside the 98 municipalities. Excluding it would just move the "unhandled code" problem this fix is meant to solve onto that one value.

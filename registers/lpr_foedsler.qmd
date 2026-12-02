@@ -7,9 +7,13 @@ description: "One row per birth-related contact, with maternity-specific facts (
 
 <!-- Generated from schema/registers/lpr_foedsler.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_FOEDSLER](../find-a-variable.html?register=lpr_foedsler).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_FOEDSLER](../find-a-variable.html?register=lpr_foedsler) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per birth-related contact, with maternity-specific facts (parity, antenatal visit counts, the newborn's weight and length). Carries no pnr: join to lpr_adm on recnum to reach the person - the mother, since the newborn is not necessarily a person with their own contact here.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,26 +25,38 @@ One row per birth-related contact, with maternity-specific facts (parity, antena
 | Refreshed | none, status period |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_FOEDSLER%20-%20Landspatientregistret%20-%20f%C3%B8dsler.html) |
 
+:::
+
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
 :::
 
 ## Joins
 
+::: {.ref-table .nowrap-first-col .nowrap-cells}
+
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [LPR_ADM](lpr_adm.qmd) | `recnum` | many-to-one | 1995 to 2019-03 |
+
+:::
 
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 
+::: {.ref-table .nowrap-first-col}
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`recnum`** | character | join key | Contact identifier |
 
+:::
+
 <details>
 <summary>All other columns (8)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -52,6 +68,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `v_paritet` | numeric | value | Parity (completed pregnancies, including stillbirths and this birth) |
 | `v_spbes` | numeric | value | Number of specialist doctor visits |
 | `v_vagt` | numeric | value | Newborn weight, grams |
+
+:::
 
 - **`d_smendto`:** Used to estimate gestational age - a self-reported/clinically-estimated date, not confirmed against any independent source in this schema.
 - **`v_flernr`:** Letter-coded (a-f), not numeric - the same multiple-birth concept as mfrhjmfo.yaml/mfrdfoed.yaml's own BARNSNUMMER_FLERFOLDSFOEDSEL, but with a different value encoding.

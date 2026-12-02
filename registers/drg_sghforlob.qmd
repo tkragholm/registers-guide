@@ -7,9 +7,13 @@ description: "One row per DRG hospital course ('DRG-sygehusforløb'): contacts f
 
 <!-- Generated from schema/registers/drg_sghforlob.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of DRG_SGHFORLOB](../find-a-variable.html?register=drg_sghforlob).
+Part of [Overview of registers](../register-reference.qmd#drg-lpr3). [Search the columns of DRG_SGHFORLOB](../find-a-variable.html?register=drg_sghforlob) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per DRG hospital course ("DRG-sygehusforløb"): contacts for the same person, at the same hospital and in the same disease course, each starting at most four hours after the previous one ended, formed by Sundhedsdatastyrelsen and grouped into a DRG as a whole. The contacts are in DRG_KONTAKTER. Carries pnr.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,16 +25,24 @@ One row per DRG hospital course ("DRG-sygehusforløb"): contacts for the same pe
 | Refreshed | annual, status period |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DRG_SGHFORLOB%20-%20Landspatientregistret%20(LPR3)%20takster%20%E2%80%93%20DRG%20sygehusforl%C3%B8b.html) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [DRG_KONTAKTER](drg_kontakter.qmd) | `id` and `drgsghforlob_id` | one-to-many | 2021 to 2025 |
 | [BEF](bef.qmd) | `pnr` | many-to-one | 2021 to 2025 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -46,8 +58,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | `totalpris_drgsghf` | numeric | value | Total price (price plus long-stay price) |
 | `udtidspunkt_drgsghf` | datetime | date | End of the hospital course |
 
+:::
+
 <details>
 <summary>All other columns (50)</summary>
+
+::: {.ref-table .nowrap-first-col .nowrap-last-col}
 
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
@@ -102,6 +118,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `varighed_time_drgsghf` | integer | value | Duration of the course in whole hours | 2022 to 2025 |
 | `varighed_time_type_drgsghf` | character | code | Duration class of the course | 2022 to 2025 |
 
+:::
+
 - **`d90ua04_drgsghf`:** Not defined in SDS's documentation for tariff system 2025. DST lists the column for 2021 to 2023 here and for 2021 to 2024 in DRG_KONTAKTER. See the note on `d90ua04` there.
 - **`d90ua05_drgsghf`:** SDS: taken from the first contact if all contacts in the course fall under the settlement rule.
 - **`drgkontakttype_drgsghf`:** SDS: the highest DRG contact type among the contacts in the course. Codes are listed under `drgkontakttype` in DRG_KONTAKTER.
@@ -132,10 +150,14 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (2)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `icd10_sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
 | `koen` | `1` Mand, `2` Kvinde, `9` Uoplyst |
+
+:::
 
 - **`icd10_sks`:** The D prefix is a Danish addition, not part of the WHO code. Matching WHO codes directly against LPR without allowing for it returns nothing. Do not carry the habit across to the cause-of-death registers: they hold the plain code, so stripping a D there removes the first real character instead.
 - **`koen`:** DST's classification KOEN_V1_1980 also defines `9` for not stated, which a delivery may not contain but a value set should. Sex is taken from the tenth digit of the CPR number: even is female, odd is male.

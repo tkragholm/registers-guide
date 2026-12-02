@@ -7,9 +7,13 @@ description: "Primary-care services and fees already summed (sumydl, sumbru) und
 
 <!-- Generated from schema/registers/syst.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of SYST](../find-a-variable.html?register=syst).
+Part of [Overview of registers](../register-reference.qmd#sysi-sssy). [Search the columns of SYST](../find-a-variable.html?register=syst) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 Primary-care services and fees already summed (sumydl, sumbru) under a 4-digit specialty code, 1992-2005. DST does not document what the sums are taken over, so the grain is unknown. For anything at service level, or for the fee week and provider number, use SYSI for the same years.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,19 +25,27 @@ Primary-care services and fees already summed (sumydl, sumbru) under a 4-digit s
 | Refreshed | status period |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/SYST%20-%20Sygesikring%20%284-cifret%29.html) |
 
+:::
+
 ::: {.callout-warning}
 This register is closed. Check that it still covers your period.
 :::
 
 ## Joins
 
+::: {.ref-table .nowrap-first-col .nowrap-cells}
+
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `pnr` | many-to-one | 1992 to 2005 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -42,8 +54,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | `sumydl` | numeric | value | Sum of number of services |
 | `sumbru` | numeric | value | Sum of gross fees |
 
+:::
+
 <details>
 <summary>All other columns (4)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -51,6 +67,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `sikgrup` | character | code | Insurance group |
 | `barnmak` | character | code | Child marker |
 | `kommune` | character | code | Municipality of residence |
+
+:::
 
 - **`barnmak`:** Until 1 January 1996, services to a child under 16 were reported under the parent's CPR-number (Sahl Andersen et al. 2011, Scand J Public Health 39(Suppl 7):34-37). See the same column in SYSI.
 - **`kommune`:** All years are before the 2007 municipal reform, so these are the old municipality codes. The same number can mean a different municipality after 2007.
@@ -62,9 +80,13 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
+
+:::
 
 - **`kom`:** These codes are valid from 1 January 2007. A study reaching further back needs the pre-reform classification, where the same number can mean a different municipality - confirmed for two reused codes against a current-only DST source: 707 is Norddjurs today, not its pre-2007 meaning, and likewise 849 is Jammerbugt. `lookup:` below covers only this post-2007 set (99 entries), not the full 278-code `values_from` file. Christiansø (411) is included in `lookup:` even though it is not a municipality (see description above): it is a real value a `kom` column can hold, and DST's own current-only classification lists it as its own area code alongside the 98 municipalities. Excluding it would just move the "unhandled code" problem this fix is meant to solve onto that one value.
 

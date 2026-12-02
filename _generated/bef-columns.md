@@ -2,55 +2,55 @@
 
 [All of BEF on one page](registers/bef.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label | Years |
-| --- | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier | 1985 to 2026 |
-| `koen` | numeric | code | Sex | 1985 to 2026 |
-| `foed_dag` | date | date | Date of birth | 1985 to 2026 |
-| **`familie_id`** | character | join key | Household key | 1985 to 2026 |
-| `reg` | character | code | Region | 1985 to 2026 |
-| `civst` | character | code | Marital status | 1985 to 2026 |
-| `kom` | character | code | Municipality code | 1985 to 2026 |
-| `year` | integer | date | Register year |  |
-| `alder` | numeric | value | Age at the reference time point | 1985 to 2026 |
-| `opr_land` | numeric | code | Country of origin | 1985 to 2026 |
-| `referencetid` | date | date | Reference time point | 1985 to 2026 |
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`pnr`** | character | join key | Personal identifier |
+| `koen` | numeric | code | Sex |
+| `foed_dag` | date | date | Date of birth |
+| **`familie_id`** | character | join key | Household key |
+| `reg` | character | code | Region |
+| `civst` | character | code | Marital status |
+| `kom` | character | code | Municipality code |
+| `year` | integer | date | Register year |
+| `alder` | numeric | value | Age at the reference time point |
+| `opr_land` | numeric | code | Country of origin |
+| `referencetid` | date | date | Reference time point |
 
 <details>
 <summary>All other columns (30)</summary>
 
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
-| `mor_id` | character | identifier | Mother's person id | 1985 to 2026 |
-| `far_id` | character | identifier | Father's person id | 1985 to 2026 |
-| `aegte_id` | character | identifier | Spouse id | 1985 to 2026 |
-| `e_faelle_id` | character | identifier | Cohabiting partner id | 1985 to 2026 |
+| `mor_id` | character | identifier | Mother's person id |  |
+| `far_id` | character | identifier | Father's person id |  |
+| `aegte_id` | character | identifier | Spouse id |  |
+| `e_faelle_id` | character | identifier | Cohabiting partner id |  |
 | `fdato` | date | date | Date of birth, CPR form |  |
-| `antboernf` | numeric | value | Number of children in the family | 1985 to 2026 |
-| `antboernh` | numeric | value | Number of children in the household | 1985 to 2026 |
-| `antpersf` | numeric | value | Number of people in the family | 1985 to 2026 |
-| `antpersh` | numeric | value | Number of people in the household | 1985 to 2026 |
-| `antefam` | numeric | value | Number of E-families in the household | 1985 to 2026 |
-| `familie_type` | numeric | code | Family type | 1985 to 2026 |
-| `fam_koen` | numeric | code | Sex of the family's reference person | 1985 to 2026 |
-| `plads` | numeric | code | Position in the family | 1985 to 2026 |
-| `hustype` | numeric | code | Household type | 1985 to 2026 |
-| `fm_mark` | numeric | code | Parent marker | 1985 to 2026 |
-| `civ_vfra` | date | date | Date the marital status took effect | 1985 to 2026 |
-| `bop_vfra` | date | date | Date of moving in or immigrating | 1985 to 2026 |
-| `ie_type` | numeric | code | Immigrant, descendant or Danish origin | 1985 to 2026 |
-| `foedreg_kode` | numeric | code | Place of birth registration | 1985 to 2026 |
-| `statsb` | numeric | code | Citizenship | 1985 to 2026 |
-| `opholdmd_dk` | numeric | value | Months of residence in Denmark | 1985 to 2026 |
+| `antboernf` | numeric | value | Number of children in the family |  |
+| `antboernh` | numeric | value | Number of children in the household |  |
+| `antpersf` | numeric | value | Number of people in the family |  |
+| `antpersh` | numeric | value | Number of people in the household |  |
+| `antefam` | numeric | value | Number of E-families in the household |  |
+| `familie_type` | numeric | code | Family type |  |
+| `fam_koen` | numeric | code | Sex of the family's reference person |  |
+| `plads` | numeric | code | Position in the family |  |
+| `hustype` | numeric | code | Household type |  |
+| `fm_mark` | numeric | code | Parent marker |  |
+| `civ_vfra` | date | date | Date the marital status took effect |  |
+| `bop_vfra` | date | date | Date of moving in or immigrating |  |
+| `ie_type` | numeric | code | Immigrant, descendant or Danish origin |  |
+| `foedreg_kode` | numeric | code | Place of birth registration |  |
+| `statsb` | numeric | code | Citizenship |  |
+| `opholdmd_dk` | numeric | value | Months of residence in Denmark |  |
 | `van_vtil` | date | date | Immigration date | 1985-12 to 2003-12 |
 | `foerste_indvandring` | date | date | First immigration date | 2004-12 to 2026-09 |
 | `seneste_indvandring` | date | date | Most recent immigration date | 2004-12 to 2026-09 |
-| `adresse_id` | character | identifier | Address id | 1985 to 2026 |
+| `adresse_id` | character | identifier | Address id |  |
 | `fkirk` | character | code | Membership of the Danish National Church | 2004-12 to 2026-09 |
 | `cprtjek` | character | code | CPR check |  |
 | `cprtype` | character | code | CPR type |  |
 | `version` | numeric | code | Module data version | 2004-12 to 2026-09 |
-| `betalingskom` | character | code | Betalingskommune | 1985 to 2026 |
+| `betalingskom` | character | code | Betalingskommune |  |
 
 - **`mor_id`:** The mother's person id, from the parental link in CPR. It is the legal parent, not necessarily the biological one, and missing where no link is registered: for many people born before 1960, for many people born abroad, and for a second parent not yet registered on a newborn. BEF is a snapshot register, so the value can differ between snapshots. See [Family links](family-links.qmd).
 - **`far_id`:** The father's person id, from the parental link in CPR. See mor_id.

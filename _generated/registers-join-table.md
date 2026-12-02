@@ -103,7 +103,7 @@
 <option value="vnds_ind">VNDS_IND</option>
 <option value="vnds_ud">VNDS_UD</option>
 </select> <span id="jp-count" role="status"></span></p>
-<div class="table-responsive">
+<div class="ref-table nowrap-cells">
 <table class="table table-sm" id="jp-table">
 <thead><tr><th>Written on</th><th>Joins to</th><th>Key</th><th>Cardinality</th><th>Years both cover</th></tr></thead>
 <tbody>

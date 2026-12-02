@@ -7,9 +7,13 @@ description: "Clinical detail on stillbirths from the 1997-2018 Medical Birth Re
 
 <!-- Generated from schema/registers/mfrdfoed.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of MFRDFOED](../find-a-variable.html?register=mfrdfoed).
+Part of [Overview of registers](../register-reference.qmd#mfrdfoed). [Search the columns of MFRDFOED](../find-a-variable.html?register=mfrdfoed) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 Clinical detail on stillbirths from the 1997-2018 Medical Birth Register, with the key FK_MFR. DST's documentation does not say whether every row here also has a row in mfr.yaml: check in your own delivery.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,28 +25,40 @@ Clinical detail on stillbirths from the 1997-2018 Medical Birth Register, with t
 | Refreshed | status period |
 | Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
 
+:::
+
 ::: {.callout-warning}
 This register is closed. Check that it still covers your period.
 :::
 
 ## Joins
 
+::: {.ref-table .nowrap-first-col .nowrap-cells}
+
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [MFR](mfr.qmd) | `FK_MFR` and `cpr_barn` | one-to-one | 1997 to 2018 |
 | [BEF](bef.qmd) | `CPR_MODER` and `pnr` | many-to-one | 1997 to 2018 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`FK_MFR`** | character | join key |  |
 | `LEVENDE_ELLER_DOEDFOEDT` | character | code |  |
 
+:::
+
 <details>
 <summary>All other columns (17)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -63,6 +79,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `MISDANNELSER` | character | code |  |
 | `SYGEHUS` | character | code |  |
 | `BEMAERKNING` | character | value |  |
+
+:::
 
 - **`CPR_FADER`:** The father's CPR-number - a column mfr.yaml and mfrhjmfo.yaml do not carry, specific to this stillbirth-detail table.
 - **`KOEN_BARN`:** Value codes not given by DST's page - not confirmed to share `koen` or `mfr_koen`'s encoding.

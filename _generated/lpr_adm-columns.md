@@ -2,36 +2,36 @@
 
 [All of LPR_ADM on one page](registers/lpr_adm.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label | Years |
-| --- | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier | 1977 to 2019 |
-| `pnr` | character | identifier | Personal identifier | 1977 to 2019 |
-| `d_inddto` | date | date | Date of admission | 1977 to 2019 |
-| `d_uddto` | date | date | Date of discharge | 1977 to 2019 |
-| `c_pattype` | character | code | Patient type | 1977 to 2019 |
-| `c_spec` | character | code | Specialty | 1977 to 2019 |
-| `c_adiag` | character | code | Action diagnosis | 1977 to 2019 |
-| `c_indm` | character | code | Admission mode | 1977 to 2019 |
-| `year` | integer | date | Register year |  |
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`recnum`** | character | join key | Contact identifier |
+| `pnr` | character | identifier | Personal identifier |
+| `d_inddto` | date | date | Date of admission |
+| `d_uddto` | date | date | Date of discharge |
+| `c_pattype` | character | code | Patient type |
+| `c_spec` | character | code | Specialty |
+| `c_adiag` | character | code | Action diagnosis |
+| `c_indm` | character | code | Admission mode |
+| `year` | integer | date | Register year |
 
 <details>
 <summary>All other columns (43)</summary>
 
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
-| `c_sgh` | character | code | Hospital | 1977 to 2019 |
-| `c_afd` | character | code | Department | 1977 to 2019 |
-| `v_alder` | numeric | value | Age at the start of the contact | 1977 to 2019 |
+| `c_sgh` | character | code | Hospital |  |
+| `c_afd` | character | code | Department |  |
+| `v_alder` | numeric | value | Age at the start of the contact |  |
 | `c_udm` | character | code | Discharge mode | 1987 to 2019 |
 | `c_henm` | character | code | Referral mode | 1987 to 2019 |
 | `c_kontaars` | character | code | Reason for the contact | 1987 to 2019 |
 | `c_bopamt` | character | code | County of residence | 1977 to 2004 |
 | `c_amt` | character | code | County | 2005 to 2019 |
 | `v_sengdage` | numeric | value | Bed days | 1994 to 2019 |
-| `v_behdage` | numeric | value | Treatment days | 1977 to 2019 |
-| `c_sex` | character | code | Sex | 1977 to 2019 |
-| `cprtjek` | character | code | CPR check | 1977 to 2019 |
-| `cprtype` | character | code | CPR type | 1977 to 2019 |
+| `v_behdage` | numeric | value | Treatment days |  |
+| `c_sex` | character | code | Sex |  |
+| `cprtjek` | character | code | CPR check |  |
+| `cprtype` | character | code | CPR type |  |
 | `c_andenbeh` | character | code | Planned other treatment | 1977 to 1986 |
 | `c_blok` | character | code | Specialty block | 1994 to 2019 |
 | `c_eakt` | character | code | Activity at the time of the accident | 1987 to 2003 |
@@ -44,23 +44,23 @@
 | `c_hsgh` | character | code | Referring hospital | 2004 to 2019 |
 | `c_indform` | character | code | Form of admission | 1977 to 1986 |
 | `c_indfra` | character | code | Where the patient was admitted from | 1977 to 1986 |
-| `c_kom` | character | code | Patient's municipality of residence | 1977 to 2019 |
+| `c_kom` | character | code | Patient's municipality of residence |  |
 | `c_nyafd` | character | code |  | 2005 to 2019 |
 | `c_senstat` | character | code | Planned later inpatient treatment | 1977 to 1986 |
-| `c_sghamt` | character | code | Hospital county | 1977 to 2019 |
+| `c_sghamt` | character | code | Hospital county |  |
 | `c_udtil` | character | code | Where the patient was discharged to | 1977 to 1986 |
 | `c_ulykke` | character | code | Accident code (1977-1986) | 1977 to 1986 |
 | `d_ebhdto` | date | date | Date of final treatment | 1996 to 2019 |
 | `d_fusdto` | date | date | Date of preliminary examination | 1996 to 2019 |
-| `d_hendto` | date | date | Referral date | 1977 to 2019 |
+| `d_hendto` | date | date | Referral date |  |
 | `d_opdatdto` | date | date | Internal date the contact was last updated | 2005 to 2019 |
 | `k_afd` | character | code | Department code | 2005 to 2019 |
-| `leverancedato` | date | date |  | 1977 to 2019 |
-| `version` | character | code | Version | 1977 to 2019 |
+| `leverancedato` | date | date |  |  |
+| `version` | character | code | Version |  |
 | `v_alddg` | numeric | value | Age in days at the start of the contact | 2001 to 2019 |
 | `v_aldmdr` | numeric | value | Age in months at the start of the contact | 2001 to 2019 |
 | `v_indminut` | numeric | value | Minute the contact started | 1994 to 2019 |
-| `v_indtime` | numeric | date | Hour the contact started | 1977 to 2019 |
+| `v_indtime` | numeric | date | Hour the contact started |  |
 | `v_udtime` | numeric | value | Hour the contact ended | 1994 to 2019 |
 
 - **`c_udm`:** Starts in 1987, ten years after the register itself.

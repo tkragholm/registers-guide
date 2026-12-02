@@ -7,9 +7,13 @@ description: "Cause of death for 2002-2022."
 
 <!-- Generated from schema/registers/dodsaasg.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of DODSAASG](../find-a-variable.html?register=dodsaasg).
+Part of [Overview of registers](../register-reference.qmd#dodsaasg---the-2002-2022-link-in-the-chain). [Search the columns of DODSAASG](../find-a-variable.html?register=dodsaasg) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 Cause of death for 2002-2022. Closed. Takes over from DODSAARS and is itself replaced by DODSAARSAGER.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,19 +25,27 @@ Cause of death for 2002-2022. Closed. Takes over from DODSAARS and is itself rep
 | Refreshed | none, event |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DODSAASG%20-%20D%C3%B8ds%C3%A5rsagsregister.html) |
 
+:::
+
 ::: {.callout-warning}
 This register is closed and replaced by [DODSAARSAGER](dodsaarsager.qmd). Check that it still covers your period.
 :::
 
 ## Joins
 
+::: {.ref-table .nowrap-first-col .nowrap-cells}
+
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `pnr` | many-to-one | 2002 to 2022 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -44,8 +56,12 @@ The schema lists the joins that someone has written down. A join that is missing
 | `c_dodsmaade` | character | code | Manner of death |
 | `aar` | integer | date | Year |
 
+:::
+
 <details>
 <summary>All other columns (35)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -85,6 +101,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `d_statdato` | date | date | Date of death or date found |
 | `v_alder` | numeric | value | Age of the deceased |
 
+:::
+
 - **`c_dodssted`:** Incomplete from 2007, when the electronic death certificate was introduced: many certificates were still sent on paper, and the part with the place of death or finding (page 1) is missing for 20-25 percent of deaths a year in 2007-2012, except 2009, when it was entered by hand (about 3 percent missing). About 10 percent were still missing in 2014. Hospices count as nursing homes (so as own home) in 2002-2006 and as hospitals from 2007.
 - **`c_bopamtf07`:** Filled until 2006, when the counties were abolished; 0 from 2007.
 - **`c_bopkom`:** Uses the municipality codes valid from 2007 for every year, including 2002-2006, so a series can run across the 2007 reform; for 2002-2006 it is a geographic area, not the municipality that existed then.
@@ -114,11 +132,15 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (3)</summary>
 
+::: {.ref-table .nowrap-first-col}
+
 | Code system | Values |
 | --- | --- |
 | `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
 | `c_dodsmaade_2002` | `0` Ulykke, `1` Voldshandling, `2` Selvmord, `4` Uoplyst, `5` Naturlig død |
 | `c_dodssted` | `-1` Ikke valgt (fordi afdøde er fundet død), `0` Død på sygehus eller hospice, `1` Død på bopælsadressen, `2` Død på kendt adresse, `3` Dødssted uden adresse |
+
+:::
 
 - **`icd10`:** Do not strip a leading D from these codes. The habit comes from LPR, where the D is really there, and applying it here removes the first character of a real code: E119 becomes 119, which matches nothing and raises no error. The danger is worst where a code genuinely begins with D. ICD-10 chapter D covers in-situ and benign neoplasms, so D46 is myelodysplastic syndrome, a whole code. Strip its "prefix" and you get 46, which looks like a code and is not one.
 - **`c_dodsmaade_2002`:** This is the set behind the `c_dodsmaade` column in dodsaasg, and the numbers do not mean what the same numbers mean in `dodsaars`. There, under `c_dodsmaade`, 1 is Naturlig død, 2 is Ulykke and 5 is Uoplyst. Here 1 is Voldshandling, 2 is Selvmord and 5 is Naturlig død. A study that spans 2001 and 2002 is reading two different code sets out of two columns with the same name, and every value maps to something plausible in the other set, so nothing looks wrong. A blank is a registration error, not a missing manner of death.

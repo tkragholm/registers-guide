@@ -7,9 +7,13 @@ description: "One row per person per year, 1973-2025, giving that person's expos
 
 <!-- Generated from schema/registers/ftnaevn.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of FTNAEVN](../find-a-variable.html?register=ftnaevn).
+Part of [Overview of registers](../register-reference.qmd#ftbarn). [Search the columns of FTNAEVN](../find-a-variable.html?register=ftnaevn) or see [how the registers join](../registers-join.qmd).
+
+This page is generated from the schema and describes the register as documented, not your delivery.
 
 One row per person per year, 1973-2025, giving that person's exposure time and status within reproductive age for that year - the denominator used to compute fertility rates (ANDEL: proportion of the year spent in fertile age). Not restricted to parents in ftbarn/ftforael: this is a broader population-exposure table, not a birth-event table.
+
+::: {.ref-table .nowrap-first-col}
 
 | Field | Value |
 | --- | --- |
@@ -21,23 +25,35 @@ One row per person per year, 1973-2025, giving that person's exposure time and s
 | Refreshed | event |
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/FTNAEVN%20-%20Fertilitet%20-%20N%C3%A6vner.html) |
 
+:::
+
 ## Joins
+
+::: {.ref-table .nowrap-first-col .nowrap-cells}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `PNR` | many-to-one | 1985-12 to 2025 |
 
+:::
+
 The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`PNR`** | character | join key | Personal identifier |
 | `AAR` | numeric | date | Register or census year |
 
+:::
+
 <details>
 <summary>All other columns (13)</summary>
+
+::: {.ref-table .nowrap-first-col}
 
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
@@ -54,6 +70,8 @@ The schema lists the joins that someone has written down. A join that is missing
 | `CPRTJEK` | character | code | CPR check |
 | `CPRTYPE` | character | code | CPR type |
 | `VERSION` | character | value | Module data version |
+
+:::
 
 - **`KOEN`:** Not confirmed against either `koen` (DST's numeric 1/2/9) or `mfr_koen` (SDS's letter K/M/Ukendt) - see ftbarn.yaml's own KOEN column for the same unresolved question.
 - **`ALDER_START`:** Age at the start of the reference year, by the variable name.

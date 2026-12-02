@@ -685,3 +685,13 @@ code span.at, code span.cf { color: #b3202f; }
 #varfind .vf-meta, #varfind .vf-src, #varfind .vf-cs > summary,
 #varfind .vf-rest > summary, #varfind .vf-count, #varfind .vf-multi,
 #varfind .vf-da, #varfind .vf-empty { opacity: 1; color: var(--grey-text); }
+
+/* Generated register pages (tools/schema-pages.R): the cells of a join table
+   stay on one line, and so does the years column of a column table. The table
+   scrolls inside .ref-table when it is wider than the screen. */
+.ref-table.nowrap-cells td,
+.ref-table.nowrap-cells th,
+.ref-table.nowrap-last-col td:last-child,
+.ref-table.nowrap-last-col th:last-child {
+  white-space: nowrap;
+}
