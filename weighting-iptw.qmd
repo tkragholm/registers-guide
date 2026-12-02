@@ -9,11 +9,13 @@ description: "IPTW vs IPCW in R: inverse probability weights against confounding
 
 Use this page when you want to control confounding by weighting instead of
 matching or regression adjustment (IPTW), or to correct for people whose outcome
-you do not observe (IPCW). You start from the analysis-ready dataset ([Phase
-12](data-manipulation.qmd)) and end with a weighted estimate, a balance check
+you do not observe (IPCW). You start from the analysis-ready dataset ([Assemble
+and prepare the dataset](data-manipulation.qmd)) and end with a weighted estimate, a balance check
 and robust standard errors. The page does two related jobs, one per part.
 
-**IP (inverse probability) weighting** (inverse probability weighting) is one technique with two
+{{< include /includes/_code-status.qmd >}}
+
+**IP (inverse probability) weighting** is one technique with two
 applications. You model the probability of whatever skews the comparison and
 weight each person by its **inverse**. This creates a **pseudo-population** in
 which the skew is gone:
@@ -31,7 +33,7 @@ environment on DST (Statistics Denmark).
 
 ## Part 1: IPTW - weighting against confounding
 
-Where matching ([Phase 10](build-study-population.qmd)) balances the groups
+Where matching ([Comparison cohort](comparison-cohort.qmd)) balances the groups
 by *selecting* people, IPTW weights them: each person gets a weight based on
 their probability of being exposed (the propensity score), so exposed and
 unexposed become comparable on the measured confounders.
@@ -45,8 +47,7 @@ The propensity score (each person's probability of being exposed given the confo
 
 ::: {.callout-important}
 **Three assumptions for IPTW to work** (the general identifiability conditions
-for any causal estimate, introduced in [Phase
-1](plan-your-study.qmd#covariates-dag)):
+for any causal estimate, see [Plan your study](plan-your-study.qmd#identifiability)):
 
 1. **Exchangeability:** you have measured and included the main confounders (no
    substantial *unmeasured* confounding).
@@ -63,7 +64,7 @@ for any causal estimate, introduced in [Phase
 library(WeightIt) # weightit(): computes the weights
 library(cobalt) # bal.tab(), love.plot(): check balance
 
-df <- readRDS("path/to/analysis.rds") # analysis-ready dataset, one row per person (per person and index date if matched with replacement)
+df <- readRDS("path/to/analysis.rds") # analysis-ready dataset, one row per cohort row (row_id)
 df$calendar_year <- as.integer(format(df$index_date, "%Y")) # year of the index date
 
 W <- weightit(
@@ -171,7 +172,7 @@ library(sandwich) # vcovHC(): robust variance
 library(lmtest) # coeftest()
 
 # For data where the outcome is MISSING for some people (loss to follow-up, a
-# measurement that was never taken). In the example dataset from Phase 12 the
+# measurement that was never taken). In the example analysis dataset the
 # outcome is never NA, so there every weight would be 1.
 df$observed <- as.integer(!is.na(df$outcome)) # 1 = outcome observed, 0 = censored/missing
 
@@ -224,3 +225,9 @@ For missing outcomes, IPCW is an alternative to multiple imputation, see
   [`cobalt`](https://CRAN.R-project.org/package=cobalt) - the weighting methods
   and the balance diagnostics, both with worked vignettes.
 :::
+
+## Next step
+
+Once the main analysis runs, test how much it depends on your choices in
+[Sensitivity analyses](sensitivity-analyses.qmd). Results leave DST only
+through [Export and repatriation](export.qmd).

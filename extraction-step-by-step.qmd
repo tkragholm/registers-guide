@@ -6,13 +6,15 @@ pagetitle: "Extracting register data step by step in R"
 description: "The extraction pattern for Danish registers in R: open a register lazily with fastreg or arrow, filter and select, then collect() or compute() in DuckDB."
 ---
 
-This page teaches the one pattern that every extraction in the guide follows:
+Use this page to learn the one pattern that every extraction in the guide follows:
 open a register as a lazy connection, filter the rows, select the columns, and
-only then fetch the result into R with `collect()`. Read it after [Phase 4 -
-File types and loading](file-formats.qmd), where you saw that parquet registers
-are opened lazily, and before you try the pattern yourself in [Phase
-6](first-extraction.qmd). When you are done you can read any extraction in the
+only then fetch the result into R with `collect()`. Read it after [File types
+and how to open them](file-formats.qmd), where you saw that parquet registers
+are opened lazily, and before you try the pattern yourself in [First
+extraction](first-extraction.qmd). When you are done you can read any extraction in the
 guide, and you can tell whether an object is data in R or still an unsent query.
+
+{{< include /includes/_code-status.qmd >}}
 
 The reason for the pattern is size. `read_csv()` or `readRDS()` reads the entire
 file into memory at once, which works for your own small datasets, but BEF (the population register) and
@@ -151,8 +153,8 @@ It works on the DuckDB-backed tables that `read_register()` and
 **Later: keeping only your cohort.** Once you have built a study population, you
 will usually want only your cohort's people from a register. That is done with
 [`semi_join()`](function-guide.qmd#semi-join) against your cohort's `pnr`, and
-it first matters once the cohort exists ([Phase
-10](build-study-population.qmd)).
+it first matters once the cohort exists ([Build your study
+population](build-study-population.qmd)).
 :::
 
 ::: {.callout-warning}
@@ -290,6 +292,5 @@ instead, as the guide's examples do.
 
 ## Next steps
 
-In the next phase you run the pattern yourself from start to finish, on
-synthetic register data on your own computer: [Phase 6 - First
-extraction](first-extraction.qmd).
+In [First extraction](first-extraction.qmd) you run the pattern yourself from
+start to finish, on synthetic register data on your own computer.

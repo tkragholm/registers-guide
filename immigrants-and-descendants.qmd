@@ -13,7 +13,10 @@ person and for the parents, and Statistics Denmark (DST) derives groups from
 that. This page says how DST defines the groups and what to check before you use
 them.
 
-SEPLINE (the national guideline on socioeconomic position in register research), the national guideline behind the [socioeconomic
+{{< include /includes/_code-status.qmd >}}
+
+SEPLINE, the national guideline on socioeconomic position in register research
+and the one behind the [socioeconomic
 variables](socioeconomic-variables.qmd#sepline-in-brief), says the same: country
 of origin and immigration status are an attempt to approximate ethnic minority
 status, not ethnicity itself ([Hjorth et al.
@@ -139,7 +142,7 @@ grouping, define it in the methods.
 
 Which register holds the migration events, and how to use them to decide residence
 on an index date, are covered in
-[Phase 10](build-study-population.qmd#step-1) and in the [VNDS section of the
+[Build your study population](build-study-population.qmd#step-1) and in the [VNDS section of the
 register reference](register-reference.qmd).
 
 For the reason for migration, the registers say little. The ground of residence
@@ -180,7 +183,7 @@ stay can be calculated from the migration events or taken from
   that these variables proxy many other circumstances and are often mediators
   of socioeconomic differences, not confounders.
 - **Emigration.** People leave and return. Use the migration events to censor at
-  emigration, see [Attach date of death and emigration](joins.qmd#death-emigration).
+  emigration, see [Attach date of death and emigration](follow-up.qmd#death-emigration).
 
 ## Count the groups in your cohort {#count}
 
@@ -195,6 +198,8 @@ people with no BEF row in that period apart from DST's own unknown.
 library(dplyr) # select, collect, inner_join, filter, arrange, distinct, left_join, mutate, count
 library(lubridate) # year
 library(fastreg) # read_register
+
+cohort <- readRDS("path/to/full_cohort.rds") # row_id, pnr, index_date (from Build your study population)
 
 # BEF, lazily; lower-case column names
 bef <- read_register("bef") %>%
@@ -250,4 +255,4 @@ classification above. Do not type the list of countries by hand.
 - [DST, IE_TYPE](https://www.dst.dk/da/Statistik/dokumentation/Times/cpr-oplysninger/ie-type)
   and [OPR_LAND](https://www.dst.dk/da/Statistik/dokumentation/Times/cpr-oplysninger/opr-land):
   the variable pages
-- Next page in this phase: [Comorbidity](comorbidity.qmd)
+- Next: [Comorbidity](comorbidity.qmd)

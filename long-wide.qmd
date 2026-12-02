@@ -15,6 +15,8 @@ format* with many rows per person. This page explains the difference and shows
 the two ways you reshape an extract: `group_by() + slice()` and `pivot_wider()`
 / `pivot_longer()`.
 
+{{< include /includes/_code-status.qmd >}}
+
 *Paths and variable names in the examples are generic - replace them with your own.*
 
 ## Wide vs. long format
@@ -105,36 +107,37 @@ data.frame normal again. Rule of thumb: always end a `group_by()` chain with
 
 ```r
 # LPR / all_dx: find first diagnosis AFTER index per person (for outcome definition)
-# A diagnosis on or before index is a prevalent case (excluded in Phase 10), not an outcome.
-first_hip_fracture <- cohort %>% # the cohort has pnr + index_date
-  left_join(all_dx, by = "pnr") %>%
+# A diagnosis on or before index is a prevalent case (excluded in Build your study population), not an outcome.
+# Group by row_id, the cohort's row id: each cohort row has its own index date
+# (see Comparison cohort for why not pnr).
+first_hip_fracture <- cohort %>% # the cohort has row_id, pnr + index_date
+  select(row_id, pnr, index_date) %>%
+  inner_join(all_dx, by = "pnr", relationship = "many-to-many") %>%
   filter(icd3 == "S72") %>% # only hip fracture codes (after removing the leading D - see Extract from LPR)
   filter(date_contact > index_date) %>% # only diagnoses after index
-  group_by(pnr) %>% # group per person
+  group_by(row_id) %>% # group per cohort row
   arrange(date_contact) %>% # oldest date first (ascending - no desc)
-  slice(1) %>% # first diagnosis per person
+  slice(1) %>% # first diagnosis per cohort row
   ungroup() %>% # release grouping
-  select(pnr, event_date = date_contact)
-# → ready for join: cohort %>% left_join(first_hip_fracture, by = "pnr")
+  select(row_id, event_date = date_contact)
+# → ready for join: cohort %>% left_join(first_hip_fracture, by = "row_id")
 ```
 
 ```r
 # VNDS: find the first exit AFTER the index date - that is the one that censors.
 # Do NOT just take the first exit ever: a person may have left and come back, and
 # an exit before index censors nothing. Whether the person was resident at index
-# is decided in Phase 10 (source population).
-# Group by pnr AND index_date: with a comparison group matched with replacement
-# the same person has one row per index date, and each needs its own first exit.
-first_emigration <- cohort %>% # the cohort has pnr + index_date
-  distinct(pnr, index_date) %>% # one row per person and index date
-  left_join(vnds, by = "pnr", relationship = "many-to-many") %>% # vnds is a table in R here (the cohort's rows, fetched with collect())
+# is decided in Build your study population (source population).
+first_emigration <- cohort %>% # the cohort has row_id, pnr + index_date
+  select(row_id, pnr, index_date) %>%
+  inner_join(vnds, by = "pnr", relationship = "many-to-many") %>% # vnds is a table in R here (the cohort's rows, fetched with collect())
   filter(indud_kode == "U", haend_dato > index_date) %>% # only exits after index
-  group_by(pnr, index_date) %>%
+  group_by(row_id) %>%
   arrange(haend_dato) %>%
   slice(1) %>%
   ungroup() %>%
-  select(pnr, index_date, emigration_date = haend_dato)
-# -> ready for join: cohort %>% left_join(first_emigration, by = c("pnr", "index_date"))
+  select(row_id, emigration_date = haend_dato)
+# -> ready for join: cohort %>% left_join(first_emigration, by = "row_id")
 ```
 
 ## Pivots - switch between long and wide

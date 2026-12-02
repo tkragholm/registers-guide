@@ -2,7 +2,7 @@
 # and a price index you download from StatBank PRIS8.
 # The cohort: the analysis dataset from Link your extracts when it exists
 # (Analysing costs runs this page after it); in sidebar order this page comes
-# first, so then the Phase 10 cohort with the study end as censor_date.
+# first, so then the cohort from build-study-population.qmd with the study end as censor_date.
 library(dplyr)
 cohort <- if (file.exists("path/to/analysis.rds")) {
   readRDS("path/to/analysis.rds")

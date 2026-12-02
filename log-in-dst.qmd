@@ -13,6 +13,8 @@ have access: a personal ident, a project number, and the FortiToken app that
 gives you the one-time code. When you are done you can run R code on the server
 and you know the rules that apply while you do.
 
+{{< include /includes/_code-status.qmd >}}
+
 DST's own connection guides (PDF, in Danish, with screenshots) for Windows, Mac
 and Linux are listed on [DST's page about the research
 machines](https://www.dst.dk/da/TilSalg/data-til-forskning/analyseplatform/forskermaskinen).
@@ -147,9 +149,10 @@ The four that catch people out in ordinary daily work:
 - **No images of the screen:** the ban covers photos and screenshots alike, so
   you cannot snap a console output to paste into a message to a colleague.
 - **Nothing leaves except through repatriation:** not by email, not on paper,
-  not by retyping it. See [Phase 14 - Export and repatriation](export.qmd).
+  not by retyping it. See [Export and repatriation](export.qmd).
 - **Never put real data in a written question:** when you describe a dataset or
-  a problem to a colleague, a data manager or DST, use made-up examples. A
+  a problem to a colleague, a [data manager](#data-manager) or DST, use made-up
+  examples. A
   pasted error message with a real `pnr` in it is a rule breach.
 - **Work somewhere private:** your institution or your home workplace. Not a
   train, a bus, a café or a library. Log out of the server when you leave the
@@ -160,6 +163,25 @@ The four that catch people out in ordinary daily work:
 The full text is short and worth reading once: [Rules for working with microdata
 (page in
 Danish)](https://www.dst.dk/da/TilSalg/data-til-forskning/regler-og-datasikkerhed/regler-for-arbejdet-med-mikrodata).
+
+## Who to ask on your project {#data-manager}
+
+Several pages in this guide tell you to ask your data manager. In this guide
+that is the person who handles your project's data: which registers and years
+were ordered, where the converted registers are, and how to get more data
+added. DST itself has no role by that name. Each project at DST has one
+contact person (*kontaktperson*), who talks to Danmarks Datavindue at DST
+about the project and its data orders, and each institution has an administrator who approves and
+submits the data orders and adds new users ([DST's description of the user
+roles](https://www.dst.dk/da/TilSalg/data-til-forskning/brugeradgang/brugerroller),
+in Danish). The data manager is often the project's contact person, or someone
+in the research group who does this work for several projects.
+
+<!-- DRAFT for Sara: who the data manager usually is in your groups, and what a
+new user should do when they do not know who it is on their project. The facts
+above are from DST's page on user roles; the rest is a placeholder. -->
+*Draft:* If you do not know who this is on your project, ask the person who
+gave you access to it.
 
 ## Log off correctly when you are done
 
@@ -180,4 +202,4 @@ Log off in this order:
 ## Next steps
 
 You are logged in and set up. Next is the data itself, which files you meet and
-what opens them: [Phase 4 - File types and loading](file-formats.qmd).
+what opens them: [File types and how to open them](file-formats.qmd).

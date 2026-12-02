@@ -61,9 +61,13 @@ work on from a draft:
 
 ::: {.grid}
 ::::: {.g-col-12 .g-col-md-4 style="border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; background: #fafafa;"}
-#### Ethnicity
+#### Origin and generations
 
-Deriving ethnicity/origin and generations from BEF/IEPE.
+<!-- DRAFT for Sara: Immigrants and descendants now covers DST's definitions
+and ie_type/opr_land. Is this card still wanted, and for what exactly? -->
+Deriving generations and finer origin groups from BEF/IEPE. [Immigrants and
+descendants](immigrants-and-descendants.qmd) has DST's definitions and the
+basic variables, but no code for these.
 :::::
 
 ::::: {.g-col-12 .g-col-md-4 style="border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5rem; background: #fafafa;"}

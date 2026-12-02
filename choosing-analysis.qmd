@@ -1,17 +1,62 @@
 ---
 title: "Choosing a statistical analysis"
-subtitle: "Overview: which test or model fits your data?"
+subtitle: "State the estimand first, then pick the model or test that estimates it"
 date: last-modified
-description: "Pick a statistical test or model by outcome type (numeric, binary, time-to-event) and paired or unpaired data, from t-test to Cox, with the R command."
+description: "State your estimand (effect, scale, population, time horizon), then pick a statistical model or test by outcome type, from t-test to Cox, with the R command."
 ---
 
-Use this page to find the test or model that fits your outcome before you start
-the analysis, and the R command for it. It is a quick pointer to the right test,
-not the final word: always check the test's assumptions and your analysis plan,
-and look things up if in doubt.
+Use this page before you start the analysis. First write down the number your
+study should produce, the estimand. Then pick the model that estimates it, and
+the R command for it. The page is a quick pointer, not the final word: always
+check the method's assumptions and your analysis plan, and look things up if in
+doubt.
 
-**Start with your question.** First state your research question and **null
-hypothesis** - they drive everything else.
+## Start with the estimand {#estimand}
+
+The estimand is the quantity you want to estimate, stated before you choose a
+method. Write down four things:
+
+- **What effect:** the contrast you want. In a cohort study it is usually the
+  outcome had the people been exposed compared with had they not been exposed.
+  If you only describe a difference between groups, say so.
+- **On what scale:** absolute (risk difference, rate difference, mean
+  difference) or relative (risk ratio, rate ratio, hazard ratio, odds ratio).
+  The absolute scale tells the reader how many are affected. The relative scale
+  tells how strong the association is. Many studies report both.
+- **In whom:** the population the number is about. A comparison cohort matched
+  to the exposed describes people like the exposed. Weighting can target the
+  whole eligible population or the exposed (`estimand = "ATE"` or
+  `estimand = "ATT"` in [IP weighting](weighting-iptw.qmd)).
+- **Over what time:** from the index date to a fixed horizon (for example the
+  5-year risk), or a rate over all follow-up.
+
+The estimand then points to the method:
+
+  | You want                                         | Method                                                    | Page                                                       |
+  | ------------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------- |
+  | Risk by a fixed time, as a difference or a ratio | Kaplan-Meier, or the cumulative incidence with competing risks | [Time-to-event](time-to-event.qmd)                     |
+  | Hazard ratio over follow-up                      | Cox regression                                            | [Time-to-event](time-to-event.qmd)                         |
+  | Rate per person-year, as a ratio                 | Poisson regression                                        | [Rates and rate ratios (Poisson)](rates-poisson.qmd)       |
+  | Odds ratio in a matched case-control study       | Conditional logistic regression                           | [Regression](regression.qmd)                               |
+  | Effect in a population you choose, with weights  | IP weighting                                              | [IP weighting (IPTW and IPCW)](weighting-iptw.qmd)         |
+  | Mean or excess cost                              | Generalised linear or two-part model                      | [Analysing costs](analysing-costs.qmd#estimand)            |
+
+A hazard ratio is not a ratio of risks. If your question is about risk, report
+the risk, also when you fit a Cox model.
+
+The design decides part of the analysis too. A matched comparison cohort has
+matched sets (`match_id`), and with replacement the same person is in it more
+than once, so the analysis needs a stratified model or clustered standard errors
+([Regression](regression.qmd#clustered-standard-errors)). Which confounders to
+adjust for comes from your causal diagram ([Plan your
+study](plan-your-study.qmd#covariates-dag)).
+
+## Tests and models by outcome type {#tests-by-outcome}
+
+The tables below give the test or model for each type of outcome, with the R
+command. A test tells you whether the data are compatible with no difference.
+It does not say how large the effect is, so report the estimate on the scale you
+chose above, with its confidence interval.
 
 *In the R commands in the tables, `x`, `y`, `group`, `m0` etc. are placeholders -
 replace them with your own variable and value names.* Commands written as
@@ -352,3 +397,8 @@ actually means)? See [*Learning Statistics with R*
 (Navarro)](https://learningstatisticswithr.com/) - a beginner-friendly
 walkthrough of the theory behind them.
 :::
+
+## Next step
+
+Describe your study population first: [Descriptive tables (Table
+1)](descriptive-tables.qmd). Then fit the model you chose here.

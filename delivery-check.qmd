@@ -12,12 +12,15 @@ project's drive. The two can differ. Columns can be missing, keys renamed or
 empty, years cut off, and registers left out of the parquet folder. None of this
 causes an error. Your code runs, and the result is quietly wrong.
 
+{{< include /includes/_code-status.qmd >}}
+
 Use this page when you start working with your project's registers on DST,
-once you can open a register ([Phase 4](file-formats.qmd) and [Phase
-5](extraction-step-by-step.qmd)), and before you build a cohort: spend an hour
+once you can open a register ([File types and how to open
+them](file-formats.qmd) and [Extracting data step by
+step](extraction-step-by-step.qmd)), and before you build a cohort: spend an hour
 running the six checks against your own delivery. When you are done you know
 which registers, columns, keys and years you can rely on, and what to ask your
-data manager about. Each check comes with an example of what it catches.
+[data manager](log-in-dst.qmd#data-manager) about. Each check comes with an example of what it catches.
 
 ::: {.callout-note}
 **The examples are examples.** Each one is a problem that turned up in one real
@@ -104,7 +107,7 @@ raw SAS (a statistics program) files cover the missing years.
 
 In one delivery, the LPR2 (the patient register up to 2019) contact register `lpr_adm` stopped on
 31 December 2018, a full quarter before DST's own LPR2 files end (31 March 2019;
-the regions switched their reporting to the patient register from 2019, LPR3 on 2-3 February or 2-3 March 2019).
+the regions switched to LPR3 on 2-3 February or 2-3 March 2019).
 Contacts from those three months existed only in the LPR3 tables, so the
 standard LPR3 filter quietly removed them. See [Extract from
 LPR (the National Patient Register)](extract-from-lpr.qmd#lpr3-filter-caveat) for how to check where your LPR2
@@ -224,7 +227,7 @@ arrives: problems can be fixed, and new ones can appear.
 
 - [Inspect your data](inspect-data.qmd): the commands for checking each
   extract you pull from the registers
-- [Phase 8 - Find your registers](find-your-registers.qmd): which register holds
-  what
+- [Build your study population](build-study-population.qmd): once the
+  delivery is checked
 - [General DST pitfalls](dst-pitfalls.qmd): problems that apply to every
   delivery

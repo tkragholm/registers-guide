@@ -4,14 +4,19 @@ subtitle: "What each function does - explained for those who have never coded be
 date: last-modified
 pagetitle: "R functions: overview for register data"
 description: "Plain-language guide to the R functions used on register data: dplyr filter, mutate, joins and group_by, pivots, lazy queries with arrow, dates and text."
+# 15 sections with about 70 functions under them: the table of contents lists the
+# sections only, and a function is found with Ctrl+F or the search box.
+toc-depth: 2
 ---
 
 Use this page to look up what a function in the guide's code does, when you meet
 it in an example and are not sure what it does or why it is there. It covers the
 functions for handling data (extract, clean, reshape, prepare), each with a
 plain explanation and a short example. Statistical models (`glm`, `coxph`, `lm`)
-are explained in [Phase 13 - Analysis](analysis.qmd), where they are used. If you
+are explained in [Analysis](analysis.qmd), where they are used. If you
 know the function name, search the page with Ctrl+F (Windows) or Cmd+F (Mac).
+
+{{< include /includes/_code-status.qmd >}}
 
 ::: {.callout-note title="Jump directly to"}
   | Topic                             | Section                                                                       |
@@ -197,7 +202,7 @@ if you do not know it.
 bef <- open_dataset("synth_data/bef/") %>% rename_with(tolower) # path to locally saved synthetic register
 ```
 
-Generate and save synthetic data locally before use - see [Phase 6 - First
+Generate and save synthetic data locally before use - see [First
 extraction](first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data).
 :::
 
@@ -220,7 +225,7 @@ bef <- open_dataset("path/to/bef/") %>%
 
 You do not need this step with `read_register()` (fastreg) - they hand you a
 DuckDB connection already, so the `to_duckdb()` conversion is built in. For when
-to use which, see [Phase 5 - Arrow vs.
+to use which, see [Arrow vs.
 DuckDB](extraction-step-by-step.qmd#arrow-vs-duckdb).
 :::
 
@@ -567,7 +572,7 @@ you built the columns yourself with a shared prefix (`dx_`, `rx_`).
 
 Used in two places:
 
-1. **NMI (Nordic Multimorbidity Index) score** (Nordic Multimorbidity Index): sums the product of 0/1 flag
+1. **NMI (Nordic Multimorbidity Index) score**: sums the product of 0/1 flag
    columns and their individual weights → one weighted score per person, built
    to predict mortality.
 2. **Multimorbidity count**: sums all 0/1 flags → simple count of the number of
@@ -686,8 +691,8 @@ Use `slice()` on data that are already in R. On a lazy table (before
   database backends".
 - An arrow table (`open_dataset()`) stops too.
 - A duckplyr table can run it without an error, by pulling the table into R
-  first. On a whole register that is the RAM problem in [Phase
-  5](extraction-step-by-step.qmd).
+  first. On a whole register that is the RAM problem in [Extracting data step
+  by step](extraction-step-by-step.qmd).
 
 Before `collect()` on a DuckDB or duckplyr table, use `slice_min()` or
 `slice_max()` with `with_ties = FALSE` instead (see below). On an arrow table
@@ -868,8 +873,8 @@ with the finding have a date, those without have `NA`. Used everywhere when
 adding flags and covariates to the cohort.
 
 ```r
-full_cohort %>% # start with all cohort members
-  left_join(hip_fracture, by = "pnr") # all retained; only those with a hip fracture get a date
+full_cohort %>% # start with all cohort rows
+  left_join(hip_fracture, by = "row_id") # all retained; only those with a hip fracture get a date
 ```
 
 ### `bind_rows(df1, df2, ...)`
@@ -1131,7 +1136,7 @@ where they belong in the workflow:
 - **SAS integer dates** (`origin = "1960-01-01"`): [Pitfalls on
   DST](dst-pitfalls.qmd)
 - **Follow-up time and event variable** (`pmin()`):
-  [Joins](joins.qmd#follow-up-time)
+  [Follow-up and censoring](follow-up.qmd#follow-up-time)
 - **Start/stop format** (time-varying covariate): [Time-varying
   variables](time-varying.qmd)
 :::

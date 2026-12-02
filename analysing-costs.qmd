@@ -13,20 +13,17 @@ and uncertainty, and how to bring costs to one price year. Where the cost of
 each hospital contact, prescription or service comes from is in [Healthcare
 costs](healthcare-costs.qmd).
 
+{{< include /includes/_code-status-not-at-dst.qmd >}}
+
 You start from an analysis dataset with one row per person: the summed cost in
 DKK (Danish kroner) over follow-up, follow-up time, exposure and covariates.
 [Healthcare costs](healthcare-costs.qmd#cost-per-person) shows how to build
 the cost column from the registers. Each year's costs are brought to one price
 year and discounted before they are summed per person ([Prices](#price-year),
 [Discounting](#discounting)), so read those two sections before you build it.
-The other columns come from [Phase 12](data-manipulation.qmd). You end with
+The other columns come from [Assemble and prepare the
+dataset](data-manipulation.qmd). You end with
 mean costs per group and an excess cost with a confidence interval.
-
-::: {.callout-warning title="Structural guidance, not verified code"}
-The code on this page shows the shape of each step. It has **not been run on
-register data**. Check the column names against your own dataset, and the
-choices against your analysis plan.
-:::
 
 *Variable names in the examples are generic. Replace them with your own.* The
 models use `glm()` from base R and `dplyr` for data handling.
@@ -49,7 +46,7 @@ Decide what number you want before you choose a model.
 The comparison group is built in the same way as for any other outcome:
 
 - **Matched controls**: [Comparison cohort](comparison-cohort.qmd).
-- **Weighting**: [IP (inverse probability) weighting (IPTW)](weighting-iptw.qmd).
+- **Weighting**: [IP weighting (IPTW)](weighting-iptw.qmd).
 - **Regression standardisation** (the g-formula): fit a cost model, predict the
   cost for everyone as exposed and as unexposed, and average the two
   predictions. The fold-out on standardisation in [IP
@@ -470,3 +467,9 @@ For a guide to how cost-of-illness studies are read and judged, see [Larg & Moss
 - [Healthcare costs](healthcare-costs.qmd):
   where the unit costs come from.
 :::
+
+## Next step
+
+Once the main analysis runs, test how much it depends on your choices in
+[Sensitivity analyses](sensitivity-analyses.qmd). Results leave DST only
+through [Export and repatriation](export.qmd).

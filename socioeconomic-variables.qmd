@@ -8,11 +8,13 @@ description: "R recipes for education (UDDA, HFAUDD), employment (AKM, SOCIO13) 
 
 Use this page when you need socioeconomic position as a covariate (or an
 exposure): educational level, labour market affiliation or household income at
-baseline. You need your cohort from [Phase 10](build-study-population.qmd), one
+baseline. You need your cohort from [Build your study population](build-study-population.qmd), one
 row per person and index date. The page gives you three stand-alone recipes,
 one per dimension, and you end with `extract_ses.rds`: one category per cohort
 row in `education_cat`, `occupation_cat` and `income_cat`. Run the
 [setup](#setup) once, then any recipe on its own, in any order.
+
+{{< include /includes/_code-status-not-at-dst.qmd >}}
 
 Every recipe follows the same pattern: open the register → fetch → attach
 to the cohort → categorise → check. The steps are numbered in the code
@@ -29,7 +31,7 @@ position (SEP) in register-based research: *which* register variables to use,
 al. 2026](https://doi.org/10.2147/CLEP.S612503)). The
 table numbers on this page refer to that article.
 
-::: {.callout-important title="Structural guidance, not validated code"}
+::: {.callout-important title="The recipes are not validated"}
 The recipes show how to implement SEPLINE's recommendations. They are not
 validated, and where SEPLINE leaves a choice open, the page says which choice
 it made. Review them against your own analysis plan before you use them. Have
@@ -81,26 +83,21 @@ your index dates fall on or after 1 October, you may include the index year
 
 ### The cohort: a row id and a baseline year {#row-id}
 
-Every recipe starts from `cohort`, one row per person and index date, with
-`pnr` and `index_date`. Two columns are added once and used everywhere:
+Every recipe starts from `cohort` from [Build your study population](build-study-population.qmd),
+with `row_id`, `pnr` and `index_date`. One column is added once and used
+everywhere:
 
 ```r
 library(dplyr) # mutate, left_join, group_by, summarise
 library(lubridate) # year()
 
-cohort <- cohort %>%
-  mutate(
-    row_id = row_number(), # one id per cohort row - stays unique even if a pnr repeats
-    year_baseline = year(index_date) - 1 # the year before index, see the timing table above
-  )
+cohort <- readRDS("path/to/full_cohort.rds") %>% # row_id, pnr, index_date
+  mutate(year_baseline = year(index_date) - 1) # the year before index, see the timing table above
 ```
 
 Every join uses `row_id` (to attach a finished category back to the cohort) or
-`pnr` + a year (to pull a value out of a register), never `pnr` alone. If your
-cohort has one row per person, this changes nothing. If a `pnr` can appear
-more than once (for example controls matched with replacement, see
-[Comparison cohort](comparison-cohort.qmd#step-4---assemble-validate-and-save)),
-`row_id` keeps each row's own index date apart.
+`pnr` + a year (to pull a value out of a register), never `pnr` alone, because
+each cohort row has its own index date ([why](comparison-cohort.qmd#row-id)).
 
 ### Open the registers {#open-registers}
 
@@ -170,8 +167,8 @@ When you are done with all recipes, close the connection with
 
 ::: {.callout-warning}
 **`year` is the folder a row came from.** It comes from the parquet folder
-names, not from DST, so check the name in your own files ([Phase
-4](file-formats.qmd#year-column)). Never assign to it (`mutate(year = ...)`):
+names, not from DST, so check the name in your own files ([File types and how
+to open them](file-formats.qmd#year-column)). Never assign to it (`mutate(year = ...)`):
 every recipe joins on person plus year, and overwriting it breaks those joins
 without an error.
 :::
@@ -186,9 +183,15 @@ without a warning, and your model's N no longer matches your cohort's.
 Each recipe therefore joins onto the full cohort by `row_id` before it
 categorises, turns `NA` into an explicit "Missing" category, and checks
 with `stopifnot(nrow(...) == nrow(cohort))` that nobody has been lost. SEPLINE
-recommends exactly this: people with missing values "may constitute a
-vulnerable group", so keep them as a category and look at them separately in
+recommends this where power allows: people with missing values "may constitute
+a vulnerable group", so keep them as a category and look at them separately in
 relation to the outcome.
+
+The "Missing" category is a reasonable default for describing the cohort, and
+when socioeconomic position is your exposure. When it is a confounder for
+another exposure, adjusting for a "Missing" category leaves residual
+confounding within that group. Then impute for the main analysis and keep the
+category as a sensitivity analysis, see [Missing data](missing-data.qmd#missing-category).
 
 ## Education - UDDA (`hfaudd`) {#education}
 
@@ -872,10 +875,9 @@ cohort_ses %>% count(education_cat)
 cohort_ses %>% count(occupation_cat)
 cohort_ses %>% count(income_cat)
 
-# Save for Phase 12 (Assemble and prepare the dataset). pnr + index_date
-# identify the cohort row there; row_id is only used inside this script.
+# Save for Assemble and prepare the dataset, keyed on row_id
 saveRDS(
-  cohort_ses %>% select(pnr, index_date, education_cat, occupation_cat, income_cat),
+  cohort_ses %>% select(row_id, education_cat, occupation_cat, income_cat),
   "path/to/extract_ses.rds"
 )
 ```
@@ -897,6 +899,5 @@ saveRDS(
 You now have socioeconomic covariates in `extract_ses.rds`. Immigrant status
 and country of origin are on the next page, [Immigrants and
 descendants](immigrants-and-descendants.qmd). Extract any other
-variables you need ([Phase 11](extract-variables.qmd)), then join them onto
-the cohort in [Phase 12, Assemble and prepare the
-dataset](data-manipulation.qmd).
+variables you need ([Extract variables](extract-variables.qmd)), then join them
+onto the cohort in [Assemble and prepare the dataset](data-manipulation.qmd).

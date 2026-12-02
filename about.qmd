@@ -25,14 +25,22 @@ Much of the text, the code examples and the variable descriptions were drafted
 in collaboration with **Claude Code**, an AI coding assistant from Anthropic, using the Claude
 models available during 2026. Claude also does much of the checking: comparing
 variable descriptions with DST's documentation, running code examples on
-synthetic data and reviewing contributions before they were merged. Claude
+synthetic data and reviewing contributions before they are merged. Claude
 never has access to real register data.
 
 Sara decides what goes in and is responsible for the content.
 
+<!-- DRAFT for Sara: one or two sentences on what a person with register
+experience has checked, for example which pages you or a contributor have
+read in full against DST's documentation or run on a project. Readers use this
+to judge how far to trust a recipe. -->
+
 ## How the code has been tested
 
-- Many but not all of the coding examples have been run on DST. We are working on marking this on the examples.
+- Each page with code has a code-status line under its opening paragraph. It
+  says whether the code has been run on synthetic data, and whether it is
+  known not to have been run on a DST project. Many but not all of the
+  examples have been run on DST; which ones is not yet recorded page by page.
 - All relevant code examples have been run, page by page and top to bottom, on
   synthetic data from the [`fiktive`](https://github.com/sara-schwartz/fiktive)
   package (with `tools/run-on-fiktive.R` in the repository). Synthetic data shows
@@ -43,7 +51,7 @@ Sara decides what goes in and is responsible for the content.
   was also tested on data simulated in R with a known excess cost. One example on [Packages](packages-overview.qmd),
   `heaven::medicinMacro()`, failed in our test even on heaven's own example
   data.
-- Neither guarantees that the code works on your delivery. Column names,
+- Neither kind of test guarantees that the code works on your delivery. Column names,
   formats and years differ between projects, so check the code against your own
   data.
 

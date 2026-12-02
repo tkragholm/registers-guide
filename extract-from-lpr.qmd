@@ -6,26 +6,29 @@ pagetitle: "Extract diagnoses from LPR2 and LPR3 in R"
 description: "R code to extract diagnoses from the Danish National Patient Register (LPR2 and LPR3): one or several outcomes, a reusable function and one row per person."
 ---
 
-This page has the code for pulling diagnoses out of LPR (the National Patient Register): for one outcome, for
+Use this page for the code that pulls diagnoses out of LPR (the National Patient Register): for one outcome, for
 several outcomes at once, and as a reusable function, `get_lpr_diagnoses()`,
 that the later pages call. You need it whenever an outcome, an exposure or a
 comorbidity is defined by hospital diagnoses. When you are done you have one
 table with `pnr`, contact date and ICD (International Classification of Diseases) code from LPR2 and LPR3 (from 2019) combined, and you
 know how to reduce it to one row per person.
 
+{{< include /includes/_code-status.qmd >}}
+
 Read [Understand LPR](understand-lpr.qmd) first. The code relies on what that
 page explains: the two periods (LPR2 and LPR3), the D-prefix, the diagnosis
 types (A/B/G) and the filter for retracted diagnoses. The extraction pattern
-itself (open lazily, filter, `collect()`) is the one from [Phase
-5](extraction-step-by-step.qmd) and [Phase 6](first-extraction.qmd), applied to
-each LPR period.
+itself (open lazily, filter, `collect()`) is the one from [Extracting data step
+by step](extraction-step-by-step.qmd) and [First
+extraction](first-extraction.qmd), applied to each LPR period.
 
-The examples assume you already have a cohort: `cohort`, a data.frame with `pnr`
-and `index_date` per person, built in [Phase
-10](build-study-population.qmd). That phase comes later and uses the pattern you
-learn here, so read them in order and come back to this code once your cohort
-exists. They also use `inner_join()` and `bind_rows()`, explained in [Phase
-12](data-manipulation.qmd).
+Most examples extract for a cohort you already have: `cohort`, a data.frame
+with `row_id`, `pnr` and `index_date` per row, from [Build your study
+population](build-study-population.qmd). That page calls
+`get_lpr_diagnoses()` with everyone in BEF instead of a cohort, to find the
+exposed and the prevalent cases. If you came here from it, the function is what
+you need now, and the cohort examples are for later. They also use `inner_join()` and `bind_rows()`, explained in [Link your
+extracts](joins.qmd).
 
 ## Before you run the code {#before-you-run}
 
@@ -35,6 +38,27 @@ given is not what the register
 contains](understand-lpr.qmd#lpr-is-split-into-two-periods). List them with
 [`arrow::schema()`](function-guide.qmd#arrow-schema), and look the confirmed
 ones up in [Overview of registers](register-reference.qmd).
+
+::: {.callout-note title="Check that `lprindberetningssystem` is in your delivery"}
+Deliveries differ between projects, and `lprindberetningssystem` is not always
+included: it has been reported missing from `lpr_a_kontakt` in a delivery where
+`lpr_a_diagnose` had it. Check both tables before you rely on the filter:
+
+```r
+library(fastreg) # read_register()
+library(dplyr)   # %>%, rename_with(), collect()
+
+# head(0) %>% collect() fetches the column names with zero rows; colnames() on a
+# lazy Arrow table after rename_with() can come back empty
+has_system <- function(register) {
+  "lprindberetningssystem" %in% names(read_register(register) %>% rename_with(tolower) %>% head(0) %>% collect())
+}
+has_system("lpr_a_kontakt")  # TRUE if the column is there
+has_system("lpr_a_diagnose")
+```
+
+If it is missing, ask DST to add the variable to your delivery.
+:::
 
 **Three facts from [Understand LPR](understand-lpr.qmd) that the code depends
 on.** Use the LPR_A files and filter them with `lprindberetningssystem ==
@@ -384,7 +408,7 @@ It is shorter but has three pitfalls on DST data:
 
 1. **D-prefix error:** `"^S72"` does not match `"DS72..."`, so it returns zero rows with no error message. Use `"^DS72"` (with D) or strip the prefix first.
 2. **`left_join` instead of `inner_join`:** keeps all admissions from `lpr_adm`, including those with no matching diagnosis. Unnecessarily heavy on national registers.
-3. **No pnr filter:** loads the entire population's data. Correct when building a cohort ([Phase 10](build-study-population.qmd)), not when extracting from an existing one.
+3. **No pnr filter:** loads the entire population's data. Correct when building a cohort ([Build your study population](build-study-population.qmd)), not when extracting from an existing one.
 
 </details>
 
@@ -419,8 +443,8 @@ saveRDS(all_dx, "path/to/all_dx.rds") # later scripts reuse it instead of queryi
 
 `all_dx` is large: it holds every A and B diagnosis for your whole cohort in
 RAM. On a big cohort, save it and work from the `.rds`, and free the memory
-with `rm()` + `gc()` when you are done ([Phase
-5](extraction-step-by-step.qmd)).
+with `rm()` + `gc()` when you are done ([Extracting data step by
+step](extraction-step-by-step.qmd)).
 
 ### From `all_dx` to one outcome: first event per person {#first-event-per-person}
 
@@ -439,31 +463,33 @@ outcome <- all_dx %>%
   # 1. Keep only the diagnoses that count as your outcome
   filter(icd3 %in% CODES) %>%
 
-  # 2. Attach each person's index_date. inner_join also DROPS anyone who is not
-  #    in the cohort, so this filters and adds a column in one step.
-  #    Use cohort_clean here once you have excluded prevalent cases (Phase 10).
-  inner_join(cohort %>% select(pnr, index_date), by = "pnr") %>%
+  # 2. Attach each cohort row's row_id and index_date. inner_join also DROPS
+  #    anyone who is not in the cohort, so this filters and adds columns in one
+  #    step. A person with several cohort rows gets each contact once per row.
+  #    Use cohort_clean here once you have excluded prevalent cases (Build your study population).
+  inner_join(cohort %>% select(row_id, pnr, index_date), by = "pnr",
+             relationship = "many-to-many") %>%
 
   # 3. Keep only contacts AFTER index. This is what makes it an outcome rather
   #    than pre-existing disease. Use <= instead for a baseline covariate
   #    (convention: on or before index = prevalent, after index = outcome).
   filter(date_contact > index_date) %>%
 
-  # 4. Reduce to the FIRST event per person:
-  group_by(pnr) %>%              #    handle each person separately
+  # 4. Reduce to the FIRST event per cohort row:
+  group_by(row_id) %>%           #    handle each cohort row separately
   arrange(date_contact) %>%      #    oldest contact first
-  slice(1) %>%                   #    keep row 1 of each person = earliest contact
+  slice(1) %>%                   #    keep row 1 of each group = earliest contact
   ungroup() %>%                  #    remove the grouping again (see note below)
 
   # 5. Rename the surviving date to something that says what it is
-  select(pnr, event_date = date_contact)
+  select(row_id, event_date = date_contact)
 
 # Back onto the full cohort. left_join keeps EVERYONE, so people with no
 # diagnosis get NA in event_date - that is the correct value for "no event",
 # and they are censored at end of follow-up rather than dropped.
 result <- cohort %>%
-  distinct(pnr) %>%   # one row per person, also if a pnr is in the cohort more than once
-  left_join(outcome, by = "pnr")
+  select(row_id) %>%
+  left_join(outcome, by = "row_id")
 
 saveRDS(result, "path/to/extract_hip_fracture.rds")   # change filename for each new outcome
 ```
@@ -484,14 +510,11 @@ Three things to check in this block:
   a first-event date, since the date is the same, but it does if you also keep
   columns that differ between the two rows, such as the hospital or the specific
   ICD code.
-- **Repeated `pnr` in the cohort:** step 4 collapses to one row per `pnr`, and
-  the final `left_join()` is on `pnr` alone. If your cohort has repeated `pnr`
-  (e.g. a comparison group matched with replacement), that join can attach one
-  person's event to the wrong `index_date`. See [the callout on repeated `pnr`
-  on Comparison cohort](comparison-cohort.qmd#step-4---assemble-validate-and-save).
+- **Group on `row_id`, not `pnr`:** each cohort row has its own index date,
+  and a person can have several ([why](comparison-cohort.qmd#row-id)).
 
 Excluding prevalent cases (people who already had the diagnosis before the index
-date) happens in [Phase 10](build-study-population.qmd). Once you have
+date) happens in [Build your study population](build-study-population.qmd). Once you have
 done that, use `cohort_clean` in place of `cohort` above.
 
 Using duckplyr instead of dplyr? `union_all()` combines before `collect()` and
@@ -510,7 +533,7 @@ It uses `open_dataset()` on local `synth_data/` folders; fastreg's `read_registe
 
 The example extracts CVD (cardiovascular disease) diagnoses (ischaemic heart disease, ICD-10 I20–I25) from LPR2 and LPR3 combined - the same steps as above, runnable locally on synthetic data. It follows the [one-outcome route](#one-outcome): specific codes are filtered out *before* `collect()`.
 
-The synthetic LPR data is generated with [`fiktive`](https://github.com/sara-schwartz/fiktive), which you already know from [Phase 6 - First extraction](first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data). Phase 6 saves `bef` and `lpr_adm` only. Run the block below for the diagnosis tables. It uses the same `n`, window, and seed, so `lpr_adm` matches.
+The synthetic LPR data is generated with [`fiktive`](https://github.com/sara-schwartz/fiktive), which you already know from [First extraction](first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data). That page saves `bef` and `lpr_adm` only. Run the block below for the diagnosis tables. It uses the same `n`, window, and seed, so `lpr_adm` matches.
 
 ```r
 # Install fiktive for the first time:
@@ -521,7 +544,7 @@ library(dplyr)      # filter, select, mutate, inner_join, bind_rows
 library(arrow)      # open_dataset, write_parquet
 
 # Preparation: generate synthetic data (run only once) -------------------------
-# One call, same n / window / seed as Phase 6. Child tables only join their
+# One call, same n / window / seed as First extraction. Child tables only join their
 # parent when they share that population. LPR2 somatic contacts stop around
 # 2019-03 and lpr_a_diagnose starts in 2019, so the window covers both.
 schema <- load_registers_schema()
@@ -546,7 +569,7 @@ write_parquet(tables$lpr_a_diagnose, "synth_data/lpr_a_diagnose/lpr_a_diagnose.p
 ```
 
 **The path is relative to your working directory** - check with `getwd()`.
-If you have already run the preparation block in [Phase 6](first-extraction.qmd), `synth_data/bef/` and `synth_data/lpr_adm/` are already saved. This page still needs `lpr_diag`, `lpr_a_kontakt`, and `lpr_a_diagnose` from the block above.
+If you have already run the preparation block in [First extraction](first-extraction.qmd), `synth_data/bef/` and `synth_data/lpr_adm/` are already saved. This page still needs `lpr_diag`, `lpr_a_kontakt`, and `lpr_a_diagnose` from the block above.
 
 On this fixture `senere_afkraeftet` is never `"Ja"`, so the retracted-diagnosis filter below removes nothing. Keep it: that is the filter you use on real LPR3.
 
@@ -770,7 +793,7 @@ get_lpr_diagnoses <- function(pnr_vector, icd_codes = NULL, diagtypes = c("A", "
 **Use the function.** One call per extraction; only `CODES` changes:
 
 ```r
-cohort    <- readRDS("path/to/full_cohort.rds")
+cohort    <- readRDS("path/to/full_cohort.rds")   # row_id, pnr, index_date
 pnr_list  <- unique(cohort$pnr)
 
 # Fetch all A and B diagnoses for the cohort once (no icd_codes = everything)
@@ -785,12 +808,13 @@ CODES <- c("S72")   # hip fracture (example study)
 
 hip_fracture <- all_dx %>%
   filter(icd3 %in% CODES) %>%
-  inner_join(cohort %>% select(pnr, index_date), by = "pnr") %>%
+  inner_join(cohort %>% select(row_id, pnr, index_date), by = "pnr",
+             relationship = "many-to-many") %>%
   filter(date_contact > index_date) %>%
-  group_by(pnr) %>% arrange(date_contact) %>% slice(1) %>% ungroup() %>%
-  select(pnr, event_date = date_contact)
+  group_by(row_id) %>% arrange(date_contact) %>% slice(1) %>% ungroup() %>%
+  select(row_id, event_date = date_contact)
 
-result <- cohort %>% distinct(pnr) %>% left_join(hip_fracture, by = "pnr") # one row per person
+result <- cohort %>% select(row_id) %>% left_join(hip_fracture, by = "row_id") # one row per cohort row
 saveRDS(result, "path/to/extract_hip_fracture.rds")
 ```
 
@@ -799,8 +823,8 @@ saveRDS(result, "path/to/extract_hip_fracture.rds")
 via `icd_codes`: they are filtered before `collect()`, so only those rows are
 pulled, e.g. `get_lpr_diagnoses(pnr_list, icd_codes = c("E11", "I50"))`. For
 many different outcomes, pull everything once (omit `icd_codes`), save with
-`saveRDS()`, free memory with `rm()` + `gc()` ([Phase
-5](extraction-step-by-step.qmd)), then filter locally with `readRDS() %>%
+`saveRDS()`, free memory with `rm()` + `gc()` ([Extracting data step by
+step](extraction-step-by-step.qmd)), then filter locally with `readRDS() %>%
 filter(icd3 %in% ...)`, so you do not scan the registers again for each outcome.
 :::
 
@@ -824,7 +848,8 @@ library(tidyr) # replace_na
 
 # 1. Build your flags (one expression per variable)
 diagnosis_flags <- all_dx %>%
-  inner_join(cohort %>% distinct(pnr, index_date), by = "pnr") %>% # attach index_date (every index date the person has)
+  inner_join(cohort %>% select(row_id, pnr, index_date), by = "pnr",
+             relationship = "many-to-many") %>% # attach each cohort row's index_date
   filter(date_contact <= index_date) %>% # on or before index only (baseline covariate)
   mutate(
     dx_diabetes = icd3 %in% c("E10", "E11"),
@@ -832,28 +857,20 @@ diagnosis_flags <- all_dx %>%
     dx_heart_failure = str_detect(c_diag, "^DI50")
   )
 
-# 2. Collapse to one row per person and index date: any() = at least one in that window?
-#    index_date is in the grouping because the window "on or before index" is
-#    different for each index date the person has.
+# 2. Collapse to one row per cohort row: any() = at least one in that window?
 diagnosis_flags_collapsed <- diagnosis_flags %>%
-  group_by(pnr, index_date) %>%
+  group_by(row_id) %>%
   summarise(across(starts_with("dx_"), ~ as.integer(any(.))), .groups = "drop")
 
 # 3. Merge onto the cohort; people with no diagnosis get NA -> set to 0
 cohort_diagnoses <- cohort %>%
-  left_join(diagnosis_flags_collapsed, by = c("pnr", "index_date")) %>%
+  left_join(diagnosis_flags_collapsed, by = "row_id") %>%
   mutate(across(starts_with("dx_"), ~ replace_na(., 0)))
 ```
 
-It gives one 0/1 flag per comorbidity per person, ready to enter your model as
-covariates. (The same `group_by(pnr, index_date) %>% summarise(any(.))` pattern
-is used on the [Nordic Multimorbidity Index, NMI](nmi.qmd) page, for example.)
-
-Step 2 groups on `pnr` and `index_date`, and step 3 rejoins on both. If
-your cohort has one row per person, that gives the same result as `pnr` alone.
-If a `pnr` is repeated (e.g. a comparison group matched with replacement),
-it keeps each row's flags tied to that row's own index date, see [the callout on
-repeated `pnr` on Comparison cohort](comparison-cohort.qmd#step-4---assemble-validate-and-save).
+It gives one 0/1 flag per comorbidity per cohort row, ready to enter your model
+as covariates. (The same `group_by(row_id) %>% summarise(any(.))` pattern is
+used on the [Nordic Multimorbidity Index, NMI](nmi.qmd) page, for example.)
 
 ## Remove unwanted diagnoses {#clean-diagnoses}
 
@@ -876,19 +893,20 @@ OSF (Open Science Framework)](https://osf.io/zhfyp/overview); verify against you
 
 ## Next steps
 
-If you do not have a cohort yet, build it next: the same LPR extracts are how
-you find cases or exposed people and exclude prevalent cases.
+If you came here from [Build your study
+population](build-study-population.qmd), go back to its Step 2 with
+`get_lpr_diagnoses()` defined. Then choose your design: [Comparison
+cohort](comparison-cohort.qmd), [Case-control](case-control.qmd) or
+[Self-controlled and sibling designs](special-designs.qmd).
 
-→ [Phase 10 - Build your study population](build-study-population.qmd)
-
-Once the cohort and your extracts exist, [Phase 12 - Assemble and prepare the
-dataset](data-manipulation.qmd) combines them.
+Once the cohort exists, the outcome and the covariates are extracted with the
+same function in [Extract variables](extract-variables.qmd).
 
 ## See also
 
 - [Understand LPR](understand-lpr.qmd): structure, periods, D-prefix and
   diagnosis types
-- [Phase 6 - First extraction](first-extraction.qmd): step-by-step
+- [First extraction](first-extraction.qmd): step-by-step
   introduction to open_dataset, collect and saveRDS
 - [Overview of registers](register-reference.qmd): confirmed column names for
   all LPR registers

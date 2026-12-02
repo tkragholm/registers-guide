@@ -1,0 +1,284 @@
+---
+title: "Follow-up and censoring"
+subtitle: "When follow-up starts and ends for each cohort row, the event indicator, and death as a competing event"
+date: last-modified
+pagetitle: "Follow-up time and censoring in register studies"
+description: "Calculate follow-up time from Danish registers in R: start at the index date, censor at death (DOD), emigration (VNDS), crossover or end of data, and build the event indicator and competing-risk status."
+---
+
+Use this page when you know your outcome and need to work out, for each cohort
+row, when follow-up starts, when it ends and why. Follow-up starts at the index
+date and ends at the first of the outcome, death, emigration, crossover to the
+exposed group, or the end of your data. You need the cohort from [Build your
+study population](build-study-population.qmd) (`row_id`, `pnr`, `index_date`)
+and the first outcome event per row from [Outcomes](outcomes.qmd). You finish
+with `extract_followup.rds`: one row per `row_id` with the censoring date,
+follow-up time, the event indicator and a status for competing risks, ready to
+be joined onto the cohort in [Link your extracts](joins.qmd#follow-up-time).
+
+{{< include /includes/_code-status-new.qmd >}}
+
+*Paths and variable names in the examples are generic - replace them with your own.*
+
+## When follow-up starts and ends {#start-and-end}
+
+**Follow-up starts at the index date.** The index date is time zero: the day
+the person meets the eligibility criteria and is assigned to the exposed or the
+comparison group. If follow-up starts at any other point, the groups get time
+they could not have had the outcome in ([Time zero](plan-your-study.qmd#time-zero)).
+
+**Follow-up ends at the first of these dates:**
+
+- **The outcome.** The first event after the index date ([Outcomes](outcomes.qmd)).
+- **Death.** From DOD (the register of deaths), column `doddato`. Not from
+  `dodsaars`, which stops in 2001 ([the four death
+  registers](outcomes.qmd#cause-of-death)).
+- **Emigration.** The first exit from Denmark after the index date, from VNDS
+  (the migration register). After emigration the Danish registers no longer
+  see the person.
+- **Crossover.** The day a comparison person becomes exposed themselves, if
+  you matched a comparison cohort ([Comparison
+  cohort](comparison-cohort.qmd#row-id)).
+- **The end of your data.** The last date your registers cover for everyone,
+  the same date as `STUDY_END` in the matching. A person still followed on that
+  day is censored there.
+
+The figure shows five example persons. Each bar is one cohort row's
+follow-up, from the index date to the date that ended it.
+
+```{mermaid}
+%%{init: {"gantt": {"leftPadding": 120, "barHeight": 22}}}%%
+gantt
+    title Follow-up from the index date to the first stopping date
+    dateFormat YYYY-MM-DD
+    axisFormat %Y
+    todayMarker off
+    section Person A
+    Hip fracture                   :crit,   2012-03-01, 2016-06-15
+    section Person B
+    Death                          :done,   2013-01-10, 2019-09-01
+    section Person C
+    Emigration                     :done,   2015-05-20, 2018-02-01
+    section Person D
+    Crossover                      :done,   2014-08-01, 2017-11-30
+    section Person E
+    End of data                    :active, 2016-02-01, 2024-12-31
+```
+
+Only person A has the outcome (red, `outcome = 1`). B, C, D and E are
+censored (`outcome = 0`): their follow-up ended before an outcome was seen.
+Person B's death is also a competing event if death prevents the outcome, see
+[Competing events](#competing-events).
+
+## Attach date of death and emigration {#death-emigration}
+
+`read_register()` needs fastreg pointed at your registers ([Point fastreg at
+your registers](parquet-and-fastreg.qmd#fastreg-paths)).
+
+**Date of death (DOD)**
+
+```r
+library(fastreg) # read_register()
+library(dplyr) # %>%, semi_join(), left_join(), collect()
+library(tibble) # tibble()
+
+# The cohort: one row per row_id. Only the columns that identify a row, plus
+# crossover_date if the matching made one.
+cohort <- readRDS("path/to/full_cohort.rds") %>%
+  select(row_id, pnr, index_date, any_of("crossover_date")) # any_of(): kept if the column exists
+
+# Death dates from DOD:
+dod <- read_register("dod") %>% # without fastreg: open_dataset("E:/workdata/[projectnumber]/[your-parquet-folder]/dod/")
+  rename_with(tolower) %>%               # standardise column names
+  semi_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE) %>%   # only the cohort's pnr's
+  select(pnr, death_date = doddato) %>%   # rename doddato to death_date
+  collect()                              # fetch into R
+
+# Join: all cohort rows retained; the living get death_date = NA
+cohort <- cohort %>%
+  left_join(dod, by = "pnr")       # attach death date - NA = still alive
+```
+
+::: {.callout-note}
+**Two things to check on your own project before you rely on this.**
+
+- **Is `dod` in your delivery, and does it reach far enough back?** Your project
+  received the years it ordered, not necessarily all of 1970-2025. Check with
+  `read_register("dod") %>% summarise(min(doddato), max(doddato)) %>% collect()`.
+- **Is it converted to parquet?** On some projects `dod` sits only as a raw SAS (a statistics program)
+  file, so `read_register()` will not find it and you read it with
+  `haven::read_sas()` instead. Ask your data manager for the path.
+
+Only if `dod` turns out not to cover your early years do you need `dodsaars` as
+well, and then you stack the two and rename so the date columns match. Do not do
+it by default: both registers cover 1970 to 2001, so stacking them can count
+those deaths twice.
+:::
+
+**Emigration date (VNDS)**
+
+VNDS has one row per migration event. Take the first exit **after the index
+date**, not simply the first ever: a person may have left and come back, and an
+exit before index censors nothing. Whether the person was resident at index at
+all is decided in [Build your study population](build-study-population.qmd#step-1).
+
+```r
+# Emigration dates from VNDS:
+vnds <- read_register("vnds") %>%              # without fastreg: open_dataset("E:/workdata/[projectnumber]/[your-parquet-folder]/vnds/")
+  rename_with(tolower) %>%                       # standardise column names
+  semi_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE) %>%   # only the cohort's pnr's
+  filter(indud_kode == "U") %>%                  # "U" = udvandring/emigration (VNDS holds both in- and out-migration)
+  select(pnr, haend_dato) %>%
+  collect()
+
+emigration <- cohort %>%
+  select(row_id, pnr, index_date) %>%
+  inner_join(vnds, by = "pnr", relationship = "many-to-many") %>% # every exit of the person, on each of their cohort rows
+  filter(haend_dato > index_date) %>%            # only exits AFTER index - those are the ones that censor
+  group_by(row_id) %>%                           # per cohort row: the answer depends on the index date
+  arrange(haend_dato) %>%                        # oldest date first
+  slice(1) %>%                                   # first exit after that index date
+  ungroup() %>%                                  # release grouping
+  select(row_id, emigration_date = haend_dato)   # rename haend_dato to emigration_date
+
+# Join: all cohort rows retained; non-emigrants get emigration_date = NA
+cohort <- cohort %>%
+  left_join(emigration, by = "row_id") # NA = no exit after index
+```
+
+The date of death is one date per person, so `pnr` is the right key. The
+emigration date depends on the index date, so it is found per `row_id`: a
+person who was drawn as a comparison person on two different dates gets the
+right exit for each of them.
+
+## Calculate follow-up time and the event indicator {#follow-up-time}
+
+Each cohort row needs a **censoring date** (when follow-up ends) and an **event
+indicator** (did the outcome happen before then?). The outcome date comes from
+the extract you saved on [Outcomes](outcomes.qmd).
+
+```r
+# The outcome extract from Outcomes: row_id + event_date, one row per cohort row
+hip_fracture <- readRDS("path/to/extract_hip_fracture.rds")
+cohort <- cohort %>% left_join(hip_fracture, by = "row_id") # NA = no event
+
+study_end <- as.Date("2024-12-31") # replace with the last date your data cover (the same date as STUDY_END if you matched a comparison cohort)
+# format: "yyyy-mm-dd" (ISO 8601 - R's standard)
+
+cohort <- cohort %>%
+  mutate(
+    # Censoring date = the earliest of all possible stopping reasons
+    censor_date = pmin(
+      event_date,
+      death_date,
+      emigration_date,
+      crossover_date, # comparison person becomes exposed (NA for everyone else)
+      study_end,
+      na.rm = TRUE
+    ),
+
+    # Follow-up time in days (Cox) and in years (rates, Poisson)
+    time_days = as.numeric(censor_date - index_date),
+    followup_years = time_days / 365.25,
+
+    # Outcome variable: 1 = outcome occurred before censoring, 0 = censored
+    outcome = as.integer(!is.na(event_date) & event_date <= censor_date)
+  )
+```
+
+::: {.callout-note}
+`pmin()` compares vectors position by position and returns the smallest value
+per row. It is the vectorised version of `min()`. `na.rm = TRUE` ensures that
+a missing death date (alive) does not make the censoring date `NA`.
+:::
+
+**Crossover.** A comparison person who later becomes exposed stops being a
+comparison person on that day, so follow-up is censored at `crossover_date`
+(made in [Comparison cohort](comparison-cohort.qmd), `NA` for the exposed and
+for comparison persons who never become exposed). Without that line, time after
+their own exposure is counted as unexposed time. If your cohort has no
+`crossover_date` column (no comparison group, or one that can never become
+exposed), leave the line out. The alternative to censoring is to let the person
+**switch group** at crossover and contribute exposed time from then on. That
+needs a dataset with several rows per person, see [Time-varying
+exposure](time-varying.qmd).
+
+## Zero or negative follow-up {#zero-follow-up}
+
+The outcome and emigration dates above are taken only *after* each row's index
+date, so they cannot give `time_days <= 0`. A death date on or before the
+index date can, and so can an index date after `study_end`. Such a row was
+never at risk, and zero or negative time breaks the analysis (`log(0)` in
+Poisson, meaningless Cox time). Count them, look at them, then drop them:
+
+```r
+# Rows with no time at risk: count and look before you drop them
+no_time <- cohort %>% filter(time_days <= 0)
+nrow(no_time)               # how many rows go
+summary(no_time$death_date) # a death on or before index points to a problem in the cohort or in DOD
+
+cohort <- cohort %>% filter(time_days > 0)
+```
+
+The filter does not catch prevalent cases. A person who had the outcome before
+index has no event after index in the extract, so they stay in the cohort as at
+risk, with no warning. Remove prevalent cases in [Build your study
+population](build-study-population.qmd), and check by counting the people in
+the cohort with an outcome code on or before index in LPR.
+
+## Competing events {#competing-events}
+
+A competing event is one that makes the outcome impossible afterwards, most
+often death. Censoring at death treats the dead as if they could still get the
+outcome later, which is fine for a cause-specific hazard ratio but not for the
+risk of the outcome ([Competing risks](time-to-event.qmd#competing-risks)). For
+that analysis, build a **status with three values** that says what happened
+first:
+
+```r
+# Competing risks: a status with three values ----------------------------------
+cohort <- cohort %>%
+  mutate(
+    # status_code: which date "won" the pmin() above?
+    status_code = case_when(
+      outcome == 1 ~ 1, # outcome first (an outcome and a death on the same day count as outcome)
+      !is.na(death_date) & death_date <= censor_date ~ 2, # death first (competing event)
+      TRUE ~ 0 # otherwise censored (emigration, crossover or end of data)
+    )
+  )
+```
+
+When death from one cause is itself your outcome, the cause comes from the
+cause-of-death registers, and death from other causes is the competing event
+([Cause of death as an outcome](outcomes.qmd#cause-of-death)).
+
+## Save the follow-up extract {#save}
+
+Keep `row_id` and the columns the analysis uses. The dates stay in the
+extract so you can check a row later.
+
+```r
+followup <- cohort %>%
+  select(row_id, censor_date, time_days, followup_years, outcome, status_code)
+
+saveRDS(followup, "path/to/extract_followup.rds") # joined onto the cohort in Link your extracts
+```
+
+The file has one row per cohort row that has time at risk. [Link your
+extracts](joins.qmd#follow-up-time) joins it onto the cohort and keeps only
+those rows.
+
+## Next step
+
+Extract the covariates your analysis plan needs, from the list in [Extract
+variables](extract-variables.qmd#which-variables). Then join everything onto
+the cohort in [Link your extracts](joins.qmd).
+
+## See also
+
+- [Time-to-event](time-to-event.qmd): Kaplan-Meier, Cox and competing risks
+  with these columns
+- [Rates and rate ratios (Poisson)](rates-poisson.qmd): `followup_years` as
+  person-time
+- [Time-varying variables](time-varying.qmd): splitting follow-up when the
+  exposure changes

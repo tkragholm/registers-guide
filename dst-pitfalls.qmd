@@ -1,109 +1,75 @@
 ---
 title: "DST pitfalls"
-subtitle: "14 mistakes with Statistics Denmark (DST) registers that give a wrong result without a clear error message"
+subtitle: "A checklist of 14 mistakes with Statistics Denmark (DST) registers that give a wrong result without a clear error message"
 date: last-modified
 pagetitle: "Pitfalls with Statistics Denmark (DST) data"
 description: "Common errors with Danish registers at Statistics Denmark (DST): DODSAARS ends in 2001, BEF is a status snapshot, date formats and immortal time bias."
 ---
 
 Use this page as a checklist before you trust a result, and come back to it when
-a number looks too good or too small. It lists 14 mistakes that are easy to make
-with DST registers and hard to notice: most of them give no error message, and
-the result is just wrong. Each one says what goes wrong, how to check your own
-data, and what to do instead. If your code stopped with an error, go to
+a number looks too good or too small. Each item is a mistake that is easy to
+make with DST registers and hard to notice: most of them give no error message,
+and the result is just wrong. Each one links to the section that explains what
+goes wrong, how to check your own data, and what to do instead. Some of those
+sections are further down this page, the rest are on the page where the step is
+done. If your code stopped with an error, go to
 [Troubleshooting](troubleshooting.qmd) instead.
 
-## 1. Four death registers - `dodsaars` stops in 2001 {#death-registers}
+{{< include /includes/_code-status.qmd >}}
 
-Four registers have similar names, and the one whose name looks like "the death
-register" ended in 2001:
+## Checklist {#checklist}
 
-  | Register       | DST's name           | Covers             | Use it for                |
-  | -------------- | -------------------- | ------------------ | ------------------------- |
-  | `dod`          | Døde i Danmark       | 1970-2025, ongoing | Censoring at death        |
-  | `dodsaars`     | Dødsårssagsregistret | 1970-2001, closed  | Cause of death, to 2001   |
-  | `dodsaasg`     | Dødsårsagsregister   | 2002-2022, closed  | Cause of death, 2002-2022 |
-  | `dodsaarsager` | Dødsårsagsregister   | 2022-2024, ongoing | Cause of death, 2022 on   |
+**Registers**
 
-Names (in DST's own spelling) and coverage are from [DST's register
-overview](https://www.dst.dk/extranet/forskningvariabellister/Oversigt%20over%20registre.html),
-read in November 2026.
+- []{#death-registers}**1. Four death registers, and `dodsaars` stops in
+  2001.** Censor on `dod`. If you censor on `dodsaars`, everyone who died after
+  2001 looks alive. [Attach date of death](follow-up.qmd#death-emigration),
+  [the four registers](outcomes.qmd#cause-of-death).
+- **5. BEF is a status snapshot.** A person in a year's file was alive and
+  resident on that file's reference date, not on your index date. [BEF is a
+  status snapshot](#bef-snapshot).
+- **6. The "a" in `lpr_a_diagnose` does not mean A-diagnoses.** The table holds
+  both A and B diagnoses. [The "a" in
+  `lpr_a_diagnose`](#lpr-a-not-a-diagnoses).
+- **7. Categorical codes differ between registers.** Type and values can
+  differ, and LPR's ICD codes carry a `D` that the cause-of-death registers do
+  not. [Categorical
+  codes](#categorical-codes-are-not-consistent-across-registers).
+- **12. Published totals for the same thing do not agree.** Check what a
+  publication counted before you compare. [Published totals](#published-totals).
+- []{#lpr-a-not-pure-lpr3}**13. `lpr_a_kontakt` and `lpr_a_diagnose` are not
+  pure LPR3.** Filter both with `lprindberetningssystem == "LPR3"`, or contacts
+  from 2017 to 2019 are counted twice, and check that your LPR2 files reach
+  31 March 2019 before you trust the filter. [Use the LPR_A files, and filter
+  them](understand-lpr.qmd#lpr-a-format), [the filter can drop real
+  contacts](extract-from-lpr.qmd#lpr3-filter-caveat).
+- []{#lpr2-open-contacts}**14. LPR2 contacts that never closed are not in
+  `lpr_adm`.** Read the last year of `uaf_adm` and `uaf_diag` as well. [Open
+  contacts](understand-lpr.qmd#lpr2-open-contacts), [the
+  recipe](extract-from-lpr.qmd#step-1-open-contacts).
 
-The date of death is in `dod`, which covers the whole period on its own. The
-cause of death is split across the three others, so a study spanning 1995 to
-2024 needs all three, and none of them alone will tell you it is incomplete.
-`dodsaasg` and `dodsaarsager` both cover 2022, so check that deaths in 2022 are
-not counted twice when you stack them.
+**R code**
 
-::: {.callout-warning}
-**If you censor on `dodsaars`, everyone who died after 2001 looks alive.** There
-is no error and no warning. They stay in your risk set until the end of
-follow-up, so your survival curves are too good and your rates are too low. For a
-study running past 2001, use `dod`.
-:::
+- **2. RAM is shared.** Filter before `collect()`, and remove large objects
+  when you are done. [Mind your RAM](good-coding-practice.qmd#mind-your-ram).
+- **3. `rename_with(tolower)` on every register.** Otherwise `pnr` is not
+  found. [`rename_with(tolower)`](#tolower).
+- **4. Dates are not always in Date format.** Check `class()` on a date
+  column before you calculate with it. [Date columns](#4-date-columns-are-not-always-in-date-format).
+- **8. `!!` forgotten in lazy evaluation.** When an object in your session has
+  the same name as a column, the column wins. [`!!`](#bang-bang).
+- []{#nmi-count}**9. `nmi_count` is not `nmi`.** A count of conditions is not
+  the weighted index. [A count is not the
+  NMI](nmi.qmd#nmi-count).
+- **11. `year` is a folder name, not a date.** Use the register's own date
+  column to decide when something happened. [`year` is not a
+  date](#year-is-not-a-date).
 
-```r
-library(fastreg) # read_register()
-library(dplyr) # semi_join, select, collect
+**Study design**
 
-# Date of death for censoring: dod, not dodsaars
-death <- read_register("dod") %>%
-  rename_with(tolower)
-
-death_person <- death %>%
-  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>% # only the cohort's pnr's
-  select(pnr, death_date = doddato) %>% # doddato, NOT d_dodsdto
-  collect()
-```
-
-::: {.callout-note}
-**Two things to check on your own project before you rely on this.**
-
-- **Is `dod` in your delivery, and does it reach far enough back?** Your project
-  received the years it ordered, not necessarily all of 1970-2025. Check with
-  `read_register("dod") %>% summarise(min(doddato), max(doddato)) %>% collect()`.
-- **Is it converted to parquet?** On some projects `dod` sits only as a raw SAS (a statistics program)
-  file, so `read_register()` will not find it and you read it with
-  `haven::read_sas()` instead. Ask your data manager for the path.
-
-Only if `dod` turns out not to cover your early years do you need `dodsaars` as
-well, and then you stack the two and rename so the date columns match. Do not do
-it by default: both registers cover 1970 to 2001, so stacking them can count
-those deaths twice.
-:::
-
-## 2. RAM is shared - clean up after large extractions
-
-RAM (the server's working memory) is shared by everyone on the server. One
-oversized extraction slows the server for all users, and DST closes processes
-automatically when the memory is close to full ([DST's guide on reducing RAM
-use](https://www.dst.dk/Site/Dst/SingleFiles/GetArchiveFile.aspx?fi=4500415120635&fo=0&ext=forskning),
-PDF in Danish), so it can also cost you your unsaved work.
-
-```r
-# Filter early - never collect() first
-lmdb <- read_register("lmdb") %>%
-  rename_with(tolower) # lazy connection - no RAM used yet (fastreg gets the path)
-# Without fastreg: open_dataset("path/to/lmdb/") %>% rename_with(tolower)
-
-result <- lmdb %>%
-  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>% # only the cohort's pnr's
-  filter(substr(atc, 1, 4) == "N06D") %>% # filter before collect
-  select(pnr, atc, eksd) %>%
-  collect() # only now is data moved to R
-
-# Free large objects when you are done with them
-rm(lmdb) # delete the lazy connection - it does not use much, but it is good practice
-gc() # free the memory of removed objects
-```
-
-::: {.callout-tip}
-To find out *which* object is filling the memory, see [Seeing your memory use
-from inside R](good-coding-practice.qmd#see-ram-in-r): `gc()` for the session
-total and `object.size()` for the culprit. More habits (save often, partial
-loading, Task Manager) are in [Mind your RAM in the shared
-environment](good-coding-practice.qmd#mind-your-ram).
-:::
+- []{#immortal-time-bias}**10. Immortal time bias.** Follow-up must start when
+  eligibility and exposure are decided, or one group gets time in which it
+  could not have had the outcome. [Immortal time bias](plan-your-study.qmd#immortal-time-bias).
 
 ## 3. `rename_with(tolower)` must be called on each register {#tolower}
 
@@ -186,7 +152,10 @@ on a date, values accumulated over a period), Forløb (rows with a start and an
 end date) and Hændelse (one row per event, with one date). The type tells you
 what a row means. BEF's reference date is the last day of a quarter (31
 December for the annual file). Since 2008, BEF is also delivered quarterly
-(March, June, September, December).
+(March, June, September, December), each file a status on the last day of the
+quarter ([Nyt fra Forskningsservice
+4/2019](https://dst.dk/ext/2940168985/0/forskning/Ekstra-Nyt-fra-Forskningsservice-4-kvartal-2019--pdf),
+PDF, Danish). Check which reference dates your own delivery has.
 
 ::: {.callout-note}
 **`year == 2020` meaning 1 January 2020 is a project convention.** In many
@@ -206,6 +175,10 @@ depends on the convention above, so a filter on `year` cannot tell you who was
 alive on a given date.
 
 ```r
+library(fastreg) # read_register()
+library(dplyr) # filter, semi_join, left_join, collect
+library(tibble) # tibble()
+
 # WRONG: do not use BEF to check "alive on a specific date"
 bef_2020 <- bef %>%
   filter(year == 2020) # everyone alive and resident on that file's reference date
@@ -250,7 +223,7 @@ lpr_a_diagnose %>%
   ...
 ```
 
-## 7. Categorical codes are not consistent across registers
+## 7. Categorical codes are not consistent across registers {#categorical-codes-are-not-consistent-across-registers}
 
 The same variable can have different coding in different registers - different
 type (numeric vs. character), different values, or both.
@@ -300,68 +273,6 @@ takes a local table directly and needs no `!!`. The full explanation is in
 [Functions: overview](function-guide.qmd#bang-bang-two-exclamation-marks).
 :::
 
-## 9. `nmi_count` is not `nmi` {#nmi-count}
-
-If your dataset has both a Nordic Multimorbidity Index (NMI) score and a count
-of conditions, they are not the same variable and are not interchangeable:
-
-  | Variable    | What it is                                                                                                                                                                                                 | Source                  |
-  | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
-  | `nmi`       | Weighted score that predicts mortality: the Nordic Multimorbidity Index (Kristensen et al., *Clin Epidemiol* 2022). 50 predictors with individual weights; lung cancer counts e.g. 19 points, type 2 diabetes 2. | See [NMI page](nmi.qmd) |
-  | `nmi_count` | Unweighted count of the number of conditions a person has been diagnosed with                                                                                                                              | Calculated separately   |
-
-If you use `nmi_count` in your regression model instead of `nmi`, you are
-adjusting for something different than you think - and you get no error message.
-
-## 10. Immortal time bias - exposure defined using the future {#immortal-time-bias}
-
-**Immortal time bias** arises when a person is given follow-up time during which
-they could not, by construction, have had the outcome. There is no error and no
-warning, only an effect estimate that looks too good. It is easy to do with
-register data, because you define the groups looking back at what eventually
-happened.
-
-An example with made-up numbers. Question: does bariatric surgery lower
-mortality in people with type 2 diabetes (T2D)? You take everyone diagnosed with
-T2D in 2010, split them into a surgery group (had surgery at some point during
-follow-up) and a no-surgery group, and start counting follow-up for everyone at
-the diagnosis date.
-
-To land in the surgery group, a person had to survive long enough to be
-operated. Say the average wait from diagnosis to surgery is 2 years. Those 2
-years are *immortal*: anyone who died in that window never reached surgery and
-so fell into the no-surgery group instead. The surgery group has been given
-about 2 years of guaranteed-alive person-time, labelled as surgery time.
-
-  | Group                                           | Deaths | Person-years | Rate (per 1000 py) |
-  | ----------------------------------------------- | ------ | ------------ | ------------------ |
-  | Surgery (immortal time counted as surgery time) | 24     | 12,000       | 2.0                |
-  | No surgery (immortal time left out)             | 51     | 13,000       | 3.9                |
-  | Surgery (time correctly aligned)                | 24     | 8,000        | 3.0                |
-  | No surgery (immortal time moved here)           | 51     | 17,000       | 3.0                |
-
-Correctly aligned, the 4,000 pre-surgery person-years count as no-surgery time,
-and the rates are identical (3.0): surgery does nothing. Counting those 4,000
-immortal person-years as surgery time drops its rate to 2.0, leaves the
-no-surgery rate at 3.9, and makes surgery look 49% protective (rate ratio 0.51).
-The "effect" comes from the misaligned time zero, not from surgery.
-
-The fix is to align time zero: eligibility, exposure assignment and start of
-follow-up must coincide.
-
-- **Risk-set (incidence-density) matching:** start each person's follow-up at
-  the moment they become exposed, and assign each comparator the *same* index
-  date (the core rule in [Comparison cohort](comparison-cohort.qmd)).
-- **Treat exposure as time-varying:** the person contributes *unexposed*
-  person-time until surgery, then *exposed* time after - never exposed time
-  before they were exposed (see [Time-varying variables](time-varying.qmd)).
-
-Defining a *baseline covariate* from post-index information is the same error
-(e.g. the Open Source Diabetes Classifier, OSDC diabetes type, see [OSDC](osdc.qmd)). Whenever
-a variable is built from the future, ask whether you are conditioning on the
-person having survived to see it. Background: [Hernán & Robins, *What If*,
-§3.6](https://miguelhernan.org/whatifbook) (target trial, time zero).
-
 ## 11. `year` is a folder name, not a date {#year-is-not-a-date}
 
 In a register converted to parquet with fastreg, `year` says which yearly file a
@@ -387,7 +298,7 @@ split by year and filters correctly.
 
 Why four reporting systems end up in one file, and how to filter them, is
 explained in [Understand LPR](understand-lpr.qmd#lpr-a-format). How the `year`
-column is made is in [Phase 4 - Reading a register that is split by
+column is made is in [Reading a register that is split by
 year](file-formats.qmd#year-column).
 
 ## 12. Published totals for the same thing do not agree {#published-totals}
@@ -410,66 +321,6 @@ definition (which wards, which hospital types, which patient type), not a bug
 in your code. Check what the publication actually counted before assuming your
 extraction is wrong.
 :::
-
-## 13. `lpr_a_kontakt`/`lpr_a_diagnose` are not pure LPR3 {#lpr-a-not-pure-lpr3}
-
-The name suggests these tables hold LPR3 data only. They do not: LPR_A also
-carries older LPR1, LPR2 and MiniPAS (private-hospital) rows, reloaded into
-the same table and tagged by `lprindberetningssystem`, for contacts that ended
-in 2017 or later ([DST's remark on
-LPR_A_KONTAKT](https://www.dst.dk/extranet/ForskningVariabellister/Bemaerkning/LPR_A_KONTAKT%20-%20Landspatientregistret%20%28LPR3%29%20-Kontaktoplysninger%20omkring%20de%20enkelte%20kontakter.html)).
-See [Understand LPR](understand-lpr.qmd#lpr-a-format) for what that means for
-your extract.
-
-If you combine LPR2 (`lpr_adm`) and LPR_A without filtering, the same contacts
-get counted twice - once from each table. Filter both `lpr_a_kontakt` and
-`lpr_a_diagnose` to `lprindberetningssystem == "LPR3"` before using them
-alongside `lpr_adm`/`lpr_diag`:
-
-```r
-lpr3_k <- lpr_a_kontakt %>%
-  filter(lprindberetningssystem == "LPR3")   # keep only genuine LPR3 rows
-lpr3_d <- lpr_a_diagnose %>%
-  filter(lprindberetningssystem == "LPR3")   # same column on the diagnosis table
-```
-
-::: {.callout-warning}
-**The filter can drop real contacts.** Your own `lpr_adm` delivery can end
-earlier than DST's LPR2 files do (31 March 2019), in which case the simple
-filter above silently drops real, unique contacts along with the duplicates.
-See [Extract from
-LPR](extract-from-lpr.qmd#lpr3-filter-caveat) for how to check your own
-delivery's coverage before trusting it.
-:::
-
-::: {.callout-note title="Check that `lprindberetningssystem` is in your delivery"}
-Deliveries differ between projects, and `lprindberetningssystem` is not always
-included: it has been reported missing from `lpr_a_kontakt` in a delivery where
-`lpr_a_diagnose` had it. Check both tables before you rely on the filter:
-
-```r
-# head(0) %>% collect() fetches the column names with zero rows; colnames() on a
-# lazy Arrow table after rename_with() can come back empty
-"lprindberetningssystem" %in% names(lpr_a_kontakt %>% head(0) %>% collect())   # TRUE if the column is there
-"lprindberetningssystem" %in% names(lpr_a_diagnose %>% head(0) %>% collect())
-```
-
-If it is missing, ask DST to add the variable to your delivery.
-:::
-
-## 14. LPR2 contacts that never closed are not in `lpr_adm` {#lpr2-open-contacts}
-
-`lpr_adm` and `lpr_diag` hold closed contacts only. A contact that was still
-open is in separate tables, `uaf_adm` and `uaf_diag`, and one that never closed
-never reaches `lpr_adm`. Sundhedsdatastyrelsen counted just under 192,000 LPR2
-contacts still open in September 2020 ([data quality report on the
-transition](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/media/16445/Datakvalitetsrapport%20om%20LPR%202019%20_%20overgangen%20fra%20LPR2%20til%20LPR3.pdf),
-section 6.1.2). Read only `lpr_adm` and you miss their diagnoses, with no error.
-Stacking every year of `uaf_adm` goes wrong the other way and counts a contact
-more than once. How the tables are filed is in [Understand
-LPR](understand-lpr.qmd#lpr2-open-contacts), and a recipe that reads them
-without double counting is in [Extract from
-LPR](extract-from-lpr.qmd#step-1-open-contacts).
 
 ## If the code stopped with an error {#something-actually-broke}
 

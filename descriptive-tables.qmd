@@ -12,21 +12,22 @@ the [`gtsummary`](https://www.danieldsjoberg.com/gtsummary/) package, adds a
 crude incidence rate per group, and writes the table to a file you can take
 through output control.
 
+{{< include /includes/_code-status.qmd >}}
+
 *Paths and variable names in the examples are generic - replace them with your own.*
 `gtsummary` - and `huxtable`, if you want to export to Excel - must be installed
 in your R environment on DST (Statistics Denmark); if they are not, contact your data manager.
 
 ## Starting point
 
-You start from your analysis-ready dataset with one row per person ([Phase
-12](data-manipulation.qmd)), or one row per person and index date if your
-comparison group was matched with replacement.
+You start from your analysis-ready dataset with one row per cohort row
+([Assemble and prepare the dataset](data-manipulation.qmd)).
 
 ```r
 library(dplyr) # %>% (pipe)
 library(gtsummary) # tbl_summary() + export functions
 
-df <- readRDS("path/to/analysis.rds") # analysis-ready dataset, one row per person (per person and index date if matched with replacement)
+df <- readRDS("path/to/analysis.rds") # analysis-ready dataset, one row per cohort row (row_id)
 ```
 
 ## Build the table with `tbl_summary()` {#example}
@@ -87,8 +88,8 @@ table1 %>%           # take the already-built table ...
 Register papers often report the crude incidence rate per exposure group
 alongside Table 1: the number of events divided by the total follow-up time
 (person-years), scaled to per 1000 person-years. It needs `outcome` (1 = event, 0 =
-censored) and `followup_years` from your analysis-ready dataset (built in [Phase
-12](joins.qmd#follow-up-time)).
+censored) and `followup_years` from your analysis-ready dataset (built in
+[Follow-up and censoring](follow-up.qmd#follow-up-time)).
 
 ```r
 df %>%
@@ -116,7 +117,7 @@ compare the groups with control for confounding, see [Rates and rate ratios
 ## Export the table (for output control)
 
 Anything leaving DST must go through output control, and the rules are on
-[Phase 14 - Export and repatriation](export.qmd). Before you write the file,
+[Export and repatriation](export.qmd). Before you write the file,
 check three things in the table:
 
 - **Small cells.** Every count, including the "Missing" row, must be at or
@@ -162,3 +163,10 @@ Further depth in *The Epidemiologist R Handbook*:
 - [Tables for
   presentation](https://www.epirhandbook.com/en/new_pages/tables_presentation.html)
 :::
+
+## Next step
+
+Fit the main model you chose in [Choosing a statistical
+analysis](choosing-analysis.qmd): [Regression](regression.qmd),
+[Time-to-event](time-to-event.qmd) or [Rates and rate ratios
+(Poisson)](rates-poisson.qmd).

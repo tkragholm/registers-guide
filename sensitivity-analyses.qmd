@@ -15,6 +15,8 @@ main model from [Regression](regression.qmd), [Time-to-event](time-to-event.qmd)
 or [Rates and rate ratios](rates-poisson.qmd); when you are done you have a set
 of supplementary estimates to report next to it.
 
+{{< include /includes/_code-status.qmd >}}
+
 Register data lacks important lifestyle variables (smoking, BMI, alcohol, diet),
 so reviewers will ask how robust your result is. A
 **sensitivity analysis** repeats the main analysis under a different but
@@ -90,31 +92,18 @@ coxph(Surv(time_days, outcome) ~ exposure + age + sex, data = df)
 # Negative control outcome: the EXACT same model, but an outcome the exposure cannot affect
 # (here e.g.: death outside the influenza season). A clear "effect" here = a confounding warning.
 # It needs its OWN follow-up: time_nco and nco_event are built exactly like time_days and
-# outcome in Phase 12 (joins.qmd#follow-up-time), but with the NCO date in place of event_date.
+# outcome on Follow-up and censoring (follow-up.qmd), but with the NCO date in place of event_date.
 coxph(Surv(time_nco, nco_event) ~ exposure + age + sex, data = df)
 ```
 
 ### Active comparator (new user)
 
-**Idea:** instead of comparing drug users with **non-users** (who are wildly
-different - they do not even have the indication), compare them with **new users
-of an alternative drug for the same condition**. Both groups then share the
-indication, so *confounding by indication* is sharply reduced. "New user" means
-both start treatment at index, so you do not mix newly started and long-term
-users (*prevalent-user bias*).
-
-**Example.** You study whether glucagon-like peptide-1 (GLP-1) receptor agonists
-(glucose-lowering drugs for type 2 diabetes) affect the risk of an outcome. If you
-compare against **non-users**, you are really comparing people with and without
-treatment-requiring diabetes - two wildly different groups, where the disease
-itself confounds the picture. If you instead compare against new users of
-dipeptidyl peptidase-4 (DPP-4) inhibitors (another class of glucose-lowering drugs for the same condition), the
-groups are far more alike on indication and disease severity, and the estimate
-is less coloured by *why* people are on treatment.
-
-Active comparator is about how you build the cohort ([Phase 10 - Build your
-study population](build-study-population.qmd)) - see the
-new-user and risk-set logic in [Comparison cohort](comparison-cohort.qmd).
+The active comparator, new user design compares people who start the drug with
+people who start another drug for the same condition, instead of with non-users.
+It is a design choice, described with an example under [Active comparator, new
+user](plan-your-study.qmd#active-comparator). As a sensitivity analysis, run
+the main analysis again against an active comparator: if the estimate moves
+far, confounding by indication is a likely reason.
 
 ::: {.callout-note}
 **Self-controlled designs** (where the person is their own control and all
@@ -136,3 +125,8 @@ designs](special-designs.qmd).
   *Epidemiology*: an introduction to negative controls (uses exactly the influenza vaccine
   example above).
 :::
+
+## Next step
+
+The last step is to take your results out of DST: [Export and
+repatriation](export.qmd).

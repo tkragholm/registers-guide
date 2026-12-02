@@ -6,18 +6,21 @@ pagetitle: "LPR: Danish National Patient Register"
 description: "How the Danish National Patient Register (LPR) is built: LPR2 vs LPR3 from 2019, the D-prefix on ICD codes, the diagnosis types, and patient type."
 ---
 
+Use this page before you write code against LPR, the National Patient
+Register. It explains how the register
+is laid out: the two periods (LPR2 up to 2019 and LPR3 from 2019), which tables hold what, how the
+diagnosis codes and diagnosis types work, and the breaks in 1994, 1995 and 2019
+that change what a count means. When you are done you know which tables your
+study period needs and which filters to apply. The code is on the next page,
+[Extract from LPR](extract-from-lpr.qmd).
+
 The National Patient Register (Landspatientregisteret, LPR) is where hospital
 diagnoses, contacts and procedures come from. It holds inpatient contacts from
 1977, and outpatient, emergency department and psychiatric contacts from 1995.
 Private hospitals and clinics report through a separate system, see [Private
 hospitals](extract-from-lpr.qmd#private-hospitals).
 
-Read this page before you write code against LPR. It explains how the register
-is laid out: the two periods (LPR2 up to 2019 and LPR3 from 2019), which tables hold what, how the
-diagnosis codes and diagnosis types work, and the breaks in 1994, 1995 and 2019
-that change what a count means. When you are done you know which tables your
-study period needs and which filters to apply. The code is on the next page,
-[Extract from LPR](extract-from-lpr.qmd).
+{{< include /includes/_code-status.qmd >}}
 
 ::: {.callout-tip}
 **In short:** LPR changed format in 2019: use LPR2 (up to March 2019) and LPR3
@@ -43,6 +46,30 @@ are not the same thing:
   overview](https://www.dst.dk/extranet/forskningvariabellister/Oversigt%20over%20registre.html)).
 
 A study period that crosses early 2019 needs both systems, combined.
+
+```{mermaid}
+%%{init: {"gantt": {"leftPadding": 250, "barHeight": 22}}}%%
+gantt
+    title The switch from LPR2 to LPR3 in 2019
+    dateFormat YYYY-MM-DD
+    axisFormat %d %b
+    todayMarker off
+    section Hovedstaden, Sjælland, Midtjylland
+    LPR2                           :done,   2019-01-01, 2019-02-02
+    LPR3 from 2-3 February         :active, 2019-02-02, 2019-05-31
+    section Nordjylland, Syddanmark
+    LPR2                           :done,   2019-01-01, 2019-03-02
+    LPR3 from 2-3 March            :active, 2019-03-02, 2019-05-31
+    section Files at DST
+    LPR2 files to 31 March         :done,   2019-01-01, 2019-03-31
+    LPR_A, rows tagged LPR3        :active, 2019-02-02, 2019-05-31
+```
+
+From 2-3 February to 2-3 March 2019 the regions reported to different
+systems, so a count from one system alone misses part of the country in that
+month.
+The psychiatric LPR2 tables end with the somatic ones. In LPR3, psychiatric
+contacts are in the same files as the somatic ones ([Psychiatry](#psychiatry)).
 
   |                        | LPR2 somatic                    | LPR2 psychiatric         | LPR3                                 |
   | ---------------------- | ------------------------------- | ------------------------ | ------------------------------------ |
@@ -140,25 +167,31 @@ extract, see [Overview of registers](register-reference.qmd#psyk-before-1995).
 ### Timeline of the LPR tables
 
 ```{mermaid}
+%%{init: {"gantt": {"leftPadding": 230, "barHeight": 22}}}%%
 gantt
     title LPR registers
     dateFormat  YYYY-MM
     axisFormat  %Y
-    section LPR2 somatic
-    lpr_adm + lpr_diag (inpatient only)              :done,   1977-01, 1995-01
-    lpr_adm + lpr_diag (plus outpatient + emergency) :done,   1995-01, 2019-03
-    section LPR2 psychiatric
-    t_psyk_adm + t_psyk_diag                         :done,   1995-01, 2019-03
-    section LPR_A files
-    rows tagged LPR1 / LPR2 / MiniPAS (overlap)      :crit,   2017-01, 2019-03
-    rows tagged LPR3 (ongoing)                       :active, 2019-02, 2026-11
+    todayMarker off
+    section LPR2 somatic, lpr_adm
+    Inpatient only                                   :done,   1977-01, 1995-01
+    Inpatient, outpatient and emergency              :done,   1995-01, 2019-03
+    section LPR2 psychiatric, t_psyk_adm
+    All contacts                                     :done,   1995-01, 2019-03
+    section LPR_A files, by reporting system
+    Older systems                                    :crit,   2017-01, 2019-03
+    LPR3                                             :active, 2019-02, 2026-11
+    section Diagnosis codes
+    ICD-8                                            :done,   1977-01, 1994-01
+    ICD-10                                           :active, 1994-01, 2026-11
 ```
 
-The figure shows two breaks that are easy to miss: outpatient, emergency and
-psychiatric contacts only start in 1995 (footnote 4 above), and the LPR_A files
-overlap the LPR2 files from 2017 to early 2019 (the callout below). LPR3 is
-ongoing: its bar stops at November 2026 only because that is when the figure
-was drawn.
+The figure shows three breaks that are easy to miss: the codes are ICD-8
+before 1994 ([ICD-8](#icd8)), outpatient, emergency and psychiatric contacts
+only start in 1995 (footnote 4 above), and the LPR_A files overlap the LPR2
+files from 2017 to early 2019 (the callout below). LPR3 and ICD-10 are ongoing:
+their bars stop at November 2026 only because that is when the figure was
+drawn.
 
 ### LPR3 is delivered in the LPR_A files
 

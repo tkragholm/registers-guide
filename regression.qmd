@@ -8,14 +8,16 @@ pagetitle: "Logistic and linear regression in R"
 description: "Logistic, linear and conditional logistic regression (clogit) in R for register data: interaction, splines, reading output and cluster-robust standard errors."
 ---
 
-Use this page when you have the analysis-ready dataset ([Phase
-12](data-manipulation.qmd)) and want an adjusted estimate for an outcome without
+Use this page when you have the analysis-ready dataset ([Assemble and prepare
+the dataset](data-manipulation.qmd)) and want an adjusted estimate for an outcome without
 follow-up time: logistic regression for a binary outcome, linear regression for
 a continuous one, and conditional logistic regression for a matched case-control
 study. It also covers interaction, splines, how to read the output, and robust
 standard errors when the same person is in the data more than once. If your
 outcome is time to an event, go to [Time-to-event](time-to-event.qmd) or
 [Rates and rate ratios (Poisson)](rates-poisson.qmd) instead.
+
+{{< include /includes/_code-status.qmd >}}
 
 Regression relates an outcome to one or more explanatory variables (your
 exposure plus covariates), and is how you adjust for confounding in the
@@ -93,7 +95,7 @@ could have the outcome, use [Cox](time-to-event.qmd) or
 ## Linear regression (continuous outcome)
 
 ```r {.fragment}
-# bmi stands for any continuous outcome. The example dataset from Phase 12 has
+# bmi stands for any continuous outcome. The example analysis dataset has
 # none, so replace it with your own column.
 lm(bmi ~ exposure + age + sex, data = df) %>% # linear model for a continuous outcome
   tbl_regression() # coefficients (no exponentiation)
@@ -328,3 +330,9 @@ On mediation (when you want to split an effect into a **direct** part and an
 
 - [`CMAverse`](https://bs1125.github.io/CMAverse/): causal mediation analysis in R.
 :::
+
+## Next step
+
+Once the main analysis runs, test how much it depends on your choices in
+[Sensitivity analyses](sensitivity-analyses.qmd). Results leave DST only
+through [Export and repatriation](export.qmd).

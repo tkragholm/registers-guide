@@ -16,6 +16,8 @@ access to five registers (listed [below](#registers-osdc-needs)). You end with
 one row per person with diabetes, their type and the date they enter the
 diabetes population.
 
+{{< include /includes/_code-status.qmd >}}
+
 **Article:** [Isaksen et al. 2023](https://doi.org/10.2147/CLEP.S407019), *Clinical Epidemiology*
 **Documentation and code:**
 [steno-aarhus.github.io/osdc](https://steno-aarhus.github.io/osdc/)
@@ -146,7 +148,6 @@ receptor agonists, the published validation no longer applies.
 
 ## Next step
 
-Diabetes status is one variable among the others you extract in [Phase
-11](extract-variables.qmd). When you have them all, join them onto the
-cohort in [Phase 12, Assemble and prepare the
-dataset](data-manipulation.qmd).
+Diabetes status is one variable among the others you extract in [Extract
+variables](extract-variables.qmd). When you have them all, join them onto the
+cohort in [Assemble and prepare the dataset](data-manipulation.qmd).

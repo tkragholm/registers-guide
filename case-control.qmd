@@ -16,18 +16,15 @@ outcome date. For each case you sample controls: people without the outcome who
 were at risk exactly when the case had the outcome. When you are done you have a
 matched dataset of cases and controls with a matched-set id.
 
+{{< include /includes/_code-status-not-at-dst.qmd >}}
+
+Confirm that `heaven::incidenceMatch()` and `Epi::ccwc()` are available on
+your project before you start.
+
 Case-control is especially efficient when the outcome is rare, or when a
 covariate is expensive to extract for the whole cohort. The design choice
-between cohort and case-control is in [Phase 1 - what type of
+between cohort and case-control is in [Plan your study: what type of
 study](plan-your-study.qmd#study-type).
-
-::: {.callout-warning title="Structural guidance, not verified code"}
-The examples show the shape of each step. They have **not yet been run end to end
-on real register data**, so treat them as a starting point: check the column names
-against your own delivery, and check the logic against your analysis plan.
-Confirm too that `heaven::incidenceMatch()` and `Epi::ccwc()` are available on
-your project.
-:::
 
 <details>
 <summary>Classic case-control vs. nested case-control: what is the difference?</summary>
@@ -61,7 +58,9 @@ population](build-study-population.qmd). Here you need one row per person and re
 depends on. Reuse the `pool` from [Comparison cohort, Step
 2](comparison-cohort.qmd#step-2---build-the-comparison-pool) (demographics +
 death date + first outcome date), and `demographics` and the migration events
-`vnds_ev` from Step 1 there, for the residence spells. For case-control, though:
+`vnds_ev` from [Build your study
+population](build-study-population.qmd#eligibility-function), for the residence
+spells. For case-control, though:
 
 - **Exposure is not an eligibility criterion here:** unlike the comparison
   cohort, where a control must be exposure-free at index. In case-control,
@@ -74,8 +73,9 @@ death date + first outcome date), and `demographics` and the migration events
 ```r
 # Step 1: build the dataset for matching ---------------------------------------
 # 'pool' = one row per person from Comparison cohort, Step 2 (pnr, foed_dag, sex, birth_year,
-#          death_date, first_outcome_date); 'vnds_ev' = all migration events and
-#          'demographics' = one row per person, both from Comparison cohort, Step 1.
+#          death_date, first_outcome_date); 'vnds_ev' = all migration events,
+#          'demographics' = one row per person, and MIN_AGE and MIN_YEARS_RESIDENT,
+#          all from Build your study population.
 #          The exposure date in 'pool' is NOT used here.
 STUDY_END <- as.Date("2022-12-31")                # we choose: last day of the study
 
@@ -104,9 +104,9 @@ all_persons <- pool %>%
     birth_year = as.factor(birth_year),            # matching variable
     case_index = if_else(case == 1L, first_outcome_date, as.Date(NA)),  # the case index = outcome date (NA if not a case)
     # Entry = the date the person first meets the inclusion criteria within this spell:
-    # here age >= 18 and 5 years continuous residence - adapt
-    entry      = pmax(foed_dag + ceiling(18 * 365.25),     # age >= 18
-                      spell_start + ceiling(5 * 365.25)),  # 5 years residence in this spell
+    # age and continuous residence, as on Build your study population
+    entry      = pmax(foed_dag + ceiling(MIN_AGE * 365.25),                 # age
+                      spell_start + ceiling(MIN_YEARS_RESIDENT * 365.25)),  # residence in this spell
     # end_fu = when this row leaves the risk set: the EARLIEST of the next migration event
     #          (end of the spell), death, own outcome (they become a case then) or study end.
     end_fu     = pmin(spell_end, death_date, first_outcome_date, STUDY_END, na.rm = TRUE)
@@ -182,16 +182,16 @@ set, so do not remove them. `incidenceMatch()` itself handles the risk-set time 
 
 ## Analysis: conditional logistic regression
 
-The analysis itself belongs to [Regression](regression.qmd) (Phase 13);
+The analysis itself belongs to [Regression](regression.qmd);
 here only briefly, so you know where this leads. Matched case-control data
 can be analysed with conditional logistic regression
 (`survival::clogit()` with a `strata()` term per matched set), so the matching
 is respected; the odds ratio from an incidence-density design estimates the
 rate/hazard ratio. This is the standard approach for matched case-control
 studies. Before the analysis you attach exposure and covariates to the matched
-persons (from [Phase 11](extract-variables.qmd)/[Phase
-12](data-manipulation.qmd)). Measure exposure in a window defined relative to
-each matched set's index date (the case's outcome date), the same window for
+persons ([Extract variables](extract-variables.qmd) and [Assemble and prepare
+the dataset](data-manipulation.qmd)). Measure exposure in a window defined
+relative to each matched set's index date (the case's outcome date), the same window for
 the case and its controls. The matched-set id is called `case.id` (Route A) or
 `Set` (Route B).
 
@@ -205,12 +205,12 @@ dataset:
 cc_pnrs <- unique(matched$pnr) # all pnr's (cases + controls) for the other extractions
 ```
 
-  | Extraction                         | Phase                                |
+  | Extraction                         | Page                                 |
   | ---------------------------------- | ------------------------------------ |
-  | Exposure + covariates              | [Phase 11](extract-variables.qmd) |
+  | Exposure + covariates              | [Extract variables](extract-variables.qmd) |
   | Comorbidity                        | [Comorbidity](comorbidity.qmd)       |
-  | Assemble into one analysis dataset | [Phase 12](data-manipulation.qmd) |
-  | Conditional logistic regression    | [Phase 13](analysis.qmd)          |
+  | Assemble into one analysis dataset | [Assemble and prepare the dataset](data-manipulation.qmd) |
+  | Conditional logistic regression    | [Regression](regression.qmd)          |
 
 ## See also
 
@@ -218,7 +218,7 @@ cc_pnrs <- unique(matched$pnr) # all pnr's (cases + controls) for the other extr
   cases and exclude prevalent cases
 - [Comparison cohort](comparison-cohort.qmd): same risk-set mechanic for a
   cohort design; build the pool and understand replacement there
-- [Phase 1 - Plan your study](plan-your-study.qmd): cohort vs. case-control
+- [Plan your study](plan-your-study.qmd): cohort vs. case-control
 - [Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456), *Clinical Epidemiology*
   10:1325-1337: sampling strategies
   and bias in risk-set sampling

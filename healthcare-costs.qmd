@@ -13,6 +13,8 @@ DRG (Diagnosis Related Groups) registers at Statistics Denmark (DST), which
 put a price on hospital contacts. How to analyse the costs once you have them is on [Analysing
 costs](analysing-costs.qmd).
 
+{{< include /includes/_code-status.qmd >}}
+
 ::: {.callout-warning}
 **Check your own delivery.** The registers and years below were checked against
 [DST's register
@@ -260,8 +262,8 @@ library(fastreg) # read_register()
 library(dplyr)
 library(readr)   # read_csv()
 
-# cohort: one row per person with pnr, index_date and censor_date (the end of
-# follow-up, as on Link your extracts)
+# cohort: one row per cohort row with row_id, pnr, index_date and censor_date
+# (the end of follow-up, as on Link your extracts)
 # price_index: one row per year with the columns year and index, taken from
 # StatBank PRIS8 or the Danish Regions' health price index (see Analysing costs)
 price_index <- read_csv("path/to/price_index.csv")
@@ -280,16 +282,17 @@ courses <- read_register("drg_sghforlob") %>%
   mutate(course_end = as.Date(course_end))          # datetime -> date, now in R
 
 hospital_cost <- courses %>%
-  inner_join(cohort %>% select(pnr, index_date, censor_date), by = "pnr") %>%
+  inner_join(cohort %>% select(row_id, pnr, index_date, censor_date), by = "pnr",
+             relationship = "many-to-many") %>%     # each course on each of the person's cohort rows
   filter(course_end > index_date, course_end <= censor_date) %>%   # ended during follow-up
   left_join(price_index, by = c("tariff_year" = "year")) %>%
   mutate(cost = cost * base_index / index) %>%      # from tariff-year prices to PRICE_YEAR prices
-  group_by(pnr) %>%
+  group_by(row_id) %>%
   summarise(hospital_cost = sum(cost), .groups = "drop")
 
-# A person with no course during follow-up has a cost of 0, not a missing value
+# A row with no course during follow-up has a cost of 0, not a missing value
 cohort <- cohort %>%
-  left_join(hospital_cost, by = "pnr") %>%
+  left_join(hospital_cost, by = "row_id") %>%
   mutate(hospital_cost = coalesce(hospital_cost, 0))
 ```
 
@@ -308,4 +311,4 @@ How to analyse the result is on [Analysing costs](analysing-costs.qmd).
   (OSF)](https://osf.io/zhfyp/overview): the
   idea of assembling costs from these sources comes from there. Its variable
   names are from a 2022 delivery and should not be assumed current.
-- Next page in this phase: [Laboratory results](laboratory-results.qmd)
+- Next: [Laboratory results](laboratory-results.qmd)

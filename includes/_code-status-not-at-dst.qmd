@@ -1,0 +1,6 @@
+<!-- Code-status line for pages whose code is known not to have been run end to
+end on real register data. See _code-status.qmd. -->
+*Code status: run on synthetic data from the fiktive package, not yet run end
+to end on a DST project. Treat it as a starting point: check the column names
+against your own delivery and the logic against your analysis plan. [How the
+code is tested](about.qmd#how-the-code-has-been-tested).*

@@ -1,63 +1,58 @@
 ---
 title: "Outcomes"
-subtitle: "The first outcome event after index, and the death and emigration dates that end follow-up"
+subtitle: "The first outcome event after index, from hospital diagnoses or from the cause of death"
 date: last-modified
-pagetitle: "Outcomes and censoring from Danish registers"
-description: "Extract outcome dates from LPR and censoring dates for death (DOD) and emigration (VNDS), filtered to your cohort, for time-to-event register studies."
+pagetitle: "Outcomes from Danish registers"
+description: "Extract the first outcome event after index from LPR diagnoses or from the cause-of-death registers, filtered to your cohort, for time-to-event register studies."
 ---
 
-Use this page to extract the dates a time-to-event analysis needs: the date of
-the first outcome event after index, and the dates of death and emigration that
-end follow-up. It builds on [Extract from LPR (the National Patient Register)](extract-from-lpr.qmd), which
-explains the diagnosis extraction and defines the helper used below. You finish
-with one small `.rds` file per date (`pnr` plus one date column), ready to be
-linked onto the cohort in [Phase 12](data-manipulation.qmd).
+Use this page to extract the date of the first outcome event after index, from
+a hospital diagnosis or from the cause of death. It builds on [Extract from
+LPR](extract-from-lpr.qmd), which explains the diagnosis extraction and defines
+the helper used below. You finish with one small `.rds` file per outcome
+(`row_id` plus the event date). The dates of death and emigration that end
+follow-up without the outcome are on [Follow-up and
+censoring](follow-up.qmd).
 
-<details>
-<summary>Why you need death and emigration dates as well as the outcome</summary>
-
-In a time-to-event study you follow each person from the index date until the outcome occurs, or until the outcome can no longer be observed. A person who dies or emigrates disappears from the Danish registers, and you cannot know whether they later developed the outcome. So you censor them on the death or emigration date. Follow-up then ends at the earliest of outcome, death, emigration and end of study.
-
-If a competing event (for example death) precludes your outcome rather than just ending follow-up, it is a competing risk. That is handled in the analysis, see [Competing risks](time-to-event.qmd#competing-risks).
-
-</details>
+{{< include /includes/_code-status.qmd >}}
 
 ## Extract the first outcome event after index {#the-pattern}
 
 The outcome is typically the first hospital diagnosis after index, taken from
 LPR (Landspatientregisteret, the Danish National Patient Register).
 `read_register()`
-requires fastreg set up with the path to your registers ([Point fastreg at your
-registers](parquet-and-fastreg.qmd#fastreg-paths)). If they are still SAS (a
-statistics program) files, convert them first ([Convert SAS files to
-Parquet](parquet-and-fastreg.qmd#convert-sas-to-parquet)).
+needs fastreg [pointed at your
+registers](parquet-and-fastreg.qmd#fastreg-paths).
 
 ```r
 library(fastreg) # read_register(), used inside get_lpr_diagnoses()
 library(dplyr) # %>%, inner_join(), filter(), slice()
 
-cohort <- readRDS("path/to/full_cohort.rds") # your cohort from Phase 10: pnr + index_date
+cohort <- readRDS("path/to/full_cohort.rds") # your cohort from Build your study population: row_id, pnr, index_date
 CODES <- c("S72") # hip fracture (example study) - change to your outcome
 
 # Example: first hip fracture diagnosis after index (outcome)
 # lpr_diag has no pnr - pnr and contact date live in lpr_adm (join key recnum).
 # get_lpr_diagnoses() from Extract from LPR does that join for LPR2 and LPR3
-# and keeps ONLY your cohort; define it first (see Phase 9).
+# and keeps ONLY your cohort; define it first (see Extract from LPR).
 outcome <- get_lpr_diagnoses(unique(cohort$pnr), icd_codes = CODES) %>%
-  inner_join(cohort %>% select(pnr, index_date), by = "pnr") %>%
+  inner_join(cohort %>% select(row_id, pnr, index_date), by = "pnr",
+             relationship = "many-to-many") %>% # each contact meets each of the person's cohort rows
   filter(date_contact > index_date) %>% # AFTER index only = outcome
-  group_by(pnr) %>%
+  group_by(row_id) %>%
   arrange(date_contact) %>%
   slice(1) %>%
-  ungroup() %>% # keep only first event per person
-  select(pnr, event_date = date_contact)
+  ungroup() %>% # keep only the first event per cohort row
+  select(row_id, event_date = date_contact)
 
-saveRDS(outcome, "path/to/extract_hip_fracture.rds") # read again in Phase 12 (Link your extracts)
+saveRDS(outcome, "path/to/extract_hip_fracture.rds") # read again in Link your extracts
 ```
 
-`group_by(pnr)`, `arrange()` and `slice(1)` keep only the first event per
-person, which is what most outcome definitions need. The pattern is explained
-in [Long ↔ wide format](long-wide.qmd).
+`group_by(row_id)`, `arrange()` and `slice(1)` keep only the first event after
+each row's own index date, which is what most outcome definitions need. Why
+the key is `row_id` and not `pnr` is explained on [Comparison
+cohort](comparison-cohort.qmd#row-id), and the pattern in [Long ↔ wide
+format](long-wide.qmd).
 
 The join inside `get_lpr_diagnoses()` assembles one extract: it puts LPR's
 contact and diagnosis tables together so that `pnr`, date and diagnosis sit in
@@ -65,16 +60,97 @@ one table. Linking the finished extract onto your cohort is a separate step
 that comes later, in [Link your extracts](joins.qmd), once all your extractions
 are done.
 
+## Cause of death as an outcome {#cause-of-death}
+
+When the outcome is death from a given cause, the date comes from one register
+and the cause from three others. Four registers have similar names:
+
+  | Register       | DST's name           | Covers             | Date of death | Underlying cause               |
+  | -------------- | -------------------- | ------------------ | ------------- | ------------------------------ |
+  | `dod`          | Døde i Danmark       | 1970-2025, ongoing | `doddato`     | none                           |
+  | `dodsaars`     | Dødsårssagsregistret | 1970-2001, closed  | `d_dodsdto`   | `c_dod1`                       |
+  | `dodsaasg`     | Dødsårsagsregister   | 2002-2022, closed  | `d_dodsdato`  | `c_dodtilgrundl_acme`          |
+  | `dodsaarsager` | Dødsårsagsregister   | 2022-2024, ongoing | `doedsdato`   | `doedsaarsag_tilgrundliggende` |
+
+Names (in DST's own spelling) and coverage are from [DST's register
+overview](https://www.dst.dk/extranet/forskningvariabellister/Oversigt%20over%20registre.html),
+read in November 2026. The column names are from DST's variable lists, linked
+from each register in [Overview of registers](register-reference.qmd). Every
+register uses its own names, so code written for one does not run on the next.
+
+- **Censor on `dod`.** It is the only one that covers the whole period on its
+  own ([Follow-up and censoring](follow-up.qmd#death-emigration)).
+- **A study spanning several periods needs each cause-of-death register** for
+  its years. None of them tells you it is incomplete.
+- **`dodsaasg` and `dodsaarsager` both cover 2022.** Keep one row per person
+  when you stack them, so no death is counted twice.
+- **The codes are ICD-10 from 1994 and ICD-8 before**, so `dodsaars` changes
+  code system inside its own period ([Helweg-Larsen
+  2011](https://doi.org/10.1177/1403494811399958), *Scand J Public Health*).
+
+**Underlying or contributing cause.** The death certificate has a chain of up
+to four causes, from the immediate cause to the underlying cause, the disease
+that started the course that led to death. Conditions that contributed without
+being part of the chain go in a separate part of the certificate
+([Lægehåndbogen on the death certificate](https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/generelt/tilstande-og-sygdomme/retsmedicin/doedsattest/),
+in Danish). The register's underlying cause is chosen from the certificate by
+the WHO coding rules, so it can differ from the line the doctor wrote as the
+underlying cause. In `dodsaasg` the chosen cause is `c_dodtilgrundl_acme` and
+the doctor's own line is `c_dod_1d`. Cause-specific mortality is usually
+defined by the underlying cause. A definition that also counts contributing
+causes finds more deaths and answers a different question, so state which one
+you use.
+
+The example takes cardiovascular death after index from the two registers
+since 2002. Add `dodsaars` in the same way if your follow-up starts before
+2002. `dodsaars` and `dodsaasg` store the plain WHO code, without the `D` that
+LPR puts in front ([Only the patient registers have the
+D-prefix](understand-lpr.qmd#d-prefix-not-everywhere)), so the pattern has no
+`D`. Check the codes in `dodsaarsager` in your delivery the same way.
+
+```r
+library(fastreg) # read_register()
+library(dplyr) # %>%, semi_join(), bind_rows(), inner_join()
+library(tibble) # tibble()
+
+CAUSE_CODES <- "^I" # cardiovascular death, ICD-10 chapter IX (I00-I99) - change to your outcome
+
+# One table per register, renamed to the same three columns
+cod_2002 <- read_register("dodsaasg") %>% # 2002-2022
+  rename_with(tolower) %>%
+  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
+  select(pnr, death_date = d_dodsdato, underlying = c_dodtilgrundl_acme) %>%
+  collect()
+
+cod_2022 <- read_register("dodsaarsager") %>% # 2022 on
+  rename_with(tolower) %>%
+  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
+  select(pnr, death_date = doedsdato, underlying = doedsaarsag_tilgrundliggende) %>%
+  collect()
+
+cause_of_death <- bind_rows(cod_2002, cod_2022) %>%
+  mutate(death_date = as.Date(death_date)) %>%
+  distinct(pnr, .keep_all = TRUE) # deaths in 2022 can be in both registers: keep one row per person
+
+cv_death <- cohort %>%
+  select(row_id, pnr, index_date) %>%
+  inner_join(cause_of_death, by = "pnr") %>% # one death per person, so one row per cohort row
+  filter(death_date > index_date, grepl(CAUSE_CODES, underlying)) %>%
+  select(row_id, event_date = death_date)
+
+saveRDS(cv_death, "path/to/extract_cv_death.rds")
+```
+
+`cv_death` has the same shape as the hip fracture extract above, so the rest of
+the guide uses it the same way. Death from other causes then ends follow-up
+without the outcome, and is a competing event ([Competing
+events](follow-up.qmd#competing-events)).
+
 ## Death and emigration dates for censoring {#censoring-dates}
 
-Extract the date of death from DOD (the register of deaths, column `doddato`)
-and emigrations from VNDS (the migration register, rows with
-`indud_kode == "U"`), each as its own table filtered to the cohort. The worked
-code for both, including keeping only the first emigration after index, is in
-[Link your extracts](joins.qmd); the column names are in [Overview of
-registers](register-reference.qmd). Follow-up time is then calculated from the
-outcome, death and emigration dates in [Calculate follow-up time and event
-variable](joins.qmd#follow-up-time).
+Death and emigration end follow-up without the outcome. Extracting them, and
+working out the censoring date and the event indicator from them and the
+outcome, is on [Follow-up and censoring](follow-up.qmd).
 
 ## Misclassification: a diagnosis code is a proxy {#misclassification}
 
@@ -118,6 +194,5 @@ where one exists, and document and share your own so others can reproduce it.
 ## See also
 
 - [Extract from LPR](extract-from-lpr.qmd): the diagnosis pattern in detail
-- [Phase 12 - Assemble and prepare the dataset](data-manipulation.qmd): join
-  outcomes to the cohort
-- Next page in this phase: [Socioeconomic variables](socioeconomic-variables.qmd)
+- [Link your extracts](joins.qmd): join the extracts to the cohort
+- Next: [Follow-up and censoring](follow-up.qmd)

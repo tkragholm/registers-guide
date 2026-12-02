@@ -1,4 +1,4 @@
-# time-varying.qmd: df is the analysis-ready dataset (Phase 12, saved by
+# time-varying.qmd: df is the analysis-ready dataset (saved by
 # joins.qmd) and measurements are repeated measurements: pnr, meas_date, value.
 # The page's base is "one row per person"; the matched cohort can repeat a pnr
 # (matching with replacement), so keep one row per pnr here.

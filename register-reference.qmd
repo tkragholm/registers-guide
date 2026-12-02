@@ -14,10 +14,12 @@ To search every column in every register at once, use [Find a
 variable](find-a-variable.qmd); for quirks that give a silently wrong result,
 see [Pitfalls](dst-pitfalls.qmd).
 
+{{< include /includes/_code-status.qmd >}}
+
 ::: {.callout-important}
 **A starting point, not an authority.** This page can be out of date or simply
 wrong, and your own delivery may differ from it. Verify against your files with
-`colnames()` (see [Phase 7 - Inspect your data](inspect-data.qmd)) before you
+`colnames()` (see [Inspect your data](inspect-data.qmd)) before you
 rely on anything here. Found a mistake? [Open an
 issue](https://github.com/register-guide/registers-guide/issues) or use the
 feedback box on this page. Corrections are welcome.
@@ -54,10 +56,8 @@ Key columns, the ones you use in the code, are marked in bold. Names apply after
 <summary>How to read the code examples: `read_register()` vs `open_dataset()`</summary>
 
 The code on this page opens registers with `read_register("registername")`
-(fastreg, by name - recommended). That requires fastreg set up with the path to your registers ([Point fastreg at your
-registers](parquet-and-fastreg.qmd#fastreg-paths)). If they are still SAS (a
-statistics program) files, convert them first ([Convert SAS files to
-Parquet](parquet-and-fastreg.qmd#convert-sas-to-parquet)).
+(fastreg, by name - recommended). That needs fastreg [pointed at your
+registers](parquet-and-fastreg.qmd#fastreg-paths).
 
 Without fastreg, use `open_dataset("path/to/register/")` instead and replace the
 path with your project's parquet folder. Everything else in the examples works
@@ -119,8 +119,8 @@ descendants](immigrants-and-descendants.qmd).
 
 BEF **cannot on its own** answer whether a person was resident in Denmark on a
 given date: between two snapshots people can both leave and come back. To decide
-residence on an index date, combine BEF with VNDS - see [Phase 10 - the source
-population](build-study-population.qmd#step-1).
+residence on an index date, combine BEF with VNDS - see [Build your study
+population: the source population](build-study-population.qmd#step-1).
 
 {{< include _generated/bef-columns.md >}}
 
