@@ -67,6 +67,92 @@ one table. Linking the finished extract onto your cohort is a separate step
 that comes later, in [Link your extracts](joins.qmd), once all your extractions
 are done.
 
+## Cause of death as an outcome {#cause-of-death}
+
+When the outcome is death from a given cause, the date comes from one register
+and the cause from three others. Four registers have similar names:
+
+  | Register       | DST's name           | Covers             | Date of death | Underlying cause               |
+  | -------------- | -------------------- | ------------------ | ------------- | ------------------------------ |
+  | `dod`          | Døde i Danmark       | 1970-2025, ongoing | `doddato`     | none                           |
+  | `dodsaars`     | Dødsårssagsregistret | 1970-2001, closed  | `d_dodsdto`   | `c_dod1`                       |
+  | `dodsaasg`     | Dødsårsagsregister   | 2002-2022, closed  | `d_dodsdato`  | `c_dodtilgrundl_acme`          |
+  | `dodsaarsager` | Dødsårsagsregister   | 2022-2024, ongoing | `doedsdato`   | `doedsaarsag_tilgrundliggende` |
+
+Names (in DST's own spelling) and coverage are from [DST's register
+overview](https://www.dst.dk/extranet/forskningvariabellister/Oversigt%20over%20registre.html),
+read in November 2026. The column names are from DST's variable lists, linked
+from each register in [Overview of registers](register-reference.qmd). Every
+register uses its own names, so code written for one does not run on the next.
+
+- **Censor on `dod`.** It is the only one that covers the whole period on its
+  own ([Attach date of death and emigration](joins.qmd#death-emigration)).
+- **A study spanning several periods needs each cause-of-death register** for
+  its years. None of them tells you it is incomplete.
+- **`dodsaasg` and `dodsaarsager` both cover 2022.** Keep one row per person
+  when you stack them, so no death is counted twice.
+- **The codes are ICD-10 from 1994 and ICD-8 before**, so `dodsaars` changes
+  code system inside its own period ([Helweg-Larsen
+  2011](https://doi.org/10.1177/1403494811399958), *Scand J Public Health*).
+
+**Underlying or contributing cause.** The death certificate has a chain of up
+to four causes, from the immediate cause to the underlying cause, the disease
+that started the course that led to death. Conditions that contributed without
+being part of the chain go in a separate part of the certificate
+([Lægehåndbogen on the death certificate](https://www.sundhed.dk/sundhedsfaglig/laegehaandbogen/generelt/tilstande-og-sygdomme/retsmedicin/doedsattest/),
+in Danish). The register's underlying cause is chosen from the certificate by
+the WHO coding rules, so it can differ from the line the doctor wrote as the
+underlying cause. In `dodsaasg` the chosen cause is `c_dodtilgrundl_acme` and
+the doctor's own line is `c_dod_1d`. Cause-specific mortality is usually
+defined by the underlying cause. A definition that also counts contributing
+causes finds more deaths and answers a different question, so state which one
+you use.
+
+The example takes cardiovascular death after index from the two registers
+since 2002. Add `dodsaars` in the same way if your follow-up starts before
+2002. `dodsaars` and `dodsaasg` store the plain WHO code, without the `D` that
+LPR puts in front ([Only the patient registers have the
+D-prefix](understand-lpr.qmd#d-prefix-not-everywhere)), so the pattern has no
+`D`. Check the codes in `dodsaarsager` in your delivery the same way.
+
+```r
+library(fastreg) # read_register()
+library(dplyr) # %>%, semi_join(), bind_rows(), inner_join()
+library(tibble) # tibble()
+
+CAUSE_CODES <- "^I" # cardiovascular death, ICD-10 chapter IX (I00-I99) - change to your outcome
+
+# One table per register, renamed to the same three columns
+cod_2002 <- read_register("dodsaasg") %>% # 2002-2022
+  rename_with(tolower) %>%
+  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
+  select(pnr, death_date = d_dodsdato, underlying = c_dodtilgrundl_acme) %>%
+  collect()
+
+cod_2022 <- read_register("dodsaarsager") %>% # 2022 on
+  rename_with(tolower) %>%
+  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
+  select(pnr, death_date = doedsdato, underlying = doedsaarsag_tilgrundliggende) %>%
+  collect()
+
+cause_of_death <- bind_rows(cod_2002, cod_2022) %>%
+  mutate(death_date = as.Date(death_date)) %>%
+  distinct(pnr, .keep_all = TRUE) # deaths in 2022 can be in both registers: keep one row per person
+
+cv_death <- cohort %>%
+  select(row_id, pnr, index_date) %>%
+  inner_join(cause_of_death, by = "pnr") %>% # one death per person, so one row per cohort row
+  filter(death_date > index_date, grepl(CAUSE_CODES, underlying)) %>%
+  select(row_id, event_date = death_date)
+
+saveRDS(cv_death, "path/to/extract_cv_death.rds")
+```
+
+`cv_death` has the same shape as the hip fracture extract above, so the rest of
+the guide uses it the same way. Death from other causes then ends follow-up
+without the outcome, and is a competing event ([Competing
+risks](time-to-event.qmd#competing-risks)).
+
 ## Death and emigration dates for censoring {#censoring-dates}
 
 Extract the date of death from DOD (the register of deaths, column `doddato`)

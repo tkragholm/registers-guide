@@ -16,24 +16,10 @@ data, and what to do instead. If your code stopped with an error, go to
 ## 1. Four death registers - `dodsaars` stops in 2001 {#death-registers}
 
 Four registers have similar names, and the one whose name looks like "the death
-register" ended in 2001:
-
-  | Register       | DST's name           | Covers             | Use it for                |
-  | -------------- | -------------------- | ------------------ | ------------------------- |
-  | `dod`          | Døde i Danmark       | 1970-2025, ongoing | Censoring at death        |
-  | `dodsaars`     | Dødsårssagsregistret | 1970-2001, closed  | Cause of death, to 2001   |
-  | `dodsaasg`     | Dødsårsagsregister   | 2002-2022, closed  | Cause of death, 2002-2022 |
-  | `dodsaarsager` | Dødsårsagsregister   | 2022-2024, ongoing | Cause of death, 2022 on   |
-
-Names (in DST's own spelling) and coverage are from [DST's register
-overview](https://www.dst.dk/extranet/forskningvariabellister/Oversigt%20over%20registre.html),
-read in November 2026.
-
-The date of death is in `dod`, which covers the whole period on its own. The
-cause of death is split across the three others, so a study spanning 1995 to
-2024 needs all three, and none of them alone will tell you it is incomplete.
-`dodsaasg` and `dodsaarsager` both cover 2022, so check that deaths in 2022 are
-not counted twice when you stack them.
+register" ended in 2001. The date of death is in `dod`, which covers the whole
+period on its own. The cause of death is split across the three others, by
+period. The table of all four, with their columns, is under [Cause of death as
+an outcome](outcomes.qmd#cause-of-death).
 
 ::: {.callout-warning}
 **If you censor on `dodsaars`, everyone who died after 2001 looks alive.** There
