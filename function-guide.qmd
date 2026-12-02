@@ -567,7 +567,7 @@ you built the columns yourself with a shared prefix (`dx_`, `rx_`).
 
 Used in two places:
 
-1. **NMI (Nordic Multimorbidity Index) score** (Nordic Multimorbidity Index): sums the product of 0/1 flag
+1. **NMI (Nordic Multimorbidity Index) score**: sums the product of 0/1 flag
    columns and their individual weights → one weighted score per person, built
    to predict mortality.
 2. **Multimorbidity count**: sums all 0/1 flags → simple count of the number of

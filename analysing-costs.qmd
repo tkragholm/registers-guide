@@ -49,7 +49,7 @@ Decide what number you want before you choose a model.
 The comparison group is built in the same way as for any other outcome:
 
 - **Matched controls**: [Comparison cohort](comparison-cohort.qmd).
-- **Weighting**: [IP (inverse probability) weighting (IPTW)](weighting-iptw.qmd).
+- **Weighting**: [IP weighting (IPTW)](weighting-iptw.qmd).
 - **Regression standardisation** (the g-formula): fit a cost model, predict the
   cost for everyone as exposed and as unexposed, and average the two
   predictions. The fold-out on standardisation in [IP
