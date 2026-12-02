@@ -218,19 +218,6 @@ div.sourceCode code span.co {
   background-color: #0d3d7a;
 }
 
-// Chapter icon - page title only (hidden in menu, breadcrumb and side nav)
-.title-icon {
-  display: none;
-}
-
-h1.title .title-icon {
-  display: inline-block;
-  height: 1.5em;          // circle diameter = 150% of the title's text height
-  width: auto;
-  vertical-align: middle;
-  margin-right: 0.4em;    // same gap between icon and title on every page
-}
-
 /* ===== Feedback-widget, → Cloudflare Worker + D1 ===== */
 
 /* Tab fixed to the right edge, vertically centred */
@@ -322,7 +309,7 @@ h1.title .title-icon {
   border: none;
   font-size: 1.4rem;
   line-height: 1;
-  color: #888;
+  color: #595959;
   cursor: pointer;
 }
 #dsthelp-fb-close:hover { color: #333; }
