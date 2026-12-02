@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/drg_kontakter.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of DRG_KONTAKTER on one page](registers/drg_kontakter.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | `aktivitetsaar` | integer | date | Activity year |

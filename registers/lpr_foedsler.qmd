@@ -1,0 +1,67 @@
+---
+title: "LPR_FOEDSLER"
+subtitle: "LPR_FOEDSLER - Landspatientregistret - foedsler"
+pagetitle: "LPR_FOEDSLER register: columns, joins and years covered"
+description: "One row per birth-related contact, with maternity-specific facts (parity, antenatal visit counts, the newborn's weight and length)."
+---
+
+<!-- Generated from schema/registers/lpr_foedsler.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_FOEDSLER](../find-a-variable.html?register=lpr_foedsler).
+
+One row per birth-related contact, with maternity-specific facts (parity, antenatal visit counts, the newborn's weight and length). Carries no pnr: join to lpr_adm on recnum to reach the person - the mother, since the newborn is not necessarily a person with their own contact here.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("lpr_foedsler")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | one row per event |
+| Join key | `recnum` |
+| Documented years | 1995 to 2019 |
+| Refreshed | none, status period |
+| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_FOEDSLER%20-%20Landspatientregistret%20-%20f%C3%B8dsler.html) |
+
+::: {.callout-warning}
+This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
+:::
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [LPR_ADM](lpr_adm.qmd) | `recnum` | many-to-one | 1995 to 2019-03 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`recnum`** | character | join key | Contact identifier |
+
+<details>
+<summary>All other columns (8)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `d_smendto` | date | date | Last menstruation date |
+| `v_flernr` | character | value | Child number in a multiple birth (a-f) |
+| `v_jmbes` | numeric | value | Number of midwife visits |
+| `v_langde` | numeric | value | Newborn length, cm |
+| `v_lbes` | numeric | value | Number of doctor visits |
+| `v_paritet` | numeric | value | Parity (completed pregnancies, including stillbirths and this birth) |
+| `v_spbes` | numeric | value | Number of specialist doctor visits |
+| `v_vagt` | numeric | value | Newborn weight, grams |
+
+- **`d_smendto`:** Used to estimate gestational age - a self-reported/clinically-estimated date, not confirmed against any independent source in this schema.
+- **`v_flernr`:** Letter-coded (a-f), not numeric - the same multiple-birth concept as mfrhjmfo.yaml/mfrdfoed.yaml's own BARNSNUMMER_FLERFOLDSFOEDSEL, but with a different value encoding.
+
+</details>
+
+**Worth knowing:**
+
+- **`recnum`:** Joins to the MOTHER's contact in lpr_adm - the newborn is not assumed to have its own recnum here.
+
+## Sources and verification
+
+Column facts: 9 from DST's variable list. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.

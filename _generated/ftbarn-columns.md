@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/ftbarn.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of FTBARN on one page](registers/ftbarn.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`PNR`** | character | join key | Personal identifier |

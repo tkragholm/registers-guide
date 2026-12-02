@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/dod.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of DOD on one page](registers/dod.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`pnr`** | character | join key | Personal identifier |

@@ -21,6 +21,10 @@ OUT <- Sys.getenv("SCHEMA_TABLES_OUT",
                   unset = file.path(schema_root(), "..", "_generated"))
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 
+# The register pages and the join graph live in their own file.
+source(file.path(dirname(sub("--file=", "",
+  grep("--file=", commandArgs(FALSE), value = TRUE)[1])), "schema-pages.R"), local = TRUE)
+
 # Helpers ----------------------------------------------------------------------
 
 md_table <- function(df, align = NULL) {
@@ -47,6 +51,17 @@ code_values <- function(cs) {
     lab <- lk[[k]]$da
     if (is.null(lab)) paste0("`", k, "`") else paste0("`", k, "` ", lab)
   }, character(1)), collapse = ", ")
+}
+
+# What one row is, in words. NULL for `unknown`.
+grain_text <- function(r) {
+  switch(r$one_row_per %||% "unknown",
+    person                = "one row per person",
+    person_reference_date = "one row per person per period",
+    event_from_person     = "one row per event",
+    expand_from_parent    = "several rows per record in the parent table",
+    household_year        = "one row per family per year",
+    NULL)
 }
 
 # Years two registers both cover ------------------------------------------------
@@ -80,13 +95,18 @@ overlap_years <- function(a, b) {
 
 # Build one register -----------------------------------------------------------
 
-build_register <- function(id, schema = load_schema()) {
+# The body of a register's section: its columns, joins, value sets and notes.
+# `with_joins = FALSE` leaves the join key and the join list out, for the
+# register page, which has a table of joins of its own. `page_link` adds a link
+# to the register page at the top.
+register_body <- function(id, schema, with_joins = TRUE, page_link = FALSE) {
   reg <- get_register(id, schema)
-  out <- c(
-    paste0("<!-- Generated from schema/registers/", id,
-           ".yaml by tools/build-schema-tables.R. Do not edit by hand. -->"),
-    ""
-  )
+  out <- character()
+  if (page_link) {
+    out <- c(out, paste0(
+      "[All of ", toupper(id), " on one page](registers/", id, ".qmd): joins with the ",
+      "years both registers cover, sources, and where the guide uses it."), "")
+  }
 
   # 1. the columns
   cols <- data.frame(
@@ -161,11 +181,11 @@ build_register <- function(id, schema = load_schema()) {
   }
 
   # 2. joins - this is what "Household key - join to FAIK" used to say in a cell
-  if (length(reg$join_keys)) {
+  if (with_joins && length(reg$join_keys)) {
     out <- c(out, paste0("**Join key:** ",
                          paste0("`", unlist(reg$join_keys), "`", collapse = ", "), "."), "")
   }
-  if (length(reg$relationships)) {
+  if (with_joins && length(reg$relationships)) {
     lines <- vapply(reg$relationships, function(r) {
       card <- gsub("_", "-", r$cardinality %||% "")
       paste0("- `", r$key, "` joins to **", toupper(r$to), "**",
@@ -257,7 +277,16 @@ build_register <- function(id, schema = load_schema()) {
   # emitting them here would put the generator and the hook in permanent
   # disagreement and the drift check would never pass.
   while (length(out) && !nzchar(out[length(out)])) out <- out[-length(out)]
+  out
+}
 
+build_register <- function(id, schema = load_schema()) {
+  out <- c(
+    paste0("<!-- Generated from schema/registers/", id,
+           ".yaml by tools/build-schema-tables.R. Do not edit by hand. -->"),
+    "",
+    register_body(id, schema, page_link = id %in% register_page_ids(schema))
+  )
   path <- file.path(OUT, paste0(id, "-columns.md"))
   writeLines(out, path)
   cat("wrote", normalizePath(path, mustWork = FALSE), "\n")
@@ -431,14 +460,7 @@ build_variable_index <- function(schema = load_schema()) {
       # spent the most effort establishing, and a reader who has just found a
       # column needs it before anything else: it decides whether a join
       # multiplies their rows.
-      paste0('"grain":', json_string(switch(
-        r$one_row_per %||% "unknown",
-        person                = "one row per person",
-        person_reference_date = "one row per person per period",
-        event_from_person     = "one row per event",
-        expand_from_parent    = "several rows per record in the parent table",
-        household_year        = "one row per family per year",
-        NULL))),
+      paste0('"grain":', json_string(grain_text(r))),
       paste0('"scope":', json_string(r$scope)),
       paste0('"deprecated":', if (isTRUE(r$deprecated)) "true" else "false"),
       # Lets Find a variable prefer the register a reader already knows about
@@ -449,6 +471,7 @@ build_variable_index <- function(schema = load_schema()) {
       paste0('"overlap_note":', json_string(if (is.null(r$overlap_note)) NULL
                                             else gsub("\\s+", " ", r$overlap_note))),
       paste0('"cadence":', json_string(r$update_cadence)),
+      paste0('"page":', if (rid %in% register_page_ids(schema)) "true" else "false"),
       paste0('"coverage_from":', json_string(r$coverage$from)),
       paste0('"coverage_to":', json_string(r$coverage$to)),
       # The joins as data: target, the key on each side, cardinality and the
@@ -518,4 +541,5 @@ build_variable_index <- function(schema = load_schema()) {
 schema <- load_schema()
 for (id in names(schema$registers)) build_register(id, schema)
 build_overview(schema)
+build_register_pages(schema)
 build_variable_index(schema)

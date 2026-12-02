@@ -1,0 +1,86 @@
+---
+title: "MFRDFOED"
+subtitle: "MFRDFOED - Dødfødsler fra det medicinske fødselsregister"
+pagetitle: "MFRDFOED register: columns, joins and years covered"
+description: "Clinical detail on stillbirths from the 1997-2018 Medical Birth Register, with the key FK_MFR."
+---
+
+<!-- Generated from schema/registers/mfrdfoed.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of MFRDFOED](../find-a-variable.html?register=mfrdfoed).
+
+Clinical detail on stillbirths from the 1997-2018 Medical Birth Register, with the key FK_MFR. DST's documentation does not say whether every row here also has a row in mfr.yaml: check in your own delivery.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("mfrdfoed")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | one row per event |
+| Join key | `FK_MFR` |
+| Documented years | 1997 to 2018 |
+| Refreshed | status period |
+| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+
+::: {.callout-warning}
+This register is closed. Check that it still covers your period.
+:::
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [MFR](mfr.qmd) | `FK_MFR` and `cpr_barn` | one-to-one | 1997 to 2018 |
+| [BEF](bef.qmd) | `CPR_MODER` and `pnr` | many-to-one | 1997 to 2018 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`FK_MFR`** | character | join key |  |
+| `LEVENDE_ELLER_DOEDFOEDT` | character | code |  |
+
+<details>
+<summary>All other columns (17)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`CPR_MODER`** | character | join key |  |
+| **`CPR_FADER`** | character | join key |  |
+| `FOEDSELSDATO` | date | date |  |
+| `FOEDSELSKLOKKESLAET` | character | value |  |
+| `KOEN_BARN` | character | code |  |
+| `BARNSNUMMER_FLERFOLDSFOEDSEL` | numeric | value |  |
+| `GESTATIONSALDER_UGER` | numeric | value |  |
+| `GESTATIONSALDER_DAGE_EFTER_UGER` | numeric | value |  |
+| `FOSTERPRAESENTATION` | character | code |  |
+| `VAEGT_BARN` | numeric | value |  |
+| `LAENGDE_BARN` | numeric | value |  |
+| `HOVEDOMFANG` | numeric | value |  |
+| `ABDOMINALOMFANG` | numeric | value |  |
+| `PLACENTAVAEGT` | numeric | value |  |
+| `MISDANNELSER` | character | code |  |
+| `SYGEHUS` | character | code |  |
+| `BEMAERKNING` | character | value |  |
+
+- **`CPR_FADER`:** The father's CPR-number - a column mfr.yaml and mfrhjmfo.yaml do not carry, specific to this stillbirth-detail table.
+- **`KOEN_BARN`:** Value codes not given by DST's page - not confirmed to share `koen` or `mfr_koen`'s encoding.
+- **`BARNSNUMMER_FLERFOLDSFOEDSEL`:** The child's number within a multiple birth, by the variable name - matching mfrhjmfo.yaml's own BARNSNUMMER_FLERFOLDSFOEDSEL.
+- **`FOSTERPRAESENTATION`:** Not confirmed to share mfr_fosterpraesentation.yaml's DUP*/RGAD* SKS coding - this register predates the 2019+ restructuring entirely.
+- **`MISDANNELSER`:** Congenital malformations, by the variable name - matching mfrhjmfo.yaml's own MISDANNELSER.
+- **`SYGEHUS`:** A hospital identifier, unencoded by name - not confirmed whether this is a SHAK code or something else, DST's page does not say.
+- **`BEMAERKNING`:** A free-text remark field, by the variable name (bemærkning = remark/comment).
+
+</details>
+
+*No published source gives a data type for 19 of these 19 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+**Worth knowing:**
+
+- **`FK_MFR`:** Foreign key back to mfr.yaml, same pattern as mfrhjmfo.yaml - not confirmed to match mfr's own cpr_barn specifically.
+- **`LEVENDE_ELLER_DOEDFOEDT`:** Present here too even though this register is specifically the stillbirth detail table - presumably always "stillbirth" for every row, but not confirmed as a constant by DST's documentation.
+
+## Sources and verification
+
+Column facts: 19 from DST's variable list. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.

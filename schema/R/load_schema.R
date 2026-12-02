@@ -9,18 +9,24 @@ if (!requireNamespace("yaml", quietly = TRUE)) {
 }
 
 # Root of the schema, i.e. the directory holding registers/ and code-systems/.
+# Both are required: the guide has a registers/ folder of its own (the generated
+# register pages), which alone must not be taken for the schema.
+is_schema_dir <- function(d) {
+  dir.exists(file.path(d, "registers")) && dir.exists(file.path(d, "code-systems"))
+}
+
 # Derived from this file's own location so it works from any working directory.
 schema_root <- function() {
   this <- sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])
   if (!is.na(this) && nzchar(this)) {
     candidate <- normalizePath(file.path(dirname(this), ".."), mustWork = FALSE)
-    if (dir.exists(file.path(candidate, "registers"))) return(candidate)
+    if (is_schema_dir(candidate)) return(candidate)
   }
   # Fall back to walking up from the working directory.
   d <- normalizePath(getwd(), mustWork = FALSE)
   repeat {
     if (dir.exists(file.path(d, "schema", "registers"))) return(file.path(d, "schema"))
-    if (dir.exists(file.path(d, "registers"))) return(d)
+    if (is_schema_dir(d)) return(d)
     parent <- dirname(d)
     if (identical(parent, d)) stop("Could not locate the schema directory.")
     d <- parent

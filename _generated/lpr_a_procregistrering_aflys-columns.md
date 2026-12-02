@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/lpr_a_procregistrering_aflys.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of LPR_A_PROCREGISTRERING_AFLYS on one page](registers/lpr_a_procregistrering_aflys.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | `PROC_KODE` | character | code | Procedure code |

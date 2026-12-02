@@ -1,0 +1,100 @@
+---
+title: "LPR_A_PROCREGISTRERING_AFLYS"
+subtitle: "LPR_A_PROCREGISTRERING_AFLYS - Landspatientregistret (LPR3) - Aflyste procedureregistreringer"
+pagetitle: "LPR_A_PROCREGISTRERING_AFLYS register: columns, joins and years covered"
+description: "One row per procedure registration that was cancelled/withdrawn rather than carried out, mirroring lpr_a_procregistrering's column structure (parent/child procedure co..."
+---
+
+<!-- Generated from schema/registers/lpr_a_procregistrering_aflys.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_A_PROCREGISTRERING_AFLYS](../find-a-variable.html?register=lpr_a_procregistrering_aflys).
+
+One row per procedure registration that was cancelled/withdrawn rather than carried out, mirroring lpr_a_procregistrering's column structure (parent/child procedure codes, timestamps, producing unit). Not a subset of lpr_a_procregistrering: a cancelled procedure registration is not expected to also appear there.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("lpr_a_procregistrering_aflys")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | one row per event |
+| Join key | `DW_EK_FORLOEB`, `DW_EK_KONTAKT` |
+| Documented years | 2019 to 2023 |
+| Refreshed | annual, course |
+| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+
+::: {.callout-warning}
+This register is closed. Check that it still covers your period.
+:::
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [LPR_A_FORLOEB](lpr_a_forloeb.qmd) | `DW_EK_FORLOEB` | many-to-one | 2019 to 2023 |
+| [LPR_A_KONTAKT](lpr_a_kontakt.qmd) | `DW_EK_KONTAKT` | many-to-one | 2019 to 2023 |
+| [LPR_A_SGHOPHOLD](lpr_a_sghophold.qmd) | `DW_SK_SYGEHUSOPHOLD` | many-to-one | 2019 to 2023 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `PROC_KODE` | character | code | Procedure code |
+
+<details>
+<summary>All other columns (18)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`DW_EK_FORLOEB`** | character | join key | Course identifier |
+| **`DW_EK_KONTAKT`** | character | join key | Contact identifier |
+| `DW_EK_PROCEDUREREGISTRERING` | character | identifier | Procedure registration identifier |
+| **`DW_SK_SYGEHUSOPHOLD`** | character | join key | Hospital stay identifier |
+| `FLAG_PROC_UDEN_KONT` | character | code | Procedure without a contact |
+| `LPRINDBERETNINGSSYSTEM` | character | code | Reporting system |
+| `PROC_INDB_TIDSPUNKT` | datetime | date | Procedure reporting time |
+| `PROC_KODE_TEKST` | character | derived | Procedure code, text |
+| `PROC_KODE_TYPE` | character | code | Procedure code type |
+| `PROC_KODE_TYPE_TEKST` | character | derived | Procedure code type, text |
+| `PROC_PARENT_KODE` | character | code | Parent procedure code |
+| `PROC_PARENT_KODE_TEKST` | character | derived | Parent procedure code, text |
+| `PROC_PARENT_KODE_TYPE` | character | code | Parent procedure code type |
+| `PROC_PARENT_KODE_TYPE_TEKST` | character | derived | Parent procedure code type, text |
+| `PROC_SLUTTIDSPUNKT` | datetime | date | Procedure end |
+| `PROC_STARTTIDSPUNKT` | datetime | date | Procedure start |
+| `PROD_ENH` | character | code | Producing unit code |
+| `PROD_INST` | character | code | Producing institution code |
+
+- **`DW_EK_PROCEDUREREGISTRERING`:** Not confirmed to share lpr_a_procregistrering's own key space, even though the column is named identically.
+- **`DW_SK_SYGEHUSOPHOLD`:** Same surrogate-key pattern as lpr_a_procregistrering.yaml's own dw_sk_sygehusophold and lpr_a_sghophold.yaml's own key pair.
+- **`FLAG_PROC_UDEN_KONT`:** Same concept as lpr_a_procregistrering.yaml's own flag_proc_uden_kont: flags a row with no contact attached, so a plain inner join to lpr_a_kontakt drops it silently.
+- **`PROC_KODE_TYPE`:** Same 'P' (procedure) vs '+' (add-on code) distinction documented on lpr_a_procregistrering.yaml's own proc_kode_type - not independently confirmed here since DST gives no label.
+- **`PROC_PARENT_KODE`:** An add-on code points at the procedure it belongs to, same nesting pattern as lpr_a_procregistrering.yaml.
+- **`PROC_SLUTTIDSPUNKT`:** For a cancelled registration, likely the planned rather than actual end - not confirmed by any documentation found.
+- **`PROC_STARTTIDSPUNKT`:** Likely the planned rather than actual start, for the same reason as proc_sluttidspunkt - not confirmed.
+
+</details>
+
+*No published source gives a data type for 19 of these 19 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+<details>
+<summary>Value sets for the coded columns (2)</summary>
+
+| Code system | Values |
+| --- | --- |
+| `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
+| `sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
+
+- **`lprindberetningssystem`:** Confirm the exact strings with `count(lprindberetningssystem)` before relying on "LPR2" or "LPR1" in a filter: they are well-established as concepts in this guide, but nobody has confirmed the literal value on a delivery the way it was done for "LPR3". "MiniPAS" is safe to rely on, since kont_type.yaml's coalescing logic already depends on it being exactly that string. This column is unrelated to LPR_F vs LPR_A: that choice is made before you open a file, this one lives inside the file you already chose.
+- **`sks`:** The codes are hierarchical, so a prefix match selects a whole branch. That also makes it easy to select more than you meant: check how many characters your intended group actually needs before filtering with starts_with().
+
+Where these values come from:
+
+- **`lprindberetningssystem`:** [No DST/Sundhedsdatastyrelsen kodeark for this column exists; the value set below is reconstructed from what was seen on one project delivery and is described elsewhere in this guide (this pitfalls page, and kont_type.yaml), not from a published code list.](https://registerguide.org/dst-pitfalls.html#lpr-a-not-pure-lpr3).
+- **`sks`:** [SKS browser (medinfo.dk)](https://medinfo.dk/sks/brows.php).
+
+</details>
+
+## Sources and verification
+
+Column facts: 19 from DST's variable list. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.

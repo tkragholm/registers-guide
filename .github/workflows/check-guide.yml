@@ -7,7 +7,7 @@ name: Check guide
 #
 # What it checks: every R block parses, called functions exist, internal links
 # and anchors resolve, the house rules hold, the schema is valid, the generated
-# files (_generated/ and assets/variables.json) match their sources, and the
+# files (_generated/, registers/ and assets/variables.json) match their sources, and the
 # search index can still be built.
 #
 # If it fails on the generated tables, run `just build-schema-tables` and

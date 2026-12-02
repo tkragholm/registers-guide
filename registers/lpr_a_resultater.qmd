@@ -1,0 +1,95 @@
+---
+title: "LPR_A_RESULTATER"
+subtitle: "LPR_A_RESULTATER - Landspatientregistret (LPR3) - Oplysninger om resultatindberetninger"
+pagetitle: "LPR_A_RESULTATER register: columns, joins and years covered"
+description: "One row per mandatory result report (resultatindberetning): a report required to a specific external registry or purpose, triggered by a specific value elsewhere in th..."
+---
+
+<!-- Generated from schema/registers/lpr_a_resultater.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_A_RESULTATER](../find-a-variable.html?register=lpr_a_resultater).
+
+One row per mandatory result report (resultatindberetning): a report required to a specific external registry or purpose, triggered by a specific value elsewhere in the LPR3 reporting (e.g. a cancer diagnosis triggers a required cancer-registry report, trigger type "Diagnose", trigger code "RAA01"). Replaces LPR2's mandatory addendum coding, which used to live as an addendum to a diagnosis/procedure, in the accident variables/table, or in the birth table. No unique key: a row hangs on the contact or course it was registered against.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("lpr_a_resultater")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | one row per event |
+| Join key | `DW_EK_FORLOEB`, `DW_EK_KONTAKT` |
+| Documented years | 2019 to 2025 |
+| Refreshed | annual, course |
+| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_A_RESULTATER%20-%20Landspatientregistret%20(LPR3)%20-%20Oplysninger%20om%20resultatindberetninger.html) |
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [LPR_A_FORLOEB](lpr_a_forloeb.qmd) | `DW_EK_FORLOEB` | many-to-one | 2019 to 2025 |
+| [LPR_A_KONTAKT](lpr_a_kontakt.qmd) | `DW_EK_KONTAKT` | many-to-one | 2019 to 2025 |
+| [LPR_A_PROCREGISTRERING](lpr_a_procregistrering.qmd) | `DW_EK_PROCEDUREREGISTRERING` | many-to-one | 2019 to 2025 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `RES_INDB` | character | code | Result report type code |
+
+<details>
+<summary>All other columns (22)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`DW_EK_FORLOEB`** | character | join key | Course identifier |
+| **`DW_EK_KONTAKT`** | character | join key | Contact identifier |
+| **`DW_EK_PROCEDUREREGISTRERING`** | character | join key | Procedure registration identifier |
+| `DW_EK_RESULTATINDBERETNING` | character | identifier | Result report identifier |
+| `LPRINDBERETNINGSSYSTEM` | character | code | Reporting system |
+| `RES_INDB_ANS` | character | code | Result reported by code |
+| `RES_INDB_ANS_INST` | character | code | Responsible institution code |
+| `RES_INDB_LPR_ENTITY_ID` | character | code | Result report LPR entity ID |
+| `RES_INDB_STATUS` | character | code | Result report status code |
+| `RES_INDB_STATUS_TEKST` | character | derived | Result report status, text |
+| `RES_INDB_TEKST` | character | derived | Result report type, text |
+| `RES_INDB_TIDSPUNKT` | datetime | date | Result report time |
+| `RES_TYPE` | character | code | Result value type code |
+| `RES_TYPE_TEKST` | character | derived | Result value type, text |
+| `RES_UDFOERT_TIDSPUNKT` | datetime | date | Result performed time |
+| `RES_VAERDI_PNR` | character | value | Result value, personal-number type |
+| `RES_VAERDI_TAL` | numeric | value | Result value, numeric type |
+| `RES_VAERDI_TEKST` | character | value | Result value, text type |
+| `RES_VAERDI_TIDSPUNKT` | datetime | value | Result value, datetime type |
+| `TRIGGERKODE` | character | code | Trigger code |
+| `TRIGGERKODE_TEKST` | character | derived | Trigger, text |
+| `TRIGGERTYPE` | character | code | Trigger type code |
+
+- **`DW_EK_FORLOEB`:** A result report is always tied to at least a course, per LPR3_F's guidance (section 3.7) - dw_ek_forloeb should be the most reliably populated of the three join keys here.
+- **`RES_INDB_ANS`:** Reads as the responsible (ansvarlig) reporter of the result - not confirmed by DST documentation beyond the column name.
+- **`RES_TYPE`:** Marks which of the four RES_VAERDI_* typed columns is actually populated for this row - not confirmed by DST documentation, inferred from the four parallel typed value columns below.
+- **`RES_UDFOERT_TIDSPUNKT`:** When the underlying clinical event happened, distinct from res_indb_tidspunkt (when the report was submitted).
+- **`RES_VAERDI_PNR`:** One of four typed value columns (PNR/TAL/TEKST/TIDSPUNKT) for the same underlying result - only one should be populated per row, per res_type. Not confirmed by DST documentation.
+
+</details>
+
+*No published source gives a data type for 20 of these 23 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+<details>
+<summary>Value sets for the coded columns (1)</summary>
+
+| Code system | Values |
+| --- | --- |
+| `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
+
+- **`lprindberetningssystem`:** Confirm the exact strings with `count(lprindberetningssystem)` before relying on "LPR2" or "LPR1" in a filter: they are well-established as concepts in this guide, but nobody has confirmed the literal value on a delivery the way it was done for "LPR3". "MiniPAS" is safe to rely on, since kont_type.yaml's coalescing logic already depends on it being exactly that string. This column is unrelated to LPR_F vs LPR_A: that choice is made before you open a file, this one lives inside the file you already chose.
+
+Where these values come from:
+
+- **`lprindberetningssystem`:** [No DST/Sundhedsdatastyrelsen kodeark for this column exists; the value set below is reconstructed from what was seen on one project delivery and is described elsewhere in this guide (this pitfalls page, and kont_type.yaml), not from a published code list.](https://registerguide.org/dst-pitfalls.html#lpr-a-not-pure-lpr3).
+
+</details>
+
+## Sources and verification
+
+Column facts: 20 from DST's variable list; 3 from Sundhedsdatastyrelsen's documentation. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.

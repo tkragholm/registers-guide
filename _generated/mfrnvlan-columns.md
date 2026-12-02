@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/mfrnvlan.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of MFRNVLAN on one page](registers/mfrnvlan.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`FK_MFR`** | character | join key |  |

@@ -1,0 +1,77 @@
+---
+title: "LAB_DM_FORSKER"
+subtitle: "Laboratoriedatabasens Forskertabel"
+pagetitle: "LAB_DM_FORSKER register: columns, joins and years covered"
+description: "One row per laboratory result attached to a request: a blood or other sample, its analyte code, the result and its unit."
+---
+
+<!-- Generated from schema/registers/lab_dm_forsker.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LAB_DM_FORSKER](../find-a-variable.html?register=lab_dm_forsker).
+
+One row per laboratory result attached to a request: a blood or other sample, its analyte code, the result and its unit. Very large - well over a billion rows - so filter before collecting.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("lab_dm_forsker")` |
+| Held by | Sundhedsdatastyrelsen, not DST |
+| One row is | one row per event |
+| Join key | `patient_cpr` |
+| Documented years | 2008 to 2025 |
+| Refreshed | event |
+| Source | [variable list](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/laboratoriedatabasen) |
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [BEF](bef.qmd) | `patient_cpr` and `pnr` | many-to-one | 2008 to 2025 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`patient_cpr`** | character | join key | Personal identifier |
+| `samplingdate` | date | date | Sampling date |
+| `analysiscode` | character | code | Analyte code |
+| `value` | character | value | Result |
+| `unit` | character | code | Unit |
+
+<details>
+<summary>All other columns (9)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `samplingtime` | character | value | Sampling time |
+| `resulttype` | character | code | Result type |
+| `laboratorium_idcode` | character | code | Laboratory identifier |
+| `referenceinterval_lowerlimit` | character | value | Reference interval, lower limit |
+| `referenceinterval_upperlimit` | character | value | Reference interval, upper limit |
+| `resultvalidation` | character | code | Result validation |
+| `rekvirent_id` | character | code | Requester identifier |
+| `rekvirent_idtype` | character | code | Requester identifier type |
+| `operator` | character | code | Operator |
+
+- **`samplingtime`:** Not in the narrower `lab_forsker` table.
+- **`resulttype`:** Whether the result is numeric or alphanumeric. Use it to split the two before converting anything.
+- **`laboratorium_idcode`:** A MedCom laboratory code. Coverage starts at different dates per laboratory, so this column is what tells you whether a gap in a series is clinical or administrative.
+- **`resultvalidation`:** Not in the narrower `lab_forsker` table.
+- **`operator`:** Carries the "less than" or "greater than" sign when a result is reported as below or above a detection limit. Ignoring it turns a censored value into an exact one.
+
+</details>
+
+*No published source gives a data type for 13 of these 14 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+**Worth knowing:**
+
+- **`patient_cpr`:** Results carrying only a replacement CPR number are filtered out before the research table is built, so every row here has a real personal identifier. The narrower `laboratorieproevesvar` table calls this column `cprnummer`.
+- **`samplingdate`:** When the sample was taken, not when the result was reported. This guide previously called the column `samplingdato`, which does not exist.
+- **`analysiscode`:** Which analysis was done, coded in NPU or the Danish DNK terminology. This is the column the guide used to call `npu`, which does not exist. Only NPU- and DNK-coded results reach the research table, about 95 per cent of all results: anything coded with a laboratory's own local code is absent.
+- **`value`:** Text, not a number. Alongside numeric results the table holds a fixed set of words: POSITIV, NEGATIV, NORMAL, IKKE PAAVIST, PAAVIST, INGEN VAEKST, FORHOEJET and the blood-type codes. as.numeric() turns every one of those into NA without warning, which drops exactly the samples where something was found. The narrower `laboratorieproevesvar` table calls this column `samplevalue`.
+- **`unit`:** Never compare values across laboratories without checking this. Different equipment and sample material mean the same analyte code can need different interpretation, within one laboratory over time as well.
+
+## Sources and verification
+
+Column facts: 14 from Sundhedsdatastyrelsen's documentation. Checked against the source between 2026-09-02 and 2026-09-02. Nothing here comes from data. Where the source is silent, the field says unverified.

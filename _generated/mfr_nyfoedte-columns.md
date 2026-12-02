@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/mfr_nyfoedte.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of MFR_NYFOEDTE on one page](registers/mfr_nyfoedte.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`DW_EK_Nyfoedt`** | character | join key | Newborn key |

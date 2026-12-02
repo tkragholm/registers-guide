@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/vnds_ind.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of VNDS_IND on one page](registers/vnds_ind.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`pnr`** | character | join key | Personal identifier |

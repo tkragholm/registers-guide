@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/lpr_a_forloeb.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of LPR_A_FORLOEB on one page](registers/lpr_a_forloeb.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`DW_EK_FORLOEB`** | character | join key | Course identifier |

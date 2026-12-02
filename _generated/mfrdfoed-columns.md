@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/mfrdfoed.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of MFRDFOED on one page](registers/mfrdfoed.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | **`FK_MFR`** | character | join key |  |

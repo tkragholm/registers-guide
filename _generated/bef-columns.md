@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/bef.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of BEF on one page](registers/bef.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
 | **`pnr`** | character | join key | Personal identifier | 1985 to 2026 |

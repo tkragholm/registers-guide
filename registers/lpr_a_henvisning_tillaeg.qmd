@@ -1,0 +1,72 @@
+---
+title: "LPR_A_HENVISNING_TILLAEG"
+subtitle: "LPR_A_HENVISNING_TILLAEG - Landspatientregistret (LPR3) - Henvisning_tillaeg"
+pagetitle: "LPR_A_HENVISNING_TILLAEG register: columns, joins and years covered"
+description: "One row per addendum code to a referral reason (henvisningsaarsag) registered on a contact or a course."
+---
+
+<!-- Generated from schema/registers/lpr_a_henvisning_tillaeg.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_A_HENVISNING_TILLAEG](../find-a-variable.html?register=lpr_a_henvisning_tillaeg).
+
+One row per addendum code to a referral reason (henvisningsaarsag) registered on a contact or a course. Reporting a referral reason is generally voluntary in LPR3 (regions/municipalities may require it locally), so this table can be empty or near-empty depending on delivery year. No unique key: a row hangs on the contact or course it was registered on.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("lpr_a_henvisning_tillaeg")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | one row per event |
+| Join key | `DW_EK_FORLOEB`, `DW_EK_KONTAKT` |
+| Documented years | 2019 to 2025 |
+| Refreshed | annual, course |
+| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [LPR_A_FORLOEB](lpr_a_forloeb.qmd) | `DW_EK_FORLOEB` | many-to-one | 2019 to 2025 |
+| [LPR_A_KONTAKT](lpr_a_kontakt.qmd) | `DW_EK_KONTAKT` | many-to-one | 2019 to 2025 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `HENV_AARSAG_TILL` | character | code | Referral reason addendum code |
+
+<details>
+<summary>All other columns (4)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`DW_EK_FORLOEB`** | character | join key | Course identifier |
+| **`DW_EK_KONTAKT`** | character | join key | Contact identifier |
+| `HENV_AARSAG_TILL_TEKST` | character | derived | Referral reason addendum, text |
+| `LPRINDBERETNINGSSYSTEM` | character | code | Reporting system |
+
+- **`DW_EK_KONTAKT`:** A referral reason can be registered on a course OR a contact (Sundhedsdatastyrelsen's LPR3_F guidance, section 3.10): a row here may have one of dw_ek_forloeb/dw_ek_kontakt populated and the other empty, not necessarily both.
+
+</details>
+
+*No published source gives a data type for 5 of these 5 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+<details>
+<summary>Value sets for the coded columns (1)</summary>
+
+| Code system | Values |
+| --- | --- |
+| `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
+
+- **`lprindberetningssystem`:** Confirm the exact strings with `count(lprindberetningssystem)` before relying on "LPR2" or "LPR1" in a filter: they are well-established as concepts in this guide, but nobody has confirmed the literal value on a delivery the way it was done for "LPR3". "MiniPAS" is safe to rely on, since kont_type.yaml's coalescing logic already depends on it being exactly that string. This column is unrelated to LPR_F vs LPR_A: that choice is made before you open a file, this one lives inside the file you already chose.
+
+Where these values come from:
+
+- **`lprindberetningssystem`:** [No DST/Sundhedsdatastyrelsen kodeark for this column exists; the value set below is reconstructed from what was seen on one project delivery and is described elsewhere in this guide (this pitfalls page, and kont_type.yaml), not from a published code list.](https://registerguide.org/dst-pitfalls.html#lpr-a-not-pure-lpr3).
+
+</details>
+
+## Sources and verification
+
+Column facts: 5 from DST's variable list. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.

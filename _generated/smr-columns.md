@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/smr.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of SMR on one page](registers/smr.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label |
 | --- | --- | --- | --- |
 | `k_adm_id` | character | identifier | Administration identifier |

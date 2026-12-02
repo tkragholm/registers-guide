@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/ind.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of IND on one page](registers/ind.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
 | **`pnr`** | character | join key | Personal identifier |  |

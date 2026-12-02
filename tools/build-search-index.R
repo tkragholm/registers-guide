@@ -186,7 +186,10 @@ rel_path <- sub(paste0("^", ROOT, "/"), "", qmd)
 not_a_page <- grepl("(^|/)[_.]", rel_path) | basename(rel_path) == "README.qmd"
 # Two real pages that are never the answer to a search: the "page not found"
 # page, and the search page itself.
-not_an_answer <- basename(rel_path) %in% c("404.qmd", "search.qmd")
+# The generated register pages in registers/ are reference tables, which Find a
+# variable searches. Indexed here they would crowd out the guide's own sections.
+not_an_answer <- basename(rel_path) %in% c("404.qmd", "search.qmd") |
+  grepl("^registers/", rel_path)
 qmd <- qmd[!not_a_page & !not_an_answer]
 
 entries <- list()

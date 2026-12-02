@@ -1,0 +1,64 @@
+---
+title: "LPR_PAS"
+subtitle: "Landspatientregistret - passiv ventetid"
+pagetitle: "LPR_PAS register: columns, joins and years covered"
+description: "One row per period of passive waiting time (ventetid patienten selv har forlaenget, fx ved udsaettelse), with a reason, its start/end dates, and which department/hospi..."
+---
+
+<!-- Generated from schema/registers/lpr_pas.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+
+This page is generated from the schema and describes the register as documented, not your delivery. See [Overview of registers](../register-reference.qmd) for all registers, or [search the columns of LPR_PAS](../find-a-variable.html?register=lpr_pas).
+
+One row per period of passive waiting time (ventetid patienten selv har forlaenget, fx ved udsaettelse), with a reason, its start/end dates, and which department/hospital the patient returned to when active treatment resumed. Carries no pnr: join to lpr_adm on recnum to reach the person.
+
+| Field | Value |
+| --- | --- |
+| Read as | `read_register("lpr_pas")` |
+| Held by | Statistics Denmark (DST) |
+| One row is | several rows per record in the parent table |
+| Join key | `recnum` |
+| Documented years | 1999 to 2019 |
+| Refreshed | none, status period |
+| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+
+::: {.callout-warning}
+This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
+:::
+
+## Joins
+
+| Joins to | Key | Cardinality | Years both cover |
+| --- | --- | --- | --- |
+| [LPR_ADM](lpr_adm.qmd) | `recnum` | many-to-one | 1999 to 2019-03 |
+
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+
+## Columns
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| **`recnum`** | character | join key | Contact identifier |
+
+<details>
+<summary>All other columns (6)</summary>
+
+| Column | Type | Role | Label |
+| --- | --- | --- | --- |
+| `c_passarsag` | character | code | Passive waiting time reason code |
+| `d_passldto` | date | date | Passive waiting time end date |
+| `d_passtdto` | date | date | Passive waiting time start date |
+| `c_tilbafd` | character | code | Return department code |
+| `c_tilbsgh` | character | code | Return hospital code |
+| `d_tilbdto` | date | date | Return date |
+
+- **`d_passldto`:** Read as the END date: this schema follows LPR2's own SLDTO=slut(end) / STDTO=start naming convention, confirmed on lpr_vente.yaml's matching d_vsldto/d_vstdto pair - not independently labelled by DST for this specific column.
+- **`d_passtdto`:** Read as the START date under the same SLDTO/STDTO convention as d_passldto above.
+- **`c_tilbafd`:** tilbage = back/return: the department the patient returned to once active treatment resumed, by the variable name.
+
+</details>
+
+*No published source gives a data type for 7 of these 7 columns, so the Type column is our own assumption. Check with `sapply(class)` on a row of your own data before relying on it, especially for code columns, which lose their leading zeros if they arrive as numbers.*
+
+## Sources and verification
+
+Column facts: 7 from DST's variable list. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.

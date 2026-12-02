@@ -272,6 +272,11 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
   // The register a column sits in decides how you join it and whether it is
   // still maintained. A searcher who lands on dodsaars.d_dodsdto needs to know
   // the register stops in 2001 before they use it for censoring.
+  // The register's own page when it has one, else DST's variable list.
+  function regHref(v) {
+    return (REG[v.register] || {}).page ? "registers/" + v.register + ".html" : v.source_url;
+  }
+
   function regLine(id) {
     var r = REG[id];
     if (!r) return "";
@@ -510,7 +515,7 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
           'different period from the rest of the register">' + esc(v.coverage) + "</span>");
       if (v.code_system) tags.push('<span class="vf-tag">codes: ' + esc(v.code_system) + "</span>");
       return '<div class="vf-hit">' +
-        '<div class="vf-reg"><a href="' + esc(v.source_url) + '">' + esc(v.register) + "</a>" +
+        '<div class="vf-reg"><a href="' + esc(regHref(v)) + '">' + esc(v.register) + "</a>" +
           regLine(v.register) + "</div>" +
         "<div>" + (v.label ? esc(v.label) : "<em>no label published</em>") +
         '<div class="vf-meta">' + tags.join("") + "</div>" +
@@ -681,7 +686,8 @@ what `3` meant in `c_pattype` before 2014. Working that out is normally the slow
 part, and where the codes are too many to list, the fold-out links to the
 classification instead.
 
-**Under the register name** you get how to join it, what period it covers, and a
+**The register name** links to that register's own page, where one exists, with all its
+columns, joins and sources. **Under it** you get how to join it, what period it covers, and a
 warning if it is closed. A column in `dodsaars` is fine for causes of death and
 wrong for censoring, and the search says so before you use it.
 

@@ -1,5 +1,7 @@
 <!-- Generated from schema/registers/faik.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
+[All of FAIK on one page](registers/faik.qmd): joins with the years both registers cover, sources, and where the guide uses it.
+
 | Column | Type | Role | Label | Years |
 | --- | --- | --- | --- | --- |
 | **`familie_id`** | character | join key | Household key | 1987 to 2024 |
