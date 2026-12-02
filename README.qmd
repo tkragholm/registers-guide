@@ -34,8 +34,6 @@ abide by its terms.
 ::: content-hidden
 <!-- TODO: Unhide when there are more contributors -->
 ### Contributors
-
-<!-- {{< include /includes/_contributors.qmd >}} -->
 :::
 
 ## Licensing
