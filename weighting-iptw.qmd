@@ -62,7 +62,7 @@ for any causal estimate):
 library(WeightIt) # weightit(): computes the weights
 library(cobalt) # bal.tab(), love.plot(): check balance
 
-df <- readRDS("path/to/analysis.rds") # analysis-ready dataset, one row per person (per person and index date if matched with replacement)
+df <- readRDS("path/to/analysis.rds") # analysis-ready dataset from Phase 12, one row per cohort row (row_id)
 df$calendar_year <- as.integer(format(df$index_date, "%Y")) # year of the index date
 
 W <- weightit(

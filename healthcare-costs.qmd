@@ -260,8 +260,8 @@ library(fastreg) # read_register()
 library(dplyr)
 library(readr)   # read_csv()
 
-# cohort: one row per person with pnr, index_date and censor_date (the end of
-# follow-up, as on Link your extracts)
+# cohort: one row per cohort row with row_id, pnr, index_date and censor_date
+# (the end of follow-up, as on Link your extracts)
 # price_index: one row per year with the columns year and index, taken from
 # StatBank PRIS8 or the Danish Regions' health price index (see Analysing costs)
 price_index <- read_csv("path/to/price_index.csv")
@@ -280,16 +280,17 @@ courses <- read_register("drg_sghforlob") %>%
   mutate(course_end = as.Date(course_end))          # datetime -> date, now in R
 
 hospital_cost <- courses %>%
-  inner_join(cohort %>% select(pnr, index_date, censor_date), by = "pnr") %>%
+  inner_join(cohort %>% select(row_id, pnr, index_date, censor_date), by = "pnr",
+             relationship = "many-to-many") %>%     # each course on each of the person's cohort rows
   filter(course_end > index_date, course_end <= censor_date) %>%   # ended during follow-up
   left_join(price_index, by = c("tariff_year" = "year")) %>%
   mutate(cost = cost * base_index / index) %>%      # from tariff-year prices to PRICE_YEAR prices
-  group_by(pnr) %>%
+  group_by(row_id) %>%
   summarise(hospital_cost = sum(cost), .groups = "drop")
 
-# A person with no course during follow-up has a cost of 0, not a missing value
+# A row with no course during follow-up has a cost of 0, not a missing value
 cohort <- cohort %>%
-  left_join(hospital_cost, by = "pnr") %>%
+  left_join(hospital_cost, by = "row_id") %>%
   mutate(hospital_cost = coalesce(hospital_cost, 0))
 ```
 

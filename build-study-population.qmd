@@ -478,11 +478,20 @@ stopifnot(n_distinct(exposed$pnr) == nrow(exposed))   # still one row per person
 on the index date is excluded here, and a comparison person who dies on that
 date cannot be drawn either, so the two groups are treated the same.
 
-**Without a comparison group,** this is your study population. Save it:
+**Without a comparison group,** this is your study population. Give each row
+an id and save it:
 
 ```r
-saveRDS(exposed, "path/to/full_cohort.rds")
+cohort <- exposed %>%
+  mutate(row_id = row_number())   # the row key every later page joins on
+
+saveRDS(cohort, "path/to/full_cohort.rds")
 ```
+
+With one row per person `row_id` adds nothing to `pnr`. The later pages join
+on it so that the same code also works for a matched comparison cohort, where a
+person can be in the cohort more than once (see [Comparison
+cohort](comparison-cohort.qmd#row-id)).
 
 ## Participant flow diagram (STROBE)
 

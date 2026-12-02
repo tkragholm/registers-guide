@@ -13,7 +13,7 @@ kept those eligible on their index date (the object `exposed` with `pnr`,
 `index_date` and `exposed = 1`). Here you build the comparison group: people who are not exposed,
 resemble the exposed on the variables you match on, and were at risk on the
 index date they are assigned. When you are done you have `full_cohort.rds` with
-both groups, a matched-set id and the index date per row.
+both groups, a matched-set id, the index date and a row id per row.
 
 If you would rather not match and instead adjust for confounders in the
 analysis, go to [Without matching](#without-matching-an-unmatched-comparison-group)
@@ -563,10 +563,13 @@ cohort <- bind_rows(
 **Both routes.** Compute age, check the result and save it:
 
 ```r
-# Age at index for EVERY row. The comparison rows come from the pool,
-# which has no age column, so without this line their age_at_index would be NA.
+# Age at index for EVERY row, as eligibility_at_index() computes it. The cohort
+# from Route A has no age column yet, so without this line it would be NA.
+# row_id: one id per cohort row, the key every later page joins on (see below).
 cohort <- cohort %>%
-  mutate(age_at_index = as.numeric(index_date - foed_dag) / 365.25)
+  mutate(age_at_index = as.numeric(index_date - foed_dag) / 365.25,
+         row_id       = row_number())
+stopifnot(n_distinct(cohort$row_id) == nrow(cohort))
 
 # The exposed must have exactly one row each
 stopifnot(n_distinct(exposed$pnr) == nrow(exposed))
@@ -589,38 +592,26 @@ sum(!cohort$match_id[cohort$exposed == 1] %in% n_per_exp$match_id) # exposed wit
 saveRDS(cohort, "path/to/full_cohort.rds")
 ```
 
-::: {.callout-important}
-**If the `count(pnr)` check above printed a number greater than 0, `pnr` alone
-is no longer a safe join key for anything measured relative to the index date.**
-Much of this guide shows the simple case with one row per `pnr` in `cohort`. With
-replacement, that is no longer true: the same `pnr` can carry several
-different `index_date`s, one per matched set it was drawn into. A downstream
-`left_join(..., by = "pnr")` - for outcomes, diagnoses, medication flags, SES
-variables, anything measured relative to `index_date` - will then silently
-mix values across that person's different index dates: no error, no `NA`,
-just a value from the wrong window attached to the wrong row.
+### One row key from here on: `row_id` {#row-id}
 
-The fix: give `cohort` a stable row id before you extract anything else,
-and use it (or `pnr` + `index_date` together, as the complete recipe in [Link
-your extracts](joins.qmd) does) as the join key from here on, instead of `pnr`
-alone:
+With replacement, `pnr` no longer identifies a row of `cohort`. The same person
+can be in several matched sets, each with its own `index_date`, and can also be
+a comparison person before becoming exposed. Everything you extract from now on
+is measured relative to a row's index date: the first outcome after index,
+emigration after index, comorbidity and socioeconomic position before index.
+A join or a `group_by()` on `pnr` alone would mix those values across a
+person's index dates, without an error or an `NA`.
 
-```r
-cohort <- cohort %>%
-  mutate(row_id = row_number()) # one id per cohort row - stays unique even if pnr repeats
+So every later page works on `row_id`. A recipe starts from `cohort %>%
+select(row_id, pnr, index_date)`, looks up the register by `pnr`, filters each
+row against its own `index_date`, reduces to one row per `row_id`, and is
+joined back onto the cohort by `row_id`. The same code is correct whether a
+person is in the cohort once or many times. The date of death is the one
+exception: it belongs to the person, whatever the index date, so it is joined
+on `pnr`.
 
-saveRDS(cohort, "path/to/full_cohort.rds") # save again, now with row_id
-```
-
-[Socioeconomic variables](socioeconomic-variables.qmd#row-id)
-works through this pattern end to end - why a plain `pnr` join goes wrong and
-how to carry the id through every subsequent extraction - use it as a
-template regardless of which variable you are attaching.
-
-If the `count(pnr)` check above printed 0 (no person drawn more than
-once), none of this applies: `pnr` alone is a safe join key
-throughout the rest of the guide, and you can ignore this callout entirely.
-:::
+`pnr` stays in the cohort. It is what you look up in the registers, and it is
+the cluster for the clustered standard errors above.
 
 `bind_rows()` here, and the `left_join()` you use next to attach outcomes and
 covariates, are explained in [Link your
@@ -686,10 +677,9 @@ Every one of these is something you cannot repair after the fact:
 
 ## Next step: extract outcomes and covariates for both groups {#what-now}
 
-You have `full_cohort.rds`: one row per person (per matched set, if drawn more
-than once) with `pnr` and `index_date` for both groups (exposed and comparison
-group). Use it in all subsequent
-extractions:
+You have `full_cohort.rds`: one row per person and matched set, with `row_id`,
+`pnr` and `index_date` for both groups (exposed and comparison group). Use it
+in all subsequent extractions:
 
 ```r
 cohort <- readRDS("path/to/full_cohort.rds")

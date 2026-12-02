@@ -81,26 +81,21 @@ your index dates fall on or after 1 October, you may include the index year
 
 ### The cohort: a row id and a baseline year {#row-id}
 
-Every recipe starts from `cohort`, one row per person and index date, with
-`pnr` and `index_date`. Two columns are added once and used everywhere:
+Every recipe starts from `cohort` from [Phase 10](build-study-population.qmd),
+with `row_id`, `pnr` and `index_date`. One column is added once and used
+everywhere:
 
 ```r
 library(dplyr) # mutate, left_join, group_by, summarise
 library(lubridate) # year()
 
-cohort <- cohort %>%
-  mutate(
-    row_id = row_number(), # one id per cohort row - stays unique even if a pnr repeats
-    year_baseline = year(index_date) - 1 # the year before index, see the timing table above
-  )
+cohort <- readRDS("path/to/full_cohort.rds") %>% # row_id, pnr, index_date
+  mutate(year_baseline = year(index_date) - 1) # the year before index, see the timing table above
 ```
 
 Every join uses `row_id` (to attach a finished category back to the cohort) or
-`pnr` + a year (to pull a value out of a register), never `pnr` alone. If your
-cohort has one row per person, this changes nothing. If a `pnr` can appear
-more than once (for example controls matched with replacement, see
-[Comparison cohort](comparison-cohort.qmd#step-4---assemble-validate-and-save)),
-`row_id` keeps each row's own index date apart.
+`pnr` + a year (to pull a value out of a register), never `pnr` alone, because
+each cohort row has its own index date ([why](comparison-cohort.qmd#row-id)).
 
 ### Open the registers {#open-registers}
 
@@ -872,10 +867,9 @@ cohort_ses %>% count(education_cat)
 cohort_ses %>% count(occupation_cat)
 cohort_ses %>% count(income_cat)
 
-# Save for Phase 12 (Assemble and prepare the dataset). pnr + index_date
-# identify the cohort row there; row_id is only used inside this script.
+# Save for Phase 12 (Assemble and prepare the dataset), keyed on row_id
 saveRDS(
-  cohort_ses %>% select(pnr, index_date, education_cat, occupation_cat, income_cat),
+  cohort_ses %>% select(row_id, education_cat, occupation_cat, income_cat),
   "path/to/extract_ses.rds"
 )
 ```

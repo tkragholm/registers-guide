@@ -85,26 +85,27 @@ library(survival) # tmerge(), tdc(), event()
 library(dplyr) # transmute(), left_join(), mutate()
 
 # tmerge() needs ONE time scale: days since index, for both the exit and the measurements
-# base         = one row per person: pnr, exit_day (end of follow-up), status (1 = outcome)
+# base         = one row per cohort row: row_id, pnr, exit_day (end of follow-up), status (1 = outcome)
 base <- df %>% # df = analysis-ready dataset (Phase 12)
-  transmute(pnr, age, exit_day = as.numeric(censor_date - index_date), status = outcome)
+  transmute(row_id, pnr, age, exit_day = as.numeric(censor_date - index_date), status = outcome)
 
-# measurements = many rows per person: pnr, day (time of the measurement), value
+# measurements = many rows per person: row_id, day (time since that row's index), value
 measurements <- measurements %>% # pnr, meas_date, value
-  left_join(df %>% select(pnr, index_date), by = "pnr") %>%
+  inner_join(df %>% select(row_id, pnr, index_date), by = "pnr",
+             relationship = "many-to-many") %>% # each measurement on each of the person's cohort rows
   mutate(day = as.numeric(meas_date - index_date)) # a negative day (before index) sets the baseline value
 
 d <- tmerge(
   base,
   base,
-  id = pnr, # initialise start/stop data from base
+  id = row_id, # initialise start/stop data from base
   outcome = event(exit_day, status)
 ) # define the event at the exit time
 
 d <- tmerge(
   d,
   measurements,
-  id = pnr, # add the time-varying variable
+  id = row_id, # add the time-varying variable
   measure = tdc(day, value)
 ) # tdc = time-dependent covariate
 # -> d now has tstart, tstop, outcome and measure (one row per interval)

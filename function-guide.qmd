@@ -868,8 +868,8 @@ with the finding have a date, those without have `NA`. Used everywhere when
 adding flags and covariates to the cohort.
 
 ```r
-full_cohort %>% # start with all cohort members
-  left_join(hip_fracture, by = "pnr") # all retained; only those with a hip fracture get a date
+full_cohort %>% # start with all cohort rows
+  left_join(hip_fracture, by = "row_id") # all retained; only those with a hip fracture get a date
 ```
 
 ### `bind_rows(df1, df2, ...)`

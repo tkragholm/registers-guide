@@ -20,8 +20,8 @@ itself (open lazily, filter, `collect()`) is the one from [Phase
 5](extraction-step-by-step.qmd) and [Phase 6](first-extraction.qmd), applied to
 each LPR period.
 
-The examples assume you already have a cohort: `cohort`, a data.frame with `pnr`
-and `index_date` per person, built in [Phase
+The examples assume you already have a cohort: `cohort`, a data.frame with
+`row_id`, `pnr` and `index_date` per row, built in [Phase
 10](build-study-population.qmd). That phase comes later and uses the pattern you
 learn here, so read them in order and come back to this code once your cohort
 exists. They also use `inner_join()` and `bind_rows()`, explained in [Phase
@@ -439,31 +439,33 @@ outcome <- all_dx %>%
   # 1. Keep only the diagnoses that count as your outcome
   filter(icd3 %in% CODES) %>%
 
-  # 2. Attach each person's index_date. inner_join also DROPS anyone who is not
-  #    in the cohort, so this filters and adds a column in one step.
+  # 2. Attach each cohort row's row_id and index_date. inner_join also DROPS
+  #    anyone who is not in the cohort, so this filters and adds columns in one
+  #    step. A person with several cohort rows gets each contact once per row.
   #    Use cohort_clean here once you have excluded prevalent cases (Phase 10).
-  inner_join(cohort %>% select(pnr, index_date), by = "pnr") %>%
+  inner_join(cohort %>% select(row_id, pnr, index_date), by = "pnr",
+             relationship = "many-to-many") %>%
 
   # 3. Keep only contacts AFTER index. This is what makes it an outcome rather
   #    than pre-existing disease. Use <= instead for a baseline covariate
   #    (convention: on or before index = prevalent, after index = outcome).
   filter(date_contact > index_date) %>%
 
-  # 4. Reduce to the FIRST event per person:
-  group_by(pnr) %>%              #    handle each person separately
+  # 4. Reduce to the FIRST event per cohort row:
+  group_by(row_id) %>%           #    handle each cohort row separately
   arrange(date_contact) %>%      #    oldest contact first
-  slice(1) %>%                   #    keep row 1 of each person = earliest contact
+  slice(1) %>%                   #    keep row 1 of each group = earliest contact
   ungroup() %>%                  #    remove the grouping again (see note below)
 
   # 5. Rename the surviving date to something that says what it is
-  select(pnr, event_date = date_contact)
+  select(row_id, event_date = date_contact)
 
 # Back onto the full cohort. left_join keeps EVERYONE, so people with no
 # diagnosis get NA in event_date - that is the correct value for "no event",
 # and they are censored at end of follow-up rather than dropped.
 result <- cohort %>%
-  distinct(pnr) %>%   # one row per person, also if a pnr is in the cohort more than once
-  left_join(outcome, by = "pnr")
+  select(row_id) %>%
+  left_join(outcome, by = "row_id")
 
 saveRDS(result, "path/to/extract_hip_fracture.rds")   # change filename for each new outcome
 ```
@@ -484,11 +486,8 @@ Three things to check in this block:
   a first-event date, since the date is the same, but it does if you also keep
   columns that differ between the two rows, such as the hospital or the specific
   ICD code.
-- **Repeated `pnr` in the cohort:** step 4 collapses to one row per `pnr`, and
-  the final `left_join()` is on `pnr` alone. If your cohort has repeated `pnr`
-  (e.g. a comparison group matched with replacement), that join can attach one
-  person's event to the wrong `index_date`. See [the callout on repeated `pnr`
-  on Comparison cohort](comparison-cohort.qmd#step-4---assemble-validate-and-save).
+- **Group on `row_id`, not `pnr`:** each cohort row has its own index date,
+  and a person can have several ([why](comparison-cohort.qmd#row-id)).
 
 Excluding prevalent cases (people who already had the diagnosis before the index
 date) happens in [Phase 10](build-study-population.qmd). Once you have
@@ -770,7 +769,7 @@ get_lpr_diagnoses <- function(pnr_vector, icd_codes = NULL, diagtypes = c("A", "
 **Use the function.** One call per extraction; only `CODES` changes:
 
 ```r
-cohort    <- readRDS("path/to/full_cohort.rds")
+cohort    <- readRDS("path/to/full_cohort.rds")   # row_id, pnr, index_date
 pnr_list  <- unique(cohort$pnr)
 
 # Fetch all A and B diagnoses for the cohort once (no icd_codes = everything)
@@ -785,12 +784,13 @@ CODES <- c("S72")   # hip fracture (example study)
 
 hip_fracture <- all_dx %>%
   filter(icd3 %in% CODES) %>%
-  inner_join(cohort %>% select(pnr, index_date), by = "pnr") %>%
+  inner_join(cohort %>% select(row_id, pnr, index_date), by = "pnr",
+             relationship = "many-to-many") %>%
   filter(date_contact > index_date) %>%
-  group_by(pnr) %>% arrange(date_contact) %>% slice(1) %>% ungroup() %>%
-  select(pnr, event_date = date_contact)
+  group_by(row_id) %>% arrange(date_contact) %>% slice(1) %>% ungroup() %>%
+  select(row_id, event_date = date_contact)
 
-result <- cohort %>% distinct(pnr) %>% left_join(hip_fracture, by = "pnr") # one row per person
+result <- cohort %>% select(row_id) %>% left_join(hip_fracture, by = "row_id") # one row per cohort row
 saveRDS(result, "path/to/extract_hip_fracture.rds")
 ```
 
@@ -824,7 +824,8 @@ library(tidyr) # replace_na
 
 # 1. Build your flags (one expression per variable)
 diagnosis_flags <- all_dx %>%
-  inner_join(cohort %>% distinct(pnr, index_date), by = "pnr") %>% # attach index_date (every index date the person has)
+  inner_join(cohort %>% select(row_id, pnr, index_date), by = "pnr",
+             relationship = "many-to-many") %>% # attach each cohort row's index_date
   filter(date_contact <= index_date) %>% # on or before index only (baseline covariate)
   mutate(
     dx_diabetes = icd3 %in% c("E10", "E11"),
@@ -832,28 +833,20 @@ diagnosis_flags <- all_dx %>%
     dx_heart_failure = str_detect(c_diag, "^DI50")
   )
 
-# 2. Collapse to one row per person and index date: any() = at least one in that window?
-#    index_date is in the grouping because the window "on or before index" is
-#    different for each index date the person has.
+# 2. Collapse to one row per cohort row: any() = at least one in that window?
 diagnosis_flags_collapsed <- diagnosis_flags %>%
-  group_by(pnr, index_date) %>%
+  group_by(row_id) %>%
   summarise(across(starts_with("dx_"), ~ as.integer(any(.))), .groups = "drop")
 
 # 3. Merge onto the cohort; people with no diagnosis get NA -> set to 0
 cohort_diagnoses <- cohort %>%
-  left_join(diagnosis_flags_collapsed, by = c("pnr", "index_date")) %>%
+  left_join(diagnosis_flags_collapsed, by = "row_id") %>%
   mutate(across(starts_with("dx_"), ~ replace_na(., 0)))
 ```
 
-It gives one 0/1 flag per comorbidity per person, ready to enter your model as
-covariates. (The same `group_by(pnr, index_date) %>% summarise(any(.))` pattern
-is used on the [Nordic Multimorbidity Index, NMI](nmi.qmd) page, for example.)
-
-Step 2 groups on `pnr` and `index_date`, and step 3 rejoins on both. If
-your cohort has one row per person, that gives the same result as `pnr` alone.
-If a `pnr` is repeated (e.g. a comparison group matched with replacement),
-it keeps each row's flags tied to that row's own index date, see [the callout on
-repeated `pnr` on Comparison cohort](comparison-cohort.qmd#step-4---assemble-validate-and-save).
+It gives one 0/1 flag per comorbidity per cohort row, ready to enter your model
+as covariates. (The same `group_by(row_id) %>% summarise(any(.))` pattern is
+used on the [Nordic Multimorbidity Index, NMI](nmi.qmd) page, for example.)
 
 ## Remove unwanted diagnoses {#clean-diagnoses}
 

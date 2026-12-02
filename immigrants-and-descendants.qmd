@@ -197,6 +197,8 @@ library(dplyr) # select, collect, inner_join, filter, arrange, distinct, left_jo
 library(lubridate) # year
 library(fastreg) # read_register
 
+cohort <- readRDS("path/to/full_cohort.rds") # row_id, pnr, index_date (Phase 10)
+
 # BEF, lazily; lower-case column names
 bef <- read_register("bef") %>%
   rename_with(tolower)

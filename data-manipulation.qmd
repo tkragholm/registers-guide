@@ -26,13 +26,13 @@ the cohort is kept.
 
 ## What is an analysis-ready dataset?
 
-An analysis-ready dataset has **one row per person** and **one column per
-variable** - what we call *wide format*:
+An analysis-ready dataset has **one row per cohort row** (`row_id`) and **one
+column per variable** - what we call *wide format*:
 
-  | `pnr` | `index_date` | `exposure` | `censor_date` | `followup_years` | `outcome` | `age` | `sex` | `nmi` |
-  | ----- | ------------ | ---------- | ------------- | ---------------- | --------- | ----- | ----- | ----------- |
-  | 001   | 2015-03-01   | 1          | 2022-07-14    | 7.4              | 0         | 58    | 2     | 12          |
-  | 002   | 2016-11-20   | 0          | 2019-11-20    | 3.0              | 1         | 63    | 1     | 7           |
+  | `row_id` | `pnr` | `index_date` | `exposure` | `censor_date` | `followup_years` | `outcome` | `age` | `sex` | `nmi` |
+  | -------- | ----- | ------------ | ---------- | ------------- | ---------------- | --------- | ----- | ----- | ----- |
+  | 1        | 001   | 2015-03-01   | 1          | 2022-07-14    | 7.4              | 0         | 58    | 2     | 12    |
+  | 2        | 002   | 2016-11-20   | 0          | 2019-11-20    | 3.0              | 1         | 63    | 1     | 7     |
 
 ::: {.callout-note}
 The example uses a **cohort study** with `exposure`, `outcome` and
@@ -55,18 +55,18 @@ one register, one topic. Example of what you typically have:
 
   | File                     | Contents                         | Key columns                                   |
   | ------------------------ | -------------------------------- | --------------------------------------------- |
-  | `full_cohort.rds`        | Cohort with index date           | `pnr`, `index_date`, `exposed`, `sex`, `foed_dag` |
-  | `extract_hip_fracture.rds` | First hip fracture diagnosis   | `pnr`, `event_date` (NA = none)               |
-  | `extract_nmi.rds`        | Mortality risk (NMI) at baseline | `pnr`, `index_date`, `nmi`                    |
-  | `extract_ses.rds`        | Socioeconomic variables          | `pnr`, `index_date`, `education_cat`, `occupation_cat`, `income_cat` |
+  | `full_cohort.rds`        | Cohort with index date           | `row_id`, `pnr`, `index_date`, `exposed`, `sex`, `foed_dag` |
+  | `extract_hip_fracture.rds` | First hip fracture diagnosis   | `row_id`, `event_date` (NA = none)            |
+  | `extract_nmi.rds`        | Mortality risk (NMI) at baseline | `row_id`, `nmi`                               |
+  | `extract_ses.rds`        | Socioeconomic variables          | `row_id`, `education_cat`, `occupation_cat`, `income_cat` |
 
 Date of death and emigration have no file of their own here: [Link your
 extracts](joins.qmd) reads them from DOD (the register of deaths) and VNDS (the migration register) when it attaches them.
 
 The goal of this phase is to assemble them into one dataset with `left_join()` -
 one new column per file. The cohort is the backbone: each extract is joined on
-via `pnr` (or `pnr` + `index_date` when the value is measured at index) and adds its columns - all cohort members are kept, and people with no
-match get `NA`.
+via `row_id`, the cohort's row id, and adds its columns - all cohort rows are
+kept, and rows with no match get `NA`.
 
 ::: {.callout-important}
 **Assemble only what you need.** It is tempting to keep all columns "just in

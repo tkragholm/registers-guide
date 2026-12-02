@@ -12,20 +12,20 @@ Use this page to turn your cohort and your separate extracts into the one
 analysis-ready dataset that every analysis page starts from. Your extracts from
 [Phase 6](first-extraction.qmd), [Extract from LPR (the National Patient Register)](extract-from-lpr.qmd) and
 [Phase 11](extract-variables.qmd) are stored as separate RDS (R's own file format, .rds) files. Once each
-extract is down to one row per person ([Long ↔ wide format](long-wide.qmd)),
+extract is down to one row per cohort row ([Long ↔ wide format](long-wide.qmd)),
 you join them onto the cohort, check the joins, and calculate follow-up time and
 the event variable. When you are done you have `analysis.rds`.
 
 *Paths and variable names in the examples are generic - replace them with your own.*
 
 ::: {.callout-important}
-**First get each extract down to one row per person.** `left_join()` only
-behaves predictably when the table you join on has **one row per key**
-(`pnr`, or `pnr` + `index_date`). Many register
-extracts have multiple rows per person (long format). Reduce them to one row per
-person with `group_by() + slice()` or `pivot_wider()` - explained in [Long ↔
-wide format](long-wide.qmd). This page assumes your extracts are already in
-that shape.
+**First get each extract down to one row per key.** `left_join()` only
+behaves predictably when the table you join on has **one row per key**: one
+row per `row_id`, the cohort's row id from [Phase
+10](comparison-cohort.qmd#row-id). Many register extracts have multiple rows
+per person (long format). Reduce them with `group_by() + slice()` or
+`pivot_wider()` - explained in [Long ↔ wide format](long-wide.qmd). This page
+assumes your extracts are already in that shape.
 :::
 
 ## Joins - link two tables {#joins-link-two-tables}
@@ -34,55 +34,55 @@ In register-based research you almost always work with data from **two or more
 tables** that need to be linked. All joins in `dplyr` take two tables and one
 key column they share (e.g. `pnr`).
 
-When you join your **finished person-level extracts onto the cohort**, the key
-is usually `pnr`. Inside a register it is other keys: joining contact and
-diagnosis in LPR, for instance, happens on `recnum` or `dw_ek_kontakt`, not
-`pnr` (see [the overview of LPR join keys](understand-lpr.qmd)). A value that
-is measured **relative to the index date** (socioeconomic position, a
-comorbidity score) is joined on `pnr` + `index_date`, so it still lands on the
-right row when the same person is in the cohort with more than one index date.
-The ER (entity-relationship) diagram below shows both - extracts joined onto the cohort:
+When you join your **finished extracts onto the cohort**, the key is
+`row_id`: one id per cohort row, so a value measured relative to the index
+date (the first outcome after index, socioeconomic position, a comorbidity
+score) lands on the row it was measured for ([why not
+`pnr`](comparison-cohort.qmd#row-id)). Inside a register it is other keys:
+you look a person up by `pnr`, and joining contact and diagnosis in LPR, for
+instance, happens on `recnum` or `dw_ek_kontakt` (see [the overview of LPR
+join keys](understand-lpr.qmd)). The ER (entity-relationship) diagram below
+shows extracts joined onto the cohort:
 
 ```{mermaid}
 erDiagram
-    full_cohort ||--o| extract_hip_fracture : "pnr"
-    full_cohort ||--o| extract_ses : "pnr + index_date"
-    full_cohort ||--o| extract_nmi : "pnr + index_date"
+    full_cohort ||--o| extract_hip_fracture : "row_id"
+    full_cohort ||--o| extract_ses : "row_id"
+    full_cohort ||--o| extract_nmi : "row_id"
     full_cohort {
-        string pnr PK
-        date index_date PK
+        int row_id PK
+        string pnr
+        date index_date
         int exposed
         string sex
         date foed_dag
     }
     extract_hip_fracture {
-        string pnr FK
+        int row_id FK
         date event_date
     }
     extract_ses {
-        string pnr FK
-        date index_date FK
+        int row_id FK
         string education_cat
         string occupation_cat
         string income_cat
     }
     extract_nmi {
-        string pnr FK
-        date index_date FK
+        int row_id FK
         int nmi
     }
 ```
 
 The key is marked PK (primary key) in the cohort and FK (foreign key) in each
 extract. The symbol `||--o|` is standard ER notation ("crow's foot"): `||` =
-exactly one, `o|` = zero or one. So the line reads: each person in the cohort
+exactly one, `o|` = zero or one. So the line reads: each row of the cohort
 matches **zero or one** row in the extract.
 
 This describes the **shape you must ensure before the join** - not something
-`left_join()` checks or fixes. If an extract has several rows per `pnr`,
+`left_join()` checks or fixes. If an extract has several rows per `row_id`,
 `left_join()` happily proceeds and duplicates the cohort rows (row explosion).
 That is why the callout above tells you to get each extract down to one row per
-person *first*, and why check 1 in [Validate your join](#validate-your-join)
+key *first*, and why check 1 in [Validate your join](#validate-your-join)
 afterwards (did the row count grow?).
 
 ### The joins you will use
@@ -93,7 +93,7 @@ library(dplyr) # left_join, inner_join, semi_join, anti_join
 # left_join: keep ALL rows from x, add columns from y
 # Persons in x without a match in y get NA.
 result <- cohort %>%
-  left_join(outcome, by = "pnr") # all cohort members retained; outcome = NA if no event
+  left_join(outcome, by = "row_id") # all cohort rows retained; outcome = NA if no event
 
 # inner_join: keep only rows with a match in BOTH tables
 result <- lpr_adm %>%
@@ -154,9 +154,9 @@ bef_akm <- bef %>%
   left_join(akm, by = c("pnr", "year")) # 2018 BEF joins only to 2018 AKM
 ```
 
-If instead you join two extracts that each have **one row per person** (e.g.
-finished person-level extracts onto the cohort), `pnr` alone is enough - there
-is no extra dimension to keep track of.
+If instead you join a finished extract onto the cohort, each has **one row per
+`row_id`**, and `row_id` alone is enough - there is no extra dimension to keep
+track of.
 
 ::: {.callout-warning}
 **Do not assume "one row per person per year" - check it.** A BEF delivery can
@@ -193,7 +193,7 @@ results. Always check these three things after a `left_join()`:
 nrow(cohort) # e.g. 4,823
 
 # Join:
-cohort2 <- cohort %>% left_join(outcome, by = "pnr")
+cohort2 <- cohort %>% left_join(outcome, by = "row_id")
 
 # Check 1: did the row count increase? Duplicated keys in outcome give extra rows.
 nrow(cohort2) # should still be 4,823
@@ -203,13 +203,13 @@ sum(!is.na(cohort2$event_date)) # number with outcome
 sum(is.na(cohort2$event_date)) # number without - expected censored?
 
 # Check 3: who did NOT match? (diagnostic - not necessarily an error)
-missing <- anti_join(cohort, outcome, by = "pnr") # pnr's not found in outcome
+missing <- anti_join(cohort, outcome, by = "row_id") # cohort rows not found in outcome
 nrow(missing) # 0 = all matched; > 0 = investigate
 ```
 
 ::: {.callout-tip}
-**`anti_join()` as diagnostics** `anti_join(cohort, outcome, by = "pnr")`
-returns the cohort members that are *not* found in the outcome table. Use it for
+**`anti_join()` as diagnostics** `anti_join(cohort, outcome, by = "row_id")`
+returns the cohort rows that are *not* found in the outcome table. Use it for
 "who in my cohort has no death date record?" (all alive - expected) or "who is
 missing from register X?" (unexpected - investigate).
 :::
@@ -274,7 +274,7 @@ library(tibble) # tibble()
 # (death_date, first_outcome_date ...); attach those fresh here, so no column
 # ends up twice (death_date.x / death_date.y).
 cohort <- readRDS("path/to/full_cohort.rds") %>%
-  select(pnr, index_date, exposed, sex, foed_dag,
+  select(row_id, pnr, index_date, exposed, sex, foed_dag,
          any_of(c("match_id", "crossover_date"))) # any_of(): kept if the column exists
 
 # Death dates from DOD:
@@ -307,42 +307,39 @@ vnds <- read_register("vnds") %>%              # without fastreg: open_dataset("
   select(pnr, haend_dato) %>%
   collect()
 
-emigration <- cohort %>%                         # the cohort has pnr + index_date
-  distinct(pnr, index_date) %>%                  # one row per person and index date
-  left_join(vnds, by = "pnr", relationship = "many-to-many") %>% # several index dates x several exits per person is expected here
+emigration <- cohort %>%
+  select(row_id, pnr, index_date) %>%
+  inner_join(vnds, by = "pnr", relationship = "many-to-many") %>% # every exit of the person, on each of their cohort rows
   filter(haend_dato > index_date) %>%            # only exits AFTER index - those are the ones that censor
-  group_by(pnr, index_date) %>%                  # per person AND index date: the answer depends on the index date
+  group_by(row_id) %>%                           # per cohort row: the answer depends on the index date
   arrange(haend_dato) %>%                        # oldest date first
   slice(1) %>%                                   # first exit after that index date
   ungroup() %>%                                  # release grouping
-  select(pnr, index_date, emigration_date = haend_dato) # rename haend_dato to emigration_date
+  select(row_id, emigration_date = haend_dato)   # rename haend_dato to emigration_date
 
-# Join: all cohort members retained; non-emigrants get emigration_date = NA
+# Join: all cohort rows retained; non-emigrants get emigration_date = NA
 cohort <- cohort %>%
-  left_join(emigration, by = c("pnr", "index_date")) # NA = no exit after index
+  left_join(emigration, by = "row_id") # NA = no exit after index
 ```
 
-The date of death is one date per person, so `pnr` alone is the right key. The
-emigration date depends on the index date, so it is keyed on `pnr` **and**
-`index_date`: a person who was drawn as a comparison person on two different
-dates then gets the right exit for each of them.
+The date of death is one date per person, so `pnr` is the right key. The
+emigration date depends on the index date, so it is found per `row_id`: a
+person who was drawn as a comparison person on two different dates gets the
+right exit for each of them.
 
 ## Attach covariates measured at index {#attach-covariates}
 
-Socioeconomic position and the NMI (Nordic Multimorbidity Index) score are measured relative to the index
-date, so they are joined on `pnr` + `index_date`. `distinct()` makes sure each
-extract has one row per key before the join.
+Socioeconomic position and the NMI (Nordic Multimorbidity Index) score are
+measured relative to the index date. Each extract has one row per `row_id`.
 
 ```r
-ses_data <- readRDS("path/to/extract_ses.rds") %>%    # education_cat, occupation_cat, income_cat
-  distinct(pnr, index_date, .keep_all = TRUE)
-nmi_data <- readRDS("path/to/extract_nmi.rds") %>%    # NMI score - see nmi.qmd
-  distinct(pnr, index_date, .keep_all = TRUE)
+ses_data <- readRDS("path/to/extract_ses.rds")    # row_id, education_cat, occupation_cat, income_cat
+nmi_data <- readRDS("path/to/extract_nmi.rds")    # row_id, nmi - see nmi.qmd
 
 n_before <- nrow(cohort)
 cohort <- cohort %>%
-  left_join(ses_data, by = c("pnr", "index_date")) %>%
-  left_join(nmi_data, by = c("pnr", "index_date"))
+  left_join(ses_data, by = "row_id") %>%
+  left_join(nmi_data, by = "row_id")
 stopifnot(nrow(cohort) == n_before)   # a join that multiplied rows stops here
 ```
 
@@ -395,10 +392,9 @@ end of study period. `death_date` and `emigration_date` were joined on
 
 ```r
 # Calculate follow-up time and event variable ----------------------------------
-# The outcome extract from Phase 9/11: pnr + event_date, one row per person
-hip_fracture <- readRDS("path/to/extract_hip_fracture.rds") %>%
-  distinct(pnr, event_date)
-cohort <- cohort %>% left_join(hip_fracture, by = "pnr") # NA = no event
+# The outcome extract from Phase 9/11: row_id + event_date, one row per cohort row
+hip_fracture <- readRDS("path/to/extract_hip_fracture.rds")
+cohort <- cohort %>% left_join(hip_fracture, by = "row_id") # NA = no event
 
 study_end <- as.Date("2024-12-31") # replace with your actual study end date (the same date as STUDY_END if you matched a comparison cohort in Phase 10)
 # format: "yyyy-mm-dd" (ISO 8601 - R's standard)
@@ -443,12 +439,9 @@ needs a dataset with several rows per person, see [Time-varying
 exposure](time-varying.qmd).
 
 **Zero or negative follow-up.** The outcome and emigration dates above are
-taken only *after* index, so they cannot give `time_days <= 0` as long as
-each `pnr` has one index date. If a `pnr` is in your cohort more than once
-(a comparison cohort matched with replacement), an outcome found after one of
-its index dates can lie before another, because the outcome is joined on
-`pnr` alone: join it on `pnr` and `index_date` in that case. A death date on
-or before the index date can, and so can an index date after `study_end`. Such a
+taken only *after* each row's index date, so they cannot give `time_days <= 0`.
+A death date on or before the index date can, and so can an index date after
+`study_end`. Such a
 person was never at risk, and zero or negative time breaks the analysis
 (`log(0)` in Poisson, meaningless Cox time), so the `filter()` above drops them.
 Count how many, and look at a death on or before index: it points to a problem
@@ -481,13 +474,9 @@ cohort <- cohort %>%
 ## Assemble the final analysis dataset
 
 By now your **cohort** is built in [Phase 10](build-study-population.qmd): a
-table with `pnr` and `index_date` (and `exposed`/`case` if
-you have a comparison group - renamed to `exposure` in the final `select()`) - one row per **person**, unless your comparison
-group was matched **with replacement**, in which case the same `pnr` can carry
-several rows, one per `index_date` it was matched on. The recipe below works
-for both: everything measured relative to the index date is joined on `pnr` +
-`index_date`, see [comparison cohort's callout on
-it](comparison-cohort.qmd#step-4---assemble-validate-and-save). Your **outcomes, covariates and censoring variables**
+table with `row_id`, `pnr` and `index_date` (and `exposed`/`case` if you have a
+comparison group - renamed to `exposure` in the final `select()`). Your
+**outcomes, covariates and censoring variables**
 are extracted as separate RDS files ([Phase 9](extract-from-lpr.qmd), [Phase
 11](extract-variables.qmd)). This last step joins them onto the cohort with
 `left_join()`, calculates follow-up time, and keeps only the columns the
@@ -507,7 +496,8 @@ this page only assembles the analysis dataset around it. Design choices
 ```r
 cohort_final <- cohort %>%
   select(
-    pnr,
+    row_id,
+    pnr, # the person: the cluster for clustered standard errors
     index_date,
     exposure = exposed, # renamed: the analysis pages call it `exposure`
     censor_date,
@@ -538,35 +528,32 @@ library(dplyr)   # left_join, semi_join, mutate, group_by, slice
 library(tibble)  # tibble()
 
 # 0. Load your cohort ----------------------------------------------------------
-# One row per person and index date. Keep only the columns that identify a row
-# and the ones Phase 10 owns; everything else is attached fresh below, so no
-# column ends up twice (death_date.x / death_date.y).
+# One row per row_id. Keep only the columns that identify a row and the ones
+# Phase 10 owns; everything else is attached fresh below, so no column ends up
+# twice (death_date.x / death_date.y).
 cohort <- readRDS("path/to/full_cohort.rds") %>%
-  select(pnr, index_date, exposed, sex, foed_dag,
+  select(row_id, pnr, index_date, exposed, sex, foed_dag,
          any_of(c("match_id", "crossover_date"))) # any_of(): kept if the column exists
 n_start <- nrow(cohort)   # to check below that no join adds or loses rows
 
-# THE JOIN KEY. A date that belongs to the person (outcome, death) is joined on
-# pnr. Anything measured RELATIVE TO THE INDEX DATE (emigration after index, SES,
-# NMI) is joined on pnr + index_date: with a comparison group matched with
-# replacement the same pnr has several rows, one per index date, and a join on
-# pnr alone would then silently multiply the rows.
+# THE JOIN KEY. Every extract is keyed on row_id, because it is measured
+# relative to that row's index date. Only the date of death, which belongs to
+# the person, is joined on pnr.
 
 # 1. Prevalent cases are already excluded --------------------------------------
 # People who already had the outcome before index are not at risk of getting it.
 # They were removed in Phase 10 (build-study-population.qmd, Step 3: the
-# `prevalent` object and filter(!pnr %in% prevalent)), so full_cohort.rds holds
+# `prevalent` object and anti_join()), so full_cohort.rds holds
 # only people at risk at index. The filter in step 4 does not catch a prevalent
 # case that slipped through, so count the people with an outcome code on or
 # before index in LPR to check.
 
 # 2. Link the outcome ----------------------------------------------------------
-# One row per person with the FIRST event date after index, or no row at all.
-# left_join keeps everyone, so people with no event get NA - which is exactly
+# One row per cohort row with the FIRST event date after index, or NA.
+# left_join keeps everyone, so rows with no event get NA - which is exactly
 # what "no event" means here, and what the outcome indicator in step 4 reads.
-hip_fracture <- readRDS("path/to/extract_hip_fracture.rds") %>%   # pnr + event_date
-  distinct(pnr, event_date)                                       # one row per person
-cohort <- cohort %>% left_join(hip_fracture, by = "pnr")
+hip_fracture <- readRDS("path/to/extract_hip_fracture.rds")   # row_id + event_date
+cohort <- cohort %>% left_join(hip_fracture, by = "row_id")
 
 # 3. Link censoring: death date and emigration ---------------------------------
 deaths <- read_register("dod") %>%   # without fastreg: open_dataset("E:/workdata/[projectnumber]/[your-parquet-folder]/dod/")
@@ -583,17 +570,17 @@ vnds_data <- read_register("vnds") %>%    # without fastreg: open_dataset("E:/wo
 # Emigration needs the first exit AFTER index, not the first ever: someone who
 # lived abroad as a child and moved back is not censored at that childhood exit.
 # So attach index_date first, filter, and only then take the earliest remaining,
-# per person AND index date.
+# per cohort row.
 vnds_data <- cohort %>%
-  distinct(pnr, index_date) %>%
-  left_join(vnds_data, by = "pnr", relationship = "many-to-many") %>%   # several index dates x several exits per person is expected
+  select(row_id, pnr, index_date) %>%
+  inner_join(vnds_data, by = "pnr", relationship = "many-to-many") %>%   # each exit on each of the person's rows
   filter(haend_dato > index_date) %>%
-  group_by(pnr, index_date) %>% arrange(haend_dato) %>% slice(1) %>% ungroup() %>%
-  select(pnr, index_date, emigration_date = haend_dato)
+  group_by(row_id) %>% arrange(haend_dato) %>% slice(1) %>% ungroup() %>%
+  select(row_id, emigration_date = haend_dato)
 
 cohort <- cohort %>%
-  left_join(deaths,    by = "pnr") %>%
-  left_join(vnds_data, by = c("pnr", "index_date"))
+  left_join(deaths,    by = "pnr") %>%       # the person's date of death
+  left_join(vnds_data, by = "row_id")
 
 stopifnot(nrow(cohort) == n_start)   # a join that multiplied rows stops here
 
@@ -625,24 +612,19 @@ cohort <- cohort %>%
 
 # 5. Link covariates (SES, comorbidity) ----------------------------------------
 # sex and age are already on the cohort (step 0 and step 4). The extracts below
-# are measured relative to the index date, so they are joined on pnr + index_date.
-# distinct() makes sure each extract has ONE row per key: the same person can be
-# drawn into two matched sets on the same date, and two identical rows on each
-# side would otherwise become four.
-ses_data <- readRDS("path/to/extract_ses.rds") %>%    # education_cat, occupation_cat, income_cat
-  distinct(pnr, index_date, .keep_all = TRUE)
-nmi_data <- readRDS("path/to/extract_nmi.rds") %>%    # NMI score - see nmi.qmd
-  distinct(pnr, index_date, .keep_all = TRUE)
+# are measured relative to the index date and have one row per row_id.
+ses_data <- readRDS("path/to/extract_ses.rds")    # row_id, education_cat, occupation_cat, income_cat
+nmi_data <- readRDS("path/to/extract_nmi.rds")    # row_id, nmi - see nmi.qmd
 
 n_before <- nrow(cohort)
 cohort <- cohort %>%
-  left_join(ses_data, by = c("pnr", "index_date")) %>%
-  left_join(nmi_data, by = c("pnr", "index_date"))
+  left_join(ses_data, by = "row_id") %>%
+  left_join(nmi_data, by = "row_id")
 stopifnot(nrow(cohort) == n_before)   # same number of rows as before the joins
 
 # 6. Keep ONLY the columns the analysis requires -------------------------------
 cohort_final <- cohort %>%
-  select(pnr, index_date, exposure = exposed, censor_date, time_days, followup_years,
+  select(row_id, pnr, index_date, exposure = exposed, censor_date, time_days, followup_years,
          outcome, status_code, age, sex, nmi, occupation_cat, education_cat, income_cat,
          any_of("match_id")) # the matched set, if you matched
 
@@ -655,16 +637,15 @@ names(cohort_final)  # did every join actually add the columns you expected?
 
 ## Next steps
 
-You now have one analysis-ready dataset with one row per person (one row per
-person and index date, if your comparison group was matched with replacement). The next step
-is the analysis:
+You now have one analysis-ready dataset with one row per cohort row. The next
+step is the analysis:
 
 → [Phase 13 - Analysis](analysis.qmd)
 
 ## See also
 
 - [Long ↔ wide format](long-wide.qmd): get each extract down to one row per
-  person
+  cohort row
 - [Functions: overview](function-guide.qmd): all functions for transforming data
 - [Extract from LPR](extract-from-lpr.qmd): practical example of long
   register data and inner_join
