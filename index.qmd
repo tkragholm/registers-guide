@@ -9,52 +9,65 @@ description: "A step-by-step guide in R for research with Danish registers on th
 This guide is for researchers who start a register-based study on the
 Statistics Denmark (DST) research servers and do the data work themselves in R.
 It is written with clinicians and PhD students in mind. You do not need
-experience with registers, and the R you need to begin with is in phase 2.
+experience with registers, and the R you need to begin with is in [R: the bare
+essentials](r-intro.qmd).
 
-New here? Start with [phase 1 - Plan your study](plan-your-study.qmd).
+New here? Start with [Plan your study](plan-your-study.qmd). If your code
+stopped or a number looks wrong, go to [Troubleshooting](troubleshooting.qmd)
+or [DST pitfalls](dst-pitfalls.qmd).
 
 It assumes that your project already has access to DST and that your registers
 have been delivered. It does not cover how to apply for data, and it does not
 teach statistical methods: the analysis pages show which R tools fit a register
 study and point to courses and books for the theory.
 
-The guide is organised as 14 numbered phases, from planning a study to
-getting the results out through DST's output control. If you are new, start at
-[phase 1 - Plan your study](plan-your-study.qmd) and take the phases in order;
-the links at the bottom of each page lead to the next one. If you already know
-R and only need the DST side, start at [phase 3 - Log in to
-DST](log-in-dst.qmd). The look-up pages further down are for use as you go.
+The guide is organised as 14 numbered steps, in the order a study is done:
+from planning a study to getting the results out through DST's output control.
+If you are new, take the steps in order; the links at the bottom of each page
+lead to the next one. If you already know R and only need the DST side, start
+at [Log in to DST](log-in-dst.qmd). The look-up pages further down are for use
+as you go.
 
 To find something, use the search box in the top bar for exact words, or
 [Search by meaning](search.qmd) when you do not know what the guide calls it or
 want to search in Danish.
 
-## The phases of the guide
+## The steps of the guide
 
-What each phase covers. The sidebar groups the phases into five stages.
+What each step covers. The sidebar groups the steps into four stages: before
+the server (1-3), on the server (4-9), building the study (10-12), and
+analysing and finishing (13-14).
 
-  | Phase                                                              | Contents                                                                        |
+  | Step                                                               | Contents                                                                        |
   | ------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-  | [1 - Plan your study](plan-your-study.qmd)                      | Research question, key concepts, covariates from a causal diagram (DAG) and an analysis plan |
-  | [2 - R: the bare essentials](r-intro.qmd)                       | The minimum of R you need to get going                                          |
-  | [3 - Log in to DST](log-in-dst.qmd)                             | From the first login to a running RStudio                                       |
-  | [4 - File types and loading](file-formats.qmd)                  | Which file type opens with what, and lazy vs full loading                       |
-  | [5 - Extracting data step by step](extraction-step-by-step.qmd) | The extraction pattern used throughout: open, filter, select, collect |
-  | [6 - First extraction](first-extraction.qmd)                    | A complete extraction to a saved dataset, run on synthetic data on your own computer |
-  | [7 - Check your delivery](delivery-check.qmd)                   | Six checks of the registers your project was actually given, once per delivery  |
-  | [7 - Inspect your data](inspect-data.qmd)                       | Check structure, types and distributions of each extract before analysis        |
-  | [8 - Find your registers](find-your-registers.qmd)              | Find the right registers for exposure, outcome and covariates                   |
-  | [9 - Hospital contacts (LPR)](understand-lpr.qmd)               | How LPR2 (the patient register up to 2019) and LPR3 (from 2019) are built, ICD (International Classification of Diseases) codes, and extracting diagnoses                |
-  | [10 - Build your study population](build-study-population.qmd)  | Cohort, index date, in/exclusion; comparison cohort, case-control, family links, other designs |
-  | [11 - Extract variables](extract-variables.qmd)                 | Outcomes, socioeconomics, origin, comorbidity, medication (prescriptions and hospital), lab results, pregnancy and birth, and healthcare costs for the cohort |
-  | [12 - Assemble and prepare the dataset](data-manipulation.qmd)  | Joins, long and wide format, missing data and time-varying variables            |
-  | [13 - Analysis](analysis.qmd)                                   | Choosing a method, Table 1, figures, regression, survival, rates, weighting, costs and sensitivity analyses |
-  | [14 - Export and repatriation](export.qmd)                      | Get your results safely out of DST                                              |
+  | [1 - Plan your study](plan-your-study.qmd)                         | Research question, key concepts, covariates from a causal diagram (DAG), the comparison group and an analysis plan |
+  | [2 - Find your registers](find-your-registers.qmd)                 | Which registers hold your exposure, outcome and covariates, and how they link   |
+  | [3 - R: the bare essentials](r-intro.qmd)                          | The minimum of R you need to get going                                          |
+  | [4 - Log in to DST](log-in-dst.qmd)                                | From the first login to a running RStudio                                       |
+  | [5 - File types and how to open them](file-formats.qmd)            | Which file type opens with what, and lazy vs full loading                       |
+  | [6 - Parquet and fastreg](parquet-and-fastreg.qmd)                 | Point fastreg at your registers, once per project, and convert SAS files to parquet |
+  | [7 - Extracting data step by step](extraction-step-by-step.qmd)    | The extraction pattern used throughout: open, filter, select, collect           |
+  | [8 - First extraction](first-extraction.qmd)                       | A complete extraction to a saved dataset, run on synthetic data on your own computer |
+  | [9 - Check and inspect your data](delivery-check.qmd)              | [Check your delivery](delivery-check.qmd) once per delivery, then [inspect each extract](inspect-data.qmd) before analysis |
+  | [10 - Build your study population](build-study-population.qmd)     | Cohort, index date, in/exclusion; hospital contacts (LPR); comparison cohort, case-control, family links, other designs |
+  | [11 - Extract variables](extract-variables.qmd)                    | Outcomes, socioeconomics, origin, comorbidity, medication (prescriptions and hospital), lab results, pregnancy and birth, and healthcare costs for the cohort |
+  | [12 - Assemble and prepare the dataset](data-manipulation.qmd)     | Long and wide format, and joins into one analysis dataset                       |
+  | [13 - Analysis](analysis.qmd)                                      | Choosing a method, Table 1, figures, regression, survival, rates, weighting, missing data, time-varying variables, costs and sensitivity analyses |
+  | [14 - Export and repatriation](export.qmd)                         | Get your results safely out of DST                                              |
 
 ## Look-ups
 
-These pages are not part of the numbered phases. Use them when you have a
+These pages are not part of the numbered steps. Use them when you have a
 specific question.
+
+**When something goes wrong**
+
+  | Page                                                   | Use it when you want to...                                                                         |
+  | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+  | [Troubleshooting](troubleshooting.qmd)                 | work out a red error message, or an empty result, and find where to ask                            |
+  | [DST pitfalls](dst-pitfalls.qmd)                       | check the traps where your code runs and the answer is quietly wrong                               |
+
+**Look up registers**
 
   | Page                                                   | Use it when you want to...                                                                         |
   | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
@@ -62,11 +75,13 @@ specific question.
   | [Overview of registers](register-reference.qmd)        | look up column names, types and join keys for the most used registers (check them against your delivery) |
   | [Find a variable](find-a-variable.qmd)                 | look up which register a given variable lives in                                                   |
   | [Format tables](formatting-tables.qmd)                 | translate codes to text (municipality, education and employment codes) with DST's SAS (a statistics program) format files |
-  | [Parquet and fastreg](parquet-and-fastreg.qmd)         | point fastreg at your registers, or convert SAS files to parquet                                   |
+
+**R and code**
+
+  | Page                                                   | Use it when you want to...                                                                         |
+  | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
   | [Functions: overview](function-guide.qmd)              | look up a single function - what do `filter()`, `collect()`, `%>%`, `left_join()` do?              |
   | [Good coding practice](good-coding-practice.qmd)       | write code you can still trust in six months: structure, naming, reproducibility                   |
-  | [DST pitfalls](dst-pitfalls.qmd)                       | check the traps where your code runs and the answer is quietly wrong                               |
-  | [Troubleshooting](troubleshooting.qmd)                 | work out a red error message, or an empty result, and find where to ask                            |
   | [Algorithms & special packages](packages-overview.qmd) | use a ready-made algorithm, such as the OSDC (Open Source Diabetes Classifier) diabetes classifier or the Nordic Multimorbidity Index (NMI) |
   | [Learning resources](learning-resources.qmd)           | find courses and books on R, epidemiology and statistics                                           |
 

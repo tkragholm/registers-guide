@@ -92,56 +92,71 @@ website:
   sidebar:
     - title: "Contents"
       style: "floating"
-      # 2 = the five stages start expanded; the phase sub-lists inside them
-      # (9, 10, 11, 12, 13, Algorithms) start folded. All of them can be
-      # folded and unfolded by the reader.
+      # 2 = the stages start expanded; the step sub-lists inside them
+      # (9 to 13, Algorithms) start folded. All of them can be folded and
+      # unfolded by the reader.
       collapse-level: 2
+      # The step numbers live here and in the table on index.qmd, nowhere
+      # else: pages link to each other by name, so the order can change here
+      # without editing the pages. The order is the order a study is done in.
       contents:
         - text: "Overview"
           href: index.qmd
 
-        - section: "Get started · 1-3"
+        # Near the top, where a reader who is stuck looks first. Two different
+        # situations, deliberately two pages: pitfalls is "the code ran and the
+        # answer is wrong", troubleshooting is "the code stopped, or gave me
+        # nothing".
+        - section: "When something goes wrong"
+          contents:
+            - text: "Troubleshooting"
+              href: troubleshooting.qmd
+            - text: "DST pitfalls"
+              href: dst-pitfalls.qmd
+
+        # Everything here can be done before the project has a login.
+        - section: "Before the server · 1-3"
           contents:
             - text: "1 - Plan your study"
               href: plan-your-study.qmd
-            - text: "2 - R: the bare essentials"
+            - text: "2 - Find your registers"
+              href: find-your-registers.qmd
+            - text: "3 - R: the bare essentials"
               href: r-intro.qmd
-            - text: "3 - Log in to DST"
-              href: log-in-dst.qmd
 
-        - section: "Get your data · 4-8"
+        - section: "On the server · 4-9"
           contents:
-            - text: "4 - File types and loading"
+            - text: "4 - Log in to DST"
+              href: log-in-dst.qmd
+            - text: "5 - File types and how to open them"
               href: file-formats.qmd
-            - text: "5 - Extracting data step by step"
+            # Once per project, before any read_register() call works.
+            - text: "6 - Parquet and fastreg"
+              href: parquet-and-fastreg.qmd
+            - text: "7 - Extracting data step by step"
               href: extraction-step-by-step.qmd
-            - text: "6 - First extraction"
+            - text: "8 - First extraction"
               href: first-extraction.qmd
-            # Phase 7 has two pages: check the delivery once, then inspect each extract.
-            - section: "7 - Check and inspect your data"
+            # Step 9 has two pages: check the delivery once, then inspect each extract.
+            - section: "9 - Check and inspect your data"
               contents:
                 - delivery-check.qmd
                 - inspect-data.qmd
-            - text: "8 - Find your registers"
-              href: find-your-registers.qmd
 
-        - section: "Build the study · 9-10"
+        - section: "Build the study · 10-12"
           contents:
-            - section: "9 - Hospital contacts (LPR)"
-              href: understand-lpr.qmd
-              contents:
-                - extract-from-lpr.qmd
-
+            # The LPR pages sit under step 10: finding the exposed and the
+            # prevalent cases is where a study first needs LPR.
             - section: "10 - Build your study population"
               href: build-study-population.qmd
               contents:
+                - understand-lpr.qmd
+                - extract-from-lpr.qmd
                 - comparison-cohort.qmd
                 - case-control.qmd
                 - special-designs.qmd
                 - family-links.qmd
 
-        - section: "Variables and dataset · 11-12"
-          contents:
             - section: "11 - Extract variables"
               href: extract-variables.qmd
               contents:
@@ -160,11 +175,11 @@ website:
               contents:
                 - long-wide.qmd
                 - joins.qmd
-                - missing-data.qmd
-                - time-varying.qmd
 
         - section: "Analyse and finish · 13-14"
           contents:
+            # Missing data and time-varying variables are modelling choices,
+            # made with the analysis.
             - section: "13 - Analysis"
               href: analysis.qmd
               contents:
@@ -175,16 +190,18 @@ website:
                 - time-to-event.qmd
                 - rates-poisson.qmd
                 - weighting-iptw.qmd
+                - missing-data.qmd
+                - time-varying.qmd
                 - analysing-costs.qmd
                 - sensitivity-analyses.qmd
 
             - text: "14 - Export and repatriation"
               href: export.qmd
 
-        # Ordered by how a reader reaches for them: search first, then the
-        # register pages, which cross-link to each other and to the format
-        # tables (what a code means is the question right after finding it).
-        - section: "Look-ups"
+        # Registers and codes: search first, then the register pages, which
+        # cross-link to each other and to the format tables (what a code means
+        # is the question right after finding it).
+        - section: "Look up registers"
           contents:
             - text: "Search by meaning"
               href: search.qmd
@@ -194,28 +211,18 @@ website:
               href: find-a-variable.qmd
             - text: "Format tables"
               href: formatting-tables.qmd
-            # Setup, not analysis: done once per project, often by one person.
-            # Off the numbered path so phase 4 stays about opening files.
-            - text: "Parquet and fastreg"
-              href: parquet-and-fastreg.qmd
+
+        - section: "R and code"
+          contents:
             - text: "Functions: overview"
               href: function-guide.qmd
             - text: "Good coding practice"
               href: good-coding-practice.qmd
-            # Two different situations, deliberately two pages: pitfalls is
-            # "the code ran and the answer is wrong", troubleshooting is
-            # "the code stopped, or gave me nothing".
-            - text: "DST pitfalls"
-              href: dst-pitfalls.qmd
-            - text: "Troubleshooting"
-              href: troubleshooting.qmd
-
             - section: "Algorithms & special packages"
               href: packages-overview.qmd
               contents:
                 - osdc.qmd
                 - nmi.qmd
-
             - text: "Learning resources"
               href: learning-resources.qmd
 
