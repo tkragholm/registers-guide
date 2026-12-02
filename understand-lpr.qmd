@@ -166,32 +166,12 @@ extract, see [Overview of registers](register-reference.qmd#psyk-before-1995).
 
 ### Timeline of the LPR tables
 
-```{mermaid}
-%%{init: {"gantt": {"leftPadding": 230, "barHeight": 22}}}%%
-gantt
-    title LPR registers
-    dateFormat  YYYY-MM
-    axisFormat  %Y
-    todayMarker off
-    section LPR2 somatic, lpr_adm
-    Inpatient only                                   :done,   1977-01, 1995-01
-    Inpatient, outpatient and emergency              :done,   1995-01, 2019-03
-    section LPR2 psychiatric, t_psyk_adm
-    All contacts                                     :done,   1995-01, 2019-03
-    section LPR_A files, by reporting system
-    Older systems                                    :crit,   2017-01, 2019-03
-    LPR3                                             :active, 2019-02, 2026-11
-    section Diagnosis codes
-    ICD-8                                            :done,   1977-01, 1994-01
-    ICD-10                                           :active, 1994-01, 2026-11
-```
+![The LPR registers over time. Teal is the old format and amber the new one. The dashed lines mark 1995 and 2019.](figures/lpr2-to-lpr3-timeline.svg){#fig-lpr-timeline fig-alt="Timeline from 1977 to the present. LPR2 somatic holds inpatient contacts only until 1995 and all kinds of contact from 1995 to March 2019. LPR2 psychiatric holds all contacts from 1995 to March 2019. The LPR_A files hold rows from older systems from 2017 and LPR3 from February 2019. Diagnosis codes are ICD-8 to 1993 and ICD-10 from 1994."}
 
-The figure shows three breaks that are easy to miss: the codes are ICD-8
+@fig-lpr-timeline shows three breaks that are easy to miss: the codes are ICD-8
 before 1994 ([ICD-8](#icd8)), outpatient, emergency and psychiatric contacts
 only start in 1995 (footnote 4 above), and the LPR_A files overlap the LPR2
-files from 2017 to early 2019 (the callout below). LPR3 and ICD-10 are ongoing:
-their bars stop at November 2026 only because that is when the figure was
-drawn.
+files from 2017 to early 2019 (the callout below). LPR3 and ICD-10 are ongoing.
 
 ### LPR3 is delivered in the LPR_A files
 

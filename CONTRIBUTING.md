@@ -15,6 +15,32 @@ Every page of the guide is a `.qmd` file in the root of this repository. The
 file name is the page address, so `understand-lpr.html` is `understand-lpr.qmd`.
 Edit the file and open a pull request.
 
+## Adding a figure
+
+Figures are hand-written SVG files in `figures/`, one idea per file. Copy the
+closest existing file and change it. The rules that keep them looking alike:
+
+- Colours carry meaning. Teal is data you keep or the old format, amber is new
+  or needs care, blue is a marker or a break, grey is context. The values are
+  the custom properties at the top of `assets/custom.scss`. Each file repeats
+  them as fallbacks, `var(--teal, #0b6e5f)`, because an image loaded with
+  `<img>` cannot read the page's CSS.
+- Text is real text, 13 px in the `viewBox`, in the system font stack. Do not
+  turn text into paths. Keep the `viewBox` about 600 units wide so the text
+  stays readable on a phone.
+- Strokes are 1 to 2 px. Text must have at least 4.5:1 contrast with its
+  background.
+- Every file has a `<title>` and a `<desc>` that say what the figure shows.
+- Use made-up values only, never counts from real data.
+
+Put the figure on the page with a caption and alternative text:
+
+```
+![Caption that says what to look at.](figures/name.svg){#fig-name fig-alt="What the figure shows, for someone who cannot see it."}
+```
+
+Refer to it in the text as `@fig-name`.
+
 ## Changing a register table
 
 The register tables on the pages are generated from the YAML files in

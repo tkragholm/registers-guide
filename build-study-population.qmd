@@ -537,37 +537,10 @@ cohort](comparison-cohort.qmd#row-id)).
 The N counts you made in Steps 2 to 4 come together in a STROBE flow
 diagram: a figure showing how many people were in from the start, how many
 were excluded at each step and why, and how many ended up in the study
-population. The diagram below also shows where the data comes from at each
-step (the numbers are simulated).
+population. @fig-cohort-flow shows the shape. You put the counts from your
+`flow` table in the boxes.
 
-```{mermaid}
-flowchart TD
-    A[("Source population<br>BEF in the study window, VNDS, DOD<br>(Step 1)")]:::store
-    B["Step 2: exposed, first exposure code in LPR2 or LPR3<br>n = 12,300"]:::step
-    C1["No prevalent outcome<br>n = 11,150"]:::step
-    C2["Alive and resident at index<br>n = 11,110"]:::step
-    C3["Continuous residence before index<br>n = 10,800"]:::step
-    D["Eligible cohort<br>n = 10,680"]:::result
-    E1["Step 3: prevalent outcome on or before index<br>n = 1,150"]:::excl
-    E2["Step 4: dead or not resident at index<br>n = 40"]:::excl
-    E3["Step 4: less than 5 years of continuous residence<br>n = 310"]:::excl
-    E4["Step 4: under 18 at index<br>n = 120"]:::excl
-    F["Optional: matched comparison cohort"]:::optional
-
-    A --> B --> C1 --> C2 --> C3 --> D
-    B -.-> E1
-    C1 -.-> E2
-    C2 -.-> E3
-    C3 -.-> E4
-    D -.-> F
-    E1 ~~~ E2 ~~~ E3 ~~~ E4
-
-    classDef store fill:#f4f7fa,stroke:#4a5a6a,color:#1d2b3a;
-    classDef step fill:#e8eff9,stroke:#1558b0,color:#0d3d7a;
-    classDef excl fill:#f4f7fa,stroke:#4a5a6a,color:#1d2b3a,stroke-dasharray:4 3;
-    classDef optional fill:#fdf3dc,stroke:#8a5a00,color:#5c3c00;
-    classDef result fill:#e3f3ef,stroke:#0b6e5f,color:#07463c;
-```
+![The shape of a participant flow diagram. Each arrow to the right removes a group, and the last box is the eligible cohort.](figures/cohort-flow.svg){#fig-cohort-flow fig-alt="Flow diagram with six boxes in a column. Source population, exposed, no prevalent outcome, alive and resident at index, enough residence and age, and the eligible cohort. Arrows to the right show the groups removed at each step, and an optional matched comparison cohort follows the eligible cohort."}
 
 How each step maps to the data:
 

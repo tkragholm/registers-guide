@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 190" role="img" aria-labelledby="t d">
+  <title id="t">left_join keeps every row of the cohort</title>
+  <desc id="d">Three small tables with made-up rows. The cohort has row_id 1, 2 and 3 with index dates. The outcome table has row_id 1, 3 and 4 with event dates. The result has row_id 1, 2 and 3. Row 2 has NA for the event date because it has no match. Row 4 of the outcome table is not in the result.</desc>
+  <style>
+    text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #1d2b3a); }
+    .mut { fill: var(--mut, #4a5a6a); }
+    .strong { font-weight: 600; }
+    .ctx { fill: var(--bg-soft, #f8fafc); stroke: var(--mut, #4a5a6a); stroke-width: 1; }
+    .kept { fill: var(--teal-bg, #e3f3ef); stroke: var(--teal, #0b6e5f); stroke-width: 1.5; }
+    .new { fill: var(--amber-bg, #fdf3dc); stroke: var(--amber, #8a5a00); stroke-width: 1.5; }
+    .mark { stroke: var(--blue, #1558b0); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+    .marktext { fill: var(--blue, #1558b0); font-weight: 600; }
+    .axis { stroke: var(--mut, #4a5a6a); stroke-width: 1; fill: none; }
+  </style>
+  <text x="10" y="18" class="strong">cohort</text>
+  <rect class="ctx" x="10" y="26" width="150" height="104"/>
+  <g class="mut"><text x="18" y="46">row_id</text><text x="76" y="46">index_date</text></g>
+  <line class="axis" x1="10" y1="54" x2="160" y2="54"/>
+  <text x="18" y="76">1</text><text x="76" y="76">2015-03-01</text>
+  <text x="18" y="98">2</text><text x="76" y="98">2016-07-12</text>
+  <text x="18" y="120">3</text><text x="76" y="120">2014-11-30</text>
+
+  <text x="190" y="18" class="strong">outcome</text>
+  <rect class="ctx" x="190" y="26" width="150" height="104"/>
+  <g class="mut"><text x="198" y="46">row_id</text><text x="256" y="46">event_date</text></g>
+  <line class="axis" x1="190" y1="54" x2="340" y2="54"/>
+  <text x="198" y="76">1</text><text x="256" y="76">2017-05-02</text>
+  <text x="198" y="98">3</text><text x="256" y="98">2019-09-14</text>
+  <rect class="new" x="190" y="104" width="150" height="26"/>
+  <text x="198" y="120">4</text><text x="256" y="120">2018-01-20</text>
+
+  <text x="354" y="84" style="font-size: 24px">=</text>
+
+  <text x="390" y="18" class="strong">result</text>
+  <rect class="kept" x="390" y="26" width="230" height="104"/>
+  <g class="mut"><text x="398" y="46">row_id</text><text x="456" y="46">index_date</text><text x="545" y="46">event_date</text></g>
+  <line class="axis" x1="390" y1="54" x2="620" y2="54"/>
+  <text x="398" y="76">1</text><text x="456" y="76">2015-03-01</text><text x="545" y="76">2017-05-02</text>
+  <text x="398" y="98">2</text><text x="456" y="98">2016-07-12</text><text x="545" y="98" style="fill: var(--amber, #8a5a00); font-weight: 600">NA</text>
+  <text x="398" y="120">3</text><text x="456" y="120">2014-11-30</text><text x="545" y="120">2019-09-14</text>
+
+  <text x="10" y="156" class="mut">Row 2 has no match, so it keeps its row and gets NA.</text>
+  <text x="10" y="176" style="fill: var(--amber, #8a5a00)">Row 4 has no match in the cohort, so it is dropped.</text>
+</svg>

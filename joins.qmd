@@ -90,6 +90,10 @@ afterwards (did the row count grow?).
 
 ### The joins you will use
 
+@fig-left-join shows what `left_join()` does, on made-up rows.
+
+![`left_join(cohort, outcome, by = "row_id")` on toy rows. Every cohort row stays. A row without a match gets `NA`, and an outcome row without a cohort row is dropped.](figures/left-join.svg){#fig-left-join fig-alt="Three small tables. The cohort has row_id 1, 2 and 3. The outcome table has row_id 1, 3 and 4 with event dates. The result has row_id 1, 2 and 3, with NA as the event date for row 2. Row 4 of the outcome table is not in the result."}
+
 ```r
 # left_join, inner_join, semi_join, anti_join
 library(dplyr)

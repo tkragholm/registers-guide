@@ -43,29 +43,12 @@ they could not have had the outcome in ([Time zero](plan-your-study.qmd#time-zer
   the same date as `STUDY_END` in the matching. A person still followed on that
   day is censored there.
 
-The figure shows five example persons. Each bar is one cohort row's
+@fig-follow-up shows five example persons. Each bar is one cohort row's
 follow-up, from the index date to the date that ended it.
 
-```{mermaid}
-%%{init: {"gantt": {"leftPadding": 120, "barHeight": 22}}}%%
-gantt
-    title Follow-up from the index date to the first stopping date
-    dateFormat YYYY-MM-DD
-    axisFormat %Y
-    todayMarker off
-    section Person A
-    Hip fracture                   :crit,   2012-03-01, 2016-06-15
-    section Person B
-    Death                          :done,   2013-01-10, 2019-09-01
-    section Person C
-    Emigration                     :done,   2015-05-20, 2018-02-01
-    section Person D
-    Crossover                      :done,   2014-08-01, 2017-11-30
-    section Person E
-    End of data                    :active, 2016-02-01, 2024-12-31
-```
+![Follow-up from the index date to the first stopping date, for five example persons.](figures/follow-up-time.svg){#fig-follow-up fig-alt="Five horizontal bars that all start at the index date. Person A ends at the outcome. Persons B, C and D end at death, emigration and crossover, and are censored. Person E is followed until the end of the data."}
 
-Only person A has the outcome (red, `outcome = 1`). B, C, D and E are
+Only person A has the outcome (blue dot, `outcome = 1`). B, C, D and E are
 censored (`outcome = 0`): their follow-up ended before an outcome was seen.
 Person B's death is also a competing event if death prevents the outcome, see
 [Competing events](#competing-events).
