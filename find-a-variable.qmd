@@ -75,6 +75,16 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
      body text, because it is the sentence that stops a wrong analysis. */
   .vf-caveat { border-left: 2px solid #6c757d; padding-left: .5rem; }
 .vf-reg .vf-meta { margin-top: .15rem; }
+.vf-joins { font-size: .85rem; margin: .5rem 0 0; }
+.vf-joins-h { opacity: .75; margin-right: .35rem; }
+.vf-edges { display: inline-flex; flex-wrap: wrap; gap: .35rem .9rem; vertical-align: top; }
+.vf-edge { display: inline-flex; flex-direction: column; }
+.vf-chip { font: inherit; font-size: .82rem; cursor: pointer; padding: .1rem .55rem;
+           border-radius: 999px; color: inherit; background: transparent;
+           border: 1px solid var(--bs-border-color, #aaa); text-align: left; }
+.vf-chip:hover, .vf-chip:focus-visible { border-color: currentColor; }
+.vf-chip-reg { font-family: var(--bs-font-monospace, monospace); font-weight: 600; }
+.vf-years { font-size: .75rem; opacity: .7; padding-left: .55rem; }
 @media (max-width: 620px) { .vf-hit { grid-template-columns: 1fr; } }
 </style>
 
@@ -295,8 +305,44 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
     if (!r) return "";
     var bits = [];
     if (r.description) bits.push(esc(r.description));
-    if (r.joins) bits.push("Joins to other registers: " + esc(r.joins) + ".");
-    return bits.length ? '<p class="vf-regdesc">' + bits.join(" ") + "</p>" : "";
+    return (bits.length ? '<p class="vf-regdesc">' + bits.join(" ") + "</p>" : "") + joinChips(id);
+  }
+
+  // The joins the schema documents for a register, as chips. A chip is a
+  // button: clicking it filters the page to the register it names. Years are
+  // the overlap of the two coverage ranges, or "not documented" where either
+  // register has no range. Most joins are written on one side only (nearly all
+  // on the side that holds the key), so the joins documented from other
+  // registers sit in a fold of their own.
+  function keyText(x) {
+    return x.to_key && x.to_key.toLowerCase() !== x.key.toLowerCase()
+      ? x.key + " = " + x.to_key : x.key;
+  }
+  function chip(x, other) {
+    return '<span class="vf-edge"><button type="button" class="vf-chip" data-reg="' + esc(other) +
+      '" title="Show the columns of ' + esc(other) + '"><span class="vf-chip-reg">' + esc(other) +
+      "</span> on <code>" + esc(keyText(x)) + "</code>" +
+      (x.cardinality ? ", " + esc(x.cardinality) : "") + "</button>" +
+      '<span class="vf-years">' +
+      (x.years === "no overlap" ? "the two do not overlap in time"
+        : x.years ? "both cover " + esc(x.years) : "years: not documented") + "</span></span>";
+  }
+  function joinChips(id) {
+    var r = REG[id];
+    if (!r) return "";
+    var out = (r.relationships || []).map(function (x) { return chip(x, x.to); });
+    var from = (r.joined_from || []).map(function (x) {
+      return chip(x, x.from);
+    });
+    if (!out.length && !from.length) {
+      return '<p class="vf-joins"><span class="vf-joins-h">Joins:</span> not documented for this register</p>';
+    }
+    return '<div class="vf-joins"><span class="vf-joins-h">Joins documented ' +
+      "for this register:</span> " + (out.length ? '<span class="vf-edges">' + out.join("") + "</span>"
+        : "none written on this register's own page") +
+      (from.length ? '<details class="vf-rest"><summary>Documented from ' + from.length +
+        " other register" + (from.length === 1 ? "" : "s") + '</summary><span class="vf-edges">' +
+        from.join("") + "</span></details>" : "") + "</div>";
   }
 
   // What a code means is the slow part of register work. The schema knows it,
@@ -554,9 +600,24 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
         role.insertAdjacentHTML("beforeend",
           '<option value="' + esc(k) + '">' + esc(k.replace(/_/g, " ")) + "</option>");
       });
+      // A join chip shows the register it names, with the search emptied so
+      // every column of that register is listed.
+      out.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest(".vf-chip");
+        if (!b) return;
+        reg.value = b.getAttribute("data-reg");
+        q.value = "";
+        render();
+        count.scrollIntoView({ block: "start" });
+      });
       [q, reg, role, onlyKey, onlyInf, onlyPart].forEach(function (el) {
         el.addEventListener("input", render);
       });
+      // ?query=koen and ?register=bef set the search and the register filter, so
+      // another page can link to a result.
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("query")) q.value = params.get("query");
+      if (params.get("register") && byName[params.get("register")]) reg.value = params.get("register");
       render();
       out.classList.remove("vf-loading");
     })
@@ -623,6 +684,13 @@ classification instead.
 **Under the register name** you get how to join it, what period it covers, and a
 warning if it is closed. A column in `dodsaars` is fine for causes of death and
 wrong for censoring, and the search says so before you use it.
+
+**Joins** under the register description are the joins the schema documents, each
+with the key, the cardinality and the years both registers cover. Clicking one
+lists the columns of the register it names. The years are worked out from the
+two coverage ranges, and read "not documented" where a range is missing. A join
+that is not listed is not necessarily impossible: it only means nobody has
+written it down yet.
 
 **Replaced by** marks a column with a successor, like `van_vtil`. Using it alone
 leaves a silent hole in the middle of a series.
