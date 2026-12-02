@@ -70,8 +70,9 @@ website:
     position: below-navbar
 
   navbar:
-    # The full name stays in the navbar, where there is room for it.
-    title: "Register-based research at Statistics Denmark"
+    # The full name on wide screens, the short site name on narrow ones, where
+    # the long one is cut off. Both are in the markup; custom.scss shows one.
+    title: '<span class="brand-long">Register-based research at Statistics Denmark</span><span class="brand-short">Register Guide</span>'
     # The brand title already links to the front page, so a separate Home entry
     # would be redundant.
     right:
@@ -85,6 +86,11 @@ website:
         text: "Search by meaning"
         href: search.qmd
     tools:
+      # Beside the menu button, so it stays visible on a phone. custom.scss
+      # hides it on wide screens, where the same link is in the menu bar above.
+      - icon: lightbulb
+        href: search.qmd
+        aria-label: "Search by meaning"
       - icon: github
         href: "https://github.com/register-guide/registers-guide"
         aria-label: "GitHub: source code"
