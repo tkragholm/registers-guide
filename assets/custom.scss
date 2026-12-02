@@ -1,5 +1,12 @@
 /*-- scss:defaults --*/
 $font-size-base: 0.95rem;
+
+// No web font: Flatly's default imports Lato from fonts.googleapis.com on
+// every page. The system font stack needs no third-party request.
+$web-font-path: false;
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, sans-serif;
+
 $link-color: #1558b0;
 $link-hover-color: #0d3d7a;
 
@@ -16,6 +23,11 @@ $grid-body-width: 1080px;
 
 /*-- scss:rules --*/
 
+// A copy of the icon font with only the icons the site uses, see
+// tools/subset-icons.py. It redefines Quarto's bootstrap-icons font family, so
+// the 180 KB full font is never fetched.
+@import "icons";
+
 /* Striped tables */
 .table > tbody > tr:nth-of-type(odd) > * {
   --bs-table-bg-type: rgba(0, 0, 0, 0.025);
@@ -24,6 +36,27 @@ $grid-body-width: 1080px;
 /* Tables where the first column (e.g. page names) must not wrap */
 .nowrap-first-col td:first-child {
   white-space: nowrap;
+}
+
+/* Register overview (register-reference): wider than the text column, so it
+   extends into the right margin (column-page-right in the page). Register
+   names stay on one line, and the generated equal column widths give way to
+   widths that fit the content. */
+.register-overview table {
+  table-layout: auto;
+}
+
+.register-overview col {
+  width: auto !important;
+}
+
+.register-overview td:first-child {
+  white-space: nowrap;
+}
+
+/* On narrow screens the margin is gone and the table scrolls sideways. */
+.register-overview {
+  overflow-x: auto;
 }
 
 /* Tables where the first column needs room (e.g. full algorithm names) */
@@ -185,19 +218,6 @@ div.sourceCode code span.co {
   background-color: #0d3d7a;
 }
 
-// Chapter icon - page title only (hidden in menu, breadcrumb and side nav)
-.title-icon {
-  display: none;
-}
-
-h1.title .title-icon {
-  display: inline-block;
-  height: 1.5em;          // circle diameter = 150% of the title's text height
-  width: auto;
-  vertical-align: middle;
-  margin-right: 0.4em;    // same gap between icon and title on every page
-}
-
 /* ===== Feedback-widget, → Cloudflare Worker + D1 ===== */
 
 /* Tab fixed to the right edge, vertically centred */
@@ -289,7 +309,7 @@ h1.title .title-icon {
   border: none;
   font-size: 1.4rem;
   line-height: 1;
-  color: #888;
+  color: #595959;
   cursor: pointer;
 }
 #dsthelp-fb-close:hover { color: #333; }
@@ -331,12 +351,19 @@ h1.title .title-icon {
 #dsthelp-fb-panel.docked #dsthelp-fb-close { display: none; }
 #dsthelp-fb-panel.docked h2 { font-size: 0.95rem; }
 #dsthelp-fb-panel.docked p { font-size: 0.8rem; }
+#dsthelp-fb-panel.docked .dsthelp-fb-note { display: none; }
+#dsthelp-fb-panel.docked textarea,
+#dsthelp-fb-panel.docked input[type="email"] { margin-bottom: 0.6rem; }
 
 /* Mobile: the box fills most of the width at the bottom. The tab becomes a
    small horizontal button in the bottom-left corner: on the right edge it
    covered the end of every line of text, and back-to-top already sits in the
    bottom-right corner. */
 @media (max-width: 768px) {
+  /* Room under the footer for the Feedback button and back-to-top. */
+  body {
+    padding-bottom: 4rem;
+  }
   #dsthelp-fb-panel {
     right: 0.5rem;
     left: 0.5rem;
@@ -366,4 +393,44 @@ h1.title .title-icon {
 // The <meta name="description"> and og:description tags are not affected.
 #title-block-header .description {
   display: none;
+}
+
+/* Print: the page content only. Navigation, the announcement bar, the feedback
+   box and the repository links mean nothing on paper. */
+@media print {
+  #quarto-header,
+  #quarto-announcement,
+  #quarto-sidebar,
+  #quarto-margin-sidebar,
+  #quarto-back-to-top,
+  #dsthelp-fb,
+  #dsthelp-fb-panel,
+  .quarto-page-breadcrumbs,
+  .page-navigation,
+  .nav-footer {
+    display: none !important;
+  }
+}
+
+/* Quarto fixes the header to the top and pads the body by a guessed 82px,
+   then corrects the padding once its script has measured the header. With the
+   announcement bar the header is taller, so the content jumps down. A sticky
+   header sits in the document flow, so the content starts below it from the
+   first paint and the script's padding is not needed. */
+@media screen {
+  #quarto-header.fixed-top {
+    position: sticky;
+  }
+
+  body.nav-fixed {
+    padding-top: 0 !important;
+  }
+
+  /* Quarto renders the announcement bar with display:none and shows it after
+     the page has loaded. Keeping it in the layout, invisible, until then
+     avoids a second jump. */
+  #quarto-announcement.hidden {
+    display: flex !important;
+    visibility: hidden;
+  }
 }

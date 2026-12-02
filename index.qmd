@@ -31,6 +31,7 @@ want to search in Danish.
 
 What each phase covers. The sidebar groups the phases into five stages.
 
+::: nowrap-first-col
   | Phase                                                              | Contents                                                                        |
   | ------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
   | [1 - Plan your study](plan-your-study.qmd)                      | Research question, key concepts, covariates from a causal diagram (DAG) and an analysis plan |
@@ -48,6 +49,7 @@ What each phase covers. The sidebar groups the phases into five stages.
   | [12 - Assemble and prepare the dataset](data-manipulation.qmd)  | Joins, long and wide format, missing data and time-varying variables            |
   | [13 - Analysis](analysis.qmd)                                   | Choosing a method, Table 1, figures, regression, survival, rates, weighting, costs and sensitivity analyses |
   | [14 - Export and repatriation](export.qmd)                      | Get your results safely out of DST                                              |
+:::
 
 ## Look-ups
 
