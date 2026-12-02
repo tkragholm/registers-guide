@@ -24,7 +24,6 @@ registers/<id>.yaml      # id matches fastreg's read_register() name
 families/<id>.yaml       # facts shared by several datasets, e.g. the LPR2/LPR3 boundary
 code-systems/<id>.yaml   # koen, civst, reg, and later icd10, atc ...
 R/load_schema.R          # loader and query helpers
-REVIEW.md                # local only, gitignored: everything still unresolved
 ```
 
 ## Using it
@@ -35,7 +34,7 @@ source("schema/R/load_schema.R")
 get_register("bef")        # one register, family fields merged in
 get_columns("bef")         # its columns as a data frame
 get_code_system("koen")    # a code system
-unresolved()               # every fact that is inferred or unsourced
+unresolved()               # every fact that is inferred or unsourced (the open questions)
 ```
 
 ## Provenance, not a confirmed flag

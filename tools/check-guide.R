@@ -343,7 +343,7 @@ check_style <- function() {
     # Formatter damage. panache-cli escapes link brackets and indents callouts
     # under the preceding list, so the link renders as raw text and the callout
     # becomes list continuation. Both are silent in the build, so they have to
-    # be caught here. See _ignore/TODO.md.
+    # be caught here. See "Formatting" under "Maintaining" in CONTRIBUTING.md.
     hits <- grep("\\\\\\[|\\\\\\]", lines)
     for (i in hits) {
       n <- n + 1L

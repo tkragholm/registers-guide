@@ -48,7 +48,8 @@ repos:
   # hook is listed here, that can happen again.
   #
   # Formatting is run manually and pinned instead: `just format-md` (==3.0.2).
-  # Put it back when the bug is fixed upstream - see _ignore/TODO.md.
+  # Put it back when the bug is fixed upstream: see "Formatting" under
+  # "Maintaining" in CONTRIBUTING.md.
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

@@ -8,7 +8,7 @@
 # classifications, link to a "Hoejkvalitetsdokumentation" page each
 # (https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/
 # dokumentation-af-data/hoejkvalitetsvariable/...), confirmed live elsewhere in
-# this session. Not yet checked for AKM specifically; see _ignore/TODO.md.
+# this session. Not yet checked for AKM specifically.
 
 id: akm
 name: "Arbejdsklassifikationsmodulet (labour classification module)"
