@@ -2,7 +2,7 @@
   <title id="t">LPR2 and LPR3 over time</title>
   <desc id="d">Four rows on a time axis from 1977 to the present. LPR2 somatic holds inpatient contacts only from 1977 and all kinds of contact from 1995 to March 2019. LPR2 psychiatric holds all contacts from 1995 to March 2019. The LPR_A files hold rows from older systems from 2017 and LPR3 from February 2019. Diagnosis codes are ICD-8 up to 1993 and ICD-10 from 1994. Dashed lines mark 1995 and 2019.</desc>
   <style>
-    text { font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #1d2b3a); }
+    text { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #1d2b3a); }
     .mut { fill: var(--mut, #4a5a6a); }
     .strong { font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
     .ctx { fill: var(--bg-soft, #f8fafc); stroke: var(--mut, #4a5a6a); stroke-width: 1; }
@@ -12,8 +12,8 @@
     .marktext { fill: var(--blue, #1558b0); font-weight: 600; }
     .axis { stroke: var(--mut, #4a5a6a); stroke-width: 1; fill: none; }
   </style>
-  <line class="mark" x1="204" y1="8" x2="204" y2="250"/>
-  <line class="mark" x1="466" y1="8" x2="466" y2="250"/>
+  <path class="mark" d="M204 8 V52 M204 88 V114 M204 240 V258"/>
+  <line class="mark" x1="466" y1="8" x2="466" y2="258"/>
   <!-- x = 10 + (year - 1977) * 10.8 -->
   <text x="10" y="18" class="strong">LPR2 somatic (lpr_adm)</text>
   <rect class="ctx" x="10" y="26" width="194" height="24"/>

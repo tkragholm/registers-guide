@@ -47,24 +47,6 @@ are not the same thing:
 
 A study period that crosses early 2019 needs both systems, combined.
 
-```{mermaid}
-%%{init: {"gantt": {"leftPadding": 250, "barHeight": 22}}}%%
-gantt
-    title The switch from LPR2 to LPR3 in 2019
-    dateFormat YYYY-MM-DD
-    axisFormat %d %b
-    todayMarker off
-    section Hovedstaden, Sjælland, Midtjylland
-    LPR2                           :done,   2019-01-01, 2019-02-02
-    LPR3 from 2-3 February         :active, 2019-02-02, 2019-05-31
-    section Nordjylland, Syddanmark
-    LPR2                           :done,   2019-01-01, 2019-03-02
-    LPR3 from 2-3 March            :active, 2019-03-02, 2019-05-31
-    section Files at DST
-    LPR2 files to 31 March         :done,   2019-01-01, 2019-03-31
-    LPR_A, rows tagged LPR3        :active, 2019-02-02, 2019-05-31
-```
-
 From 2-3 February to 2-3 March 2019 the regions reported to different
 systems, so a count from one system alone misses part of the country in that
 month.
