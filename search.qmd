@@ -42,7 +42,7 @@ description: "Search the guide by what you are trying to do, in English or Danis
 
 <script>
 (function () {
-  var SECTIONS = [], GROUPS = [], VOCAB = {};
+  var SECTIONS = [], GROUPS = [], VOCAB = {}, PAGES = {};
 
   // Shown while the box is empty. One of each kind of search the page is
   // meant for: a lay phrase, Danish, a register name, an error message.
@@ -55,6 +55,12 @@ description: "Search the guide by what you are trying to do, in English or Danis
   // page (so "lpr" lands on the page about LPR) and little on the sections
   // further down, which all share that title.
   var HEADING = 10, TITLE_TOP = 12, TITLE_BELOW = 2, CODE = 2, BODY = 2;
+  // The top-of-page entry also carries the words the maintainers list for the
+  // page (KEYWORD, from the "pages:" part of the synonym list). A word found
+  // anywhere else on the page counts a little for the top-of-page entry too
+  // (PAGE), so a page that covers every word of a query comes before one that
+  // has two of them in a single section.
+  var KEYWORD = 14, PAGE = 0.5;
   // A synonym counts for less than the word the reader typed.
   var SYNONYM = 0.6;
   // The whole query found word for word, as with a pasted error message.
@@ -297,10 +303,17 @@ description: "Search the guide by what you are trying to do, in English or Danis
           if (times(t.re, sec.head)) s += HEADING;
           if (times(t.re, sec.title)) s += sec.heading ? TITLE_BELOW : TITLE_TOP;
           if (times(t.re, sec.code)) s += CODE;
+          if (!sec.heading) {
+            if (times(t.re, sec.keywords)) s += KEYWORD;
+          }
           // The first mention in the text counts fully, the next ones less
           // and less: a long section should not win only by being long.
           var n = times(t.re, sec.body);
           if (n) s += BODY * (1 + Math.log(n));
+          else if (!sec.heading) {
+            var m = times(t.re, PAGES[sec.page]);
+            if (m) s += PAGE * (1 + Math.log(m));
+          }
           s *= t.weight;
           if (s > best) { rest += best; best = s; } else rest += s;
         });
@@ -433,11 +446,14 @@ description: "Search the guide by what you are trying to do, in English or Danis
           page: s.page, anchor: s.anchor, heading: s.heading, titleText: s.title, text: s.text,
           project: /^darter-/.test(s.page),
           head: norm(s.heading + " " + s.anchor), title: norm(s.title),
-          body: norm(s.text), code: norm(s.code)
+          body: norm(s.text), code: norm(s.code),
+          keywords: norm(s.keywords)
         };
-        sec.all = sec.head + " " + sec.title + " " + sec.body + " " + sec.code;
+        sec.all = sec.head + " " + sec.title + " " + sec.body + " " + sec.code + " " + sec.keywords;
         return sec;
       });
+      // All the text of each page, for the top-of-page entry's PAGE score.
+      SECTIONS.forEach(function (sec) { PAGES[sec.page] = (PAGES[sec.page] || "") + " " + sec.body; });
       // A term with a character that norm() would remove, and no letters
       // left to compare ("%>%", "!!"), is a symbol and is matched as typed.
       GROUPS = (d.synonyms || []).map(function (group) {

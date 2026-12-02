@@ -257,3 +257,15 @@ skewed costs,analysing-costs.qmd#models
 censored costs,analysing-costs.qmd#censoring
 bootstrap costs,analysing-costs.qmd#bootstrap
 productivity costs,analysing-costs.qmd#productivity
+
+# Task and intent queries (December 2026): a new reader says what they want to
+# do, not what the guide calls it. Places chosen by reading first.
+diabetes diagnoses LPR,extract-from-lpr.qmd
+extract diagnoses from LPR,extract-from-lpr.qmd
+get diagnoses for my cohort,extract-from-lpr.qmd
+where do I start,index.qmd | plan-your-study.qmd
+how do I begin,index.qmd | plan-your-study.qmd
+I am new to registers,index.qmd | plan-your-study.qmd
+getting started,index.qmd | plan-your-study.qmd
+first time using DST,log-in-dst.qmd | index.qmd
+which registers do I need,find-your-registers.qmd
