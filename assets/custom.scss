@@ -355,12 +355,25 @@ div.sourceCode code span.co {
 #dsthelp-fb-panel.docked textarea,
 #dsthelp-fb-panel.docked input[type="email"] { margin-bottom: 0.6rem; }
 
-/* Mobile: the box fills most of the width at the bottom. The tab becomes a
-   small horizontal button in the bottom-left corner: on the right edge it
-   covered the end of every line of text, and back-to-top already sits in the
-   bottom-right corner. */
+/* Narrow screens, below Quarto's 992px breakpoint where the TOC is hidden:
+   the tab is an ordinary button at the end of the page text (the script moves
+   it there), so it never covers text. */
+@media (max-width: 991.98px) {
+  #dsthelp-fb-tab {
+    position: static;
+    display: inline-block;
+    margin: 2rem 0 1rem;
+    writing-mode: horizontal-tb;
+    transform: none;
+    border-radius: 4px;
+    padding: 0.4rem 0.9rem;
+    box-shadow: none;
+  }
+}
+
+/* Mobile: the open box fills most of the width at the bottom. */
 @media (max-width: 768px) {
-  /* Room under the footer for the Feedback button and back-to-top. */
+  /* Room under the footer for back-to-top. */
   body {
     padding-bottom: 4rem;
   }
@@ -372,18 +385,6 @@ div.sourceCode code span.co {
     top: auto;
     bottom: 0.5rem;
     transform: none;
-  }
-  #dsthelp-fb-tab {
-    top: auto;
-    right: auto;
-    left: 0.75rem;
-    bottom: 1.5rem;
-    writing-mode: horizontal-tb;
-    transform: none;
-    border-radius: 4px;
-    padding: 0.4rem 0.75rem;
-    font-size: 0.8rem;
-    opacity: 0.9;
   }
 }
 
@@ -404,6 +405,7 @@ div.sourceCode code span.co {
   #quarto-margin-sidebar,
   #quarto-back-to-top,
   #dsthelp-fb,
+  #dsthelp-fb-tab,
   #dsthelp-fb-panel,
   .quarto-page-breadcrumbs,
   .page-navigation,
