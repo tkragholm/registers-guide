@@ -31,8 +31,8 @@ The two designs differ in which end you start from:
 |---|---|---|
 | **Starting point** | Exposure | Outcome |
 | **Direction** | Follows forward: exposed → outcome | Looks back: case → prior exposure |
-| **Best when** | Exposure is rare; multiple outcomes | Outcome is rare; single outcome |
-| **Effect measure** | Incidence, relative risk (RR), hazard ratio | Odds ratio (OR) |
+| **Best when** | Exposure is rare; multiple outcomes | Outcome is rare, or a covariate is costly to measure for everyone; single outcome |
+| **Effect measure** | Incidence, relative risk (RR), hazard ratio | Odds ratio (OR); with risk-set sampling it estimates the rate ratio ([Case-control](case-control.qmd)) |
 | **In registers** | Define exposed group + comparator cohort, follow forward | Find all cases, select controls, look back at exposure |
 
 A **cohort** study follows people forward in time from the index date and measures how many develop the outcome, which is why you can compute incidence and risk. It is well suited when you have several outcomes (see the `all_dx` approach in [Extract from LPR](extract-from-lpr.qmd)).

@@ -159,7 +159,7 @@ together and read code from top to bottom.
   | `collect()`   | Fetch parquet data into R's memory                | `register %>% filter(...) %>% collect()`  |
   | `mutate()`    | Create a new column or modify an existing one     | `df %>% mutate(age_cat = age > 65)`       |
   | `left_join()` | Link two datasets - keep all rows from the left   | `cohort %>% left_join(bef, by = "pnr")`   |
-  | `%>%`         | The pipe - passes the result to the next function | `df %>% filter(age > 50) %>% select(pnr)` |
+  | `read_register()` | Open a register as a lazy connection (needs fastreg set up) | `bef <- read_register("bef")`     |
 
 The pipe `%>%` is explained in detail in [Functions:
 overview](function-guide.qmd#the-pipe), and `collect()` in [Extracting data
