@@ -14,6 +14,8 @@ cohort, one row per result, filtered to the cohort before `collect()`. The
 column dictionary is [Laboratoriedatabasens
 Forskertabel](register-reference.qmd#lab-forsker).
 
+{{< include /includes/_code-status.qmd >}}
+
 ## What the laboratory table is: LAB_F, not DST, not LPR {#not-a-dst-register-and-not-lpr}
 
 **LAB_F** (Laboratoriedatabasens Forskertabel) is delivered by

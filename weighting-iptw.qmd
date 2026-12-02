@@ -13,6 +13,8 @@ you do not observe (IPCW). You start from the analysis-ready dataset ([Assemble
 and prepare the dataset](data-manipulation.qmd)) and end with a weighted estimate, a balance check
 and robust standard errors. The page does two related jobs, one per part.
 
+{{< include /includes/_code-status.qmd >}}
+
 **IP (inverse probability) weighting** is one technique with two
 applications. You model the probability of whatever skews the comparison and
 weight each person by its **inverse**. This creates a **pseudo-population** in

@@ -16,6 +16,8 @@ access to five registers (listed [below](#registers-osdc-needs)). You end with
 one row per person with diabetes, their type and the date they enter the
 diabetes population.
 
+{{< include /includes/_code-status.qmd >}}
+
 **Article:** [Isaksen et al. 2023](https://doi.org/10.2147/CLEP.S407019), *Clinical Epidemiology*
 **Documentation and code:**
 [steno-aarhus.github.io/osdc](https://steno-aarhus.github.io/osdc/)

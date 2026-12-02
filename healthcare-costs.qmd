@@ -13,6 +13,8 @@ DRG (Diagnosis Related Groups) registers at Statistics Denmark (DST), which
 put a price on hospital contacts. How to analyse the costs once you have them is on [Analysing
 costs](analysing-costs.qmd).
 
+{{< include /includes/_code-status.qmd >}}
+
 ::: {.callout-warning}
 **Check your own delivery.** The registers and years below were checked against
 [DST's register

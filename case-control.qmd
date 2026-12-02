@@ -16,18 +16,15 @@ outcome date. For each case you sample controls: people without the outcome who
 were at risk exactly when the case had the outcome. When you are done you have a
 matched dataset of cases and controls with a matched-set id.
 
+{{< include /includes/_code-status-not-at-dst.qmd >}}
+
+Confirm that `heaven::incidenceMatch()` and `Epi::ccwc()` are available on
+your project before you start.
+
 Case-control is especially efficient when the outcome is rare, or when a
 covariate is expensive to extract for the whole cohort. The design choice
 between cohort and case-control is in [Plan your study: what type of
 study](plan-your-study.qmd#study-type).
-
-::: {.callout-warning title="Structural guidance, not verified code"}
-The examples show the shape of each step. They have **not yet been run end to end
-on real register data**, so treat them as a starting point: check the column names
-against your own delivery, and check the logic against your analysis plan.
-Confirm too that `heaven::incidenceMatch()` and `Epi::ccwc()` are available on
-your project.
-:::
 
 <details>
 <summary>Classic case-control vs. nested case-control: what is the difference?</summary>

@@ -14,6 +14,8 @@ You need it when you build covariates and when you label a finished table. The
 join itself is explained in [Assemble and prepare the
 dataset](data-manipulation.qmd).
 
+{{< include /includes/_code-status.qmd >}}
+
 ::: {.callout-important}
 **The format tables on the server are the authority, not this page.** The
 examples and code lists here are a starting point. DST updates the format

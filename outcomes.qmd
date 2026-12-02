@@ -14,6 +14,8 @@ the helper used below. You finish with one small `.rds` file per outcome
 follow-up without the outcome are on [Follow-up and
 censoring](follow-up.qmd).
 
+{{< include /includes/_code-status.qmd >}}
+
 ## Extract the first outcome event after index {#the-pattern}
 
 The outcome is typically the first hospital diagnosis after index, taken from

@@ -16,6 +16,8 @@ a time-varying covariate with `survival::tmerge()`, and tells you when the
 problem is beyond a reshaping. You need the analysis-ready dataset from [Link
 your extracts](joins.qmd#follow-up-time).
 
+{{< include /includes/_code-status.qmd >}}
+
 This is a short orientation to a hard topic. Time-varying analysis ranges from
 a simple reshaping of the data (what we show here) to the causal methods for
 *time-varying treatments*; for the latter, see for example [What If, Part

@@ -15,6 +15,8 @@ server. Read it before the project grows, because habits are cheaper to set up
 than to retrofit. Come back to [Mind your RAM](#mind-your-ram) if your session
 slows down or is closed.
 
+{{< include /includes/_code-status.qmd >}}
+
 Your results must be **reproducible**: a reviewer, a colleague or you in six
 months should get the same numbers by running your scripts again.
 

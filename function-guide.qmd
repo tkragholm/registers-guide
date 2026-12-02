@@ -13,6 +13,8 @@ plain explanation and a short example. Statistical models (`glm`, `coxph`, `lm`)
 are explained in [Analysis](analysis.qmd), where they are used. If you
 know the function name, search the page with Ctrl+F (Windows) or Cmd+F (Mac).
 
+{{< include /includes/_code-status.qmd >}}
+
 ::: {.callout-note title="Jump directly to"}
   | Topic                             | Section                                                                       |
   | --------------------------------- | ----------------------------------------------------------------------------- |

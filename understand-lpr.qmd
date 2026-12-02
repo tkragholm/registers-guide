@@ -12,6 +12,8 @@ diagnoses, contacts and procedures come from. It holds inpatient contacts from
 Private hospitals and clinics report through a separate system, see [Private
 hospitals](extract-from-lpr.qmd#private-hospitals).
 
+{{< include /includes/_code-status.qmd >}}
+
 Read this page before you write code against LPR. It explains how the register
 is laid out: the two periods (LPR2 up to 2019 and LPR3 from 2019), which tables hold what, how the
 diagnosis codes and diagnosis types work, and the breaks in 1994, 1995 and 2019

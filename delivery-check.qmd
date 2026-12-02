@@ -12,6 +12,8 @@ project's drive. The two can differ. Columns can be missing, keys renamed or
 empty, years cut off, and registers left out of the parquet folder. None of this
 causes an error. Your code runs, and the result is quietly wrong.
 
+{{< include /includes/_code-status.qmd >}}
+
 Use this page when you start working with your project's registers on DST,
 once you can open a register ([File types and how to open
 them](file-formats.qmd) and [Extracting data step by

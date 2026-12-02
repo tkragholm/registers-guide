@@ -13,6 +13,8 @@ population](build-study-population.qmd), and you end with an `.rds` file of
 dispensings, one row per fill, that the later steps on this page reduce to one
 row per person.
 
+{{< include /includes/_code-status.qmd >}}
+
 Prescriptions are in LMDB (Lægemiddeldatabasen). In the literature the same
 data are described as the Danish National Prescription Registry, the part of
 the Register of Medicinal Product Statistics that holds prescriptions filled

@@ -14,6 +14,8 @@ which explains the pattern you use here; this page is the practice, not the
 explanation. When you are done you have a script with the four steps that most
 extractions in a real project repeat.
 
+{{< include /includes/_code-status.qmd >}}
+
 ::: {.callout-important}
 **These examples cannot be run on the DST (Statistics Denmark) server.** The synthetic data
 package (`fiktive`) is not available there. You need R and RStudio installed

@@ -14,6 +14,8 @@ extraction of diagnoses before index. It builds on [Extract from
 LPR](extract-from-lpr.qmd) and [Medication (ATC)](medication.qmd), and you end
 with one 0/1 flag per condition per person, saved as `.rds`.
 
+{{< include /includes/_code-status.qmd >}}
+
 ## Individual conditions or one combined measure? {#two-approaches}
 
 Which comorbidities to adjust for belongs to your analysis plan and typically

@@ -17,6 +17,8 @@ indicator are worked out on [Follow-up and censoring](follow-up.qmd) and
 joined on here like any other extract. When you are done you have
 `analysis.rds`.
 
+{{< include /includes/_code-status.qmd >}}
+
 *Paths and variable names in the examples are generic - replace them with your own.*
 
 ::: {.callout-important}

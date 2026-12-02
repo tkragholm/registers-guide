@@ -235,6 +235,8 @@ website:
 
         - text: "Want to help?"
           href: contribute.qmd
+        - text: "About this guide"
+          href: about.qmd
 
   page-footer:
     left: "Sara Schwartz · [saras@clin.au.dk](mailto:saras@clin.au.dk) · [About this guide](about.qmd)"

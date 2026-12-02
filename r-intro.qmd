@@ -13,6 +13,8 @@ almost every extraction. It is the minimum for following the code in the rest
 of the guide and does not replace an R course. Commands for looking at data
 come in [Inspect your data](inspect-data.qmd), once you have data to look at.
 
+{{< include /includes/_code-status.qmd >}}
+
 ## Download R and RStudio
 
 Both are already installed on the DST server, so you do not have to do anything

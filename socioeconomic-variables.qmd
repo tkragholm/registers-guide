@@ -14,6 +14,8 @@ one per dimension, and you end with `extract_ses.rds`: one category per cohort
 row in `education_cat`, `occupation_cat` and `income_cat`. Run the
 [setup](#setup) once, then any recipe on its own, in any order.
 
+{{< include /includes/_code-status-not-at-dst.qmd >}}
+
 Every recipe follows the same pattern: open the register → fetch → attach
 to the cohort → categorise → check. The steps are numbered in the code
 comments (`# 1.`, `# 2.`, ...), and the text between code blocks refers to
@@ -29,7 +31,7 @@ position (SEP) in register-based research: *which* register variables to use,
 al. 2026](https://doi.org/10.2147/CLEP.S612503)). The
 table numbers on this page refer to that article.
 
-::: {.callout-important title="Structural guidance, not validated code"}
+::: {.callout-important title="The recipes are not validated"}
 The recipes show how to implement SEPLINE's recommendations. They are not
 validated, and where SEPLINE leaves a choice open, the page says which choice
 it made. Review them against your own analysis plan before you use them. Have

@@ -17,6 +17,8 @@ standard errors when the same person is in the data more than once. If your
 outcome is time to an event, go to [Time-to-event](time-to-event.qmd) or
 [Rates and rate ratios (Poisson)](rates-poisson.qmd) instead.
 
+{{< include /includes/_code-status.qmd >}}
+
 Regression relates an outcome to one or more explanatory variables (your
 exposure plus covariates), and is how you adjust for confounding in the
 analysis. The outcome is also called the *dependent* variable and the

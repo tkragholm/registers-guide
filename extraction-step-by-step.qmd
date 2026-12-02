@@ -14,6 +14,8 @@ are opened lazily, and before you try the pattern yourself in [First
 extraction](first-extraction.qmd). When you are done you can read any extraction in the
 guide, and you can tell whether an object is data in R or still an unsent query.
 
+{{< include /includes/_code-status.qmd >}}
+
 The reason for the pattern is size. `read_csv()` or `readRDS()` reads the entire
 file into memory at once, which works for your own small datasets, but BEF (the population register) and
 LMDB (the prescription register) have many millions of rows and would crash your session. A lazy connection

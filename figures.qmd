@@ -16,6 +16,8 @@ table behind it, so you aggregate first and plot the aggregated numbers: a
 scatterplot with one point per person cannot leave. The rules are on [Export
 and repatriation](export.qmd#figures-and-curves).
 
+{{< include /includes/_code-status.qmd >}}
+
 *Paths and variable names in the examples are generic - replace them with your own.*
 `ggplot2` must be installed in your R environment on DST.
 

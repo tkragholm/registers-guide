@@ -15,6 +15,8 @@ done you have the eligible cohort: a table with `pnr` and `index_date` per
 person, which everything after it builds on, from [Extract
 variables](extract-variables.qmd) to [Analysis](analysis.qmd).
 
+{{< include /includes/_code-status-not-at-dst.qmd >}}
+
 Steps 2 and 3 find exposed people, cases and prevalent cases in LPR (the
 National Patient Register), with the function `get_lpr_diagnoses()` from
 [Extract from LPR](extract-from-lpr.qmd). If you have not worked with LPR
@@ -35,12 +37,6 @@ concepts](plan-your-study.qmd#key-concepts)). On this page:
 Everything that follows - outcome date, covariates at baseline, follow-up time - is calculated relative to index date. The definition of index date is crucial for study validity.
 
 </details>
-
-::: {.callout-warning title="Structural guidance, not verified code"}
-The examples show the shape of each step. They have **not yet been run end to end
-on real register data**, so treat them as a starting point: check the column names
-against your own delivery, and check the logic against your analysis plan.
-:::
 
 ## Step 1 - Define the source population {#step-1 .step-heading}
 

@@ -14,6 +14,8 @@ To search every column in every register at once, use [Find a
 variable](find-a-variable.qmd); for quirks that give a silently wrong result,
 see [Pitfalls](dst-pitfalls.qmd).
 
+{{< include /includes/_code-status.qmd >}}
+
 ::: {.callout-important}
 **A starting point, not an authority.** This page can be out of date or simply
 wrong, and your own delivery may differ from it. Verify against your files with

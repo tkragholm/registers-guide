@@ -12,6 +12,8 @@ covariate. It covers three groups of variables from the Medical Birth Register
 it says which column to use, where the register is weak, and what to write in
 your methods.
 
+{{< include /includes/_code-status.qmd >}}
+
 The columns of each MFR table are in [Overview of
 registers](register-reference.qmd#mfr---medical-birth-register), and this page
 does not repeat them. The table below spells the names as DST (Statistics Denmark) does. The code

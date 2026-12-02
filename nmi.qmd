@@ -13,6 +13,8 @@ single continuous score. You need your cohort from [Build your study
 population](build-study-population.qmd) (`row_id`, `pnr` and `index_date`), and you
 end with `extract_nmi.rds`: one score per cohort row.
 
+{{< include /includes/_code-status.qmd >}}
+
 **Article:** [Kristensen et al. 2022](https://doi.org/10.2147/CLEP.S353398),
 *Clinical Epidemiology*
 

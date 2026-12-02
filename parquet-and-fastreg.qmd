@@ -17,6 +17,8 @@ opens each one, is [File types and how to open them](file-formats.qmd); the
 extraction pattern itself is [Extracting data step by
 step](extraction-step-by-step.qmd).
 
+{{< include /includes/_code-status-dst-only.qmd >}}
+
 ## What is parquet, and why use it? {#what-is-parquet}
 
 **Parquet** is a file format built for exactly the kind of work this guide

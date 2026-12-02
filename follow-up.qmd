@@ -16,6 +16,8 @@ with `extract_followup.rds`: one row per `row_id` with the censoring date,
 follow-up time, the event indicator and a status for competing risks, ready to
 be joined onto the cohort in [Link your extracts](joins.qmd#follow-up-time).
 
+{{< include /includes/_code-status-new.qmd >}}
+
 *Paths and variable names in the examples are generic - replace them with your own.*
 
 ## When follow-up starts and ends {#start-and-end}

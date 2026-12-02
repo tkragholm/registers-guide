@@ -14,6 +14,8 @@ You start from the analysis-ready dataset with event status and follow-up time
 ([Follow-up and censoring](follow-up.qmd#follow-up-time)), and you end with rate ratios ready for a
 results table.
 
+{{< include /includes/_code-status.qmd >}}
+
 A **rate** is the number of events divided by the time people were at risk
 (**person-time**). An **incidence rate ratio (IRR)** compares the rate in two
 groups: if the rate is twice as high among the exposed, the IRR is 2. Rates fit

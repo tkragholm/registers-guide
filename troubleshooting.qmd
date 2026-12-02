@@ -14,6 +14,8 @@ If your code runs fine but you suspect the *answer* is wrong, use [DST
 pitfalls](dst-pitfalls.qmd) instead: it collects the traps that produce a
 plausible-looking result without any error.
 
+{{< include /includes/_code-status.qmd >}}
+
 ## Start here: six steps {#six-steps}
 
 Before you go looking in the code, do this in order:

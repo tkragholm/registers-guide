@@ -14,6 +14,8 @@ and multiple imputation with `mice`. It also says when the third, a "Missing"
 category, is biased. When you are done you have either a
 complete-case dataset or a pooled estimate from imputed data.
 
+{{< include /includes/_code-status.qmd >}}
+
 Register data almost always have missing values. Some are **structural** (a
 variable was not collected in all years) - that is not random, so think about
 *why* a value is missing before you handle it.

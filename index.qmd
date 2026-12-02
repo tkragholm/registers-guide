@@ -19,7 +19,8 @@ or [DST pitfalls](dst-pitfalls.qmd).
 It assumes that your project already has access to DST and that your registers
 have been delivered. It does not cover how to apply for data, and it does not
 teach statistical methods: the analysis pages show which R tools fit a register
-study and point to courses and books for the theory.
+study and point to courses and books for the theory. Who made the guide, how AI
+was used and how the code was tested is on [About this guide](about.qmd).
 
 The guide is organised as 14 numbered steps, in the order a study is done:
 from planning a study to getting the results out through DST's output control.

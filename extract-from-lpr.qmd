@@ -13,6 +13,8 @@ comorbidity is defined by hospital diagnoses. When you are done you have one
 table with `pnr`, contact date and ICD (International Classification of Diseases) code from LPR2 and LPR3 (from 2019) combined, and you
 know how to reduce it to one row per person.
 
+{{< include /includes/_code-status.qmd >}}
+
 Read [Understand LPR](understand-lpr.qmd) first. The code relies on what that
 page explains: the two periods (LPR2 and LPR3), the D-prefix, the diagnosis
 types (A/B/G) and the filter for retracted diagnoses. The extraction pattern

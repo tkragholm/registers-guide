@@ -14,6 +14,8 @@ back to it from whichever step you are at. The guide does not teach the
 statistical methods: for that you need a statistician, a course, or the
 packages' own documentation.
 
+{{< include /includes/_code-status.qmd >}}
+
 ## 1. Validated algorithms
 
 Published, peer-reviewed methods you can use directly to construct covariates.

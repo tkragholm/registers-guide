@@ -17,6 +17,8 @@ analysis-ready dataset with follow-up time and event status from [Follow-up
 and censoring](follow-up.qmd#follow-up-time); when you are done you have curves and estimates
 to take through [output control](export.qmd).
 
+{{< include /includes/_code-status.qmd >}}
+
 *Paths and variable names in the examples are generic - replace them with your own.*
 `survival`, `survminer` and `tidycmprsk` must be installed in your R environment
 on DST (Statistics Denmark).

@@ -16,6 +16,8 @@ connection is [Extracting data step by step](extraction-step-by-step.qmd); conve
 registers to parquet and setting up fastreg is on [Parquet and
 fastreg](parquet-and-fastreg.qmd).
 
+{{< include /includes/_code-status.qmd >}}
+
 ## What a project folder looks like
 
 The raw data DST delivers is under `rawdata/`. Under `workdata/` a new project
