@@ -24,7 +24,7 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
       come from published documentation and can be wrong or out of date.
       <a href="#about-these-results">More below</a>.</p>
   </div>
-  <div id="vf-results"></div>
+  <div id="vf-results" class="vf-loading"></div>
 </div>
 
 <style>
@@ -39,6 +39,10 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
                      background: var(--bs-body-bg, #fff); color: var(--bs-body-color, #111); }
 .vf-filters label { display: inline-flex; align-items: center; gap: .35rem; margin: 0; }
 .vf-count { font-size: .85rem; opacity: .75; margin: .5rem 0 0; }
+/* Space for the status line and the results before variables.json has
+   arrived, so the text below them does not jump down when they appear. */
+#vf-count { min-height: 1.5em; }
+#vf-results.vf-loading { min-height: 100vh; }
 .vf-group { border-top: 1px solid var(--bs-border-color, #ddd); padding: .9rem 0; }
 .vf-name { font-family: var(--bs-font-monospace, monospace); font-size: 1.05rem; font-weight: 600; }
 .vf-multi { font-size: .8rem; font-weight: 400; opacity: .8; margin-left: .5rem; }
@@ -554,9 +558,11 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
         el.addEventListener("input", render);
       });
       render();
+      out.classList.remove("vf-loading");
     })
     .catch(function (err) {
       console.error("find-a-variable:", err);
+      out.classList.remove("vf-loading");
       count.textContent = "";
       out.innerHTML = '<p class="vf-empty">The variable index could not be loaded. ' +
         'Try reloading the page, or look the register up in ' +
