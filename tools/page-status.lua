@@ -8,6 +8,10 @@
 --
 -- Each prints nothing when its data is missing: no status file (a local build,
 -- a fork), the page not passing in that run, or no review fields on the page.
+-- The website build writes {"unavailable": true} when it cannot download the
+-- latest result (none yet, or deleted after the artifact's 90 days). Then
+-- code-tested says so, so that a missing date is not mistaken for a page that
+-- was never tested. A result older than STALE_DAYS says how old it is.
 
 local STATUS_FILE = "_ignore/run-on-fiktive-status.json"
 local status = nil
@@ -48,6 +52,15 @@ local function review_date(value)
   return "in " .. value
 end
 
+local STALE_DAYS = 21
+
+local function days_since(iso)
+  local y, m, d = tostring(iso):match("^(%d%d%d%d)-(%d%d)-(%d%d)")
+  if not y then return nil end
+  local then_ = os.time({ year = tonumber(y), month = tonumber(m), day = tonumber(d), hour = 12 })
+  return math.floor((os.time() - then_) / 86400)
+end
+
 local function text_of(value)
   if value == nil then return nil end
   local s = pandoc.utils.stringify(value)
@@ -58,6 +71,9 @@ end
 return {
   ["code-tested"] = function()
     local st = load_status()
+    if st and st.unavailable then
+      return pandoc.Emph({ pandoc.Str("No recent result is available for the last run of this page's code on synthetic data.") })
+    end
     if not st or type(st.pages) ~= "table" then return pandoc.Null() end
     local page = pandoc.path.filename(quarto.doc.input_file)
     for _, row in ipairs(st.pages) do
@@ -72,6 +88,10 @@ return {
         end
         local line = "Last run on synthetic data: " .. date
         if #pkgs > 0 then line = line .. ", with " .. table.concat(pkgs, " and ") end
+        local age = days_since(row.date or st.date)
+        if age and age > STALE_DAYS then
+          line = line .. ". That was " .. age .. " days ago"
+        end
         return pandoc.Emph({ pandoc.Str(line .. ".") })
       end
     end
