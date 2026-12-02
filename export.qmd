@@ -184,7 +184,8 @@ that no one stands out. If in doubt, they must not be sent home.
 In practice: a median and quartiles of age in a group of several hundred people
 are shared by many and point to no one. A maximum income, or the range of a
 variable in a small subgroup, can point to one person. Leave min and max out
-unless you need them, and ask your data manager when you are unsure.
+unless you need them, and ask your [data
+manager](log-in-dst.qmd#data-manager) when you are unsure.
 
 ## Figures and curves {#figures-and-curves}
 

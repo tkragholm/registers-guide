@@ -35,7 +35,8 @@ step](extraction-step-by-step.qmd).
 
 If someone else already converted the registers, you do not convert anything.
 You tell fastreg where they are, **once per script**, and then read them by
-name. Ask whoever set the project up for the exact paths:
+name. Ask whoever set the project up, often your [data
+manager](log-in-dst.qmd#data-manager), for the exact paths:
 
 ```r {.dst-only}
 # Point fastreg at the converted registers - done once per script

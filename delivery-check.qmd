@@ -18,7 +18,7 @@ them](file-formats.qmd) and [Extracting data step by
 step](extraction-step-by-step.qmd)), and before you build a cohort: spend an hour
 running the six checks against your own delivery. When you are done you know
 which registers, columns, keys and years you can rely on, and what to ask your
-data manager about. Each check comes with an example of what it catches.
+[data manager](log-in-dst.qmd#data-manager) about. Each check comes with an example of what it catches.
 
 ::: {.callout-note}
 **The examples are examples.** Each one is a problem that turned up in one real
