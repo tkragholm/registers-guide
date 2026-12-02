@@ -7,10 +7,11 @@
 #   code      Can every ```r block even be parsed as R?
 #   functions Do the functions we call actually exist?
 #   links     Do internal .qmd links and anchors point at something real?
+#   reviews   Is any page's reviewed-on date older than 12 months? (a warning)
 #   style     Do we follow the house rules (no em dash, %>% not |>, colon
 #             after labels)?
 #
-# Usage:  Rscript tools/check-guide.R [all|code|functions|style|links|schema]
+# Usage:  Rscript tools/check-guide.R [all|code|functions|style|links|schema|reviews]
 #         just check-guide
 #
 # Base R only, nothing to install.
@@ -679,6 +680,38 @@ check_schema <- function() {
   cat("Compared ", length(fresh), " generated table(s), ", n_drift, " out of date.\n", sep = "")
 }
 
+# reviews ----------------------------------------------------------------------
+# A page can carry reviewed-by, reviewed-on and reviewed-against in its front
+# matter (shown under the opening paragraph by tools/page-status.lua). A
+# review older than 12 months is a warning, not an error: it is a prompt to
+# look at the page again.
+check_reviews <- function() {
+  header("Page reviews")
+  today <- Sys.Date()
+  n_reviewed <- 0L
+  for (f in qmd_files()) {
+    lines <- readLines(f, warn = FALSE)
+    if (!length(lines) || trimws(lines[1]) != "---") next
+    end <- which(trimws(lines[-1]) == "---")[1] + 1L
+    if (is.na(end)) next
+    front <- lines[2:(end - 1L)]
+    on <- sub("^reviewed-on:\\s*", "", grep("^reviewed-on:", front, value = TRUE))
+    if (!length(on)) next
+    n_reviewed <- n_reviewed + 1L
+    on <- gsub("^[\"']|[\"']$", "", trimws(on[1]))
+    when <- if (grepl("^\\d{4}-\\d{2}$", on)) paste0(on, "-01") else on
+    date <- tryCatch(as.Date(when, format = "%Y-%m-%d"), error = function(e) NA)
+    if (is.na(date) || !grepl("^\\d{4}-\\d{2}(-\\d{2})?$", on)) {
+      warn(rel(f), ": reviewed-on '", on, "' is not a date written as YYYY-MM-DD or YYYY-MM")
+    } else if (date > today) {
+      warn(rel(f), ": reviewed-on ", on, " is in the future")
+    } else if (date < seq(today, by = "-12 months", length.out = 2)[2]) {
+      warn(rel(f), ": last reviewed ", on, ", more than 12 months ago")
+    }
+  }
+  cat(n_reviewed, " page(s) have a reviewed-on date.\n", sep = "")
+}
+
 # Run --------------------------------------------------------------------------
 args <- commandArgs(trailingOnly = TRUE)
 what <- if (length(args)) args[1] else "all"
@@ -688,6 +721,7 @@ if (what %in% c("all", "functions")) check_functions()
 if (what %in% c("all", "style")) check_style()
 if (what %in% c("all", "links")) check_links()
 if (what %in% c("all", "schema")) check_schema()
+if (what %in% c("all", "reviews")) check_reviews()
 
 header("Result")
 

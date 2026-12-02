@@ -3,9 +3,11 @@
 --   {{< code-tested >}}   the date and package versions of the last run of the
 --                         page's code on synthetic data, from the status file
 --                         that tools/run-on-fiktive.R writes
+--   {{< review-line >}}   who checked the page and when, from the front-matter
+--                         fields reviewed-by, reviewed-on and reviewed-against
 --
--- It prints nothing when there is no status file (a local build, a fork) or the
--- page did not pass in that run.
+-- Each prints nothing when its data is missing: no status file (a local build,
+-- a fork), the page not passing in that run, or no review fields on the page.
 
 local STATUS_FILE = "_ignore/run-on-fiktive-status.json"
 local status = nil
@@ -35,6 +37,24 @@ local function long_date(iso)
   return string.format("%d %s %s", tonumber(d), MONTHS[tonumber(m)], y)
 end
 
+-- "2027-03" becomes "March 2027", "2027-03-15" becomes "15 March 2027".
+local function review_date(value)
+  local y, m = value:match("^(%d%d%d%d)-(%d%d)$")
+  if y and tonumber(m) >= 1 and tonumber(m) <= 12 then
+    return "in " .. MONTHS[tonumber(m)] .. " " .. y
+  end
+  local day = long_date(value)
+  if day then return "on " .. day end
+  return "in " .. value
+end
+
+local function text_of(value)
+  if value == nil then return nil end
+  local s = pandoc.utils.stringify(value)
+  if s == "" then return nil end
+  return s
+end
+
 return {
   ["code-tested"] = function()
     local st = load_status()
@@ -56,5 +76,17 @@ return {
       end
     end
     return pandoc.Null()
+  end,
+
+  ["review-line"] = function(args, kwargs, meta)
+    local by = text_of(meta["reviewed-by"])
+    local on = text_of(meta["reviewed-on"])
+    if not by and not on then return pandoc.Null() end
+    local line = "Reviewed"
+    if by then line = line .. " by " .. by end
+    if on then line = line .. " " .. review_date(on) end
+    local against = text_of(meta["reviewed-against"])
+    if against then line = line .. ", against " .. against end
+    return pandoc.Emph({ pandoc.Str(line .. ".") })
   end,
 }

@@ -152,6 +152,29 @@ needed.
 <!-- DRAFT for Sara: how the issues are triaged, and who is asked when a
 register's facts need a second look. -->
 
+### Review fields
+
+A page can say who checked it and when, in its front matter:
+
+```yaml
+reviewed-by: Name
+reviewed-on: 2027-03
+reviewed-against: DST documentation, March 2027
+```
+
+`reviewed-on` is written `YYYY-MM` or `YYYY-MM-DD`. When a page has these
+fields, one line appears under the opening paragraph, next to the code-status
+line. `reviewed-against` is optional. A page without the fields shows nothing.
+`reviewed-on` is the date a person checked the content against its sources. It
+is not changed for typo fixes. `check-guide` warns when a `reviewed-on` date is
+more than 12 months old.
+
+<!-- DRAFT for Sara: whether pages without a review should say so ("Not yet
+reviewed"), and who may be named as a reviewer. The mechanism shows nothing
+until a page has the fields, so no names are filled in. The line sits in the
+four includes/_code-status*.qmd files, so a page without a code-status line
+cannot show it yet. -->
+
 ### Open schema questions
 
 Facts in the schema that are inferred or have no published source are marked
