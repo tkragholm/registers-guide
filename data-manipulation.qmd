@@ -37,8 +37,8 @@ column per variable** - what we call *wide format*:
 ::: {.callout-note}
 The example uses a **cohort study** with `exposure`, `outcome` and
 `followup_years` - the column names every analysis page uses (the full list,
-including `time_days` and `status_code`, is built in [Link your
-extracts](joins.qmd#follow-up-time)). For a **prevalence study** the column structure will look
+including `time_days` and `status_code`, is built in [Follow-up and
+censoring](follow-up.qmd#follow-up-time)). For a **prevalence study** the column structure will look
 different - typically without follow-up time, but with a cross-sectional date
 and covariates measured at that point. The techniques in this step (joins,
 pivots, `group_by() + slice()`) are the same regardless of study design.
@@ -61,9 +61,10 @@ one register, one topic. Example of what you typically have:
   | `extract_hip_fracture.rds` | First hip fracture diagnosis   | `row_id`, `event_date` (NA = none)            |
   | `extract_nmi.rds`        | Mortality risk (NMI) at baseline | `row_id`, `nmi`                               |
   | `extract_ses.rds`        | Socioeconomic variables          | `row_id`, `education_cat`, `occupation_cat`, `income_cat` |
+  | `extract_followup.rds`   | Follow-up and the event indicator | `row_id`, `censor_date`, `time_days`, `followup_years`, `outcome`, `status_code` |
 
-Date of death and emigration have no file of their own here: [Link your
-extracts](joins.qmd) reads them from DOD (the register of deaths) and VNDS (the migration register) when it attaches them.
+The follow-up file is made on [Follow-up and censoring](follow-up.qmd) from the
+outcome extract and the dates of death and emigration.
 
 The goal of this step is to assemble them into one dataset with `left_join()` -
 one new column per file. The cohort is the backbone: each extract is joined on
@@ -104,7 +105,7 @@ dataset:
 2. **[Link your extracts](joins.qmd):** join the extracts on `pnr`
    (`left_join()`, `inner_join()`, `semi_join()`, `anti_join()`), stack two
    versions of the same register vertically (`bind_rows()`), validate the join,
-   and calculate follow-up time and event variable. **This is where the final
+   and attach follow-up time and the covariates. **This is where the final
    dataset is assembled.**
 
 The order is deliberate: **reshape first, then join**. You cannot join

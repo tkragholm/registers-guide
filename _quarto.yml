@@ -161,6 +161,7 @@ website:
               href: extract-variables.qmd
               contents:
                 - outcomes.qmd
+                - follow-up.qmd
                 - socioeconomic-variables.qmd
                 - immigrants-and-descendants.qmd
                 - comorbidity.qmd

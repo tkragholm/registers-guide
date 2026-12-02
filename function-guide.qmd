@@ -1131,7 +1131,7 @@ where they belong in the workflow:
 - **SAS integer dates** (`origin = "1960-01-01"`): [Pitfalls on
   DST](dst-pitfalls.qmd)
 - **Follow-up time and event variable** (`pmin()`):
-  [Joins](joins.qmd#follow-up-time)
+  [Follow-up and censoring](follow-up.qmd#follow-up-time)
 - **Start/stop format** (time-varying covariate): [Time-varying
   variables](time-varying.qmd)
 :::

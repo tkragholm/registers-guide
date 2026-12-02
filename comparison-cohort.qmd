@@ -73,7 +73,7 @@ matching](#without-matching-an-unmatched-comparison-group) after the four steps.
 
 In a risk-set design a future-exposed person is allowed to be a comparison person until their own exposure date. So do not exclude everyone who ever becomes exposed: that conditions on the future and can overestimate the effect (immortal-time or selection bias). Instead store a `crossover_date` = the date the person themselves becomes exposed, and decide how to handle it: censor at crossover, or let the person switch group.
 
-Crossover is explained briefly here; the censoring itself is done when follow-up time is calculated, in [Link your extracts](joins.qmd#follow-up-time).
+Crossover is explained briefly here; the censoring itself is done when follow-up time is calculated, on [Follow-up and censoring](follow-up.qmd#follow-up-time).
 
 </details>
 
@@ -707,8 +707,8 @@ cover the entire study population.
 - [Plan your study](plan-your-study.qmd): design choices behind
   cohort and matching
 - [Outcomes](outcomes.qmd): outcome dates and censoring
-- [Link your extracts](joins.qmd#follow-up-time): follow-up time, with
-  censoring at crossover
+- [Follow-up and censoring](follow-up.qmd#follow-up-time): follow-up
+  time, with censoring at crossover
 - [Assemble and prepare the dataset](data-manipulation.qmd):
   assemble all extracts into one dataset
 - [Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456), *Clinical Epidemiology*
