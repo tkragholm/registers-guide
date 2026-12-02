@@ -92,3 +92,85 @@ The common failures are:
 - A function from a package you do not have installed is counted as "cannot be
   verified". That is a note, not an error. The check on GitHub does not install
   those packages either.
+
+## Maintaining
+
+This section is for whoever looks after the repository. Everything here is in
+the repository: the tasks in the `justfile` and the workflows in
+`.github/workflows/`.
+
+### What runs by itself
+
+- Every pull request: Check guide and Check render (GitHub Actions), and
+  typos, gitleaks and the file hooks on pre-commit.ci. `check-guide` is not run
+  on pre-commit.ci because it needs R.
+- Every push to `main`: Build website renders the site and publishes it to
+  GitHub Pages. It also builds the search index and the contributor list, so
+  neither is committed by hand.
+- The 1st of each month at 06:00 UTC: Monthly maintenance checks. One job
+  compares the schema with DST's register overview, one checks the external
+  links. Each opens a GitHub issue, or comments on the open one, only when it
+  finds something.
+- Dependabot opens one pull request a month for GitHub Actions updates, with
+  the commit prefix `ci`. Read the release notes, check that Check guide and
+  Check render are green, and merge.
+- pre-commit.ci proposes hook version updates once a quarter. Autofix is off, so
+  it can only report, never commit. Do not turn it on: an automatic update of
+  the formatter once rewrote 24 pages on `main`.
+
+### Weekly
+
+Run `just check-weekly`. It runs `check-guide`, `check-urls`, `check-spelling`
+and `check-dst-overview`. The last needs network and compares the coverage,
+reference type and open or closed status of each register with DST's overview.
+If they disagree, DST is right and the schema should change.
+
+<!-- DRAFT for Sara: whether the weekly run is done in practice, on which day,
+and what is done with the result. -->
+
+### Monthly
+
+Look at the issues the monthly workflow opened.
+
+- Broken external links: fix links that return 404 or 410. A redirect needs no
+  action. Timeouts are not reported, since some hosts, esundhed.dk in
+  particular, are slow from GitHub's servers.
+- Disagreement with DST's register overview: change the register's YAML in
+  `schema/registers/` to match DST, or add a comment in the YAML saying why it
+  differs on purpose, then run `just build-schema-tables`.
+
+Close the issue when the cause is fixed. The next run opens a new one if
+needed.
+
+<!-- DRAFT for Sara: how the issues are triaged, and who is asked when a
+register's facts need a second look. -->
+
+### Open schema questions
+
+Facts in the schema that are inferred or have no published source are marked
+`unknown` or `unverified` in their `provenance`. To list them all, run:
+
+```bash
+Rscript -e 'source("schema/R/load_schema.R"); print(unresolved(), max = 1e4)'
+```
+
+<!-- DRAFT for Sara: the maintainer keeps a private review list of these
+alongside the schema. If it should be shared, say where it lives. Otherwise
+this command is the shared list. -->
+
+### Formatting
+
+`just format-md` formats the Markdown and R code in the pages. It is pinned to
+panache 3.0.2 because later versions damage the pages, and it is not a
+pre-commit hook for the same reason. Run it on the files you changed and read
+the diff, not on the whole repository. The formatter should be put back into
+pre-commit only after a newer version has been run twice on every page without
+changing the second time.
+
+<!-- DRAFT for Sara: the earlier notes on when to put the formatter back were in
+a private file. If a different condition applies, replace the sentence above. -->
+
+### Releasing
+
+There are no releases. A merged pull request is published by the Build website
+workflow within a few minutes.
