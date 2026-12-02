@@ -1,103 +1,53 @@
 # Contributing
 
-## :bug: Issues and bugs
+Contributions are welcome as issues and as pull requests. If you would rather
+not use GitHub, the [Want to help?](https://registerguide.org/contribute.html)
+page explains how to send material by email.
 
-The easiest way to contribute is to report issues or bugs that you might find
-while reading through the website. You can do this by creating a
-[new](https://github.com/register-guide/registers-guide/issues/new/choose) issue
-on our GitHub repository.
+## Issues
 
-## :pencil2: Adding or modifying content
+If you find an error or something missing while reading the guide, open a
+[new issue](https://github.com/register-guide/registers-guide/issues/new).
 
-If you would like to contribute content, please check out our
-[guidebook](https://guidebook.seedcase-project.org/) for more specific details
-on how we work and develop. It is a regularly evolving document, so is at
-various states of completion.
+## Changing a page
 
-To contribute to the `registers-guide`, you first need to install
-[uv](https://docs.astral.sh/uv/) and
-[justfile](https://just.systems/man/en/packages.html). We use uv and justfile to
-manage our project, such as to run checks and previewing the website. Both the
-uv and justfile documentation websites have a more detailed guide on using them,
-but below are some simple instructions to get you started.
+Every page of the guide is a `.qmd` file in the root of this repository. The
+file name is the page address, so `understand-lpr.html` is `understand-lpr.qmd`.
+Edit the file and open a pull request.
 
-It's easiest to first [install
-uv](https://docs.astral.sh/uv/getting-started/installation/) and then install
-justfile with uv. Once you've installed uv, install justfile by running:
+The register tables are generated from the YAML files in `schema/`. To change a
+table, edit the YAML and run `just build-schema-tables`. Commit the YAML and the
+regenerated files in `_generated/` together.
 
-```bash
-uv tool install rust-just
-```
+## Setting up
 
-If you want to add R code, add these other tools too:
+The tasks are in the `justfile`. Run `just` to list them. On macOS with
+Homebrew, `just install` installs the command-line tools. You also need
+[just](https://just.systems) and [uv](https://docs.astral.sh/uv/), and R for the
+checks that run R code.
 
-```bash
-uv tool install air-formatter
-uv tool install jarl-linter
-```
+## Before opening a pull request
 
-We keep all our development workflows in the `justfile`, so you can explore it
-to see what commands are available. To see a list of commands available, run:
+Run this from the root of the repository:
 
 ```bash
-just
+just check-all
 ```
 
-As you contribute, make sure your changes will pass our checks by opening a
-terminal so that the working directory is the root of this project
-(`registers-guide/`) and running:
+It runs `check-spelling`, `check-urls` and `check-guide`. Please do not run
+`just format-md` on the whole repository, since it can rewrite files you did not
+change.
 
-```bash
-just run-all
-```
+## If a check fails
 
-When committing changes, please try to follow [Conventional
-Commits](https://decisions.seedcase-project.org/why-conventional-commits/) as
-Git messages. Using this convention allows us to be able to automatically create
-a release based on the commit message by using
-[Commitizen](https://decisions.seedcase-project.org/why-semantic-release-with-commitizen/).
-If you don't use Conventional Commits when making a commit, we will revise the
-pull request title to follow that format. That's because we use squash merges
-when merging pull requests, so all other commits in the pull request will be
-squashed into one commit.
+`just check-spelling` runs typos. Fix the word, or add it to
+`.config/typos.toml` if it is correct.
 
-## :file_folder: Explanation of files and folders
+`just check-urls` runs lychee on the external links. Some sites answer slowly or
+refuse automated requests, so a single failure on a link that opens in your
+browser can be ignored.
 
-This is a description of some of the files in this repository.
-
-- `.copier-answers.yml`: Contains the answers you gave when copying the project
-  from the template. **You should not modify this file directly.**
-- `.github/`: Contains GitHub-specific files, such as issue and pull request
-  templates, workflows,
-  [dependabot](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart-guide)
-  configuration, pull request templates, and a
-  [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
-  file.
-- `_quarto.yml`: Quarto configuration file for the website, including settings
-  for the website, such as the theme, navigation, and other options.
-- `_metadata.yml`: Quarto metadata file for the website, including information
-  about the project, such as the titles and GitHub names.
-- `.gitignore`: This ignore file tells Git which files to not track. Unless you
-  know what you are doing, it's best to not touch this file.
-- `.pre-commit-config.yaml`: [Pre-commit](https://pre-commit.com/) configuration
-  file for managing and running checks before each commit.
-- `.config/`: Contains configuration files for various tools used in the
-  project, such as:
-  - `typos.toml`: [typos](https://github.com/crate-ci/typos) spell checker
-    configuration file.
-  - `panache.toml`: [Panache](https://panache.bz) configuration file for
-    formatting Markdown files in the project.
-  - `lychee.toml`: [lychee](https://lychee.cli.rs) configuration for checking
-    that external links still resolve.
-  - `cliff.toml`: [git-cliff](https://git-cliff.org) configuration file for
-    creating the changelog.
-- `.editorconfig`: Editor configuration file for
-  [EditorConfig](https://editorconfig.org/) to maintain consistent coding styles
-  across different editors and IDEs.
-- `.zenodo.json`: Structured citation metadata for your project when archived on
-  [Zenodo](https://zenodo.org/). This is used to add the metadata to Zenodo when
-  a GitHub release has been uploaded to Zenodo.
-- `justfile`: [`just`](https://just.systems/man/en/) configuration file for
-  scripting project tasks.
-- `CHANGELOG.md`: Changelog file for tracking changes in the project.
-- `CONTRIBUTING.md`: Guidelines for contributing to the project.
+`just check-guide` checks that R code blocks parse, that the functions they call
+exist, that internal links and anchors resolve, that the house style is followed
+and that the generated tables match `schema/`. To run one part, name it:
+`just check-guide code`, `functions`, `links`, `style` or `schema`.
