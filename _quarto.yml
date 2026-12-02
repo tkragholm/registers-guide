@@ -259,7 +259,7 @@ website:
     # Says openly that visits are counted. GoatCounter sets no cookies, so no
     # consent banner is needed, but readers should still be able to see it.
     center: "Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies."
-    right: "[Errors or suggestions?](mailto:saras@clin.au.dk)"
+    right: "[Errors or suggestions?](mailto:saras@clin.au.dk) · [Recent changes](changes.qmd)"
 
 format:
   html:

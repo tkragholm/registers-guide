@@ -1,0 +1,7 @@
+---
+title: "New page on follow-up and censoring"
+date: "2026-12-02"
+description: "Where follow-up starts and ends now has a page of its own."
+---
+
+[Follow-up and censoring](../follow-up.qmd) covers how to set the start and end of follow-up for each person, and what to do with people who leave the cohort or die.

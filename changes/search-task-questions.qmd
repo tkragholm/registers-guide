@@ -1,0 +1,7 @@
+---
+title: "Search by meaning ranks task questions better"
+date: "2026-12-02"
+description: "A question such as diabetes diagnoses LPR now finds Extract from LPR first."
+---
+
+[Search by meaning](../search.qmd) also counts words found anywhere on a page, at a low weight, and some pages have keywords such as start and which registers. On the 207 test queries the right page is now first for 166, up from 159.

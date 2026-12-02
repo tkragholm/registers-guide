@@ -1,0 +1,20 @@
+---
+title: "Recent changes"
+pagetitle: "Recent changes to the Register Guide"
+description: "Dated notes on what has changed in the guide, with an RSS feed."
+listing:
+  contents: changes
+  type: default
+  sort: "date desc"
+  fields: [date, title, description]
+  feed: true
+  date-format: "D MMMM YYYY"
+  sort-ui: false
+  filter-ui: false
+  categories: false
+page-layout: full
+toc: false
+---
+
+What has changed in the guide, newest first. Subscribe to the
+[RSS feed](changes.xml) to follow it.
