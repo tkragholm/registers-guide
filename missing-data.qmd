@@ -1,16 +1,17 @@
 ---
 title: "Missing data"
-subtitle: "Inspect missingness and handle it: complete-case or multiple imputation"
+subtitle: "Inspect missingness and handle it: complete-case, a missing category or multiple imputation"
 date: last-modified
 pagetitle: "Missing data in register studies (R)"
-description: "Inspect missing values in register data with naniar, then handle them in R with complete-case analysis or multiple imputation using the mice package."
+description: "Inspect missing values in register data with naniar, then handle them in R with complete-case analysis, a missing category or multiple imputation using the mice package."
 ---
 
 Use this page when your analysis-ready dataset ([Phase
 12](data-manipulation.qmd)) has missing values in covariates, exposure or
 outcome, before you fit the analysis model. It shows how to see where values
 are missing and how to run the two common approaches: complete-case analysis
-and multiple imputation with `mice`. When you are done you have either a
+and multiple imputation with `mice`. It also says when the third, a "Missing"
+category, is biased. When you are done you have either a
 complete-case dataset or a pooled estimate from imputed data.
 
 Register data almost always have missing values. Some are **structural** (a
@@ -59,6 +60,43 @@ library(tidyr) # drop_na()
 # in a column the model does not use (e.g. death_date = NA means "alive")
 df_complete <- df %>% drop_na(outcome, exposure, age) # rows complete on the MODEL variables only
 ```
+
+## A "Missing" category: the missing-indicator method {#missing-category}
+
+Several recipes in this guide, for example [Socioeconomic
+variables](socioeconomic-variables.qmd#missing), turn `NA` into a category of
+its own, "Missing". For a continuous variable the same idea is a fixed value
+plus a 0/1 indicator for missing. This is the missing-indicator method. It
+keeps every row, so the model's N matches the cohort.
+
+As adjustment for a confounder it is biased. [Pedersen et al.
+2017](https://doi.org/10.2147/CLEP.S129785), *Clinical Epidemiology*, write
+that "even under the MCAR assumption and with very few missing observations,
+this method is still subject to bias", and that for confounders "the estimates
+will be biased due to residual confounding". The "Missing" group mixes people
+from every level of the variable, so adjusting for it does not remove the
+confounding within that group. [Choi et al.
+2019](https://doi.org/10.1007/s10654-018-0447-z), *European Journal of
+Epidemiology*, found the indicator alone biased in every scenario they
+simulated for propensity scores.
+
+A "Missing" category is still the right tool when the people with missing
+values are what you want to describe. [SEPLINE](https://doi.org/10.2147/CLEP.S520772),
+the Danish guideline on socioeconomic position, notes that people with missing
+values "may constitute a vulnerable group" and recommends exploring them
+separately in relation to the outcome, as a separate category if power allows
+and otherwise with complete-case analysis. So:
+
+- **Table 1 and descriptions:** show "Missing" as its own row. Readers see
+  how many, and in which group.
+- **The variable is a confounder:** do not rely on the "Missing" category for
+  the main estimate. Use multiple imputation (below), and report the "Missing"
+  category or complete-case analysis next to it as a sensitivity analysis.
+- **The variable is your exposure:** the "Missing" group gets an estimate of
+  its own. Report it, but do not read it as a level of the exposure.
+
+<!-- DRAFT for Sara: the three bullets are the guide's default; check that they
+match how you want the socioeconomic recipes used. -->
 
 ## Approach 2: multiple imputation (mice)
 

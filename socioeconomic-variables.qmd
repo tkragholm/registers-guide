@@ -181,9 +181,15 @@ without a warning, and your model's N no longer matches your cohort's.
 Each recipe therefore joins onto the full cohort by `row_id` before it
 categorises, turns `NA` into an explicit "Missing" category, and checks
 with `stopifnot(nrow(...) == nrow(cohort))` that nobody has been lost. SEPLINE
-recommends exactly this: people with missing values "may constitute a
-vulnerable group", so keep them as a category and look at them separately in
+recommends this where power allows: people with missing values "may constitute
+a vulnerable group", so keep them as a category and look at them separately in
 relation to the outcome.
+
+The "Missing" category is a reasonable default for describing the cohort, and
+when socioeconomic position is your exposure. When it is a confounder for
+another exposure, adjusting for a "Missing" category leaves residual
+confounding within that group. Then impute for the main analysis and keep the
+category as a sensitivity analysis, see [Missing data](missing-data.qmd#missing-category).
 
 ## Education - UDDA (`hfaudd`) {#education}
 
