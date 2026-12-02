@@ -272,7 +272,7 @@ join_graph_svg <- function(schema, pairs, nodes, pages) {
   alone <- setdiff(nodes, linked)
   ring <- ring_order(setdiff(nodes, alone), in_pic, centre)
   n <- length(ring)
-  W <- 800; fs <- 20; rx <- 305; ry <- 245
+  W <- 800; fs <- 25; rx <- 290; ry <- 245
   strip_h <- if (length(alone)) 110 else 0
   H <- 2 * ry + 130 + strip_h
   cx <- W / 2; cy <- ry + 65
@@ -291,41 +291,44 @@ join_graph_svg <- function(schema, pairs, nodes, pages) {
     cut <- us[which.min(abs(us - nchar(id) / 2))]
     c(substr(id, 1, cut), substr(id, cut + 1, nchar(id)))
   }
-  box_w <- function(id) max(nchar(lines_of(id))) * 11 + 24
-  box_h <- function(id) if (length(lines_of(id)) == 1) 40 else 62
+  box_w <- function(id) max(nchar(lines_of(id))) * 14 + 24
+  box_h <- function(id) if (length(lines_of(id)) == 1) 44 else 70
 
   svg <- c(
     paste0("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 ", W, " ", H,
            "\" class=\"join-graph\" role=\"group\" aria-labelledby=\"jg-title jg-desc\" ",
-           "font-family=\"sans-serif\" font-size=\"", fs, "\">"),
+           "font-family=\"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif\" font-size=\"", fs, "\">"),
     "<title id=\"jg-title\">Documented joins between the most connected registers</title>",
     paste0("<desc id=\"jg-desc\">BEF is in the centre. ", n, " registers around it have a ",
            "documented join to another register in this picture, shown as lines. ",
-           if (length(alone)) paste0(length(alone), " registers in a row below have none: ",
+           if (length(alone)) paste0(length(alone), " registers in a row below have a documented join only to registers outside this picture, or none in the schema yet: ",
                                      paste(toupper(alone), collapse = ", "), ". ") else "",
            "The table below the picture lists every documented join with its key, ",
            "cardinality and years.</desc>")
   )
   for (i in seq_len(nrow(in_pic))) {
     p <- pos[[in_pic$a[i]]]; q <- pos[[in_pic$b[i]]]
+    hub <- centre %in% c(in_pic$a[i], in_pic$b[i])
     svg <- c(svg, sprintf(
-      "<line x1=\"%.1f\" y1=\"%.1f\" x2=\"%.1f\" y2=\"%.1f\" style=\"stroke:var(--bs-secondary-color,#6c757d);stroke-width:2\"/>",
-      p[1], p[2], q[1], q[2]))
+      "<line x1=\"%.1f\" y1=\"%.1f\" x2=\"%.1f\" y2=\"%.1f\" style=\"stroke:%s;stroke-width:1.5\"/>",
+      p[1], p[2], q[1], q[2], if (hub) "var(--teal,#0b6e5f)" else "var(--mut,#4a5a6a)"))
   }
   if (length(alone)) {
     svg <- c(svg, sprintf(
-      "<text x=\"%d\" y=\"%d\" text-anchor=\"middle\" font-size=\"%d\" style=\"fill:var(--bs-secondary-color,#6c757d)\">No documented join to another register in this picture</text>",
+      "<text x=\"%d\" y=\"%d\" text-anchor=\"middle\" font-size=\"%d\" style=\"fill:var(--mut,#4a5a6a)\">Joins only to registers not drawn here</text>",
       W / 2, 2 * ry + 130 + 4, fs - 1))
   }
   for (id in c(centre, ring, alone)) {
     p <- pos[[id]]; w <- box_w(id); h <- box_h(id); ls <- lines_of(id)
     dash <- if (id %in% linked) "" else " stroke-dasharray=\"6 4\""
-    sw <- if (id == centre) 3 else 1.5
-    g <- c(sprintf("<rect x=\"%.1f\" y=\"%.1f\" width=\"%.1f\" height=\"%.1f\" rx=\"8\" style=\"fill:var(--bs-body-bg,#fff);stroke:var(--bs-body-color,#212529);stroke-width:%s\"%s/>",
-                   p[1] - w / 2, p[2] - h / 2, w, h, sw, dash))
+    sw <- if (id == centre) 2 else 1
+    g <- c(sprintf("<rect x=\"%.1f\" y=\"%.1f\" width=\"%.1f\" height=\"%.1f\" rx=\"8\" style=\"fill:%s;stroke:%s;stroke-width:%s\"%s/>",
+                   p[1] - w / 2, p[2] - h / 2, w, h,
+                   if (id == centre) "var(--teal-bg,#e3f3ef)" else "var(--bg-soft,#f8fafc)",
+                   if (id == centre) "var(--teal,#0b6e5f)" else "var(--mut,#4a5a6a)", sw, dash))
     for (j in seq_along(ls)) {
       y <- p[2] + (j - (length(ls) + 1) / 2) * (fs + 2) + fs * 0.35
-      g <- c(g, sprintf("<text x=\"%.1f\" y=\"%.1f\" text-anchor=\"middle\" style=\"fill:var(--bs-body-color,#212529);text-decoration:none\"%s>%s</text>",
+      g <- c(g, sprintf("<text x=\"%.1f\" y=\"%.1f\" text-anchor=\"middle\" style=\"fill:var(--ink,#1d2b3a);text-decoration:none\"%s>%s</text>",
                         p[1], y, if (id == centre) " font-weight=\"700\"" else "", svg_text(ls[j])))
     }
     if (id %in% pages) {
@@ -354,7 +357,7 @@ build_join_pages <- function(schema = load_schema()) {
     "```{=html}",
     "<figure class=\"join-figure\">",
     join_graph_svg(schema, pairs, nodes, pages),
-    "<figcaption>Documented joins. A line is a join the schema records. Registers in the dashed row have no documented join to another register in this picture. A missing line does not mean the join is impossible.</figcaption>",
+    "<figcaption>Documented joins. A line is a join the schema records. Registers in the dashed row have a documented join only to registers outside the picture, or none in the schema yet. The picture does not show LPR_ADM and LPR_DIAG joined on recnum, for example, because LPR_DIAG is not drawn. A missing line does not mean the join is impossible.</figcaption>",
     "</figure>",
     "```"
   )
