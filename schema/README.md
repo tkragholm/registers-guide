@@ -415,7 +415,8 @@ to tell first-time from recurrent myocardial infarction. They are not part of
 the case and the R helper leaves them out unless asked.
 
 **Results are the published numbers, rounded as published.** `estimate`,
-`ci_low` and `ci_high` are percentages. `confirmed` and `total` are the counts
+`ci_low` and `ci_high` are percentages. Quote a number (`"98.0"`) to keep a
+trailing zero the paper prints. `confirmed` and `total` are the counts
 behind them where the paper gives them. `table` names the table or figure the
 row came from. A result that applies to the whole definition rather than one
 list uses `code_list: all`, and a result for several lists pooled gives them

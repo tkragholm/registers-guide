@@ -3,6 +3,7 @@
 | Condition | Codes | Validated in | Version |
 | --- | --- | --- | --- |
 | [Atrial fibrillation or flutter](#atrial-fibrillation) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
+| [Charlson comorbidity conditions](#charlson-conditions) | ICD-10 | [Thygesen et al. 2011](https://doi.org/10.1186/1471-2288-11-83) | 1 |
 | [Heart failure](#heart-failure) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
 | [Hip fracture](#hip-fracture) | ICD-10 | [Hjelholt et al. 2020](https://doi.org/10.2147/CLEP.S238722) | 1 |
 | [Acute myocardial infarction](#myocardial-infarction) | ICD-10 | [Sundbøll et al. 2016](https://doi.org/10.1136/bmjopen-2016-012832) | 1 |
@@ -49,6 +50,81 @@ Lists marked *earlier events only* were used to decide whether an event was the 
 *Confidence intervals are Wilson score intervals.*
 
 **How to cite:** Sundbøll J, Adelborg K, Munch T, Frøslev T, Sørensen HT, Bøtker HE, Schmidt M. Positive predictive value of cardiovascular diagnoses in the Danish National Patient Registry: a validation study. BMJ Open. 2016;6(11):e012832. doi:10.1136/bmjopen-2016-012832
+
+## Charlson comorbidity conditions {#charlson-conditions}
+
+Version 1. [Download the codes as CSV](assets/case-definitions/charlson-conditions.csv).
+
+As published in [Thygesen et al. 2011](https://doi.org/10.1186/1471-2288-11-83), *BMC Med Res Methodol*: The ICD-10 codes for the 19 conditions of the Charlson comorbidity index, as validated for first-listed diagnoses on inpatient and outpatient contacts in the North Jutland Region in 1998 to 2007. A record counted as confirmed if it described a diagnosis in the same Charlson condition, which is what the index needs, not necessarily the exact code.
+
+| Code list | System | Codes | As printed |
+| --- | --- | --- | --- |
+| Myocardial infarction | ICD-10 | `I21`, `I22`, `I23` | I21;I22;I23 |
+| Congestive heart failure | ICD-10 | `I50`, `I110`, `I130`, `I132` | I50; I11.0; I13.0; I13.2 |
+| Peripheral vascular disease | ICD-10 | `I70`, `I71`, `I72`, `I73`, `I74`, `I77` | I70; I71; I72; I73; I74; I77 |
+| Cerebrovascular disease | ICD-10 | `I60-I69`, `G45`, `G46` | I60-I69; G45; G46 |
+| Dementia | ICD-10 | `F00-F03`, `F051`, `G30` | F00-F03; F05.1; G30 |
+| Chronic pulmonary disease | ICD-10 | `J40-J47`, `J60-J67`, `J684`, `J701`, `J703`, `J841`, `J920`, `J961`, `J982`, `J983` | J40-J47; J60-J67; J68.4; J70.1; J70.3; J84.1; J92.0; J96.1; J98.2; J98.3 |
+| Connective tissue disease | ICD-10 | `M05`, `M06`, `M08`, `M09`, `M30`, `M31`, `M32`, `M33`, `M34`, `M35`, `M36`, `D86` | M05; M06; M08; M09;M30;M31; M32; M33; M34; M35; M36; D86 |
+| Ulcer disease | ICD-10 | `K221`, `K25-K28` | K22.1; K25-K28 |
+| Mild liver disease | ICD-10 | `B18`, `K700-K703`, `K709`, `K71`, `K73`, `K74`, `K760` | B18; K70.0-K70.3; K70.9; K71; K73; K74; K76.0 |
+| Diabetes mellitus | ICD-10 | `E100`, `E101`, `E109`, `E110`, `E111`, `E119` | E10.0, E10.1; E10.9; E11.0; E11.1; E11.9 |
+| Hemiplegia | ICD-10 | `G81`, `G82` | G81; G82 |
+| Moderate/severe renal disease | ICD-10 | `I12`, `I13`, `N00-N05`, `N07`, `N11`, `N14`, `N17-N19`, `Q61` | I12; I13; N00-N05; N07; N11; N14; N17-N19; Q61 |
+| Diabetes mellitus with chronic complications | ICD-10 | `E102-E108`, `E112-E118` | E10.2-E10.8; E11.2-E11.8 |
+| Any tumour | ICD-10 | `C00-C75` | C00-C75 |
+| Leukaemia | ICD-10 | `C91-C95` | C91-C95 |
+| Lymphoma | ICD-10 | `C81-C85`, `C88`, `C90`, `C96` | C81-C85; C88; C90; C96 |
+| Moderate/severe liver disease | ICD-10 | `B150`, `B160`, `B162`, `B190`, `K704`, `K72`, `K766`, `I85` | B15.0; B16.0; B16.2; B19.0; K70.4; K72; K76.6; I85 |
+| Metastatic solid tumour | ICD-10 | `C76-C80` | C76-C80 |
+| AIDS | ICD-10 | `B21-B24` | B21-B24 |
+
+Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S720` is `DS720`).
+
+**Registers the study searched:** `lpr_adm`, `lpr_diag`.
+
+**LPR2 and LPR3:** The study covers 1998 to 2007, which is LPR2 only, and ICD-10 only. It says nothing about the same codes in LPR3, where they are found in `lpr_a_diagnose`, or about the ICD-8 years before 1994.
+
+**As published in Thygesen et al. 2011**
+
+- **What was validated:** The positive predictive value of the ICD-10 codes for each Charlson condition as the first-listed diagnosis. The diagnosis was checked against the discharge physician's description, not against diagnostic criteria. Sensitivity and negative predictive value could not be estimated.
+- **Population:** All hospital contacts in the North Jutland Region with a Charlson condition as the first-listed diagnosis, which in Danish practice is the main reason for the contact. Five contacts were sampled at random per condition per year, 950 in all, with no age limit. Outpatient contacts include emergency room visits.
+- **Period:** 1998 to 2007 (LPR2)
+- **Diagnosis types:** `A` (action diagnosis)
+- **Contact types:** inpatient, outpatient, emergency
+- **Lookback for earlier events:** not stated
+- **Reference standard:** The discharge summary, or the medical record where the summary did not settle it, reviewed by one physician, with a second physician where in doubt. A diagnosis counted as confirmed if the record described it or another diagnosis within the same Charlson condition.
+
+| Codes | Measure | Result | Count | From the paper |
+| --- | --- | --- | --- | --- |
+| All codes | PPV | 98.0% (95% CI 96.9 to 98.8) | 931/950 | Table 1 |
+| All codes, inpatients | PPV | 98.6% (95% CI 97.3 to 99.4) |  | Results, text after Table 1 |
+| All codes, outpatients | PPV | 97.0% (95% CI 94.6 to 98.5) |  | Results, text after Table 1 |
+| Myocardial infarction | PPV | 98.0% (95% CI 89.4 to 99.9) | 49/50 | Table 1 |
+| Congestive heart failure | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+| Peripheral vascular disease | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+| Cerebrovascular disease | PPV | 94.0% (95% CI 83.5 to 98.7) | 47/50 | Table 1 |
+| Dementia | PPV | 98.0% (95% CI 89.4 to 99.9) | 49/50 | Table 1 |
+| Chronic pulmonary disease | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+| Connective tissue disease | PPV | 98.0% (95% CI 89.4 to 99.9) | 49/50 | Table 1 |
+| Ulcer disease | PPV | 98.0% (95% CI 89.4 to 99.9) | 49/50 | Table 1 |
+| Mild liver disease | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+| Diabetes mellitus | PPV | 96.0% (95% CI 86.3 to 99.5) | 48/50 | Table 1 |
+| Hemiplegia | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+| Moderate/severe renal disease | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+| Diabetes mellitus with chronic complications | PPV | 82.0% (95% CI 68.6 to 91.4) | 41/50 | Table 1 |
+| Any tumour | PPV | 98.0% (95% CI 89.4 to 99.9) | 49/50 | Table 1 |
+| Leukaemia | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+| Lymphoma | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+| Moderate/severe liver disease | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+| Metastatic solid tumour | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+| AIDS | PPV | 100% (one-sided 97.5% CI 92.9 to 100) | 50/50 | Table 1 |
+
+*Confidence intervals are Clopper-Pearson intervals. Where the PPV is 100%, the paper gives a one-sided 97.5% interval.*
+
+**How to cite:** Thygesen SK, Christiansen CF, Christensen S, Lash TL, Sørensen HT. The predictive value of ICD-10 diagnostic coding used to assess Charlson comorbidity index conditions in the population-based Danish National Registry of Patients. BMC Med Res Methodol. 2011;11:83. doi:10.1186/1471-2288-11-83
+
+**Used in this guide:** [Comorbidity](comorbidity.qmd#charlson).
 
 ## Heart failure {#heart-failure}
 

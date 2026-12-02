@@ -536,12 +536,19 @@ validate_definitions <- function(schema, add) {
               paste(ALLOWED_MEASURES, collapse = "/"))
         }
         if (is.null(r$table)) add(rw, ": no `table`. Say where in the paper the number is")
-        est <- r$estimate
-        if (!is.numeric(est) || est < 0 || est > 100) {
+        # A number may be quoted ("98.0") to keep the decimals the paper prints.
+        num <- function(x) if (is.null(x)) NA_real_ else suppressWarnings(as.numeric(x))
+        est <- num(r$estimate)
+        lo <- num(r$ci_low)
+        hi <- num(r$ci_high)
+        if (is.na(est) || est < 0 || est > 100) {
           add(rw, ": estimate must be a percentage between 0 and 100")
-        } else if (is.numeric(r$ci_low) && is.numeric(r$ci_high) &&
-                   !(r$ci_low <= est && est <= r$ci_high)) {
-          add(rw, ": estimate ", est, " lies outside its interval ", r$ci_low, "-", r$ci_high)
+        } else if (!is.na(lo) && !is.na(hi) && !(lo <= est && est <= hi)) {
+          add(rw, ": estimate ", est, " lies outside its interval ", lo, "-", hi)
+        }
+        if (xor(is.null(r$ci_low), is.null(r$ci_high)) ||
+            (!is.null(r$ci_low) && (is.na(lo) || is.na(hi)))) {
+          add(rw, ": ci_low and ci_high must both be numbers, or both be absent")
         }
         # `total`, not `n`: YAML 1.1 reads a bare n as false, key or not.
         if (!is.null(r[["n"]]) || "FALSE" %in% names(r)) {
