@@ -28,6 +28,8 @@ const index = JSON.parse(read("assets/search-index.json"));
 // The script expects a browser. These are the few browser parts it touches,
 // replaced by plain objects: three page elements (the box, the count line, the
 // results), a fetch() that hands over the index from disk, and the address.
+// The page reads preloaded data from window and fetches only over http, so
+// window is an empty object and the protocol is https.
 const elements = {};
 let typed;  // the function the page runs when the reader types in the box
 function getElementById(id) {
@@ -43,7 +45,8 @@ function getElementById(id) {
 const browser = {
   document: { getElementById },
   fetch: () => Promise.resolve({ json: () => Promise.resolve(index) }),
-  location: { search: "", pathname: "/search.html" },
+  window: {},
+  location: { search: "", pathname: "/search.html", protocol: "https:" },
   history: { replaceState() {} },
   URLSearchParams,
 };

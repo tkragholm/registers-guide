@@ -18,6 +18,9 @@ project:
     - "**/*.md"
     - "!schema/"
     - "!_ignore/"
+  # Runs after every full render: search.json, sitemap and citation_title.
+  post-render:
+    - python3 tools/post-render.py
 
   resources:
     # CNAME tells GitHub Pages to serve the site on registerguide.org. quarto

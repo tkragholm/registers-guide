@@ -82,17 +82,20 @@ jobs:
       # _ignore/run-on-fiktive-status.json (tools/page-status.lua). The Run the
       # guide's code workflow makes that file every Monday and uploads it. It is
       # fetched here instead of being committed, so no bot commit lands on main
-      # and the date on a page is the date of the run that produced it. If there
-      # is no run yet, or the download fails, the build goes on and the pages
-      # show no date.
+      # and the date on a page is the date of the run that produced it. The
+      # newest run that passed or failed is used: a failed run still records
+      # which pages passed. Cancelled runs have no file and are skipped. GitHub
+      # deletes the file after 90 days. If there is no run yet or the download
+      # fails, the build writes a file that says so, and the pages say that no
+      # recent result is available instead of showing nothing.
       - name: Fetch the latest code-test status
         continue-on-error: true
         run: |
-          run_id=$(gh run list --workflow run-on-fiktive.yml --branch main --status completed --limit 1 --json databaseId --jq '.[0].databaseId')
-          if [ -n "$run_id" ]; then
-            gh run download "$run_id" --name run-on-fiktive-status --dir _ignore
-          else
-            echo "::notice::No completed code-test run on main yet, so pages show no run date"
+          mkdir -p _ignore
+          run_id=$(gh run list --workflow run-on-fiktive.yml --branch main --status completed --limit 10 --json databaseId,conclusion --jq '[.[] | select(.conclusion == "success" or .conclusion == "failure")][0].databaseId')
+          if [ -z "$run_id" ] || ! gh run download "$run_id" --name run-on-fiktive-status --dir _ignore; then
+            echo "::warning::No code-test result could be downloaded, so pages say that no recent result is available"
+            echo '{"unavailable": true}' > _ignore/run-on-fiktive-status.json
           fi
         env:
           GH_TOKEN: ${{ github.token }}
