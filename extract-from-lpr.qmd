@@ -559,7 +559,7 @@ format first.
 <details>
 <summary>Try it yourself: runnable example on synthetic data (local R, not DST)</summary>
 
-::: {.callout-important}
+::: {.callout-warning}
 This example requires **RStudio installed locally on your computer** - not the DST server.
 The synthetic data package (`fiktive`) is not available on DST.
 Download R: [cran.r-project.org](https://cran.r-project.org/) · Download RStudio: [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/)

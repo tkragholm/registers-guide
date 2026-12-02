@@ -57,7 +57,7 @@ al. 2024](https://doi.org/10.2147/CLEP.S487838)). It is held by the Danish
 Health Data Authority. What to know before using it is in [Hospital medication
 (SMR)](hospital-medication.qmd).
 
-::: {.callout-warning}
+::: {.callout-important}
 **Until 1996, a child's prescriptions were recorded under the mother, not the
 child.** Prescriptions for children were issued in the mother's name until
 1996, and in the child's own name after that ([Pottegård et al.
@@ -174,7 +174,7 @@ flag_users <- function(data, min_dispensings = 2, window_days = 365) {
 users <- flag_users(medication_rx, min_dispensings = 2, window_days = 365)
 ```
 
-::: {.callout-warning}
+::: {.callout-important}
 **Sort with `arrange()` before `lag()`.** `lag()` works on row order, not on
 dates. If the rows are not sorted by person and date, `gap_days` is computed
 against an arbitrary earlier row, and the result is wrong without any error.
@@ -286,7 +286,7 @@ counts are not stated there; they follow from the WHO (World Health Organization
 2 is by definition the three-character code ([WHO Collaborating Centre for Drug
 Statistics Methodology](https://atcddd.fhi.no/atc/structure_and_principles/)).
 
-::: {.callout-warning}
+::: {.callout-important}
 **A pattern longer than the column can never match, and R will not tell you.**
 `atc2` holds three characters. `grepl("N02A", atc2)` compares a four-character
 pattern against three-character values, so it matches nothing: zero rows, no
@@ -535,7 +535,7 @@ estimates prescription lengths and average doses from LMDB, and
 `hypertensionMedication()` defines hypertension from the use of at least two
 classes of antihypertensive drugs.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Exposure defined by future dispensings gives immortal time bias.** If you
 require a person to fill a prescription (or two) after index to count as
 exposed, then by construction they survived until that date, and the time

@@ -214,7 +214,7 @@ detailed grouping. This recipe uses the main groups. How to read those file
 names on the server is in [Format
 tables](formatting-tables.qmd#education-level).
 
-::: {.callout-warning}
+::: {.callout-important}
 **Do not take the level from the first two digits of `hfaudd`** (`substr(hfaudd, 1, 2)`).
 They look like the main-area codes but are wrong for roughly 4 codes in 10,
 without any error. Why is in [Overview of

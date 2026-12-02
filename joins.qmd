@@ -167,7 +167,7 @@ If instead you join a finished extract onto the cohort, each has **one row per
 `row_id`**, and `row_id` alone is enough - there is no extra dimension to keep
 track of.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Do not assume "one row per person per year" - check it.** A BEF delivery can
 contain duplicate `(pnr, year)` rows (the delivery this guide was written from
 did), and adding the year as a key does not save you from those: a person with
@@ -371,7 +371,7 @@ this page only assembles the analysis dataset around it. Design choices
 study](plan-your-study.qmd#comparator-cohort).
 :::
 
-::: {.callout-important}
+::: {.callout-warning}
 **End with `select()` - keep only the columns the analysis requires.**
 
 ```r

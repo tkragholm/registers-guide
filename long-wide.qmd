@@ -95,7 +95,7 @@ For baseline covariates you usually want the snapshot that applied at the index
 date, not the newest one: join on the index date and keep only snapshots on or
 before it before you take the first row.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Always remember `ungroup()`.** `group_by()` puts a "grouped_df" tag on your
 data.frame, which *all* subsequent operations inherit. That means:
 

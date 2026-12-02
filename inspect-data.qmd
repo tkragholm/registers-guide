@@ -135,7 +135,7 @@ tail(bef_data)
 
 ## The values: what is actually in each column {#the-values}
 
-::: {.callout-important}
+::: {.callout-warning}
 **Two things must be in place before the commands in the rest of this section
 work**
 
@@ -198,7 +198,7 @@ table(bef_data$koen, bef_data$civst)
 table(bef_data$koen, useNA = "ifany")
 ```
 
-::: {.callout-warning}
+::: {.callout-important}
 **`table()` hides NA by default.** Without `useNA = "ifany"`, `table()` only
 counts the "real" values and drops missing values entirely - so the distribution
 looks complete even when part of the column is `NA`. Always add
@@ -302,7 +302,7 @@ colSums(is.na(bef_data))
 Here `foed_dag` is missing for 3 - everything else is complete. A column with
 `0` has no NAs at all.
 
-::: {.callout-warning}
+::: {.callout-important}
 **`colSums(is.na())` counts only *true* `NA`.** In register data, "missing" is
 often stored as an **empty or blank string** (whitespace) or a sentinel code -
 not as `NA`. A column can therefore show `0` NAs and *still* be full of empty

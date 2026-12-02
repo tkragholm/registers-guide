@@ -42,7 +42,7 @@ A format table always has at least two columns:
 You join the format table onto your dataset with `START` as the key - exactly
 like a dictionary lookup.
 
-::: {.callout-note}
+::: {.callout-important}
 Rows in your dataset without a match in the format table get `NA` in the label
 column - no error message. Always check with `sum(is.na(data$label_column))`
 after the join.
@@ -248,7 +248,7 @@ Text is also the safer type for education codes, because some DISCED-15 codes
 start with a zero (`0001` Ingen uddannelse), and stored as a number that code
 becomes `1` and no longer matches the lookup.
 
-::: {.callout-warning}
+::: {.callout-important}
 [**`hfaudd` is a *completed* education, so you want an `audd` file, not a `udd`
 one.**]{#audd-vs-udd} DISCED-15 distinguishes between the code for an **ongoing or interrupted**
 education ([`UDD`](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disced15-udd)) and for a **completed** one

@@ -336,7 +336,7 @@ yourself.
 
 </details>
 
-::: {.callout-warning}
+::: {.callout-important}
 **If you forget to query the psychiatric registers** for the period 1995--2019,
 you miss all dementia diagnoses (F00--F03) recorded at geriatric psychiatry
 outpatient clinics and memory clinics. Those patients will appear dementia-free
@@ -578,7 +578,7 @@ medicine and medicine given during a hospital admission are not in it
 
 </details>
 
-::: {.callout-warning}
+::: {.callout-important}
 **Filtering on `atc2` fails silently.** The level columns are shorter than the
 full code: `atc2` holds three characters, so `grepl("N02A", atc2)` matches
 nothing and returns zero rows without an error. Filter on `atc` and keep the
@@ -852,7 +852,7 @@ already carries a curated subset of medical facts (diagnosis, weight, Apgar
 score, smoking status) that Sundhedsdatastyrelsen resolves from the
 underlying LPR3 contacts.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Numeric fields use -1 as "not stated", not `NA`.** `Vaegt_Barn`,
 `Laengde_Barn`, `Hovedomfang`, `Abdominalomfang`, `Placentavaegt`, `Paritet`,
 `Apgarscore` and `BMI_Mor` (as `-1.0`) all use this sentinel. A mean computed
@@ -1000,7 +1000,7 @@ for cancer than LPR diagnoses. Running since 1943, which makes it one of the
 longest continuous cancer registries anywhere. Use it for cancer as an outcome
 or an exclusion.
 
-::: {.callout-important}
+::: {.callout-warning}
 **It is not a DST register.** The Cancer Register is held by
 Sundhedsdatastyrelsen and does not appear in DST's register list at all: a
 project reaches it through Forskerservice, on a separate application. The person
@@ -1109,7 +1109,7 @@ Laboratory and blood test results: HbA1c, lipids, creatinine. A **very large
 register**, so filter with arrow or duckplyr **before**
 you `collect()` into R.
 
-::: {.callout-important}
+::: {.callout-warning}
 **It is not a DST register.** This is Laboratoriedatabasens Forskertabel (LAB_F),
 held by Sundhedsdatastyrelsen and reached through Forskerservice. It is not in
 DST's register list. The exact table name can still differ by project: `lab_forsker`

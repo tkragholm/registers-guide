@@ -15,7 +15,7 @@ repatriation tool, after you have checked them against DST's rules.
 
 {{< include /includes/_code-status.qmd >}}
 
-::: {.callout-important}
+::: {.callout-warning}
 **This page is an overview. DST's own rules take precedence, and they can
 change: read them before you export.**
 

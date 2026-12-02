@@ -464,7 +464,7 @@ point deep inside a run, with `object 'hip_fracture_icd3' not found`. Anything a
 function refers to but does not take as an argument has to move with it.
 :::
 
-::: {.callout-important}
+::: {.callout-warning}
 **`source()` runs the whole file, top to bottom.** Everything at the top level
 is executed, not just the `function() {}` blocks. So the file must contain
 **definitions only**: no `read_register()`, no `saveRDS()`, no `cat()`, no test
@@ -540,7 +540,7 @@ killed, you lose all unsaved work. DST does not state in its [RAM
 guide](https://www.dst.dk/Site/Dst/SingleFiles/GetArchiveFile.aspx?fi=4500415120635&fo=0&ext=forskning)
 (PDF, Danish) at what level this happens, so do not plan around a fixed limit.
 
-::: {.callout-important}
+::: {.callout-warning}
 **Save often, and write to disk along the way.** Save your code continuously,
 and write intermediate results to disk with `saveRDS()` (cf. sections 2 and 10),
 so you do not lose hours of work if your process is killed.

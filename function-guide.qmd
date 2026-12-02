@@ -18,38 +18,38 @@ know the function name, search the page with Ctrl+F (Windows) or Cmd+F (Mac).
 
 {{< include /includes/_code-status.qmd >}}
 
-::: {.callout-note title="Jump directly to"}
-  | Topic                             | Section                                                                       |
-  | --------------------------------- | ----------------------------------------------------------------------------- |
-  | The pipe `%>%`                    | [The pipe](#the-pipe)                                                         |
-  | Load register / open parquet file | [Data loading](#data-loading)                                                 |
-  | Filter rows                       | [Rows: filter and deduplicate](#rows-filter-and-deduplicate)                  |
-  | Select or add columns             | [Columns: select, add, transform](#columns-select-add-transform)              |
-  | Rename columns                    | [Column names](#column-names)                                                 |
-  | Group, count and aggregate        | [Groups and aggregation](#groups-and-aggregation)                             |
-  | Join two tables                   | [Join - assemble tables](#join-assemble-tables)                               |
-  | Pivot (wide ↔ long format)        | [Reshaping](#reshaping)                                                       |
-  | `collect()` and lazy evaluation   | [Lazy query](#lazy-query)                                                     |
-  | Dates and text                    | [Text operations](#text-operations) · [Numbers and dates](#numbers-and-dates) |
-  | Debugging                         | [Diagnostics and debugging](#diagnostics-and-debugging)                       |
-:::
+**Jump directly to**
 
-::: {.callout-tip title="The most important functions - start here"}
+| Topic                             | Section                                                                       |
+| --------------------------------- | ----------------------------------------------------------------------------- |
+| The pipe `%>%`                    | [The pipe](#the-pipe)                                                         |
+| Load register / open parquet file | [Data loading](#data-loading)                                                 |
+| Filter rows                       | [Rows: filter and deduplicate](#rows-filter-and-deduplicate)                  |
+| Select or add columns             | [Columns: select, add, transform](#columns-select-add-transform)              |
+| Rename columns                    | [Column names](#column-names)                                                 |
+| Group, count and aggregate        | [Groups and aggregation](#groups-and-aggregation)                             |
+| Join two tables                   | [Join - assemble tables](#join-assemble-tables)                               |
+| Pivot (wide ↔ long format)        | [Reshaping](#reshaping)                                                       |
+| `collect()` and lazy evaluation   | [Lazy query](#lazy-query)                                                     |
+| Dates and text                    | [Text operations](#text-operations) · [Numbers and dates](#numbers-and-dates) |
+| Debugging                         | [Diagnostics and debugging](#diagnostics-and-debugging)                       |
+
+**The most important functions - start here**
+
 If you understand the 6 functions below, you can read most lines of register
 data code.
 
-  | Function                          | What it does                                                                    |
-  | --------------------------------- | ------------------------------------------------------------------------------- |
-  | `read_register("name")`           | Opens a lazy connection to a register (without fastreg: `open_dataset("path")`) |
-  | `filter(condition)`               | Keeps only the rows that satisfy the condition                                  |
-  | `select(col1, col2)`              | Keeps only the specified columns                                                |
-  | `mutate(new_col = ...)`           | Adds or changes a column                                                        |
-  | `left_join(other_df, by = "key")` | Joins two tables on a shared key                                                |
-  | `collect()`                       | Fetches data from parquet into R's memory                                       |
+| Function                          | What it does                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------- |
+| `read_register("name")`           | Opens a lazy connection to a register (without fastreg: `open_dataset("path")`) |
+| `filter(condition)`               | Keeps only the rows that satisfy the condition                                  |
+| `select(col1, col2)`              | Keeps only the specified columns                                                |
+| `mutate(new_col = ...)`           | Adds or changes a column                                                        |
+| `left_join(other_df, by = "key")` | Joins two tables on a shared key                                                |
+| `collect()`                       | Fetches data from parquet into R's memory                                       |
 
 The order is intentional: `read_register`/`open_dataset` → `filter` → `select` →
 `collect` is the pattern that appears in almost every script.
-:::
 
 ## What is a function?
 
@@ -388,7 +388,7 @@ arrow::schema(lpr)
 For the DuckDB-backed objects that `read_register()` (fastreg) returns, use
 `colnames()` instead.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Do not trust `colnames()` on a lazy Arrow query after `rename_with()`.** It
 can return an empty vector silently, so a column that exists is reported as
 missing. The operations themselves are fine - it is only the name check that
@@ -476,7 +476,7 @@ Note that `TRUE ~ "Obesity"` as the last line would also catch every row where
 that is `NA` as not met, so the row falls through to `TRUE`. Use `TRUE ~` for a
 catch-all such as "Unknown", not for a real category.
 
-::: {.callout-warning}
+::: {.callout-important}
 **Check the units first.** BMI (body mass index) = weight (kg) / height (m)². If height is in
 **cm**, `weight / (height^2)` is wrong. Convert height to metres in a `mutate()`
 step *before* you compute BMI:

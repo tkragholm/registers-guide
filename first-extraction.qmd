@@ -16,7 +16,7 @@ extractions in a real project repeat.
 
 {{< include /includes/_code-status.qmd >}}
 
-::: {.callout-important}
+::: {.callout-warning}
 **These examples cannot be run on the DST (Statistics Denmark) server.** The synthetic data
 package (`fiktive`) is not available there. You need R and RStudio installed
 locally on your computer:

@@ -71,7 +71,7 @@ one new column per file. The cohort is the backbone: each extract is joined on
 via `row_id`, the cohort's row id, and adds its columns - all cohort rows are
 kept, and rows with no match get `NA`.
 
-::: {.callout-important}
+::: {.callout-warning}
 **Assemble only what you need.** It is tempting to keep all columns "just in
 case". Do not. Always end with `select()` and explicitly choose the columns the
 analysis requires. A dataset with only the necessary columns is far easier to

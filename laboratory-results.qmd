@@ -211,7 +211,7 @@ lab %>%
   count(analysiscode, value, sort = TRUE)
 ```
 
-::: {.callout-warning}
+::: {.callout-important}
 **Do not compare a numeric result across laboratories, or across time, without
 `unit`.** The same `analysiscode` can mean a different scale when the
 equipment or the sample material differs, including inside one laboratory over
