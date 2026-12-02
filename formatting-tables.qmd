@@ -113,7 +113,8 @@ file, and `names()`/`head()` to see the actual column names.
 Format tables are SAS files and are loaded with `haven::read_sas()`:
 
 ```r {.dst-only}
-library(haven) # read_sas - loading SAS files
+# read_sas - loading SAS files
+library(haven)
 
 mun_table <- read_sas(
   # fetch format table as data frame
@@ -157,9 +158,12 @@ mun_table <- read_sas(
 # Use for years after the 2007 municipal reform (V4)
 
 bef_with_mun <- bef_data %>%
-  collect() %>% # collect BEFORE joining with SAS file
-  mutate(kom = as.character(kom)) %>% # c_ file: START is character, kom is often numeric
-  left_join(mun_table, by = c("kom" = "START")) # attach municipality name via the kom code
+  # collect BEFORE joining with SAS file
+  collect() %>%
+  # c_ file: START is character, kom is often numeric
+  mutate(kom = as.character(kom)) %>%
+  # attach municipality name via the kom code
+  left_join(mun_table, by = c("kom" = "START"))
 ```
 
 ### Employment status (socio13) {#socio13-labels}
@@ -174,8 +178,10 @@ socio13_table <- read_sas(
 # Columns: START (socio13 code), N_SOCIO13_KT (label)
 
 akm_with_labels <- akm_data %>%
-  collect() %>% # collect BEFORE joining with SAS file
-  left_join(socio13_table, by = c("socio13" = "START")) # attach label per code
+  # collect BEFORE joining with SAS file
+  collect() %>%
+  # attach label per code
+  left_join(socio13_table, by = c("socio13" = "START"))
 ```
 
 For analysis you usually want SEPLINE's (the national guideline on socioeconomic position in register research) four main groups rather than DST's
@@ -310,13 +316,16 @@ list.files(paste0(fmt_root, "Uddannelser/"), pattern = "audd", ignore.case = TRU
 # Then read the newest completed-education, main-area, level 1 -> 5 file in
 # the type that matches hfaudd (c_ for character, n_ for numeric), code only.
 # The filename below is the pattern to look for, not a confirmed name.
-udda_level <- read_sas(paste0(fmt_root, "Disced/c_audd2023_hoved_l1l5_k.sas7bdat")) # (example) EDIT to the newest file
-names(udda_level) # find the START column and the label column
+# (example) EDIT to the newest file
+udda_level <- read_sas(paste0(fmt_root, "Disced/c_audd2023_hoved_l1l5_k.sas7bdat"))
+# find the START column and the label column
+names(udda_level)
 head(udda_level)
 
 # Join it on, then check how many found no match
 udda_data <- udda_data %>%
-  mutate(hfaudd = as.character(hfaudd)) %>% # match the type in the format table
+  # match the type in the format table
+  mutate(hfaudd = as.character(hfaudd)) %>%
   left_join(udda_level, by = c("hfaudd" = "START"))
 
 udda_data %>% summarise(unmatched = sum(is.na(.data[[names(udda_level)[2]]])), total = n())
@@ -398,8 +407,10 @@ code in your own data. Only the returned column differs.
 3. Load the table and look at the columns with `names()` and `head()`
 
 ```r {.dst-only}
-names(mun_table) # see what the columns are called - find START and the label column
-head(mun_table) # see the first rows and understand the structure
+# see what the columns are called - find START and the label column
+names(mun_table)
+# see the first rows and understand the structure
+head(mun_table)
 ```
 
 ## See also

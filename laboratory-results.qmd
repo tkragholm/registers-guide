@@ -86,23 +86,32 @@ registers](parquet-and-fastreg.qmd#fastreg-paths). The register name below is th
 `cprnummer` to `pnr` and keep `samplevalue` instead of `value`.
 
 ```r
-library(fastreg) # read_register()
-library(arrow) # open_dataset() - fallback without fastreg
+# read_register()
+library(fastreg)
+# open_dataset() - fallback without fastreg
+library(arrow)
 library(dplyr)
 
-cohort_pnrs <- unique(readRDS("path/to/full_cohort.rds")$pnr) # your cohort from Build your study population
+# your cohort from Build your study population
+cohort_pnrs <- unique(readRDS("path/to/full_cohort.rds")$pnr)
 
 # Your own list of codes: look them up, the guide gives none.
 # NPU and DNK codes both sit in analysiscode. There is no column called npu.
 npu_codes <- c("REPLACE_WITH_YOUR_CODE")
 
-lab <- read_register("lab_dm_forsker") %>% # without fastreg: open_dataset("path/to/lab_dm_forsker/")
+# without fastreg: open_dataset("path/to/lab_dm_forsker/")
+lab <- read_register("lab_dm_forsker") %>%
   rename_with(tolower) %>%
-  rename(pnr = patient_cpr) %>% # laboratorieproevesvar: rename(pnr = cprnummer)
-  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>% # ONLY your cohort
-  semi_join(tibble(analysiscode = npu_codes), by = "analysiscode", copy = TRUE) %>% # your codes, BEFORE collect (not %in%: see Extract from LPR)
-  select(pnr, analysiscode, samplingdate, value, unit) %>% # samplevalue, not value, on laboratorieproevesvar
-  collect() # only HERE is data pulled into RAM
+  # laboratorieproevesvar: rename(pnr = cprnummer)
+  rename(pnr = patient_cpr) %>%
+  # ONLY your cohort
+  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
+  # your codes, BEFORE collect (not %in%: see Extract from LPR)
+  semi_join(tibble(analysiscode = npu_codes), by = "analysiscode", copy = TRUE) %>%
+  # samplevalue, not value, on laboratorieproevesvar
+  select(pnr, analysiscode, samplingdate, value, unit) %>%
+  # only HERE is data pulled into RAM
+  collect()
 
 saveRDS(lab, "path/to/extract_laboratory.rds")
 ```
@@ -130,9 +139,11 @@ LabTerm or IFCC file you already have, not a download. Without one of those,
 
 ```r
 # remotes::install_github("sara-schwartz/fiktive")
-options(fiktive.labterm_fetch_ifcc = TRUE) # or set FIKTIVE_LABTERM to a file you have
+# or set FIKTIVE_LABTERM to a file you have
+options(fiktive.labterm_fetch_ifcc = TRUE)
 
-library(fiktive) # synthetic register data, local only
+# synthetic register data, local only
+library(fiktive)
 library(dplyr)
 
 schema <- load_registers_schema()
@@ -195,7 +206,8 @@ what each should become:
 library(dplyr) # filter, count
 
 lab %>%
-  filter(is.na(suppressWarnings(as.numeric(value)))) %>% # everything as.numeric() would turn into NA
+  # everything as.numeric() would turn into NA
+  filter(is.na(suppressWarnings(as.numeric(value)))) %>%
   count(analysiscode, value, sort = TRUE)
 ```
 

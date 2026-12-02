@@ -134,8 +134,10 @@ behind `read_parquet_duckdb()` and, from fastreg 0.14.3, behind
 `read_register()`.
 
 ```r
-install.packages(c("duckplyr", "duckdb")) # current CRAN versions - run before library()
-packageVersion("duckplyr") # check the version in this session; 1.1 or newer is fine
+# current CRAN versions - run before library()
+install.packages(c("duckplyr", "duckdb"))
+# check the version in this session; 1.1 or newer is fine
+packageVersion("duckplyr")
 ```
 :::
 

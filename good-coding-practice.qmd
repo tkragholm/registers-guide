@@ -75,9 +75,12 @@ analysis_data <- readRDS("path/to/analysis.rds")
 # ... varies from script to script - here e.g.: Table 1, Cox model, sensitivity analyses ...
 
 # 5. Save output ---------------------------------------------------------------
-saveRDS(cox_model, "datasets/cox_model.rds") # stays on DST: a model object holds data, so not in output/
-cox_table <- broom::tidy(cox_model, exponentiate = TRUE, conf.int = TRUE) # HR with 95% CI, one row per term
-write.csv(cox_table, "output/cox_hr.csv", row.names = FALSE) # the table is what you export (see Export)
+# stays on DST: a model object holds data, so not in output/
+saveRDS(cox_model, "datasets/cox_model.rds")
+# HR with 95% CI, one row per term
+cox_table <- broom::tidy(cox_model, exponentiate = TRUE, conf.int = TRUE)
+# the table is what you export (see Export)
+write.csv(cox_table, "output/cox_hr.csv", row.names = FALSE)
 ```
 
 The same steps - header, packages, paths, data, save - recur in *every* script;
@@ -377,7 +380,8 @@ produces is what the function returns.
 name <- function(argument1, argument2) {
   # body: do something with the arguments
   result <- argument1 + argument2
-  result # last line = what is returned
+  # last line = what is returned
+  result
 }
 ```
 
@@ -437,7 +441,8 @@ after the `library()` calls:
 library(dplyr)
 library(fastreg)
 
-source("00_functions.R") # loads the shared helpers and constants
+# loads the shared helpers and constants
+source("00_functions.R")
 ```
 
 **3. Verify it before you trust it.** Restart R completely first (**Session →
@@ -550,8 +555,10 @@ Concrete habits that keep RAM use down:
 - **Clean up as you go.** Delete large objects once you no longer need them:
 
   ```r
-  rm(raw_data) # remove a large object from RAM
-  gc() # ask R to release the memory
+  # remove a large object from RAM
+  rm(raw_data)
+  # ask R to release the memory
+  gc()
   ```
 
 - **Close unused sessions**, and start a fresh session when you begin a new task
@@ -584,7 +591,8 @@ The syntax is `table[rows, what to do, by = group]`:
 ```r
 library(data.table)
 
-setDT(prescriptions) # make the tibble a data.table, in place (no copy)
+# make the tibble a data.table, in place (no copy)
+setDT(prescriptions)
 
 # dplyr: prescriptions %>% group_by(pnr) %>%
 #          summarise(n_prescriptions = n(), first_date = min(eksd))
@@ -595,9 +603,11 @@ per_person <- prescriptions[
 ]
 
 # dplyr: prescriptions <- prescriptions %>% mutate(purchase_year = year(eksd))
-prescriptions[, purchase_year := year(eksd)] # note: no `<-`, the table itself changes
+# note: no `<-`, the table itself changes
+prescriptions[, purchase_year := year(eksd)]
 
-per_person <- as_tibble(per_person) # back to a tibble, if you prefer
+# back to a tibble, if you prefer
+per_person <- as_tibble(per_person)
 ```
 
 You do not have to choose one package for the whole project. A `data.table` is
@@ -619,7 +629,8 @@ packages for it.
 **How much is this session using right now?**
 
 ```r
-gc() # "garbage collection" - it also reports memory use
+# "garbage collection" - it also reports memory use
+gc()
 ```
 
 Read the **`(Mb)`** columns. `used` is what your session holds at this moment,

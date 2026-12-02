@@ -195,11 +195,15 @@ before follow-up starts. It keeps unknown as its own category, as on the
 people with no BEF row in that period apart from DST's own unknown.
 
 ```r
-library(dplyr) # select, collect, inner_join, filter, arrange, distinct, left_join, mutate, count
-library(lubridate) # year
-library(fastreg) # read_register
+# select, collect, inner_join, filter, arrange, distinct, left_join, mutate, count
+library(dplyr)
+# year
+library(lubridate)
+# read_register
+library(fastreg)
 
-cohort <- readRDS("path/to/full_cohort.rds") # row_id, pnr, index_date (from Build your study population)
+# row_id, pnr, index_date (from Build your study population)
+cohort <- readRDS("path/to/full_cohort.rds")
 
 # BEF, lazily; lower-case column names
 bef <- read_register("bef") %>%
@@ -218,11 +222,13 @@ origin <- bef %>%
   inner_join(
     cohort %>% mutate(year_baseline = year(index_date) - 1) %>% select(row_id, pnr, year_baseline),
     by = "pnr",
-    relationship = "many-to-many" # a pnr can have several snapshots AND several cohort rows
+    # a pnr can have several snapshots AND several cohort rows
+    relationship = "many-to-many"
   ) %>%
   filter(year <= year_baseline) %>%
   arrange(row_id, desc(year)) %>%
-  distinct(row_id, .keep_all = TRUE) # newest snapshot per cohort row
+  # newest snapshot per cohort row
+  distinct(row_id, .keep_all = TRUE)
 
 cohort <- cohort %>%
   left_join(select(origin, row_id, ie_type, opr_land), by = "row_id") %>%

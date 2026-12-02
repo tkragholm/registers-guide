@@ -32,17 +32,22 @@ extraction](first-extraction.qmd#preparation-install-fiktive-and-generate-synthe
 
 ```r
 # Continuing from First extraction - bef_data is already opened as a lazy Arrow connection
-bef_data <- bef_data %>% filter(year == 2015) %>% collect() # filter and fetch into R
+# filter and fetch into R
+bef_data <- bef_data %>% filter(year == 2015) %>% collect()
 ```
 :::
 
 ## The shape: size, columns and types {#the-shape}
 
 ```r
-dim(bef_data) # number of rows and columns - e.g. "1200 rows, 8 columns"
-nrow(bef_data) # number of rows only
-ncol(bef_data) # number of columns only
-names(bef_data) # column names as a vector
+# number of rows and columns - e.g. "1200 rows, 8 columns"
+dim(bef_data)
+# number of rows only
+nrow(bef_data)
+# number of columns only
+ncol(bef_data)
+# column names as a vector
+names(bef_data)
 ```
 
 Those four work on data that is already in R. On a **lazy** object - one you have
@@ -60,7 +65,8 @@ mislead you:
 The reliable version fetches the structure with zero rows:
 
 ```r
-names(collect(head(bef, 0))) # column names of a lazy object, nothing read
+# column names of a lazy object, nothing read
+names(collect(head(bef, 0)))
 ```
 
 `arrow::schema(bef)` also works on an Arrow connection and gives you the types
@@ -85,10 +91,14 @@ names(df)
 **What type is each column?**
 
 ```r
-glimpse(bef_data) # column name, type and first values - compact and readable (requires dplyr)
-str(bef_data) # same information, but more verbose output
-class(bef_data) # object type - is data actually in R, or is it still a connection?
-class(bef_data$alder) # type for one column: "numeric", "character", "Date" etc.
+# column name, type and first values - compact and readable (requires dplyr)
+glimpse(bef_data)
+# same information, but more verbose output
+str(bef_data)
+# object type - is data actually in R, or is it still a connection?
+class(bef_data)
+# type for one column: "numeric", "character", "Date" etc.
+class(bef_data$alder)
 ```
 
 `class(bef_data)` tells you whether you have real data
@@ -115,9 +125,12 @@ step](extraction-step-by-step.qmd#check-do-you-have-data-or-just-a-connection).
 **What does a row actually look like?**
 
 ```r
-head(bef_data) # the first 6 rows - do the columns and types look right?
-head(bef_data, 10) # the first 10 rows
-tail(bef_data) # the last 6 rows - useful for detecting incomplete datasets
+# the first 6 rows - do the columns and types look right?
+head(bef_data)
+# the first 10 rows
+head(bef_data, 10)
+# the last 6 rows - useful for detecting incomplete datasets
+tail(bef_data)
 ```
 
 ## The values: what is actually in each column {#the-values}
@@ -145,11 +158,15 @@ data. On a real register, always reduce it with `filter()`/`select()`
 first:
 
 ```r
-library(fastreg) # read_register()
-library(dplyr) # %>%, filter(), select(), collect()
+# read_register()
+library(fastreg)
+# %>%, filter(), select(), collect()
+library(dplyr)
 
-bef <- read_register("bef") %>% # lazy connection - just a name so far
-  rename_with(tolower) # column names to lower case
+# lazy connection - just a name so far
+bef <- read_register("bef") %>%
+  # column names to lower case
+  rename_with(tolower)
 
 # reduce first, then fetch - overwrites bef (never collect() a whole register):
 bef <- bef %>% filter(year == 2015) %>% select(pnr, koen, alder) %>% collect()
@@ -171,10 +188,14 @@ As noted at the top of the page, `$` is R's way of saying "this column in this
 table": `data$koen` is the column `koen` in the table `data`.
 
 ```r
-unique(bef_data$koen) # which unique values exist in the koen column?
-table(bef_data$koen) # frequency table: how many rows have each value?
-table(bef_data$koen, bef_data$civst) # cross-table: distribution of sex across marital status
-table(bef_data$koen, useNA = "ifany") # count NAs too - otherwise they are hidden (see warning below)
+# which unique values exist in the koen column?
+unique(bef_data$koen)
+# frequency table: how many rows have each value?
+table(bef_data$koen)
+# cross-table: distribution of sex across marital status
+table(bef_data$koen, bef_data$civst)
+# count NAs too - otherwise they are hidden (see warning below)
+table(bef_data$koen, useNA = "ifany")
 ```
 
 ::: {.callout-warning}
@@ -239,26 +260,36 @@ so you detect unexpected gaps before they propagate silently through the
 analysis.
 
 ```r
-summary(bef_data) # min, max, median, mean and quartiles for all columns
-summary(bef_data$foed_dag) # summary of one column
+# min, max, median, mean and quartiles for all columns
+summary(bef_data)
+# summary of one column
+summary(bef_data$foed_dag)
 ```
 
 For continuous variables:
 
 ```r
-min(bef_data$alder, na.rm = TRUE) # smallest value (na.rm removes NAs - rm = remove)
-max(bef_data$alder, na.rm = TRUE) # largest value
-mean(bef_data$alder, na.rm = TRUE) # mean
-median(bef_data$alder, na.rm = TRUE) # median
-sd(bef_data$alder, na.rm = TRUE) # standard deviation
-IQR(bef_data$alder, na.rm = TRUE) # interquartile range (Q3 - Q1)
+# smallest value (na.rm removes NAs - rm = remove)
+min(bef_data$alder, na.rm = TRUE)
+# largest value
+max(bef_data$alder, na.rm = TRUE)
+# mean
+mean(bef_data$alder, na.rm = TRUE)
+# median
+median(bef_data$alder, na.rm = TRUE)
+# standard deviation
+sd(bef_data$alder, na.rm = TRUE)
+# interquartile range (Q3 - Q1)
+IQR(bef_data$alder, na.rm = TRUE)
 ```
 
 ## Check missing values
 
 ```r
-sum(is.na(bef_data$koen)) # number of NAs in the koen column - replace with your own column name
-colSums(is.na(bef_data)) # number of NAs per column - gives an overview of the entire dataset
+# number of NAs in the koen column - replace with your own column name
+sum(is.na(bef_data$koen))
+# number of NAs per column - gives an overview of the entire dataset
+colSums(is.na(bef_data))
 ```
 
 `colSums(is.na(bef_data))` returns one line with a counter per column:
@@ -289,14 +320,18 @@ Date columns can contain impossible values - dates far outside the study period
 are a sign of a conversion error or wrong column.
 
 ```r
-min(bef_data$foed_dag, na.rm = TRUE) # is the earliest birth date plausible?
-max(bef_data$foed_dag, na.rm = TRUE) # is the latest birth date plausible?
+# is the earliest birth date plausible?
+min(bef_data$foed_dag, na.rm = TRUE)
+# is the latest birth date plausible?
+max(bef_data$foed_dag, na.rm = TRUE)
 
 # Check for dates BEFORE an expected interval:
-sum(bef_data$foed_dag < as.Date("1900-01-01"), na.rm = TRUE) # replace the date with your lower bound
+# replace the date with your lower bound
+sum(bef_data$foed_dag < as.Date("1900-01-01"), na.rm = TRUE)
 
 # Check for dates AFTER an expected interval:
-sum(bef_data$foed_dag > as.Date("2015-12-31"), na.rm = TRUE) # replace the date with your upper bound
+# replace the date with your upper bound
+sum(bef_data$foed_dag > as.Date("2015-12-31"), na.rm = TRUE)
 ```
 
 See [DST
@@ -313,10 +348,14 @@ most common date conversion errors and how to fix them.
 Replace `bef_data` with your own dataset name and column names with your own.
 
 ```r
-bef_data %>% count(koen)               # number of rows per category
-bef_data %>% count(koen, civst)        # per combination of two variables
-bef_data %>% arrange(foed_dag)         # sort ascending by birth date
-bef_data %>% arrange(desc(foed_dag))   # sort descending
+# number of rows per category
+bef_data %>% count(koen)
+# per combination of two variables
+bef_data %>% count(koen, civst)
+# sort ascending by birth date
+bef_data %>% arrange(foed_dag)
+# sort descending
+bef_data %>% arrange(desc(foed_dag))
 ```
 
 **Quick visualisations** - for getting an overview, not for publication:
