@@ -422,7 +422,8 @@ prefix places it first, before the numbered scripts (see [section
 # This file must contain ONLY definitions - nothing that runs on its own.
 
 # Constants the functions depend on - they have to live here too, see below
-hip_fracture_codes <- c("S720", "S721", "S722") # hip fracture, ICD-10 S72.0-S72.2
+# hip fracture, ICD-10 S72.0-S72.2: case definition "hip-fracture" version 1
+hip_fracture_codes <- c("S720", "S721", "S722")
 n_controls_per_case <- 5L
 
 get_prior_hip_fracture_pnrs <- function(pnr_vector, before_date) {
