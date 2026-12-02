@@ -31,7 +31,7 @@ This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR
 | --- | --- | --- | --- |
 | [LPR_ADM](lpr_adm.qmd) | `recnum` | many-to-one | 1999 to 2019-03 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

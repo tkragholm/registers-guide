@@ -36,7 +36,7 @@ One row per child (live-born or stillborn), 1973-2025, including children born a
 
 </details>
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

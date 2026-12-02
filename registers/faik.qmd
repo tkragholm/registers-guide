@@ -27,7 +27,7 @@ Household income per year, keyed on the household rather than the person. Reachi
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `familie_id` | one-to-many | 1987 to 2025 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

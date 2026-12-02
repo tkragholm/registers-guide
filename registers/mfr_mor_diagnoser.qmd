@@ -29,7 +29,7 @@ One row per diagnosis, contact reason, or diagnosis add-on code for the mother, 
 | [MFR_MOR_KONTAKTER](mfr_mor_kontakter.qmd) | `DW_EK_Kontakt` | many-to-one | 2019 to 2026 |
 | [MFR_MOR_FORLOEB](mfr_mor_forloeb.qmd) | `DW_EK_Forloeb` | many-to-one | 2019 to 2026 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

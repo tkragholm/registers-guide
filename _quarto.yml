@@ -221,6 +221,8 @@ website:
               href: register-reference.qmd
             - text: "Find a variable"
               href: find-a-variable.qmd
+            - text: "How the registers join"
+              href: registers-join.qmd
             - text: "Format tables"
               href: formatting-tables.qmd
 

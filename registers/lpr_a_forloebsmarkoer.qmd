@@ -27,7 +27,7 @@ One row per course marker: a timestamped event within a health course (helbredsf
 | --- | --- | --- | --- |
 | [LPR_A_FORLOEB](lpr_a_forloeb.qmd) | `DW_EK_FORLOEB` | many-to-one | 2019 to 2025 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

@@ -31,7 +31,7 @@ This register is closed. Check that it still covers your period.
 | --- | --- | --- | --- |
 | [MFR](mfr.qmd) | `FK_MFR` and `cpr_barn` | many-to-one | 2003 to 2018 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

@@ -32,7 +32,7 @@ This register is closed. Check that it still covers your period.
 | [MFR](mfr.qmd) | `FK_MFR` and `cpr_barn` | one-to-one | 1997 to 2018 |
 | [BEF](bef.qmd) | `CPR_MODER` and `pnr` | many-to-one | 1997 to 2018 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

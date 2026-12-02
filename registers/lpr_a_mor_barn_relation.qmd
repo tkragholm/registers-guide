@@ -29,7 +29,7 @@ One row per linked mother-child pair of LPR3 course elements around a birth. The
 | [BEF](bef.qmd) | `PNR_MOR` and `pnr` | many-to-one | 2019 to 2025 |
 | [MFR_NYFOEDTE](mfr_nyfoedte.qmd) | `PNR_BARN` and `CPRnummer_Barn` | one-to-one | 2019 to 2025 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

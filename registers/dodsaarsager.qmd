@@ -27,7 +27,7 @@ Cause of death from 2022. The current register, and the third naming scheme the 
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `pnr` | many-to-one | 2022 to 2024 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

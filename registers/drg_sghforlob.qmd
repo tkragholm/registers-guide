@@ -28,7 +28,7 @@ One row per DRG hospital course ("DRG-sygehusforløb"): contacts for the same pe
 | [DRG_KONTAKTER](drg_kontakter.qmd) | `id` and `drgsghforlob_id` | one-to-many | 2021 to 2025 |
 | [BEF](bef.qmd) | `pnr` | many-to-one | 2021 to 2025 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

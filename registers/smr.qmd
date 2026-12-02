@@ -27,7 +27,7 @@ One row per medicine given or dispensed at a public hospital, reported by the fi
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `v_cpr` and `pnr` | many-to-one | 2018-05 to 2026-06 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

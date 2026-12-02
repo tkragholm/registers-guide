@@ -28,7 +28,7 @@ One row per DRG contact: an LPR3 contact, or a contact constructed from a proced
 | [DRG_SGHFORLOB](drg_sghforlob.qmd) | `drgsghforlob_id` and `id` | many-to-one | 2021 to 2025 |
 | [BEF](bef.qmd) | `pnr` | many-to-one | 2021 to 2025 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

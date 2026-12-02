@@ -155,7 +155,7 @@ register_page <- function(id, schema, pages) {
   out <- c(out, paste0(
     "The schema lists the joins that someone has written down. A join that is ",
     "missing here may still work. The years are the overlap of the two documented ",
-    "coverage ranges."), "")
+    "coverage ranges. See [How the registers join](", up, "registers-join.qmd) for the picture."), "")
 
   # Columns
   # Links in the schema's notes are written from the site root. The page sits
@@ -209,4 +209,203 @@ build_register_pages <- function(schema = load_schema()) {
   dir.create(PAGES_OUT, showWarnings = FALSE, recursive = TRUE)
   for (id in pages) writeLines(register_page(id, schema, pages), file.path(PAGES_OUT, paste0(id, ".qmd")))
   cat("wrote", length(pages), "register pages to", normalizePath(PAGES_OUT, mustWork = FALSE), "\n")
+}
+
+# The join picture and the pick-a-register table --------------------------------
+#
+# Both are built from `relationships` only, so they show what has been written
+# down. A join that nobody has documented is absent, and the page says so.
+
+# Every documented join once per register pair, whichever side wrote it.
+join_pairs <- function(schema) {
+  rows <- lapply(sort(names(schema$registers)), function(id) {
+    lapply(get_register(id, schema)$relationships, function(x)
+      data.frame(a = min(id, x$to), b = max(id, x$to), stringsAsFactors = FALSE))
+  })
+  unique(do.call(rbind, unlist(rows, recursive = FALSE)))
+}
+
+# The registers drawn: those on the overview page (not hidden satellites),
+# ranked by how many other registers they have a documented join with, ties by
+# how many of their columns the schema marks as used in the guide, then by id.
+JOIN_GRAPH_SIZE <- 15
+
+graph_registers <- function(schema, pairs = join_pairs(schema)) {
+  ids <- Filter(function(id) !isTRUE(get_register(id, schema)$hide_from_overview),
+                sort(names(schema$registers)))
+  deg <- vapply(ids, function(id) sum(pairs$a == id | pairs$b == id), numeric(1))
+  used <- vapply(ids, function(id)
+    sum(vapply(get_register(id, schema)$columns, function(x) isTRUE(x$key), logical(1))), numeric(1))
+  ids[order(-deg, -used, ids)][seq_len(min(JOIN_GRAPH_SIZE, length(ids)))]
+}
+
+# Put registers that join each other next to each other on the ring.
+ring_order <- function(nodes, pairs, centre) {
+  rest <- setdiff(nodes, centre)
+  adj <- function(id) {
+    o <- c(pairs$b[pairs$a == id], pairs$a[pairs$b == id])
+    intersect(o, rest)
+  }
+  seen <- character()
+  walk <- function(id) {
+    if (id %in% seen) return()
+    seen <<- c(seen, id)
+    for (n in sort(adj(id))) walk(n)
+  }
+  comp_size <- vapply(rest, function(id) length(adj(id)), numeric(1))
+  for (id in rest[order(-comp_size, rest)]) walk(id)
+  seen
+}
+
+svg_text <- function(x) gsub(">", "&gt;", gsub("<", "&lt;", gsub("&", "&amp;", x)))
+
+join_graph_svg <- function(schema, pairs, nodes, pages) {
+  centre <- "bef"
+  in_pic <- pairs[pairs$a %in% nodes & pairs$b %in% nodes, , drop = FALSE]
+  linked <- unique(c(in_pic$a, in_pic$b))
+  # BEF in the middle, the registers it joins to on a ring, and the registers
+  # with no documented join to any other register in the picture in a row
+  # underneath, so a missing line is visible as a separate group.
+  alone <- setdiff(nodes, linked)
+  ring <- ring_order(setdiff(nodes, alone), in_pic, centre)
+  n <- length(ring)
+  W <- 800; fs <- 20; rx <- 305; ry <- 245
+  strip_h <- if (length(alone)) 110 else 0
+  H <- 2 * ry + 130 + strip_h
+  cx <- W / 2; cy <- ry + 65
+  pos <- list(); pos[[centre]] <- c(cx, cy)
+  for (i in seq_along(ring)) {
+    ang <- -pi / 2 + pi / n + (i - 1) * 2 * pi / n
+    pos[[ring[i]]] <- c(cx + rx * cos(ang), cy + ry * sin(ang))
+  }
+  for (i in seq_along(alone)) {
+    pos[[alone[i]]] <- c(W * (i - 0.5) / length(alone), 2 * ry + 130 + 45)
+  }
+  # A name longer than 14 characters breaks after an underscore.
+  lines_of <- function(id) {
+    if (nchar(id) <= 14) return(id)
+    us <- gregexpr("_", id)[[1]]
+    cut <- us[which.min(abs(us - nchar(id) / 2))]
+    c(substr(id, 1, cut), substr(id, cut + 1, nchar(id)))
+  }
+  box_w <- function(id) max(nchar(lines_of(id))) * 11 + 24
+  box_h <- function(id) if (length(lines_of(id)) == 1) 40 else 62
+
+  svg <- c(
+    paste0("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 ", W, " ", H,
+           "\" class=\"join-graph\" role=\"group\" aria-labelledby=\"jg-title jg-desc\" ",
+           "font-family=\"sans-serif\" font-size=\"", fs, "\">"),
+    "<title id=\"jg-title\">Documented joins between the most connected registers</title>",
+    paste0("<desc id=\"jg-desc\">BEF is in the centre. ", n, " registers around it have a ",
+           "documented join to another register in this picture, shown as lines. ",
+           if (length(alone)) paste0(length(alone), " registers in a row below have none: ",
+                                     paste(toupper(alone), collapse = ", "), ". ") else "",
+           "The table below the picture lists every documented join with its key, ",
+           "cardinality and years.</desc>")
+  )
+  for (i in seq_len(nrow(in_pic))) {
+    p <- pos[[in_pic$a[i]]]; q <- pos[[in_pic$b[i]]]
+    svg <- c(svg, sprintf(
+      "<line x1=\"%.1f\" y1=\"%.1f\" x2=\"%.1f\" y2=\"%.1f\" style=\"stroke:var(--bs-secondary-color,#6c757d);stroke-width:2\"/>",
+      p[1], p[2], q[1], q[2]))
+  }
+  if (length(alone)) {
+    svg <- c(svg, sprintf(
+      "<text x=\"%d\" y=\"%d\" text-anchor=\"middle\" font-size=\"%d\" style=\"fill:var(--bs-secondary-color,#6c757d)\">No documented join to another register in this picture</text>",
+      W / 2, 2 * ry + 130 + 4, fs - 1))
+  }
+  for (id in c(centre, ring, alone)) {
+    p <- pos[[id]]; w <- box_w(id); h <- box_h(id); ls <- lines_of(id)
+    dash <- if (id %in% linked) "" else " stroke-dasharray=\"6 4\""
+    sw <- if (id == centre) 3 else 1.5
+    g <- c(sprintf("<rect x=\"%.1f\" y=\"%.1f\" width=\"%.1f\" height=\"%.1f\" rx=\"8\" style=\"fill:var(--bs-body-bg,#fff);stroke:var(--bs-body-color,#212529);stroke-width:%s\"%s/>",
+                   p[1] - w / 2, p[2] - h / 2, w, h, sw, dash))
+    for (j in seq_along(ls)) {
+      y <- p[2] + (j - (length(ls) + 1) / 2) * (fs + 2) + fs * 0.35
+      g <- c(g, sprintf("<text x=\"%.1f\" y=\"%.1f\" text-anchor=\"middle\" style=\"fill:var(--bs-body-color,#212529);text-decoration:none\"%s>%s</text>",
+                        p[1], y, if (id == centre) " font-weight=\"700\"" else "", svg_text(ls[j])))
+    }
+    if (id %in% pages) {
+      g <- c(sprintf("<a href=\"registers/%s.html\" style=\"text-decoration:none\"><title>%s: open the register page</title>", id, toupper(id)), g, "</a>")
+    }
+    svg <- c(svg, g)
+  }
+  c(svg, "</svg>")
+}
+
+build_join_pages <- function(schema = load_schema()) {
+  pages <- register_page_ids(schema)
+  pairs <- join_pairs(schema)
+  nodes <- graph_registers(schema, pairs)
+  n_regs <- length(schema$registers)
+  n_bef <- sum(pairs$a == "bef" | pairs$b == "bef")
+
+  graph <- c(
+    paste0("<!-- Generated from schema/registers/ by tools/build-schema-tables.R. Do not edit by hand. -->"),
+    "",
+    paste0("The schema documents ", nrow(pairs), " joins between ", n_regs, " registers, counting a join ",
+           "written on both sides once. ", n_bef, " of them involve BEF. The picture shows the ",
+           length(nodes), " registers on the overview page with the most documented joins, ",
+           "ties broken by how many of their columns the guide marks as used."),
+    "",
+    "```{=html}",
+    "<figure class=\"join-figure\">",
+    join_graph_svg(schema, pairs, nodes, pages),
+    "<figcaption>Documented joins. A line is a join the schema records. Registers in the dashed row have no documented join to another register in this picture. A missing line does not mean the join is impossible.</figcaption>",
+    "</figure>",
+    "```"
+  )
+  writeLines(graph, file.path(OUT, "registers-join-graph.md"))
+
+  # One row per documented join, as written on the register that holds the key.
+  ids <- sort(names(schema$registers))
+  link <- function(id) if (id %in% pages) sprintf("<a href=\"registers/%s.html\">%s</a>", id, toupper(id)) else
+    sprintf("<code>%s</code>", id)
+  rows <- list()
+  for (id in ids) {
+    reg <- get_register(id, schema)
+    for (x in reg$relationships) {
+      target <- schema$registers[[x$to]]
+      yrs <- if (is.null(target)) NA_character_ else overlap_years(reg, get_register(x$to, schema))
+      k <- if (!is.null(x$to_key) && tolower(x$to_key) != tolower(x$key)) paste0(x$key, " = ", x$to_key) else x$key
+      rows[[length(rows) + 1]] <- sprintf(
+        "<tr data-regs=\"%s %s\"><td>%s</td><td>%s</td><td><code>%s</code></td><td>%s</td><td>%s</td></tr>",
+        id, x$to, link(id), link(x$to), svg_text(k), gsub("_", "-", x$cardinality %||% "not documented"),
+        if (is.na(yrs)) "not documented" else yrs)
+    }
+  }
+  inv <- sort(unique(unlist(strsplit(sub("^<tr data-regs=\"([^\"]*)\".*$", "\\1", unlist(rows)), " "))))
+  table <- c(
+    "<!-- Generated from schema/registers/ by tools/build-schema-tables.R. Do not edit by hand. -->",
+    "",
+    "```{=html}",
+    "<div id=\"join-pick\">",
+    "<p><label for=\"jp-reg\">Pick a register: </label>",
+    "<select id=\"jp-reg\"><option value=\"\">All registers</option>",
+    paste0("<option value=\"", inv, "\">", toupper(inv), "</option>"),
+    "</select> <span id=\"jp-count\" role=\"status\"></span></p>",
+    "<div class=\"table-responsive\">",
+    "<table class=\"table table-sm\" id=\"jp-table\">",
+    "<thead><tr><th>Written on</th><th>Joins to</th><th>Key</th><th>Cardinality</th><th>Years both cover</th></tr></thead>",
+    "<tbody>", unlist(rows), "</tbody></table></div></div>",
+    "<script>",
+    "(function () {",
+    "  var sel = document.getElementById('jp-reg'), n = document.getElementById('jp-count');",
+    "  var rows = document.querySelectorAll('#jp-table tbody tr');",
+    "  function apply() {",
+    "    var v = sel.value, shown = 0;",
+    "    rows.forEach(function (r) {",
+    "      var ok = !v || (' ' + r.getAttribute('data-regs') + ' ').indexOf(' ' + v + ' ') !== -1;",
+    "      r.hidden = !ok; if (ok) shown++;",
+    "    });",
+    "    n.textContent = shown + ' documented join' + (shown === 1 ? '' : 's');",
+    "  }",
+    "  sel.addEventListener('change', apply); apply();",
+    "})();",
+    "</script>",
+    "```"
+  )
+  writeLines(table, file.path(OUT, "registers-join-table.md"))
+  cat("wrote the join picture of", length(nodes), "registers and a table of",
+      length(rows), "documented joins\n")
 }

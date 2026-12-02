@@ -62,7 +62,7 @@ This register is closed and replaced by [MFR_NYFOEDTE](mfr_nyfoedte.qmd). Check 
 
 </details>
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

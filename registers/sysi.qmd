@@ -31,7 +31,7 @@ This register is closed and replaced by [SSSY](sssy.qmd). Check that it still co
 | --- | --- | --- | --- |
 | [BEF](bef.qmd) | `pnr` | many-to-one | 1990 to 2005 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 

@@ -28,7 +28,7 @@ One row per parent-child link in Denmark, 1973-2025: up to two rows per child in
 | [FTBARN](ftbarn.qmd) | `PNR` | many-to-one | 1973 to 2025 |
 | [BEF](bef.qmd) | `FORAELDER_PNR` and `pnr` | many-to-one | 1985-12 to 2025 |
 
-The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges.
+The schema lists the joins that someone has written down. A join that is missing here may still work. The years are the overlap of the two documented coverage ranges. See [How the registers join](../registers-join.qmd) for the picture.
 
 ## Columns
 
