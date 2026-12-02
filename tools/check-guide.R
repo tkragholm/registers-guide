@@ -321,6 +321,12 @@ check_functions <- function() {
       "Install them for full coverage, especially osdc and fastreg, which the guide leans on heavily.\n\n",
       sep = ""
     )
+    # On GitHub the line above is easy to miss in a long log. An annotation
+    # shows on the run's summary page.
+    if (identical(Sys.getenv("GITHUB_ACTIONS"), "true")) {
+      cat("::warning::", n_unverifiable, " calls into ", length(missing_pkgs),
+          " packages that are not installed could not be verified\n", sep = "")
+    }
   }
   cat(n_undeclared, " calls use a package the page never loads (missing library()).\n", sep = "")
   cat(n_unknown, " calls look genuinely wrong.\n", sep = "")
