@@ -523,3 +523,88 @@ div.sourceCode code span.co {
 .mermaid .sectionTitle, .mermaid .titleText {
   fill: var(--ink) !important;
 }
+
+/* Front page: three task buttons, the 14 steps as four stage cards and the
+   task list. The cards are plain HTML lists so they stack into one column on a
+   phone. */
+.front-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 1.5rem;
+}
+#quarto-document-content a.front-btn {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--blue);
+  border-radius: 4px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+#quarto-document-content a.front-btn:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  color: #fff;
+}
+#quarto-document-content a.front-btn-outline {
+  background: transparent;
+  color: var(--blue);
+}
+#quarto-document-content a.front-btn-outline:hover {
+  background: var(--bg-soft);
+  color: var(--blue-dark);
+}
+
+.stage-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.stage-card {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  padding: 0.8rem 1rem 0.4rem;
+}
+.stage-card .stage-name {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+.stage-card .stage-range {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--grey-text);
+  margin-bottom: 0.4rem;
+}
+.stage-card ol {
+  padding-left: 1.7rem;
+  margin: 0;
+}
+.stage-card li::marker {
+  color: var(--grey-text);
+  font-weight: 600;
+}
+.stage-card li {
+  margin: 0;
+}
+.stage-card li > a {
+  display: block;
+  padding: 0.25rem 0;
+}
+
+.task-list ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 0.4rem 1.5rem;
+  padding-left: 0;
+  list-style: none;
+}
+.task-list li {
+  margin: 0;
+  max-width: none;
+}
