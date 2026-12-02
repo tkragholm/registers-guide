@@ -498,7 +498,9 @@ MEASURE_LABEL <- c(ppv = "PPV", sensitivity = "Sensitivity",
                    specificity = "Specificity", npv = "NPV")
 
 build_case_definitions <- function(schema = load_schema()) {
-  ids <- sort(names(schema$definitions))
+  # In the order of their labels, which is the order a reader scans for.
+  ids <- names(schema$definitions)
+  ids <- ids[order(tolower(vapply(ids, function(i) schema$definitions[[i]]$label, character(1))))]
   csv_dir <- file.path(dirname(OUT), "assets", "case-definitions")
   dir.create(csv_dir, showWarnings = FALSE, recursive = TRUE)
   diag_labels <- schema$code_systems$diagtype$lookup
@@ -529,7 +531,7 @@ build_case_definitions <- function(schema = load_schema()) {
     write.csv(codes, csv, row.names = FALSE, na = "")
 
     first_study <- if (length(d$validation)) d$validation[[1]]$study else NULL
-    out <- c(out, paste0("## ", d$label, " {#", id, "}"), "",
+    out <- c(out, paste0("### ", d$label, " {#", id, "}"), "",
              paste0("Version ", d$version, ". [Download the codes as CSV](assets/case-definitions/",
                     id, ".csv)."), "")
     lead <- if (!is.null(first_study)) {
