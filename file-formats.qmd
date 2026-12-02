@@ -261,11 +261,10 @@ Never save raw register data as CSV, only aggregated results. See [Export and re
 
 ## Next step
 
-How to query a lazy connection, and what `collect()` does, is in [Extracting
-data step by step](extraction-step-by-step.qmd).
-
-If your project has no parquet yet, or `read_register()` cannot see a register
-you know is there, go to [Parquet and fastreg](parquet-and-fastreg.qmd).
+Next, point fastreg at your project's registers, so `read_register()` can find
+them: [Parquet and fastreg](parquet-and-fastreg.qmd). How to query a lazy
+connection, and what `collect()` does, is in [Extracting data step by
+step](extraction-step-by-step.qmd).
 
 ::: {.callout-tip title="Further reading"}
 - [Import and export](https://www.epirhandbook.com/en/new_pages/importing.html)

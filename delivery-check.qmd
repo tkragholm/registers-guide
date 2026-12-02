@@ -225,7 +225,7 @@ arrives: problems can be fixed, and new ones can appear.
 
 - [Inspect your data](inspect-data.qmd): the commands for checking each
   extract you pull from the registers
-- [Find your registers](find-your-registers.qmd): which register holds
-  what
+- [Build your study population](build-study-population.qmd): once the
+  delivery is checked
 - [General DST pitfalls](dst-pitfalls.qmd): problems that apply to every
   delivery

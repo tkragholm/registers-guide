@@ -297,17 +297,13 @@ data](inspect-data.qmd).
 
 ## Next steps
 
-You have now made a complete extraction and saved it. Next steps are to learn to
-explore data thoroughly:
+You have now made a complete extraction and saved it. Next, turn to your
+project's own registers on DST:
 
 - [Check your delivery](delivery-check.qmd): six checks to run once
   on your project's own registers on DST
 - [Inspect your data](inspect-data.qmd): the full toolkit for
   understanding what you have
-- [Extract from LPR](extract-from-lpr.qmd): the complete pattern for
-  diagnosis extractions
-- [Assemble and prepare the dataset](data-manipulation.qmd):
-  combine two extracts
 
 ## Source and adaptation
 

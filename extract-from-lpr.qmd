@@ -20,11 +20,12 @@ itself (open lazily, filter, `collect()`) is the one from [Extracting data step
 by step](extraction-step-by-step.qmd) and [First
 extraction](first-extraction.qmd), applied to each LPR period.
 
-The examples assume you already have a cohort: `cohort`, a data.frame with
-`row_id`, `pnr` and `index_date` per row, built in [Build your study
-population](build-study-population.qmd). That page uses the pattern you learn
-here to find the exposed, so come back to the cohort examples once your cohort
-exists. They also use `inner_join()` and `bind_rows()`, explained in [Link your
+Most examples extract for a cohort you already have: `cohort`, a data.frame
+with `row_id`, `pnr` and `index_date` per row, from [Build your study
+population](build-study-population.qmd). That page calls
+`get_lpr_diagnoses()` with everyone in BEF instead of a cohort, to find the
+exposed and the prevalent cases. If you came here from it, the function is what
+you need now, and the cohort examples are for later. They also use `inner_join()` and `bind_rows()`, explained in [Link your
 extracts](joins.qmd).
 
 ## Before you run the code {#before-you-run}
@@ -869,13 +870,14 @@ OSF (Open Science Framework)](https://osf.io/zhfyp/overview); verify against you
 
 ## Next steps
 
-If you do not have a cohort yet, build it next: the same LPR extracts are how
-you find cases or exposed people and exclude prevalent cases.
+If you came here from [Build your study
+population](build-study-population.qmd), go back to its Step 2 with
+`get_lpr_diagnoses()` defined. Then choose your design: [Comparison
+cohort](comparison-cohort.qmd), [Case-control](case-control.qmd) or
+[Self-controlled and sibling designs](special-designs.qmd).
 
-→ [Build your study population](build-study-population.qmd)
-
-Once the cohort and your extracts exist, [Assemble and prepare the
-dataset](data-manipulation.qmd) combines them.
+Once the cohort exists, the outcome and the covariates are extracted with the
+same function in [Extract variables](extract-variables.qmd).
 
 ## See also
 

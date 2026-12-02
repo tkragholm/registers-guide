@@ -335,8 +335,8 @@ barplot(table(bef_data$koen))                   # bar chart
 
 ## Next steps
 
-You can now inspect a dataset. Next steps are to know *which* registers contain
-what:
+You can now inspect a dataset. Next is building the cohort: [Build your study
+population](build-study-population.qmd).
 
 - [Check your delivery](delivery-check.qmd): six checks to run once on your
   own delivery before you build a cohort, if you have not done them yet

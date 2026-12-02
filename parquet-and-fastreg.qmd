@@ -316,9 +316,12 @@ This pattern has been run on DST for the income cutpoints in [Socioeconomic
 variables](socioeconomic-variables.qmd#faik-income) and for extractions from
 LMDB (the prescription register).
 
+## Next step
+
+Once `read_register()` finds your registers, learn the pattern every extraction
+follows: [Extracting data step by step](extraction-step-by-step.qmd).
+
 ## See also
 
 - [File types and how to open them](file-formats.qmd): which file types you
   meet, and what opens each one
-- [Extracting data step by step](extraction-step-by-step.qmd): the
-  pattern you use once the registers are readable

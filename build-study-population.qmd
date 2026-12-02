@@ -15,10 +15,12 @@ done you have the eligible cohort: a table with `pnr` and `index_date` per
 person, which everything after it builds on, from [Extract
 variables](extract-variables.qmd) to [Analysis](analysis.qmd).
 
-Finding exposed people or cases in hospital data uses the LPR (the National Patient Register) extraction pattern
-from [Extract from LPR](extract-from-lpr.qmd), so read that page first. What you
-do after this page depends on your study design, see [the end of this
-page](#what-now-choose-your-design).
+Steps 2 and 3 find exposed people, cases and prevalent cases in LPR (the
+National Patient Register), with the function `get_lpr_diagnoses()` from
+[Extract from LPR](extract-from-lpr.qmd). If you have not worked with LPR
+before, read [Understand LPR](understand-lpr.qmd) and Extract from LPR, the
+two pages under this step, before Step 2. What you do after this page depends
+on your study design, see [the end of this page](#what-now-choose-your-design).
 
 <details>
 <summary>What is an index date?</summary>
