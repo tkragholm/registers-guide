@@ -128,6 +128,24 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
     return all;
   }
 
+  // True when `term` starts a word of `text`, not only occurs inside one.
+  function wordStart(text, term) {
+    var at = text.indexOf(term);
+    while (at !== -1) {
+      if (at === 0 || /[^\p{L}\p{N}]/u.test(text.charAt(at - 1))) return true;
+      at = text.indexOf(term, at + 1);
+    }
+    return false;
+  }
+
+  // True when the last word of `text` starts with `term` (a plural "s" or a
+  // short ending is allowed).
+  function endsWith(text, term) {
+    var words = text.trim().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    var last = words[words.length - 1] || "";
+    return last.indexOf(term) === 0 && last.length - term.length <= 3;
+  }
+
   function matches(v, terms, expanded) {
     if (!terms.length) return true;
     var hay = haystack(v);
@@ -369,6 +387,9 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
     //      does not get this boost: appearing in 26 tables is not more
     //      relevant than appearing in one, when it is the same fact 26 times.
     //   4. alphabetical, so the order is stable.
+    // Inside a tier the label decides before the key flag: how many typed
+    // words the label contains, how many it starts a word with, and how many
+    // it ends on.
     var typed = q.value.trim().toLowerCase();
     function rel(name) {
       var n = name.toLowerCase();
@@ -384,12 +405,31 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
       });
       return 3 + best;                                    // 3 label/register,
     }                                                      // 4 note/description, 5 code system only
+    function labelScore(name) {
+      var best = 0;
+      groups[name].forEach(function (v) {
+        var lab = (v.label || "").toLowerCase(), sc = 0;
+        terms.forEach(function (t) {
+          var forms = [t].concat(expanded[t] || []);
+          if (forms.some(function (f) { return lab.indexOf(f) !== -1; })) sc += 2;
+          if (forms.some(function (f) { return wordStart(lab, f); })) sc += 1;
+          // Labels are noun phrases, so the last word is what the column is:
+          // "Highest completed education" is an education, "Date the
+          // education was completed" is a date.
+          if (forms.some(function (f) { return endsWith(lab, f); })) sc += 2;
+        });
+        if (sc > best) best = sc;
+      });
+      return best;
+    }
     function anyKey(name) {
       return groups[name].some(function (v) { return v.key; });
     }
     order.sort(function (a, b) {
       var r = rel(a) - rel(b);
       if (r !== 0) return r;
+      var l = labelScore(b) - labelScore(a);
+      if (l !== 0) return l;
       var k = (anyKey(b) ? 1 : 0) - (anyKey(a) ? 1 : 0);
       if (k !== 0) return k;
       var d = (divergent(b) ? groups[b].length : 0) - (divergent(a) ? groups[a].length : 0);
@@ -402,7 +442,12 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
 
     if (!hits.length) {
       out.innerHTML = '<p class="vf-empty">Nothing matches. Try a shorter word, or the Danish label: ' +
-        'the labels are DST\'s own and many are only in Danish.</p>';
+        'the labels are DST\'s own and many are only in Danish.' +
+        (q.value.trim()
+          ? ' If "' + esc(q.value.trim()) + '" is a topic rather than a column, ' +
+            '<a href="search.html?query=' + encodeURIComponent(q.value.trim()) +
+            '">search the guide for it by meaning</a>.'
+          : '') + '</p>';
       return;
     }
 
@@ -473,6 +518,7 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
       ? '<p class="vf-empty">Showing the first 300 names. Narrow the search to see the rest.</p>' : "");
   }
 
+  count.textContent = "Loading the column list...";
   fetch("assets/variables.json")
     .then(function (r) { return r.json(); })
     .then(function (d) {
@@ -511,6 +557,7 @@ description: "Search columns across Danish registers such as BEF, LPR and LMDB b
     })
     .catch(function (err) {
       console.error("find-a-variable:", err);
+      count.textContent = "";
       out.innerHTML = '<p class="vf-empty">The variable index could not be loaded. ' +
         'Try reloading the page, or look the register up in ' +
         '<a href="register-reference.html">Overview of registers</a>.</p>';
