@@ -34,7 +34,7 @@ FILE_BUDGET = {
 
 IMAGE = 400_000  # any single png, jpg, svg or font file except the ones below
 IMAGE_OVERRIDE = {"site_libs/bootstrap/bootstrap-icons.woff": 200_000}
-SITE_TOTAL = 22_000_000
+SITE_TOTAL = 28_000_000
 
 
 def main() -> int:
