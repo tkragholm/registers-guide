@@ -167,11 +167,13 @@ extracts](joins.qmd#derived-variables-create-new-columns)).
 # Step 1: prepare the exposed for matching -------------------------------------
 library(dplyr)
 
-RATIO <- 5L   # comparison persons per exposed
+# comparison persons per exposed
+RATIO <- 5L
 
 # From Build your study population, Steps 1 and 4: exposed, demographics,
 # vnds_ev, death, eligibility_at_index(), MIN_AGE and MIN_YEARS_RESIDENT.
-stopifnot(n_distinct(exposed$pnr) == nrow(exposed))  # STOPS with an error if NOT one row per person
+# STOPS with an error if NOT one row per person
+stopifnot(n_distinct(exposed$pnr) == nrow(exposed))
 ```
 
 ## Step 2 - Build the comparison pool {.step-heading}
@@ -230,12 +232,15 @@ library(dplyr)
 # Filter on the outcome codes -> all persons with the diagnosis, regardless of exposure.
 # (In Build your study population we joined to the exposed; here we aggregate for everyone.)
 outcome <- diagnoses %>%
-  filter(icd3 %in% OUTCOME_CODES) %>%                # the same outcome codes you used to exclude prevalent cases
+  # the same outcome codes you used to exclude prevalent cases
+  filter(icd3 %in% OUTCOME_CODES) %>%
   group_by(pnr) %>%
   arrange(date_contact) %>%
-  slice(1) %>%                                       # earliest outcome contact per person
+  # earliest outcome contact per person
+  slice(1) %>%
   ungroup() %>%
-  select(pnr, first_outcome_date = date_contact)     # same idiom as in Extract from LPR (arrange + slice)
+  # same idiom as in Extract from LPR (arrange + slice)
+  select(pnr, first_outcome_date = date_contact)
 
 # 2.2 First exposure date for EVERYONE -----------------------------------------
 # Same source you used to DEFINE exposure in Build your study population, but without restricting to the exposed -
@@ -243,13 +248,17 @@ outcome <- diagnoses %>%
 # exp_lpr2 and exp_lpr3 are the procedure tables from Build your study population, Example A, BEFORE one row
 # per person was taken and before prevalent cases were excluded. With another exposure
 # (e.g. Example B), use the table you had at that same point.
-exposure_raw <- bind_rows(exp_lpr2, exp_lpr3) %>%     # every exposure event, LPR2 and LPR3
-  select(pnr, exposure_date = index_date)             # the event date, renamed to exposure_date
+# every exposure event, LPR2 and LPR3
+exposure_raw <- bind_rows(exp_lpr2, exp_lpr3) %>%
+  # the event date, renamed to exposure_date
+  select(pnr, exposure_date = index_date)
 
-exp_dt <- exposure_raw %>%                            # one row per exposure event
+# one row per exposure event
+exp_dt <- exposure_raw %>%
   group_by(pnr) %>%
   arrange(exposure_date) %>%
-  slice(1) %>%                                        # first exposure per person
+  # first exposure per person
+  slice(1) %>%
   ungroup() %>%
   select(pnr, exposure_date)
 
@@ -257,10 +266,14 @@ exp_dt <- exposure_raw %>%                            # one row per exposure eve
 # study population, Step 1, already cover the whole population.
 
 # 2.4 Save as .rds (reused in both steps below) --------------------------------
-saveRDS(outcome, "path/to/outcome_dates.rds")     # first outcome per person
-saveRDS(exp_dt,  "path/to/exposure_dates.rds")    # first exposure per person
-saveRDS(death,   "path/to/death_dates.rds")       # date of death
-saveRDS(vnds_ev, "path/to/migration_events.rds")  # ALL entries/exits (not one date per person)
+# first outcome per person
+saveRDS(outcome, "path/to/outcome_dates.rds")
+# first exposure per person
+saveRDS(exp_dt,  "path/to/exposure_dates.rds")
+# date of death
+saveRDS(death,   "path/to/death_dates.rds")
+# ALL entries/exits (not one date per person)
+saveRDS(vnds_ev, "path/to/migration_events.rds")
 ```
 
 Extract these dates once for the whole population and reuse them for both the exposed and the pool, so you do not query the registers twice.
@@ -279,9 +292,12 @@ Extract these dates once for the whole population and reuse them for both the ex
 # up at match time in Step 3, not here.
 
 pool <- demographics %>%
-  left_join(death,      by = "pnr") %>%           # date of death;     NA = no registered death
-  left_join(outcome,    by = "pnr") %>%           # first outcome;     NA = never outcome
-  left_join(exp_dt,     by = "pnr")               # first exposure;    NA = never exposed
+  # date of death;     NA = no registered death
+  left_join(death,      by = "pnr") %>%
+  # first outcome;     NA = never outcome
+  left_join(outcome,    by = "pnr") %>%
+  # first exposure;    NA = never exposed
+  left_join(exp_dt,     by = "pnr")
 # Note: we do NOT remove all exposed - exposure-free status is decided ON index in Step 3.
 ```
 
@@ -323,8 +339,10 @@ uses `exposed` and `pool` directly and does not need this assembly.)
 
 ```r
 # Step 3 (Route A): match with exposureMatch() ---------------------------------
-library(heaven)   # exposureMatch
-STUDY_END <- as.Date("2022-12-31")   # we choose: last day of the study
+# exposureMatch
+library(heaven)
+# we choose: last day of the study
+STUDY_END <- as.Date("2022-12-31")
 
 # Residence spells: ONE row per period of residence in Denmark. A spell starts at
 # birth or at an immigration and ends at the person's next migration event (NA = no
@@ -336,19 +354,25 @@ STUDY_END <- as.Date("2022-12-31")   # we choose: last day of the study
 # spell, and is at risk again from their return.
 # join_by(closest()) needs dplyr 1.1.0 or newer.
 spells <- bind_rows(
-  demographics %>% select(pnr, spell_start = foed_dag),                            # from birth
-  vnds_ev %>% filter(indud_kode == "I") %>% select(pnr, spell_start = haend_dato)  # from each immigration
+  # from birth
+  demographics %>% select(pnr, spell_start = foed_dag),
+  # from each immigration
+  vnds_ev %>% filter(indud_kode == "I") %>% select(pnr, spell_start = haend_dato)
 ) %>%
   left_join(vnds_ev %>% select(pnr, spell_end = haend_dato),
-            join_by(pnr, closest(spell_start < spell_end))) %>%   # the next migration event after the start
+            # the next migration event after the start
+            join_by(pnr, closest(spell_start < spell_end))) %>%
   left_join(demographics %>% select(pnr, foed_dag), by = "pnr") %>%
   mutate(
-    spell_id = paste(pnr, spell_start),            # one id per row (exposureMatch needs a unique id)
+    # one id per row (exposureMatch needs a unique id)
+    spell_id = paste(pnr, spell_start),
     # Entry: the date the person first meets the SAME criteria as the exposed
     # within this spell (age and continuous residence). Passed as a date.term
     # below, so a control must have reached it before the case's index.
-    eligible_from = pmax(foed_dag + ceiling(MIN_AGE * 365.25),                 # age
-                         spell_start + ceiling(MIN_YEARS_RESIDENT * 365.25))   # residence in this spell
+    # age
+    eligible_from = pmax(foed_dag + ceiling(MIN_AGE * 365.25),
+                         # residence in this spell
+                         spell_start + ceiling(MIN_YEARS_RESIDENT * 365.25))
   ) %>%
   select(pnr, spell_id, spell_start, spell_end, eligible_from)
 
@@ -357,7 +381,8 @@ spells <- bind_rows(
 # dropped) - so the table is clean for matching.
 all_persons <- pool %>%
   inner_join(spells, by = "pnr", relationship = "one-to-many") %>%
-  left_join(exposed %>% select(pnr, index_date), by = "pnr") %>%   # NA for the never-exposed
+  # NA for the never-exposed
+  left_join(exposed %>% select(pnr, index_date), by = "pnr") %>%
   mutate(
     # event = 1 only on the exposed person's spell that contains the index date (resident
     # ON index, as on Build your study population). Their earlier spells stay in as event = 0, so they can be
@@ -366,22 +391,31 @@ all_persons <- pool %>%
                          (is.na(spell_end) | spell_end > index_date))
   ) %>%
   transmute(
-    spell_id,                                      # row id for exposureMatch (one per spell)
-    pnr,                                           # person id (kept)
-    event,                                         # 1 = case (exposed), 0 = potential control
-    sex, birth_year,                               # matching variables (kept)
-    case_index = if_else(event == 1L, index_date, as.Date(NA)),  # the case index = exposure date; NA for controls
+    # row id for exposureMatch (one per spell)
+    spell_id,
+    # person id (kept)
+    pnr,
+    # 1 = case (exposed), 0 = potential control
+    event,
+    # matching variables (kept)
+    sex, birth_year,
+    # the case index = exposure date; NA for controls
+    case_index = if_else(event == 1L, index_date, as.Date(NA)),
     # end_fu = the date this row can no longer be selected as a control: the EARLIEST of the
     # end of the spell (emigration), death, own exposure (= crossover), outcome or study end.
     # pmin = smallest/earliest. A case row stops at the case's own index (exposureMatch does that).
     end_fu     = pmin(spell_end, death_date, exposure_date,
-                      first_outcome_date, STUDY_END, na.rm = TRUE),  # na.rm: ignore missing dates
+                      # na.rm: ignore missing dates
+                      first_outcome_date, STUDY_END, na.rm = TRUE),
     eligible_from = if_else(event == 1L,
-                            pmin(eligible_from, index_date - 1),     # already met; strictly before index, as date.terms compare with <
+                            # already met; strictly before index, as date.terms compare with <
+                            pmin(eligible_from, index_date - 1),
                             eligible_from)
   ) %>%
-  filter(event == 1L | eligible_from < end_fu) %>%  # drop spells in which the person is never at risk
-  mutate(sex = as.factor(sex), birth_year = as.factor(birth_year))  # 'terms' MUST be factor/character
+  # drop spells in which the person is never at risk
+  filter(event == 1L | eligible_from < end_fu) %>%
+  # 'terms' MUST be factor/character
+  mutate(sex = as.factor(sex), birth_year = as.factor(birth_year))
 
 # Every exposed person must have exactly one case row (the spell that contains the index date)
 stopifnot(sum(all_persons$event) == nrow(exposed))
@@ -390,15 +424,24 @@ stopifnot(sum(all_persons$event) == nrow(exposed))
 # In the call below: the name LEFT of = is the function's ARGUMENT (fixed, defined by exposureMatch);
 # the value on the RIGHT is what WE set it to (usually the name of a column in 'all_persons', in quotes).
 matched <- exposureMatch(
-  ptid         = "spell_id",             # argument 'ptid'  <- the row-id column (must be unique)
-  event        = "event",                # argument 'event' <- the column that is 1 for case, 0 for control
-  terms        = c("sex", "birth_year"), # argument 'terms' <- columns to match exactly on
-  data         = all_persons,            # argument 'data'  <- the dataset itself (not in quotes)
-  n.controls   = RATIO,                  # argument 'n.controls' <- controls per case
-  case.index   = "case_index",           # argument 'case.index'  <- the column with the case index date
-  end.followup = "end_fu",               # argument 'end.followup' <- the column with end-of-follow-up
-  date.terms   = "eligible_from",        # argument 'date.terms' <- control must have reached entry before the case's index
-  seed         = 20260620                # argument 'seed' <- fixed number => reproducible result
+  # argument 'ptid'  <- the row-id column (must be unique)
+  ptid         = "spell_id",
+  # argument 'event' <- the column that is 1 for case, 0 for control
+  event        = "event",
+  # argument 'terms' <- columns to match exactly on
+  terms        = c("sex", "birth_year"),
+  # argument 'data'  <- the dataset itself (not in quotes)
+  data         = all_persons,
+  # argument 'n.controls' <- controls per case
+  n.controls   = RATIO,
+  # argument 'case.index'  <- the column with the case index date
+  case.index   = "case_index",
+  # argument 'end.followup' <- the column with end-of-follow-up
+  end.followup = "end_fu",
+  # argument 'date.terms' <- control must have reached entry before the case's index
+  date.terms   = "eligible_from",
+  # argument 'seed' <- fixed number => reproducible result
+  seed         = 20260620
 )
 # Output: data.table with 'case.id' identifying each matched set (1 case + its controls)
 
@@ -408,19 +451,26 @@ matched <- exposureMatch(
 cohort <- as_tibble(matched) %>%
   transmute(
     pnr,
-    index_date = case_index,                 # the case's index date, also on its controls
-    exposed    = as.integer(event),          # 1 = exposed (the case), 0 = comparison person
-    match_id   = case.id,                    # the matched set
-    sex        = as.character(sex)           # back from factor to text
+    # the case's index date, also on its controls
+    index_date = case_index,
+    # 1 = exposed (the case), 0 = comparison person
+    exposed    = as.integer(event),
+    # the matched set
+    match_id   = case.id,
+    # back from factor to text
+    sex        = as.character(sex)
   ) %>%
-  left_join(demographics %>% select(pnr, foed_dag), by = "pnr") %>%  # birth date (for age)
-  left_join(exp_dt, by = "pnr") %>%                                  # own first exposure date; NA = never exposed
+  # birth date (for age)
+  left_join(demographics %>% select(pnr, foed_dag), by = "pnr") %>%
+  # own first exposure date; NA = never exposed
+  left_join(exp_dt, by = "pnr") %>%
   mutate(
     # censoring date if a comparison person is later exposed - the same rule as in Route B
     crossover_date = if_else(exposed == 0L & !is.na(exposure_date) & exposure_date > index_date,
                              exposure_date, as.Date(NA))
   ) %>%
-  select(-exposure_date)                     # only needed to make crossover_date
+  # only needed to make crossover_date
+  select(-exposure_date)
 ```
 
 ::: {.callout-note}
@@ -486,40 +536,65 @@ For standard register matching (sex, birth year, calendar time, alive/resident/o
 
 ```r
 # Step 3 (Route B): manual risk-set loop ---------------------------------------
-set.seed(20260620)                                       # fixed seed => reproducible sampling
-exp_sorted  <- exposed %>% arrange(index_date)           # earliest exposed first (chronological)
-WITHOUT_REPLACEMENT <- FALSE                             # FALSE = with replacement (default, recommended); TRUE = each person used at most once
-used        <- character(0)                              # already-used pnr (only consulted if WITHOUT_REPLACEMENT)
-match_list  <- vector("list", nrow(exp_sorted))          # empty list to collect each matched set
+# fixed seed => reproducible sampling
+set.seed(20260620)
+# earliest exposed first (chronological)
+exp_sorted  <- exposed %>% arrange(index_date)
+# FALSE = with replacement (default, recommended); TRUE = each person used at most once
+WITHOUT_REPLACEMENT <- FALSE
+# already-used pnr (only consulted if WITHOUT_REPLACEMENT)
+used        <- character(0)
+# empty list to collect each matched set
+match_list  <- vector("list", nrow(exp_sorted))
 
-for (i in seq_len(nrow(exp_sorted))) {                   # loop one exposed person at a time
-  idx <- exp_sorted$index_date[i]                        # this exposed person's index date
-  age <- floor(as.numeric(idx - exp_sorted$foed_dag[i]) / 365.25)  # integer age at index
+# loop one exposed person at a time
+for (i in seq_len(nrow(exp_sorted))) {
+  # this exposed person's index date
+  idx <- exp_sorted$index_date[i]
+  # integer age at index
+  age <- floor(as.numeric(idx - exp_sorted$foed_dag[i]) / 365.25)
 
-  eligible <- pool %>%                                                 # find possible controls in the pool
-    filter(sex == exp_sorted$sex[i]) %>%                               # same sex
-    filter(floor(as.numeric(idx - foed_dag) / 365.25) == age) %>%      # same integer age ON idx (so the age criterion holds too)
-    filter(is.na(exposure_date)      | exposure_date      >  idx) %>%  # exposure-free ON index
-    filter(is.na(first_outcome_date) | first_outcome_date >  idx) %>%  # outcome-free on index (an outcome ON index is prevalent, as for the exposed)
-    filter(!WITHOUT_REPLACEMENT | !pnr %in% used) %>%                  # not already used (only without replacement)
-    mutate(index_date = idx) %>%                                       # controls are assigned the case's index date
-    eligibility_at_index(vnds_ev) %>%                                  # the same function as for the exposed
-    filter(alive, resident, years_resident >= MIN_YEARS_RESIDENT)      # alive and resident ON idx, continuous residence
+  # find possible controls in the pool
+  eligible <- pool %>%
+    # same sex
+    filter(sex == exp_sorted$sex[i]) %>%
+    # same integer age ON idx (so the age criterion holds too)
+    filter(floor(as.numeric(idx - foed_dag) / 365.25) == age) %>%
+    # exposure-free ON index
+    filter(is.na(exposure_date)      | exposure_date      >  idx) %>%
+    # outcome-free on index (an outcome ON index is prevalent, as for the exposed)
+    filter(is.na(first_outcome_date) | first_outcome_date >  idx) %>%
+    # not already used (only without replacement)
+    filter(!WITHOUT_REPLACEMENT | !pnr %in% used) %>%
+    # controls are assigned the case's index date
+    mutate(index_date = idx) %>%
+    # the same function as for the exposed
+    eligibility_at_index(vnds_ev) %>%
+    # alive and resident ON idx, continuous residence
+    filter(alive, resident, years_resident >= MIN_YEARS_RESIDENT)
 
-  n <- min(RATIO, nrow(eligible))                        # draw up to RATIO (fewer if the pool is thin)
-  if (n == 0L) next                                      # none eligible? skip to the next exposed
+  # draw up to RATIO (fewer if the pool is thin)
+  n <- min(RATIO, nrow(eligible))
+  # none eligible? skip to the next exposed
+  if (n == 0L) next
 
   chosen <- eligible %>%
-    slice_sample(n = n) %>%                              # draw n random controls
+    # draw n random controls
+    slice_sample(n = n) %>%
     mutate(
-      match_id       = exp_sorted$pnr[i],                # bind the controls to this case (matched set)
+      # bind the controls to this case (matched set)
+      match_id       = exp_sorted$pnr[i],
       crossover_date = if_else(!is.na(exposure_date) & exposure_date > idx,
-                               exposure_date, as.Date(NA))   # censoring date if the control is later exposed
+                               # censoring date if the control is later exposed
+                               exposure_date, as.Date(NA))
     )
-  match_list[[i]] <- chosen                              # store this matched set
-  if (WITHOUT_REPLACEMENT) used <- c(used, chosen$pnr)   # mark the chosen as used (only without replacement)
+  # store this matched set
+  match_list[[i]] <- chosen
+  # mark the chosen as used (only without replacement)
+  if (WITHOUT_REPLACEMENT) used <- c(used, chosen$pnr)
 }
-comparison_group <- bind_rows(match_list)                # combine all matched sets into one table
+# combine all matched sets into one table
+comparison_group <- bind_rows(match_list)
 ```
 
 </details>
@@ -530,14 +605,20 @@ comparison_group <- bind_rows(match_list)                # combine all matched s
 With a pool of millions of rows it is expensive to filter the whole pool in every iteration (= one pass of the loop, i.e. one exposed person at a time). Pre-split it into a named list keyed by `sex + birth_year`, and pull only the neighbouring birth cohorts per iteration (birth year ±1). It is the same logic as the loop above, just faster.
 
 ```r
-pool <- pool %>% mutate(pool_key = paste(sex, birth_year))   # build a key string per stratum
-pool_split <- split(pool, pool$pool_key)        # named list; one element (a sub-table) per stratum
+# build a key string per stratum
+pool <- pool %>% mutate(pool_key = paste(sex, birth_year))
+# named list; one element (a sub-table) per stratum
+pool_split <- split(pool, pool$pool_key)
 
 # Inside the loop: pull only the candidate strata instead of the whole pool
-cand_keys   <- paste(exp_sorted$sex[i], exp_sorted$birth_year[i] + c(-1L, 0L, 1L))  # same sex, birth year ±1
-cand_frames <- pool_split[cand_keys]            # look up the relevant strata in the list
-candidates  <- bind_rows(cand_frames[!sapply(cand_frames, is.null)]) %>%  # combine them (drop empty strata)
-  distinct(pnr, .keep_all = TRUE)               # one row per person across the 3 birth cohorts
+# same sex, birth year ±1
+cand_keys   <- paste(exp_sorted$sex[i], exp_sorted$birth_year[i] + c(-1L, 0L, 1L))
+# look up the relevant strata in the list
+cand_frames <- pool_split[cand_keys]
+# combine them (drop empty strata)
+candidates  <- bind_rows(cand_frames[!sapply(cand_frames, is.null)]) %>%
+  # one row per person across the 3 birth cohorts
+  distinct(pnr, .keep_all = TRUE)
 # then apply the SAME eligibility filters as above on 'candidates'
 ```
 
@@ -553,8 +634,10 @@ group together yourself:
 
 ```r
 cohort <- bind_rows(
-  exposed %>% mutate(exposed = 1L, match_id = pnr), # exposed = 1: the exposed; match_id = own pnr (their matched set)
-  comparison_group %>% mutate(exposed = 0L) # exposed = 0: the comparison group
+  # exposed = 1: the exposed; match_id = own pnr (their matched set)
+  exposed %>% mutate(exposed = 1L, match_id = pnr),
+  # exposed = 0: the comparison group
+  comparison_group %>% mutate(exposed = 0L)
 )
 ```
 
@@ -583,9 +666,12 @@ cohort %>% count(pnr) %>% filter(n > 1) %>% nrow()
 table(cohort$exposed) # group sizes
 
 # Match rate: how many exposed got fewer than RATIO comparison persons?
-n_per_exp <- cohort %>% filter(exposed == 0) %>% count(match_id) # comparison persons per matched set
-sum(n_per_exp$n < RATIO) # exposed without full ratio
-sum(!cohort$match_id[cohort$exposed == 1] %in% n_per_exp$match_id) # exposed without ANY comparison person
+# comparison persons per matched set
+n_per_exp <- cohort %>% filter(exposed == 0) %>% count(match_id)
+# exposed without full ratio
+sum(n_per_exp$n < RATIO)
+# exposed without ANY comparison person
+sum(!cohort$match_id[cohort$exposed == 1] %in% n_per_exp$match_id)
 
 saveRDS(cohort, "path/to/full_cohort.rds")
 ```
@@ -681,7 +767,8 @@ in all subsequent extractions:
 
 ```r
 cohort <- readRDS("path/to/full_cohort.rds")
-cohort_pnrs <- unique(cohort$pnr) # vector with all pnr's - both exposed and comparison persons
+# vector with all pnr's - both exposed and comparison persons
+cohort_pnrs <- unique(cohort$pnr)
 ```
 
 `cohort_pnrs` thus contains the pnr's for both exposed and comparison

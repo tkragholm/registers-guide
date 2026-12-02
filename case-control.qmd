@@ -77,41 +77,53 @@ spells. For case-control, though:
 #          'demographics' = one row per person, and MIN_AGE and MIN_YEARS_RESIDENT,
 #          all from Build your study population.
 #          The exposure date in 'pool' is NOT used here.
-STUDY_END <- as.Date("2022-12-31")                # we choose: last day of the study
+# we choose: last day of the study
+STUDY_END <- as.Date("2022-12-31")
 
 # Residence spells, as in Comparison cohort, Route A: one row per period of residence,
 # from birth or an immigration to the next migration event (NA = no later event).
 # incidenceMatch() allows only one at-risk interval per row, so a person who left and
 # came back gets one row per spell. join_by(closest()) needs dplyr 1.1.0 or newer.
 spells <- bind_rows(
-  demographics %>% select(pnr, spell_start = foed_dag),                            # from birth
-  vnds_ev %>% filter(indud_kode == "I") %>% select(pnr, spell_start = haend_dato)  # from each immigration
+  # from birth
+  demographics %>% select(pnr, spell_start = foed_dag),
+  # from each immigration
+  vnds_ev %>% filter(indud_kode == "I") %>% select(pnr, spell_start = haend_dato)
 ) %>%
   left_join(vnds_ev %>% select(pnr, spell_end = haend_dato),
-            join_by(pnr, closest(spell_start < spell_end)))   # the next migration event after the start
+            # the next migration event after the start
+            join_by(pnr, closest(spell_start < spell_end)))
 
 all_persons <- pool %>%
   inner_join(spells, by = "pnr", relationship = "one-to-many") %>%
-  transmute(                                       # keep ONLY the columns we name
-    spell_id   = paste(pnr, spell_start),          # one id per row (incidenceMatch needs a unique id)
+  # keep ONLY the columns we name
+  transmute(
+    # one id per row (incidenceMatch needs a unique id)
+    spell_id   = paste(pnr, spell_start),
     pnr,
     # 1 = case: the outcome falls within the study period AND within this spell (resident
     # when it happened); 0 = potential control. An outcome after STUDY_END is NOT a case.
     case       = if_else(!is.na(first_outcome_date) & first_outcome_date <= STUDY_END &
                            spell_start <= first_outcome_date &
                            (is.na(spell_end) | spell_end > first_outcome_date), 1L, 0L),
-    sex        = as.factor(sex),                   # matching variable MUST be factor/character
-    birth_year = as.factor(birth_year),            # matching variable
-    case_index = if_else(case == 1L, first_outcome_date, as.Date(NA)),  # the case index = outcome date (NA if not a case)
+    # matching variable MUST be factor/character
+    sex        = as.factor(sex),
+    # matching variable
+    birth_year = as.factor(birth_year),
+    # the case index = outcome date (NA if not a case)
+    case_index = if_else(case == 1L, first_outcome_date, as.Date(NA)),
     # Entry = the date the person first meets the inclusion criteria within this spell:
     # age and continuous residence, as on Build your study population
-    entry      = pmax(foed_dag + ceiling(MIN_AGE * 365.25),                 # age
-                      spell_start + ceiling(MIN_YEARS_RESIDENT * 365.25)),  # residence in this spell
+    # age
+    entry      = pmax(foed_dag + ceiling(MIN_AGE * 365.25),
+                      # residence in this spell
+                      spell_start + ceiling(MIN_YEARS_RESIDENT * 365.25)),
     # end_fu = when this row leaves the risk set: the EARLIEST of the next migration event
     #          (end of the spell), death, own outcome (they become a case then) or study end.
     end_fu     = pmin(spell_end, death_date, first_outcome_date, STUDY_END, na.rm = TRUE)
   ) %>%
-  filter(entry < end_fu)                           # never at risk in this spell (e.g. outcome before entry) -> neither case nor control
+  # never at risk in this spell (e.g. outcome before entry) -> neither case nor control
+  filter(entry < end_fu)
 ```
 
 ## Step 2 - Sample controls {.step-heading}
@@ -127,15 +139,24 @@ library(heaven)   # incidenceMatch
 
 # Argument (left of =) <- value we set (usually a column name in quotes)
 matched <- incidenceMatch(
-  ptid         = "spell_id",             # the row-id column (one row per person and residence spell)
-  event        = "case",                 # the column that is 1 for case (outcome), 0 for potential control
-  terms        = c("sex", "birth_year"), # matching variables (exact match; factor/character)
-  data         = all_persons,            # the dataset from Step 1
-  n.controls   = 5,                      # controls per case
-  case.index   = "case_index",           # the case's index date (the outcome date)
-  end.followup = "end_fu",               # when a person stops being eligible as a control
-  date.terms   = "entry",                # a control must have entered before the case's index
-  seed         = 20260620                # reproducibility
+  # the row-id column (one row per person and residence spell)
+  ptid         = "spell_id",
+  # the column that is 1 for case (outcome), 0 for potential control
+  event        = "case",
+  # matching variables (exact match; factor/character)
+  terms        = c("sex", "birth_year"),
+  # the dataset from Step 1
+  data         = all_persons,
+  # controls per case
+  n.controls   = 5,
+  # the case's index date (the outcome date)
+  case.index   = "case_index",
+  # when a person stops being eligible as a control
+  end.followup = "end_fu",
+  # a control must have entered before the case's index
+  date.terms   = "entry",
+  # reproducibility
+  seed         = 20260620
 )
 # Output: data.table with 'case.id' identifying each matched set (1 case + its controls)
 # dplyr functions work on it as it is; as_tibble(matched) turns it into a tibble
@@ -149,20 +170,28 @@ exit times; not counter-matching). Confirm arguments with `?Epi::ccwc`.
 
 ```r
 # Step 2 (Route B): sample with Epi::ccwc() ------------------------------------
-library(Epi)   # ccwc - case-control within cohort
+# ccwc - case-control within cohort
+library(Epi)
 
 cohort <- all_persons %>%
   mutate(
-    entry = entry,                                # each row's own entry date (from Step 1)
-    exit  = end_fu,                               # exit time = end of risk time (from Step 1)
-    fail  = case                                  # 1 if the person is a case at exit (0 if outcome after STUDY_END)
+    # each row's own entry date (from Step 1)
+    entry = entry,
+    # exit time = end of risk time (from Step 1)
+    exit  = end_fu,
+    # 1 if the person is a case at exit (0 if outcome after STUDY_END)
+    fail  = case
   )
 
 ncc <- ccwc(
-  entry    = entry, exit = exit, fail = fail,     # entry time, exit time, failure at exit
-  controls = 5,                                   # controls per case
-  match    = list(sex, birth_year),               # matching variables
-  include  = list(pnr),                           # keep pnr in the output
+  # entry time, exit time, failure at exit
+  entry    = entry, exit = exit, fail = fail,
+  # controls per case
+  controls = 5,
+  # matching variables
+  match    = list(sex, birth_year),
+  # keep pnr in the output
+  include  = list(pnr),
   data     = cohort
 )
 # Output: the matched-set id is called 'Set' here (not 'case.id') and the case
@@ -202,7 +231,8 @@ or `Set`). Use `pnr` to extract exposure and covariates for everyone in the
 dataset:
 
 ```r
-cc_pnrs <- unique(matched$pnr) # all pnr's (cases + controls) for the other extractions
+# all pnr's (cases + controls) for the other extractions
+cc_pnrs <- unique(matched$pnr)
 ```
 
   | Extraction                         | Page                                 |

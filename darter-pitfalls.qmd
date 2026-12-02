@@ -76,8 +76,10 @@ exists to remove. The fix is a date cutover: keep genuine LPR3 rows, and keep
 LPR2-tagged rows only for the window DARTER's `lpr_adm` does not cover yet.
 
 ```r
-library(fastreg) # read_register(), read_parquet_dataset()
-library(dplyr) # summarise, filter, mutate, semi_join, pull
+# read_register(), read_parquet_dataset()
+library(fastreg)
+# summarise, filter, mutate, semi_join, pull
+library(dplyr)
 
 # 1. Where does DARTER's own LPR2 delivery actually stop? This decides which
 # LPR2-tagged rows in lpr_a_kontakt are genuine duplicates (already in
@@ -102,8 +104,10 @@ lpr2_cutoff <- as.POSIXct(lpr_adm_last_date + 1, tz = "UTC")
 # the LPR2-tagged contacts for the gap lpr_adm is missing.
 lpr3_k <- read_parquet_dataset("E:/workdata/708421/cleaned-data/parquet-registers/lpr_a_kontakt") %>%
   rename_with(tolower) %>%
-  filter(lprindberetningssystem %in% c("LPR2", "LPR3")) %>% # only the two systems that can duplicate lpr_adm
-  filter(!(lprindberetningssystem == "LPR2" & kont_starttidspunkt < lpr2_cutoff)) # drop only the LPR2 rows lpr_adm already has
+  # only the two systems that can duplicate lpr_adm
+  filter(lprindberetningssystem %in% c("LPR2", "LPR3")) %>%
+  # drop only the LPR2 rows lpr_adm already has
+  filter(!(lprindberetningssystem == "LPR2" & kont_starttidspunkt < lpr2_cutoff))
 
 # 3. Diagnoses: same temporary read_parquet_dataset() workaround as step 2 -
 # switch back to read_register("lpr_a_diagnose") once it resolves on DARTER.
@@ -146,9 +150,12 @@ are in [Laboratory results](https://registerguide.org/laboratory-results.html).
 ```r
 lab <- read_register("laboratorieproevesvar") %>%
   rename_with(tolower) %>%
-  rename(pnr = cprnummer) %>% # the person column is cprnummer here, patient_cpr in the other two tables
-  semi_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE) %>% # filter BEFORE collect - the register is very large
-  select(pnr, analysiscode, samplingdate, samplevalue) %>% # NPU is the coding system, analysiscode is the column
+  # the person column is cprnummer here, patient_cpr in the other two tables
+  rename(pnr = cprnummer) %>%
+  # filter BEFORE collect - the register is very large
+  semi_join(tibble(pnr = cohort$pnr), by = "pnr", copy = TRUE) %>%
+  # NPU is the coding system, analysiscode is the column
+  select(pnr, analysiscode, samplingdate, samplevalue) %>%
   collect()
 # samplevalue is character - can contain "not detected", "negative" etc.,
 # so as.numeric() turns those into NA
