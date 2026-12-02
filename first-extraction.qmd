@@ -55,9 +55,12 @@ remotes::install_github("sara-schwartz/fiktive")
 ```
 
 ```r
-library(fiktive) # synthetic DST register data
-library(dplyr) # filter, select, mutate, collect
-library(arrow) # open_dataset, write_parquet
+# synthetic DST register data
+library(fiktive)
+# filter, select, mutate, collect
+library(dplyr)
+# open_dataset, write_parquet
+library(arrow)
 
 # Generate synthetic data and save as parquet (done only once).
 # One generate_registers() call: every table shares this population, window, and seed.
@@ -74,7 +77,8 @@ tables <- generate_registers(
   seed = 1
 )
 
-dir.create("synth_data/bef", recursive = TRUE, showWarnings = FALSE) # create folders
+# create folders
+dir.create("synth_data/bef", recursive = TRUE, showWarnings = FALSE)
 dir.create("synth_data/lpr_adm", recursive = TRUE, showWarnings = FALSE)
 write_parquet(tables$bef, "synth_data/bef/bef.parquet") # save as parquet
 write_parquet(tables$lpr_adm, "synth_data/lpr_adm/lpr_adm.parquet")
@@ -188,9 +192,12 @@ lpr_adm <- open_dataset("synth_data/lpr_adm/") %>%
 
 # Extract: subset to the cohort BEFORE collect - on a real register, collecting first can crash the session
 contacts <- lpr_adm %>%
-  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>% # only our cohort
-  select(pnr, recnum, d_inddto) %>% # only the columns we use
-  collect() # HERE data is moved into R
+  # only our cohort
+  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
+  # only the columns we use
+  select(pnr, recnum, d_inddto) %>%
+  # HERE data is moved into R
+  collect()
 
 nrow(contacts) # how many contact rows?
 head(contacts) # the first six rows
@@ -234,7 +241,8 @@ Save with `saveRDS()` so the next script can reload it without re-running all
 the extractions.
 
 ```r {filename="step4_save.R"}
-saveRDS(contacts, "path/to/extract_contacts.rds") # save to disk - change path to your own folder
+# save to disk - change path to your own folder
+saveRDS(contacts, "path/to/extract_contacts.rds")
 
 # Reload in the next script:
 contacts <- readRDS("path/to/extract_contacts.rds")
@@ -267,11 +275,16 @@ see [Export and repatriation](export.qmd).
 Right after an extraction you should check that you got what you expected:
 
 ```r
-head(contacts) # the first six rows - does it look right?
-nrow(contacts) # number of rows - as expected?
-length(unique(contacts$pnr)) # how many unique individuals?
-colSums(is.na(contacts)) # missing values per column
-class(contacts$d_inddto) # is the date column Date? (not character)
+# the first six rows - does it look right?
+head(contacts)
+# number of rows - as expected?
+nrow(contacts)
+# how many unique individuals?
+length(unique(contacts$pnr))
+# missing values per column
+colSums(is.na(contacts))
+# is the date column Date? (not character)
+class(contacts$d_inddto)
 ```
 
 If your extraction includes exclusion steps - e.g. "remove persons with an early

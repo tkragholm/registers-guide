@@ -119,8 +119,10 @@ for the siblings outside your cohort.
 
 ```r
 # Step 1: one mother and one father per child, from BEF ------------------------
-library(fastreg) # read_register()
-library(dplyr)   # the verbs are translated to SQL and run in DuckDB
+# read_register()
+library(fastreg)
+# the verbs are translated to SQL and run in DuckDB
+library(dplyr)
 
 # pnrs: the children you want parents for. Returns one row per child with at
 # least one registered parent: pnr | foed_dag | mor_id | far_id
@@ -176,7 +178,8 @@ library(dplyr) # left_join, count
 
 # cohort: one row per child in your cohort, with pnr and birth_year
 cohort_parents <- cohort %>%
-  left_join(parents, by = "pnr") # children with no parent in BEF get NA for both
+  # children with no parent in BEF get NA for both
+  left_join(parents, by = "pnr")
 
 count(cohort_parents, birth_year, no_parent = is.na(mor_id) & is.na(far_id))
 ```
@@ -338,7 +341,8 @@ foed_adop_group <- function(code) {
     code %in% 21:23 ~ "presumed biological",
     code %in% 11:18 ~ "presumed non-biological",
     code == 0       ~ "no parent",
-    .default        = "unknown"   # 31-39, 99 (2019-2023) and missing;
+    # 31-39, 99 (2019-2023) and missing;
+    .default        = "unknown"
                                   # for fathers, probably most children born before 1991
   )
 }

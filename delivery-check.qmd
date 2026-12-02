@@ -37,8 +37,10 @@ because `colnames()` on a lazy arrow table after `rename_with()` can come back
 empty (see [Inspect your data](inspect-data.qmd#the-shape)).
 
 ```r
-library(fastreg) # read_register(): opens a parquet register by name
-library(dplyr) # summarise, count, filter, collect and the pipe
+# read_register(): opens a parquet register by name
+library(fastreg)
+# summarise, count, filter, collect and the pipe
+library(dplyr)
 ```
 
 ## 1. Does each register reach the end of your follow-up? {#check-coverage}
@@ -83,11 +85,15 @@ the years before it.
 # Rows per year of the event date: look for a year that is missing or much smaller
 read_register("lmdb") %>%
   rename_with(tolower) %>%
-  count(eksd) %>% # rows per date, counted in DuckDB: one row per day comes back
+  # rows per date, counted in DuckDB: one row per day comes back
+  count(eksd) %>%
   collect() %>%
-  mutate(event_year = as.integer(format(eksd, "%Y"))) %>% # the year the event happened, now in R
-  count(event_year, wt = n) %>% # add up the daily counts per year
-  arrange(event_year) # oldest year first
+  # the year the event happened, now in R
+  mutate(event_year = as.integer(format(eksd, "%Y"))) %>%
+  # add up the daily counts per year
+  count(event_year, wt = n) %>%
+  # oldest year first
+  arrange(event_year)
 ```
 
 The year is taken in R, after `collect()`, because the DuckDB backend that
@@ -98,7 +104,8 @@ It also helps to know when the parquet copy was made. If the folder has not
 changed in a long time, newer years are probably missing:
 
 ```r
-file.info("path/to/parquet-registers/bef/")$mtime # replace with your project's path
+# replace with your project's path
+file.info("path/to/parquet-registers/bef/")$mtime
 ```
 
 If a register stops before your follow-up ends, either end follow-up at the
@@ -119,11 +126,14 @@ Compare the column names in your delivery with DST's variable list for that
 register ([Overview of registers](register-reference.qmd) links to each one).
 
 ```r
-read_register("lpr_sksube") %>% # replace with the register you need
+# replace with the register you need
+read_register("lpr_sksube") %>%
   rename_with(tolower) %>%
-  head(0) %>% # zero rows: only the structure
+  # zero rows: only the structure
+  head(0) %>%
   collect() %>%
-  names() # the columns you actually have
+  # the columns you actually have
+  names()
 ```
 
 If a column you need is not there, no amount of filtering will bring it back.
@@ -142,9 +152,11 @@ expects. Look for the key columns before you write a join.
 ```r
 read_register("t_psyk_adm") %>%
   rename_with(tolower) %>%
-  head(0) %>% # zero rows: only the structure
+  # zero rows: only the structure
+  head(0) %>%
   collect() %>%
-  names() # is the person key pnr? is the contact key recnum?
+  # is the person key pnr? is the contact key recnum?
+  names()
 ```
 
 In one delivery, the psychiatric LPR2 tables used `v_cpr` instead
@@ -186,9 +198,11 @@ error.
 ```r
 read_register("faik") %>%
   rename_with(tolower) %>%
-  count(familie_id, year) %>% # replace with the key DST documents
+  # replace with the key DST documents
+  count(familie_id, year) %>%
   filter(n > 1) %>%
-  count() %>% # how many keys have more than one row - expect 0
+  # how many keys have more than one row - expect 0
+  count() %>%
   collect()
 ```
 
@@ -204,7 +218,8 @@ raw SAS files, and the converted one with a similar name may be a different
 register.
 
 ```r
-list.files("path/to/parquet-registers/") # replace with your project's path
+# replace with your project's path
+list.files("path/to/parquet-registers/")
 ```
 
 If a register is missing, ask your data manager where it is. Reading a raw SAS

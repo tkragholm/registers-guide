@@ -97,11 +97,13 @@ differently.
 calculations.
 
 ```r {.fragment}
-class(lpr_a_kontakt$kont_starttidspunkt) # "POSIXct" "POSIXt" - datetime, not Date
+# "POSIXct" "POSIXt" - datetime, not Date
+class(lpr_a_kontakt$kont_starttidspunkt)
 # Fix - AFTER collect(), when the data are in R (see the warning below):
 mutate(date = as.Date(kont_starttidspunkt))
 
-class(bef$foed_dag) # "Date" - can be used directly
+# "Date" - can be used directly
+class(bef$foed_dag)
 ```
 
 ::: {.callout-warning title="Filter a datetime column with a datetime, not a date"}
@@ -123,8 +125,10 @@ server:
 
 ```r {.fragment}
 # Wrong on a lazy table - a date where the column is a datetime
-filter(as.Date(kont_starttidspunkt) >= as.Date("2023-01-01")) # 0 rows or an error, see the list above
-filter(kont_starttidspunkt >= as.Date("2023-01-01")) # kept EVERY row on a read_parquet_duckdb() table (synthetic data, duckplyr 1.2.1, duckdb 1.5.2)
+# 0 rows or an error, see the list above
+filter(as.Date(kont_starttidspunkt) >= as.Date("2023-01-01"))
+# kept EVERY row on a read_parquet_duckdb() table (synthetic data, duckplyr 1.2.1, duckdb 1.5.2)
+filter(kont_starttidspunkt >= as.Date("2023-01-01"))
 
 # Right - make the cut-off a datetime first, then compare datetime with datetime
 cutoff <- as.POSIXct("2023-01-01", tz = "UTC")
@@ -175,19 +179,24 @@ depends on the convention above, so a filter on `year` cannot tell you who was
 alive on a given date.
 
 ```r
-library(fastreg) # read_register()
-library(dplyr) # filter, semi_join, left_join, collect
-library(tibble) # tibble()
+# read_register()
+library(fastreg)
+# filter, semi_join, left_join, collect
+library(dplyr)
+# tibble()
+library(tibble)
 
 # WRONG: do not use BEF to check "alive on a specific date"
 bef_2020 <- bef %>%
-  filter(year == 2020) # everyone alive and resident on that file's reference date
+  # everyone alive and resident on that file's reference date
+  filter(year == 2020)
 # - including those who die after that date
 
 # CORRECT: combine with dod (not dodsaars - see pitfall 1) to exclude deaths
 index_date <- as.Date("2020-06-30") # your index date
 
-deaths <- read_register("dod") %>% # without fastreg: open_dataset("path/to/dod/")
+# without fastreg: open_dataset("path/to/dod/")
+deaths <- read_register("dod") %>%
   rename_with(tolower) %>%
   semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
   select(pnr, doddato) %>%
@@ -196,7 +205,8 @@ deaths <- read_register("dod") %>% # without fastreg: open_dataset("path/to/dod/
 bef_alive <- bef_2020 %>%
   semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
   select(pnr) %>%
-  distinct() %>% # one row per person (BEF is quarterly)
+  # one row per person (BEF is quarterly)
+  distinct() %>%
   collect() %>%
   left_join(deaths, by = "pnr") %>%
   filter(is.na(doddato) | doddato > index_date) # alive at index date
@@ -219,7 +229,8 @@ choose the types yourself with a filter on `diag_kode_type`:
 
 ```r {.fragment}
 lpr_a_diagnose %>%
-  filter(diag_kode_type %in% c("A", "B")) %>% # state the types you want; do not assume the table is A only
+  # state the types you want; do not assume the table is A only
+  filter(diag_kode_type %in% c("A", "B")) %>%
   ...
 ```
 
@@ -239,7 +250,8 @@ need to compare the same variable in another register. But if you do, always
 check with `table()` and `class()` before using the variable:
 
 ```r
-table(register_a$koen) # what are the actual values and types?
+# what are the actual values and types?
+table(register_a$koen)
 class(register_a$koen)
 table(register_b$koen)
 class(register_b$koen)
@@ -255,10 +267,12 @@ or a confusing message.
 
 ```r
 # Example: a year list against bef (the principle applies to any local R vector)
-year <- c(2018, 2019, 2020) # local R vector - unluckily named like the column
+# local R vector - unluckily named like the column
+year <- c(2018, 2019, 2020)
 
 # WRONG - "year" is taken to be the column, so this compares the column with itself
-bef %>% filter(year %in% year) # keeps every row, or a confusing error
+# keeps every row, or a confusing error
+bef %>% filter(year %in% year)
 
 # CORRECT - !! says: "use the local R vector"
 bef %>% filter(year %in% !!year)
