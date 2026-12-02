@@ -199,7 +199,10 @@ register_page <- function(id, schema, pages) {
                   if (length(dates)) paste0("Checked against the source between ", dates[1], " and ",
                                             dates[length(dates)], ". ") else "",
                   "Nothing here comes from data. Where the source is silent, the field says unverified."),
-           "")
+           "",
+           paste0("Something wrong or missing? [Report a fact about ", toupper(id),
+                  "](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=",
+                  id, ") with a source."))
   while (length(out) && !nzchar(out[length(out)])) out <- out[-length(out)]
   out
 }

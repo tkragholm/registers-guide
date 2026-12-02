@@ -157,3 +157,5 @@ Where these values come from:
 ## Sources and verification
 
 Column facts: 30 from DST's variable list; 8 from a Sundhedsdatastyrelsen code sheet. Checked against the source between 2026-09-01 and 2026-09-30. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about T_PSYK_ADM](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=t_psyk_adm) with a source.

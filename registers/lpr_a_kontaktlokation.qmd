@@ -64,3 +64,5 @@ The schema lists the joins that someone has written down. A join that is missing
 ## Sources and verification
 
 Column facts: 10 from DST's variable list; 1 from Sundhedsdatastyrelsen's documentation. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about LPR_A_KONTAKTLOKATION](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=lpr_a_kontaktlokation) with a source.

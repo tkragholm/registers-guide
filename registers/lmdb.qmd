@@ -169,3 +169,5 @@ Where these values come from:
 ## Sources and verification
 
 Column facts: 38 from DST's variable list; 22 from a Sundhedsdatastyrelsen code sheet; 5 from no published source (unverified). Checked against the source between 2026-08-31 and 2026-09-30. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about LMDB](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=lmdb) with a source.

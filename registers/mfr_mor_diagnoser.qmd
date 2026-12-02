@@ -94,3 +94,5 @@ Where these values come from:
 ## Sources and verification
 
 Column facts: 21 from Sundhedsdatastyrelsen's documentation. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about MFR_MOR_DIAGNOSER](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=mfr_mor_diagnoser) with a source.

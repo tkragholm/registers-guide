@@ -66,3 +66,5 @@ The schema lists the joins that someone has written down. A join that is missing
 ## Sources and verification
 
 Column facts: 6 from DST's variable list. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about MFRNVLAN](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=mfrnvlan) with a source.

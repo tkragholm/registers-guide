@@ -75,3 +75,5 @@ The schema lists the joins that someone has written down. A join that is missing
 ## Sources and verification
 
 Column facts: 14 from Sundhedsdatastyrelsen's documentation. Checked against the source between 2026-09-02 and 2026-09-02. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about LAB_DM_FORSKER](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=lab_dm_forsker) with a source.

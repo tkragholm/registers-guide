@@ -247,3 +247,5 @@ FAMSUMINDKNETTORENT = FAMINDKOMSTIALT + FAMLEJEVAERDI - FAMRENTEUDGIFTER
 ## Sources and verification
 
 Column facts: 16 from DST's documentation; 69 from DST's variable list; 2 from no published source (unverified). Checked against the source between 2026-08-31 and 2026-09-30. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about FAIK](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=faik) with a source.

@@ -82,3 +82,5 @@ Where these values come from:
 ## Sources and verification
 
 Column facts: 7 from DST's variable list; 2 from Sundhedsdatastyrelsen's documentation. Checked against the source between 2026-09-12 and 2026-09-12. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about LPR_A_FORLOEBSMARKOER](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=lpr_a_forloebsmarkoer) with a source.

@@ -111,3 +111,5 @@ Where these values come from:
 ## Sources and verification
 
 Column facts: 22 from DST's variable list. Checked against the source between 2026-09-01 and 2026-09-01. Nothing here comes from data. Where the source is silent, the field says unverified.
+
+Something wrong or missing? [Report a fact about VNDS_UD](https://github.com/register-guide/registers-guide/issues/new?template=register-fact.yml&register=vnds_ud) with a source.
