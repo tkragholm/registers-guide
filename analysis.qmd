@@ -16,14 +16,17 @@ resources](learning-resources.qmd)).
 
 ## Pages in this section
 
-Pick the pages that fit your study - not every study uses all of them. A usual
-order is: choose the analysis, describe the population (Table 1), fit the main
-model (regression, time-to-event or rates), then the sensitivity analyses. The
+Start by stating your estimand: what effect, on what scale, in whom and over
+what time. [Choosing a statistical analysis](choosing-analysis.qmd#estimand)
+shows how, and which method each estimand leads to. Then pick the pages that fit
+your study - not every study uses all of them. A usual order is: state the
+estimand and choose the analysis, describe the population (Table 1), fit the
+main model (regression, time-to-event or rates), then the sensitivity analyses. The
 figures page can be used at any point; it sits after Table 1 in the menu. Read the output-control box below before you start.
 
   | Page                                                         | Packages                                                                            |
   | ------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-  | [Choosing a statistical analysis](choosing-analysis.qmd) | `stats` (base R; choose test and model)                                             |
+  | [Choosing a statistical analysis](choosing-analysis.qmd) | `stats` (base R; state the estimand, choose model and test)                         |
   | [Descriptive tables (Table 1)](descriptive-tables.qmd)   | `gtsummary`, `finalfit`                                                             |
   | [Figures for publication](figures.qmd)                   | `ggplot2`                                                                           |
   | [Regression](regression.qmd)                             | `glm`/`lm`, `survival::clogit` (matched case-control)                               |
