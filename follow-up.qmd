@@ -23,7 +23,7 @@ be joined onto the cohort in [Link your extracts](joins.qmd#follow-up-time).
 **Follow-up starts at the index date.** The index date is time zero: the day
 the person meets the eligibility criteria and is assigned to the exposed or the
 comparison group. If follow-up starts at any other point, the groups get time
-they could not have had the outcome in ([Time zero](plan-your-study.qmd#time-zero)).
+they could not have had the outcome in ([Time zero](plan-your-study-target-trial.qmd#time-zero)).
 
 **Follow-up ends at the first of these dates:**
 

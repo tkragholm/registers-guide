@@ -132,7 +132,7 @@ sibling design,special-designs.qmd#sibling-designs
 negative control,sensitivity-analyses.qmd#negative-control-outcome
 multiple imputation,missing-data.qmd#approach-2-multiple-imputation-mice
 forest plot,figures.qmd#forest-plot-estimates-with-95-ci
-immortal time bias,dst-pitfalls.qmd#immortal-time-bias | comparison-cohort.qmd
+immortal time bias,dst-pitfalls.qmd#immortal-time-bias | plan-your-study-target-trial.qmd#immortal-time-bias | comparison-cohort.qmd
 proportional hazards,time-to-event.qmd#check-the-assumption-proportional-hazards
 
 # Abbreviations

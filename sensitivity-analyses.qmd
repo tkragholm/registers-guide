@@ -101,7 +101,7 @@ coxph(Surv(time_nco, nco_event) ~ exposure + age + sex, data = df)
 The active comparator, new user design compares people who start the drug with
 people who start another drug for the same condition, instead of with non-users.
 It is a design choice, described with an example under [Active comparator, new
-user](plan-your-study.qmd#active-comparator). As a sensitivity analysis, run
+user](comparison-cohort-alternatives.qmd#active-comparator). As a sensitivity analysis, run
 the main analysis again against an active comparator: if the estimate moves
 far, confounding by indication is a likely reason.
 

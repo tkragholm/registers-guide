@@ -1,0 +1,146 @@
+---
+title: "Manual matching loop"
+subtitle: "Risk-set matching without heaven::exposureMatch(): a loop in R for caliper matching or criteria the package cannot express"
+date: last-modified
+pagetitle: "Manual risk-set matching loop in R"
+description: "Match a comparison cohort in Danish registers with a manual risk-set loop in R, for caliper matching or criteria heaven::exposureMatch() cannot express, with a faster version for large pools."
+---
+
+Use this page when `heaven::exposureMatch()` cannot express the matching you
+need, or is not available on your project. The loop here is Route B of Step 3
+on [Comparison cohort](comparison-cohort.qmd), where Route A uses
+`exposureMatch()`. It starts from `exposed` and
+`pool` from Steps 1 and 2 of that page, and you go back to its Step 4 when the
+loop has run.
+
+{{< include /includes/_code-status-not-at-dst.qmd >}}
+
+## What exposureMatch() handles itself {#what-exposurematch-handles}
+
+`exposureMatch()` handles a great deal itself: it matches exactly
+on `terms`, and via `case.index` + `end.followup` it handles the risk-set time
+dimension - who was still at risk at the case's index. `end.followup` is
+the date a person stops being eligible as a control (death, emigration,
+own exposure, i.e. crossover, or outcome), so the function handles crossover and
+competing risks. Time-dependent comorbidities can be matched with `date.terms`.
+Only quite unusual criteria require the manual loop.
+
+## Route B: manual risk-set loop {#route-b}
+
+The loop also shows what `exposureMatch()` does under the hood. The manual loop gives full control, but you handle every step yourself, so there are more places it can go wrong; Route A is the safer starting point. Route B is needed when Route A cannot express what you need, e.g.:
+
+- **Interval / caliper matching:** `exposureMatch()` only matches exactly on fixed factor variables (e.g. same birth year). If you want to match within an interval around the case's value - e.g. birth year ±1, age ±2 years or BMI (body mass index) ±5 - that cannot be written as exact matching, so you have to loop yourself. (You can put e.g. age into groups and match exactly on the group in Route A; only a rolling ± around each case's value needs the loop.)
+- **Matching criteria computed relative to the case:** criteria that `date.terms`/`duration.terms` cannot express.
+- **Custom sampling:** e.g. counter-matching or special replacement rules, or your own per-matched-set variables.
+- **The package is not available:** heaven is missing on your project.
+
+For standard register matching (sex, birth year, calendar time, alive/resident/outcome-free/exposure-free at index, comorbidity timing) Route A is enough.
+
+**Chronological order.** We sort the exposed by index date (`arrange(index_date)`), so the earliest-exposed person gets comparison persons first. This mirrors the real time sequence: each exposed person is matched against those who were at risk on exactly its index date. With replacement (the default) the order does not change who can be drawn; it only matters with `WITHOUT_REPLACEMENT = TRUE`, where the earliest exposed use up candidates first - which is why chronological sampling without replacement can fail to fill the ratio ([Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456)).
+
+```r
+# Step 3 (Route B): manual risk-set loop ---------------------------------------
+# fixed seed => reproducible sampling
+set.seed(20260620)
+# earliest exposed first (chronological)
+exp_sorted  <- exposed %>% arrange(index_date)
+# FALSE = with replacement (default, recommended); TRUE = each person used at most once
+WITHOUT_REPLACEMENT <- FALSE
+# already-used pnr (only consulted if WITHOUT_REPLACEMENT)
+used        <- character(0)
+# empty list to collect each matched set
+match_list  <- vector("list", nrow(exp_sorted))
+
+# loop one exposed person at a time
+for (i in seq_len(nrow(exp_sorted))) {
+  # this exposed person's index date
+  idx <- exp_sorted$index_date[i]
+  # integer age at index
+  age <- floor(as.numeric(idx - exp_sorted$foed_dag[i]) / 365.25)
+
+  # find possible controls in the pool
+  eligible <- pool %>%
+    # same sex
+    filter(sex == exp_sorted$sex[i]) %>%
+    # same integer age ON idx (so the age criterion holds too)
+    filter(floor(as.numeric(idx - foed_dag) / 365.25) == age) %>%
+    # exposure-free ON index
+    filter(is.na(exposure_date)      | exposure_date      >  idx) %>%
+    # outcome-free on index (an outcome ON index is prevalent, as for the exposed)
+    filter(is.na(first_outcome_date) | first_outcome_date >  idx) %>%
+    # not already used (only without replacement)
+    filter(!WITHOUT_REPLACEMENT | !pnr %in% used) %>%
+    # controls are assigned the case's index date
+    mutate(index_date = idx) %>%
+    # the same function as for the exposed
+    eligibility_at_index(vnds_ev) %>%
+    # alive and resident ON idx, continuous residence
+    filter(alive, resident, years_resident >= MIN_YEARS_RESIDENT)
+
+  # draw up to RATIO (fewer if the pool is thin)
+  n <- min(RATIO, nrow(eligible))
+  # none eligible? skip to the next exposed
+  if (n == 0L) next
+
+  chosen <- eligible %>%
+    # draw n random controls
+    slice_sample(n = n) %>%
+    mutate(
+      # bind the controls to this case (matched set)
+      match_id       = exp_sorted$pnr[i],
+      crossover_date = if_else(!is.na(exposure_date) & exposure_date > idx,
+                               # censoring date if the control is later exposed
+                               exposure_date, as.Date(NA))
+    )
+  # store this matched set
+  match_list[[i]] <- chosen
+  # mark the chosen as used (only without replacement)
+  if (WITHOUT_REPLACEMENT) used <- c(used, chosen$pnr)
+}
+# combine all matched sets into one table
+comparison_group <- bind_rows(match_list)
+```
+
+<details>
+<summary>Route B on a large pool: pre-split it by sex and birth year for speed</summary>
+
+With a pool of millions of rows it is expensive to filter the whole pool in every iteration (= one pass of the loop, i.e. one exposed person at a time). Pre-split it into a named list keyed by `sex + birth_year`, and pull only the neighbouring birth cohorts per iteration (birth year ±1). It is the same logic as the loop above, just faster.
+
+```r
+# build a key string per stratum
+pool <- pool %>% mutate(pool_key = paste(sex, birth_year))
+# named list; one element (a sub-table) per stratum
+pool_split <- split(pool, pool$pool_key)
+
+# Inside the loop: pull only the candidate strata instead of the whole pool
+# same sex, birth year ±1
+cand_keys   <- paste(exp_sorted$sex[i], exp_sorted$birth_year[i] + c(-1L, 0L, 1L))
+# look up the relevant strata in the list
+cand_frames <- pool_split[cand_keys]
+# combine them (drop empty strata)
+candidates  <- bind_rows(cand_frames[!sapply(cand_frames, is.null)]) %>%
+  # one row per person across the 3 birth cohorts
+  distinct(pnr, .keep_all = TRUE)
+# then apply the SAME eligibility filters as above on 'candidates'
+```
+
+Only with `WITHOUT_REPLACEMENT = TRUE`: remove the chosen ones from their strata after each sampling (`pool_split[[k]] <- filter(pool_split[[k]], !pnr %in% chosen$pnr)`) to speed up later iterations. If you keep person-year rows (one per BEF year) to require a BEF record in the index year as a residency proxy, add the BEF year to the key.
+
+</details>
+
+## Assemble the cohort {#assemble}
+
+Route A assembles `cohort` at the end of its code. With the manual loop you
+put the exposed and the comparison group together yourself:
+
+```r
+cohort <- bind_rows(
+  # exposed = 1: the exposed; match_id = own pnr (their matched set)
+  exposed %>% mutate(exposed = 1L, match_id = pnr),
+  # exposed = 0: the comparison group
+  comparison_group %>% mutate(exposed = 0L)
+)
+```
+
+Then go on with [Step 4](comparison-cohort.qmd#step-4---assemble-validate-and-save)
+on Comparison cohort: compute age, check the result and save it.

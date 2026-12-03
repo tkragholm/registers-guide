@@ -39,6 +39,10 @@
 # When a page continues from another page in the same R session ("exposed from
 # Build your study population"), the setup can run that page first with run_page_first("page.qmd"),
 # or only up to the block that contains some text: up_to = "<text>".
+# When a page sends the reader on to another page's block once its own code has
+# run ("then go on with Step 4 on Comparison cohort"), tools/fiktive-setup/
+# <page>.after.R runs after the page's blocks, with the same helpers, also when
+# another setup runs the whole page with run_page_first().
 #
 # A run of the whole guide (no page given) also writes
 # _ignore/run-on-fiktive-status.json: per page the status and the date, and the
@@ -191,7 +195,7 @@ generate_data <- function() {
 
 # Runs inside a fresh R process (callr), so one page's library() calls and
 # objects cannot leak into the next. Returns how far the page got.
-run_page_blocks <- function(blocks, setup, data_dir, work_dir, root) {
+run_page_blocks <- function(blocks, setup, data_dir, work_dir, root, after = NULL) {
   Sys.setenv(LANGUAGE = "en") # error messages in English, whatever the computer's language
   setwd(work_dir)
   options(
@@ -238,9 +242,11 @@ run_page_blocks <- function(blocks, setup, data_dir, work_dir, root) {
       if (is_r_block(b$info) && !grepl("dst-only|fragment", b$info)) {
         eval(parse(text = b$code), envir = globalenv())
         # up_to: stop after the block that contains this text
-        if (!is.null(up_to) && any(grepl(up_to, b$code, fixed = TRUE))) break
+        if (!is.null(up_to) && any(grepl(up_to, b$code, fixed = TRUE))) return(invisible())
       }
     }
+    other_after <- file.path(root, "tools", "fiktive-setup", sub("\\.qmd$", ".after.R", page))
+    if (file.exists(other_after)) eval(parse(other_after), envir = globalenv())
   }, envir = globalenv())
 
   if (!is.null(setup)) {
@@ -255,6 +261,12 @@ run_page_blocks <- function(blocks, setup, data_dir, work_dir, root) {
       return(list(status = "failed", line = blocks[[i]]$start, n_ran = i - 1L, error = err))
     }
   }
+  if (!is.null(after)) {
+    err <- run(after)
+    if (!is.null(err)) {
+      return(list(status = "failed", line = NA_integer_, n_ran = length(blocks), error = paste("after:", err)))
+    }
+  }
   list(status = "ran", line = NA_integer_, n_ran = length(blocks), error = "")
 }
 
@@ -266,6 +278,8 @@ run_page <- function(page) {
 
   setup_file <- file.path(SETUP_DIR, sub("\\.qmd$", ".R", page))
   setup <- if (file.exists(setup_file)) readLines(setup_file, warn = FALSE) else NULL
+  after_file <- file.path(SETUP_DIR, sub("\\.qmd$", ".after.R", page))
+  after <- if (file.exists(after_file)) readLines(after_file, warn = FALSE) else NULL
 
   row <- function(status, n_ran = 0L, line = NA_integer_, note = "") {
     data.frame(
@@ -283,7 +297,7 @@ run_page <- function(page) {
   res <- tryCatch(
     callr::r(
       run_page_blocks,
-      args = list(blocks = blocks, setup = setup, data_dir = DATA_DIR, work_dir = WORK_DIR, root = ROOT),
+      args = list(blocks = blocks, setup = setup, data_dir = DATA_DIR, work_dir = WORK_DIR, root = ROOT, after = after),
       timeout = PAGE_TIMEOUT
     ),
     error = function(e) {
@@ -428,7 +442,9 @@ export_study <- function(dir) {
         } else {
           other_setup <- file.path(SETUP_DIR, sub("\\.qmd$", ".R", f[3]))
           earlier <- if (file.exists(other_setup)) expand_setup(readLines(other_setup, warn = FALSE), f[3]) else character()
-          out <- c(out, indent_by(c(earlier, blocks_up_to(f[3], if (nzchar(f[4])) f[4])), f[2]))
+          other_after <- file.path(SETUP_DIR, sub("\\.qmd$", ".after.R", f[3]))
+          later <- if (!nzchar(f[4]) && file.exists(other_after)) expand_setup(readLines(other_after, warn = FALSE), f[3]) else character()
+          out <- c(out, indent_by(c(earlier, blocks_up_to(f[3], if (nzchar(f[4])) f[4]), later), f[2]))
         }
       } else {
         out <- c(out, ln)
@@ -448,6 +464,10 @@ export_study <- function(dir) {
         expand_setup(readLines(setup_file, warn = FALSE), page), "")
     }
     for (code in page_code(page)) out <- c(out, code, "")
+    after_file <- file.path(SETUP_DIR, sub("\\.qmd$", ".after.R", page))
+    if (file.exists(after_file)) {
+      out <- c(out, expand_setup(readLines(after_file, warn = FALSE), page), "")
+    }
     writeLines(out, file.path(dir, names(pages)[i]))
   }
   cat("Wrote 00_setup.R and ", length(pages), " scripts to ", dir, "\n", sep = "")

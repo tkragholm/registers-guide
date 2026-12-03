@@ -4,6 +4,14 @@ subtitle: "What to settle on paper before you open R: question, registers, covar
 date: last-modified
 pagetitle: "Plan a Danish register-based study"
 description: "Plan a register-based study before coding: research question, which Danish registers cover exposure and outcome, covariates from a DAG, comparator cohort."
+moved:
+  run-the-example: plan-your-study-target-trial.qmd#run-the-example
+  hip-fracture-codes: plan-your-study-target-trial.qmd#hip-fracture-codes
+  time-zero: plan-your-study-target-trial.qmd#time-zero
+  example-comparison: plan-your-study-target-trial.qmd#example-comparison
+  immortal-time-bias: plan-your-study-target-trial.qmd#immortal-time-bias
+  identifiability: plan-your-study-target-trial.qmd#identifiability
+  active-comparator: comparison-cohort-alternatives.qmd#active-comparator
 ---
 
 Use this page before you write any code, ideally before you apply for data. It
@@ -81,21 +89,9 @@ six questions below are the ones every later page assumes you have answered.
 **Example study (illustration only).** The examples on this page, and in many
 code examples across the guide, use one made-up study: does bariatric surgery
 change the risk of hip fracture? It is not a real project. The choices in it are
-there to show the method, not as recommendations for your study. What its
-comparison can and cannot estimate is under [What the example
-compares](#example-comparison).
-
-[]{#run-the-example}To run the example's code on synthetic registers, from Build
-your study population to Export, write it out as numbered R scripts: in a
-copy of the [guide's
-repository](https://github.com/register-guide/registers-guide), run
-`Rscript tools/run-on-fiktive.R --export my-study`. It needs the R packages
-`fiktive`, `fastreg`, `arrow` and `callr`. Then run `00_setup.R` and the
-other scripts in order, from the `my-study` folder. Two scripts stop on the
-synthetic data: laboratory results (fiktive cannot make that register) and
-analysing costs (the cost model does not converge). The example does not use
-either. The numbers the scripts produce come from synthetic data and say
-nothing about real patients.
+there to show the method, not as recommendations for your study. How to run
+its code on synthetic registers is under [Run the example's
+code](plan-your-study-target-trial.qmd#run-the-example).
 :::
 
   | Question                                  | Example                                              |
@@ -107,177 +103,16 @@ nothing about real patients.
   | When does it end?                         | Diagnosis, death, emigration, or end of study period |
   | Which confounders should be adjusted for? | Age, sex, comorbidity, SES (socioeconomic status)                           |
 
-[]{#hip-fracture-codes}Hip fracture is three ICD-10 codes: S72.0 (neck of
-femur), S72.1 (pertrochanteric in ICD-10, trochanteric in the validation
-study below) and S72.2 (subtrochanteric). In LPR they are
-`DS720`, `DS721` and `DS722`, with or without further digits. The rest of S72
-is the femoral shaft, the lower end of the femur, and multiple or unspecified
-femur fractures, so S72 as a whole is too wide. A Danish validation study
-checked these three codes against medical records ([Hjelholt et al.
-2020](https://doi.org/10.2147/CLEP.S238722), *Clin Epidemiol*), in patients
-over 65 who had surgery in 2014 to 2017. The codes, what that study found and
-its limits are on [Case definitions](case-definitions.qmd#hip-fracture). The
-example's outcome is wider than the validated one: [Outcomes](outcomes.qmd#hip-fracture-validation)
-says how, and gives a sensitivity analysis closer to it.
-
 Make sure follow-up starts at the same moment eligibility and exposure are
 decided. When those drift apart you get [immortal time
-bias](#immortal-time-bias).
-
-### Time zero and the target trial {#time-zero}
+bias](plan-your-study-target-trial.qmd#immortal-time-bias).
 
 A useful way to settle these questions is to write the protocol of the trial
 you would run if you could, and then copy it with register data. This is
-called **target trial emulation** ([Hernán & Robins
-2016](https://doi.org/10.1093/aje/kwv254), *Am J Epidemiol*). The protocol has
-the parts of a real trial's: who is eligible, which treatment strategies are
-compared, how people are assigned to them, when follow-up starts and ends, the
-outcome, the effect you want to estimate, and the analysis. For each part you
-write down how the registers give it to you.
-
-For the example study the protocol looks like this. Every entry comes from
-this page. The last two are decisions this page leaves open.
-
-  | Protocol element | Target trial | Emulation in registers |
-  | ---------------- | ------------ | ---------------------- |
-  | Eligibility | Adults living in Denmark, 2010–2024 | Adults in BEF at the index date; eligibility is applied at index ([Build your study population](build-study-population.qmd#step-4)) |
-  | Treatment strategies | Bariatric surgery, or no bariatric surgery | Surgery: SKS procedure codes in LPR (`lpr_sksopr` to early 2019, `lpr_a_procregistrering` from 2019). No surgery: matched comparators from BEF |
-  | Assignment | Random | Not random: confounding by age, sex, comorbidity and SES is handled by matching and adjustment, chosen with the [DAG](#covariates-dag). Obesity, the reason for surgery, is not measured ([below](#example-comparison)) |
-  | Time zero | The day of assignment | The date of surgery (index date). Each comparator gets the index date of the operated patient it is matched to |
-  | Outcome | Hip fracture | First contact with `DS720`, `DS721` or `DS722` in LPR after the index date |
-  | End of follow-up | Hip fracture, death, emigration or end of the study | First of hip fracture (LPR), death (DOD), emigration (VNDS) and 31 December 2024 |
-  | Causal contrast | Fixed in the protocol, for example the effect of being assigned to surgery | Open: decide what happens to a comparator who has surgery later ([Comparison cohort](#comparator-cohort)) |
-  | Analysis | Fixed in the protocol | Open: chosen from the estimand in [Choosing an analysis](choosing-analysis.qmd#estimand) |
-
-The part that goes wrong most often is **time zero**, the start of follow-up.
-In a trial, three things happen on the same day: the person is found eligible,
-is assigned to a treatment, and starts being followed. In a register study you
-choose that day yourself, so make it the same day for all three. In this guide
-that day is the index date. Eligibility at index is applied in [Build your
-study population](build-study-population.qmd#step-4).
-
-### What the example compares, and what it cannot estimate {#example-comparison}
-
-A trial of bariatric surgery would enrol people who could be offered the
-operation, that is, people with severe obesity. The example instead takes all
-adults in Denmark as eligible and draws the comparators from BEF, matched on
-age and sex. The two groups then differ in obesity, the reason for the
-surgery, and body mass index (BMI) is itself associated with hip fracture. In
-a meta-analysis of cohort studies, women with a BMI of 35 or more had a lower
-risk of hip fracture than women of normal weight, adjusted for age (hazard
-ratio 0.66; in men 0.91, with a wide confidence interval) ([Harvey et al.
-2025](https://doi.org/10.1093/jbmr/zjaf091), *J Bone Miner Res*). This is
-**confounding by indication**. BMI is not in BEF, LPR or the other registers
-the example uses, so adjusting for comorbidity and SES does not remove it.
-Most of the general population would also never be offered the operation,
-which breaks [positivity](#identifiability).
-
-What the example's comparison does estimate is how the risk of hip fracture
-after surgery compares with the risk in people of the same age and sex in the
-general population. That describes the operated patients. It is not the
-effect of surgery, and it should not be reported as one.
-
-An indication-based design takes both groups from people with the
-indication. In the registers the nearest proxy is a hospital diagnosis of
-obesity (ICD-10 E66, `DE66` in LPR). These rows of the protocol change:
-
-  | Protocol element | Target trial | Emulation in registers |
-  | ---------------- | ------------ | ---------------------- |
-  | Eligibility | Adults with severe obesity, no earlier bariatric surgery and no earlier hip fracture, 2010–2024 | Adults in BEF at the index date with an obesity diagnosis (`DE66`) in LPR, by the same rule in both groups |
-  | Treatment strategies | Bariatric surgery, or no bariatric surgery | Surgery: SKS procedure codes in LPR, as above. No surgery: matched comparators with an obesity diagnosis and no surgery by the index date |
-  | Assignment | Random | Not random: matching on age, sex and calendar time, and adjustment as above. How severe the obesity is remains unmeasured |
-
-This design has its own limits:
-
-- **A hospital diagnosis finds few people with obesity.** In the Central
-  Denmark Region, 88% of patients with an E66 diagnosis had a recorded BMI of
-  25 or more, but only 11% of patients with a recorded BMI of 25 or more had
-  the diagnosis ([Gribsholt et al.
-  2019](https://doi.org/10.2147/CLEP.S214909), *Clin Epidemiol*). The
-  comparators are people whose obesity reached a hospital and was coded, and
-  the estimate applies to people like them.
-- **The groups can still differ in BMI**, since it is not measured.
-- **Decide when the diagnosis must be recorded** relative to the index date,
-  and use the same rule in both groups.
-
-In the code, the change is one more date per person: the first obesity
-diagnosis, found with `get_lpr_diagnoses()` as the outcome is in [Build your
-study population](build-study-population.qmd), Step 3. The exposed must meet
-the rule at their index date, and the comparison pool keeps only people who
-meet it at the index date they are assigned ([Comparison
-cohort](comparison-cohort.qmd#example-comparison-group)). The rest of the
-guide's code is unchanged.
-
-<!-- DRAFT for Sara: switch the running example to the indication-based design?
-If yes:
-- In the protocol table above, replace the Eligibility, Treatment strategies
-  and Assignment rows with the three rows of the table in this section, and
-  drop the last sentence of the Assignment row.
-- Six-question table, "Who is my population?": "Adults with a hospital
-  diagnosis of obesity (ICD-10 E66), 2010–2024".
-- Section 5 overview: "Matched comparators with an obesity diagnosis (LPR),
-  drawn from BEF".
-- Build your study population: add the obesity date to Step 2 and the rule to
-  Step 4; Comparison cohort: use the fragment in #example-comparison-group in
-  the main code, Route A and Route B.
-- DAG: add Obesity -> Surgery and Obesity -> HipFracture; the adjustment set
-  becomes {Age, Obesity}, with obesity only partly measured by the diagnosis.
-- tools/run-on-fiktive.R: EXAMPLE_CODES plants the hip-fracture and surgery
-  codes but no DE66 code, so on synthetic data the pool would be almost empty.
-  Add DE66 codes to the diagnoses list before switching.
-If no: keep this section as the statement of what the example estimates, and
-consider naming the comparison "operated patients compared with the general
-population" in the Causal contrast row. -->
-
-### Immortal time bias {#immortal-time-bias}
-
-**Immortal time bias** arises when a person is given follow-up time during which
-they could not, by construction, have had the outcome. There is no error and no
-warning, only an effect estimate that looks too good. It is easy to do with
-register data, because you define the groups looking back at what eventually
-happened.
-
-An example with made-up numbers. Question: does bariatric surgery lower
-mortality in people with type 2 diabetes (T2D)? You take everyone diagnosed with
-T2D in 2010, split them into a surgery group (had surgery at some point during
-follow-up) and a no-surgery group, and start counting follow-up for everyone at
-the diagnosis date.
-
-To land in the surgery group, a person had to survive long enough to be
-operated. Say the average wait from diagnosis to surgery is 2 years. Those 2
-years are *immortal*: anyone who died in that window never reached surgery and
-so fell into the no-surgery group instead. The surgery group has been given
-about 2 years of guaranteed-alive person-time, labelled as surgery time.
-
-  | Group                                           | Deaths | Person-years | Rate (per 1000 py) |
-  | ----------------------------------------------- | ------ | ------------ | ------------------ |
-  | Surgery (immortal time counted as surgery time) | 24     | 12,000       | 2.0                |
-  | No surgery (immortal time left out)             | 51     | 13,000       | 3.9                |
-  | Surgery (time correctly aligned)                | 24     | 8,000        | 3.0                |
-  | No surgery (immortal time moved here)           | 51     | 17,000       | 3.0                |
-
-Correctly aligned, the 4,000 pre-surgery person-years count as no-surgery time,
-and the rates are identical (3.0): surgery does nothing. Counting those 4,000
-immortal person-years as surgery time drops its rate to 2.0, leaves the
-no-surgery rate at 3.9, and makes surgery look 49% protective (rate ratio 0.51).
-The "effect" comes from the misaligned time zero, not from surgery.
-
-The fix is to align time zero: eligibility, exposure assignment and start of
-follow-up must coincide.
-
-- **Risk-set (incidence-density) matching:** start each person's follow-up at
-  the moment they become exposed, and assign each comparator the *same* index
-  date (the core rule in [Comparison cohort](comparison-cohort.qmd)).
-- **Treat exposure as time-varying:** the person contributes *unexposed*
-  person-time until surgery, then *exposed* time after - never exposed time
-  before they were exposed (see [Time-varying variables](time-varying.qmd)).
-
-Defining a *baseline covariate* from post-index information is the same error
-(e.g. the Open Source Diabetes Classifier, OSDC diabetes type, see [OSDC](osdc.qmd)). Whenever
-a variable is built from the future, ask whether you are conditioning on the
-person having survived to see it. Background: [Hernán & Robins, *What If*,
-§3.6](https://miguelhernan.org/whatifbook) (target trial, time zero).
-
+called **target trial emulation**. [Target trial and time
+zero](plan-your-study-target-trial.qmd) does it for the example study, says
+what the example's comparison can and cannot estimate, and shows how immortal
+time bias arises.
 
 ## 2. Which registers cover what?
 
@@ -355,40 +190,23 @@ For this DAG the minimal adjustment set is {Age}: you only need to adjust for ag
 The DAG is kept small to show the three roles. A full DAG for this question
 also has obesity, which leads to surgery and is itself associated with hip
 fracture, so it is a confounder the registers do not measure. [What the
-example compares](#example-comparison) says what follows from that.
+example compares](plan-your-study-target-trial.qmd#example-comparison) says what follows from that.
 
 </details>
 
-::: {.callout-tip title="Where to learn to draw a DAG"}
+Where to learn to draw a DAG:
+
 - [Causal Diagrams: Draw Your Assumptions Before Your
   Conclusions](https://pll.harvard.edu/course/causal-diagrams-draw-your-assumptions-your-conclusions):
   free HarvardX course by Miguel Hernán.
 - [Hernán & Robins, *Causal Inference: What
   If*](https://miguelhernan.org/whatifbook): the textbook (free PDF), also in
   [Learning resources](learning-resources.qmd).
-:::
-
-### Three conditions behind a causal estimate {#identifiability}
 
 Adjusting for the right confounders gives a causal estimate only if three
-conditions hold. They are called the identifiability conditions ([Hernán &
-Robins, *What If*, chapter 3](https://miguelhernan.org/whatifbook)):
-
-- **Exchangeability.** Within levels of the variables you adjust for, the
-  exposed and the unexposed would have had the same risk if neither had been
-  exposed. In practice: no important confounder is left out. The DAG is how
-  you argue for this, and it cannot be tested in the data.
-- **Positivity.** Within every combination of the adjustment variables, a
-  person could have been either exposed or unexposed. If nobody over 80 has the
-  operation, the data say nothing about its effect over 80.
-- **Consistency.** The exposure is defined well enough that "exposed" means
-  the same thing for everyone. "Bariatric surgery" covers several operations,
-  and if they work differently, the estimate is an average over a mix you
-  should describe.
-
-Matching, regression and [IP weighting](weighting-iptw.qmd) all rely on the
-same three. Each method handles positivity differently, so check it with the
-method you use.
+conditions hold: exchangeability, positivity and consistency. They are under
+[Three conditions behind a causal
+estimate](plan-your-study-target-trial.qmd#identifiability).
 
 ## 4. Who do you compare with? The comparison cohort {#comparator-cohort}
 
@@ -408,38 +226,10 @@ this stage you only need to settle four things:
 Each of these, plus eligibility at index, the shared exclusions and the
 immortal-time trap, is worked through in [Build your study
 population](build-study-population.qmd) and [Comparison
-cohort](comparison-cohort.qmd).
-
-### Active comparator, new user {#active-comparator}
-
-In drug studies, the **active comparator, new user** design compares people
-who start the drug with people who start another drug for the same condition,
-instead of with non-users ([Lund, Richardson & Stürmer
-2015](https://doi.org/10.1007/s40471-015-0053-5), *Curr Epidemiol Rep*):
-
-- **Active comparator.** Both groups have the indication, so confounding by
-  indication and by how sick people are is smaller than against non-users.
-- **New user.** Everyone enters at the first dispensing, after a period without
-  either drug. Time zero is then the start of treatment in both groups, as in a
-  trial. People who have taken the drug for years, and have survived and
-  tolerated it, do not enter.
-
-**Example.** You study whether glucagon-like peptide-1 (GLP-1) receptor agonists
-(glucose-lowering drugs for type 2 diabetes) affect the risk of an outcome. If you
-compare against **non-users**, you are really comparing people with and without
-treatment-requiring diabetes - two wildly different groups, where the disease
-itself confounds the picture. If you instead compare against new users of
-dipeptidyl peptidase-4 (DPP-4) inhibitors (another class of glucose-lowering drugs for the same condition), the
-groups are far more alike on indication and disease severity, and the estimate
-is less coloured by *why* people are on treatment.
-
-In the registers, both groups come from LMDB (the prescription register): the
-index date is each person's first dispensing of either drug, with a washout
-before it ([Exposure, outcome or covariate](medication.qmd#roles)). There is no
-matching step: both groups are defined the same way, and confounding is then
-handled in the analysis, for example with [IP weighting](weighting-iptw.qmd).
-The design is also a way to probe unmeasured confounding, see [Active
-comparator (new user)](sensitivity-analyses.qmd#active-comparator-new-user).
+cohort](comparison-cohort.qmd). In drug studies, the **active comparator, new
+user** design compares people who start the drug with people who start another
+drug for the same condition. It is under [Active comparator, new
+user](comparison-cohort-alternatives.qmd#active-comparator).
 
 ## 5. Write a one-page overview of the study
 
@@ -498,14 +288,12 @@ decisions.
   for example on the [Open Science
   Framework](https://help.osf.io/article/330-welcome-to-registrations).
 
-::: {.callout-note}
 **Power and sample size.** Even large registers have limited power (the
 ability to detect an effect that is really there) for rare outcomes or small
 subgroups. Already in the plan, consider the smallest effect you could
 meaningfully detect with your expected number of events. The `pwr` package does
 simple power and sample-size calculations; for survival and rate designs it is
 the number of events, more than the number of people, that drives your power.
-:::
 
 ## Next steps
 

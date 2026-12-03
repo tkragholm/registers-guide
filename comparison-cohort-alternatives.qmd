@@ -1,0 +1,112 @@
+---
+title: "Other comparison groups"
+subtitle: "An indication-based pool, active comparator new users, and a comparison group without matching"
+date: last-modified
+pagetitle: "Active comparator and unmatched comparison groups"
+description: "Alternatives to a matched general-population comparison cohort in Danish registers: an indication-based pool, the active comparator new user design, and an unmatched comparison group."
+---
+
+Use this page when a matched sample of the general population, the comparison
+group built on [Comparison cohort](comparison-cohort.qmd), does not fit your
+question. It covers a pool restricted to people with the indication, the
+active comparator, new user design for drug studies, and a comparison group
+that is not matched at all.
+
+## An indication-based pool for the example {#example-comparison-group}
+
+The example's comparators on Comparison cohort come from the general
+population. [What the example
+compares](plan-your-study-target-trial.qmd#example-comparison) says what that
+comparison can estimate and describes the indication-based design.
+
+An indication-based pool keeps only people with a hospital diagnosis of
+obesity (ICD-10 E66). On [Comparison cohort](comparison-cohort.qmd) that is one
+more date per person, used like the outcome and exposure dates, and the same
+rule applies to the exposed before matching. Add it after [building the
+pool](comparison-cohort.qmd#code-build-the-pool):
+
+```{.r .fragment}
+# first hospital diagnosis of obesity (ICD-10 E66) for everyone in BEF
+obesity <- get_lpr_diagnoses(pnr_vector = demographics$pnr, icd_codes = "E66") %>%
+  group_by(pnr) %>%
+  summarise(first_obesity_date = min(date_contact))
+
+pool <- pool %>% left_join(obesity, by = "pnr")
+# the exposed must have the diagnosis before their index date
+exposed <- exposed %>%
+  inner_join(obesity, by = "pnr") %>%
+  filter(first_obesity_date < index_date)
+
+# Route B (Manual matching loop), in the loop next to the exposure-free and outcome-free filters:
+#   filter(!is.na(first_obesity_date) & first_obesity_date < idx)
+# Route A, in spells (after joining obesity on pnr); no diagnosis gives NA,
+# and the filter on eligible_from < end_fu then drops the row:
+#   eligible_from = pmax(eligible_from, first_obesity_date + 1)
+```
+
+Whether the diagnosis must come before the index date or may fall on it is a
+design choice. Use the same rule for both groups.
+
+## Active comparator, new user {#active-comparator}
+
+In drug studies, the **active comparator, new user** design compares people
+who start the drug with people who start another drug for the same condition,
+instead of with non-users ([Lund, Richardson & Stürmer
+2015](https://doi.org/10.1007/s40471-015-0053-5), *Curr Epidemiol Rep*):
+
+- **Active comparator.** Both groups have the indication, so confounding by
+  indication and by how sick people are is smaller than against non-users.
+- **New user.** Everyone enters at the first dispensing, after a period without
+  either drug. Time zero is then the start of treatment in both groups, as in a
+  trial. People who have taken the drug for years, and have survived and
+  tolerated it, do not enter.
+
+**Example.** You study whether glucagon-like peptide-1 (GLP-1) receptor agonists
+(glucose-lowering drugs for type 2 diabetes) affect the risk of an outcome. If you
+compare against **non-users**, you are really comparing people with and without
+treatment-requiring diabetes - two wildly different groups, where the disease
+itself confounds the picture. If you instead compare against new users of
+dipeptidyl peptidase-4 (DPP-4) inhibitors (another class of glucose-lowering drugs for the same condition), the
+groups are far more alike on indication and disease severity, and the estimate
+is less coloured by *why* people are on treatment.
+
+In the registers, both groups come from LMDB (the prescription register): the
+index date is each person's first dispensing of either drug, with a washout
+before it ([Exposure, outcome or covariate](medication.qmd#roles)). There is no
+matching step: both groups are defined the same way, and confounding is then
+handled in the analysis, for example with [IP weighting](weighting-iptw.qmd).
+The design is also a way to probe unmeasured confounding, see [Active
+comparator (new user)](sensitivity-analyses.qmd#active-comparator-new-user).
+
+## Without matching: an unmatched comparison group {#without-matching-an-unmatched-comparison-group}
+
+A comparison group does not have to be matched. Matching and adjustment are
+two ways to handle the same confounders:
+
+- **Matching (design):** you balance the groups on e.g. sex, age and calendar
+  year before you look at the outcome (that is what [Step 3](comparison-cohort.qmd#step-3---match-the-comparison-group) does). The cost is
+  that a matched variable can no longer be studied as an exposure of its own,
+  and a narrow pool can be depleted.
+- **Adjustment (analysis):** you take a broader unexposed group *without*
+  matching and instead control for the same variables in the analysis.
+
+If you "just" want a comparison group that is not matched on anything:
+
+1. **Define the eligible unexposed group** with the same inclusion and exclusion
+   criteria as the exposed (alive, resident, outcome-free and exposure-free at
+   their index). This is still the pool from [Step 2](comparison-cohort.qmd#step-2---build-the-comparison-pool).
+2. **You need no matching function:** just combine exposed and unexposed with an
+   `exposed` indicator (1/0).
+3. **Assign a start of follow-up (index)** to the unexposed, so follow-up begins
+   at a comparable point. This is the hard part: do it so you avoid immortal
+   time (e.g. using calendar time as the time axis, or assigning index dates
+   from the exposed persons' distribution).
+4. **Adjust in the analysis** for the variables you would otherwise have matched
+   on (sex, age, calendar year, SES ...) - either as covariates in a regression
+   model or with weighting (IPTW). See [Analysis](analysis.qmd).
+
+Neither matching nor adjustment removes confounding from variables you have not
+measured. Choose based on your study: matching balances strong confounders at
+the design stage and is easy to communicate; adjustment retains all information
+and lets you study more variables. You can also combine the two (match on a few,
+adjust for the rest).
