@@ -36,7 +36,7 @@ extracts](joins.qmd).
 registers typically have, but LPR_A renamed a number of them, and [what you were
 given is not what the register
 contains](understand-lpr.qmd#lpr-is-split-into-two-periods). List them with
-[`arrow::schema()`](function-guide.qmd#arrow-schema), and look the confirmed
+[`arrow::schema()`](function-guide-reading.qmd#arrow-schema), and look the confirmed
 ones up in [Overview of registers](register-reference.qmd).
 
 ::: {.callout-note title="Check that `lprindberetningssystem` is in your delivery"}
@@ -147,7 +147,7 @@ fastreg](parquet-and-fastreg.qmd#convert-sas-to-parquet).
 
 The code filters to your cohort with `semi_join(tibble(pnr = ...))` rather than
 `filter(pnr %in% ...)`, because it pushes down into Arrow/DuckDB better and needs
-no `!!` - see [`semi_join()`](function-guide.qmd#semi-join). It keeps the
+no `!!` - see [`semi_join()`](function-guide-joining.qmd#semi-join). It keeps the
 diagnosis types the same way, `semi_join(tibble(c_diagtype = c("A", "B")))`:
 on `read_register()` from fastreg 0.14.1, the version on CRAN,
 `filter(c_diagtype %in% c("A", "B"))` on a text column stops with the error
@@ -541,7 +541,7 @@ saveRDS(result, "path/to/extract_hip_fracture.rds")
 `slice(1)` keeps the first row of each group. It only means "earliest"
 because `arrange(date_contact)` put the oldest first. With
 `arrange(desc(date_contact))` the same `slice(1)` gives you the latest
-contact instead. See [`slice()`](function-guide.qmd#slicen).
+contact instead. See [`slice()`](function-guide-rows.qmd#slicen).
 
 Three things to check in this block:
 

@@ -284,7 +284,7 @@ This guide puts `!!` in front of every local R object used inside `filter()`,
 (`%in% !!codes`, `>= !!min_date`). To filter on `pnr` against the whole cohort,
 use `semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE)` instead: it
 takes a local table directly and needs no `!!`. The full explanation is in
-[Functions: overview](function-guide.qmd#bang-bang-two-exclamation-marks).
+[Functions: overview](function-guide-reading.qmd#bang-bang-two-exclamation-marks).
 :::
 
 ## 11. `year` is a folder name, not a date {#year-is-not-a-date}

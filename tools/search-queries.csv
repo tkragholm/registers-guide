@@ -97,7 +97,7 @@ kræft,register-reference.qmd#the-cancer-register
 psykiatriske diagnoser,register-reference.qmd#lpr2---psychiatric-1995-march-2019 | register-reference.qmd#t_psyk_diag---psychiatric-diagnoses | extract-from-lpr.qmd
 operationskoder,register-reference.qmd#lpr---sks-procedure-codes | build-study-population.qmd#step-2---identify-the-exposed-or-cases
 manglende værdier,missing-data.qmd | inspect-data.qmd#check-missing-values
-dubletter,joins.qmd | delivery-check.qmd#is-there-one-row-per-key-as-documented | function-guide.qmd#distinctcol1-col2
+dubletter,joins.qmd | delivery-check.qmd#is-there-one-row-per-key-as-documented | function-guide-rows.qmd#distinctcol1-col2
 syntetiske data,first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data | packages-overview.qmd#fiktive---synthetic-danish-register-data
 uddannelsesniveau,socioeconomic-variables.qmd#education | formatting-tables.qmd#education-level
 civilstand,first-extraction.qmd | register-reference.qmd#bef---population-register
@@ -157,9 +157,9 @@ senere_afkraeftet,understand-lpr.qmd#retracted-diagnoses-in-lpr3-senere_afkraeft
 haend_dato,build-study-population.qmd#use-bef-and-vnds-together | register-reference.qmd#vnds---migration-register
 dodsaars,register-reference.qmd#dodsaars---cause-of-death-register-ends-2001 | dst-pitfalls.qmd#death-registers
 read_register,parquet-and-fastreg.qmd | extraction-step-by-step.qmd
-left_join,joins.qmd | function-guide.qmd#left_joiny-by-key
-semi_join,function-guide.qmd#semi-join | joins.qmd#filter-joins---change-rows-only-not-columns
-collect,function-guide.qmd#lazy-query | extraction-step-by-step.qmd
+left_join,joins.qmd | function-guide-joining.qmd#left_joiny-by-key
+semi_join,function-guide-joining.qmd#semi-join | joins.qmd#filter-joins---change-rows-only-not-columns
+collect,function-guide-reading.qmd#lazy-query | extraction-step-by-step.qmd
 
 # Misspellings and missing hyphens
 emmigration,register-reference.qmd#vnds---migration-register | build-study-population.qmd#use-bef-and-vnds-together | joins.qmd#follow-up-time

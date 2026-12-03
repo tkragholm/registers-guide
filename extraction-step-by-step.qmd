@@ -160,7 +160,7 @@ It works on the DuckDB-backed tables that `read_register()` and
 ::: {.callout-note}
 **Later: keeping only your cohort.** Once you have built a study population, you
 will usually want only your cohort's people from a register. That is done with
-[`semi_join()`](function-guide.qmd#semi-join) against your cohort's `pnr`, and
+[`semi_join()`](function-guide-joining.qmd#semi-join) against your cohort's `pnr`, and
 it first matters once the cohort exists ([Build your study
 population](build-study-population.qmd)).
 :::

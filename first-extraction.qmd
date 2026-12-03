@@ -127,7 +127,7 @@ reload with `readRDS("path/to/full_cohort.rds") %>% pull(pnr)`.
 
 The signs in `filter()`: `,`/`&` = AND, `\|` = OR, `!` = NOT, plus `==`, `!=`,
 `>`, `>=`, `%in%`. Examples and the parentheses pitfall are in [Combining
-conditions in `filter()`](function-guide.qmd#filter-conditions).
+conditions in `filter()`](function-guide-rows.qmd#filter-conditions).
 
 <details>
 <summary>Recode BEF variables - what do koen, civst and reg mean?</summary>
