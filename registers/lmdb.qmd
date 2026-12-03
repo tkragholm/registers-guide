@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -59,85 +59,85 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `eksd` | date | date | Dispensing date |
-| `atc` | character | code | ATC code, full 7 characters |
-| `atc1` | character | code | ATC level 1 (1 character) |
-| `atc2` | character | code | ATC level 2 (3 characters) |
-| `atc3` | character | code | ATC level 3 (4 characters) |
-| `atc4` | character | code | ATC level 4 (5 characters) |
-| `vnr` | character | code | Item number (product key) |
-| `apk` | numeric | value | Number of packages |
-| `year` | integer | date | Dispensing year |
+| **`pnr`** | Personal identifier | character | join key |
+| `eksd` | Dispensing date | date | date |
+| `atc` | ATC code, full 7 characters | character | code |
+| `atc1` | ATC level 1 (1 character) | character | code |
+| `atc2` | ATC level 2 (3 characters) | character | code |
+| `atc3` | ATC level 3 (4 characters) | character | code |
+| `atc4` | ATC level 4 (5 characters) | character | code |
+| `vnr` | Item number (product key) | character | code |
+| `apk` | Number of packages | numeric | value |
+| `year` | Dispensing year | integer | date |
 
 :::
 
 <details>
 <summary>All other columns (55)</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-last-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols .nowrap-last-col}
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `indo` | character | code | Indication code | 2004-Q2 to 2025-Q2 |
-| `packsize` | numeric | value | Package size |  |
-| `strnum` | numeric | value | Strength, numeric |  |
-| `strunit` | character | value | Unit for the numeric strength |  |
-| `aldr` | numeric | value | Age at dispensing |  |
-| `abc` | character | code | ABC code (price rank within substitution group) | 2007 to 2025 |
-| `aip` | numeric | value | Pharmacy purchase price per package |  |
-| `aref` | character | code | Other reimbursement schemes |  |
-| `aup` | numeric | value | Pharmacy retail price per package |  |
-| `bald` | character | code | Child's age (code) | 1995 to 2011 |
-| `cprtjek` | character | code | CPR check |  |
-| `cprtype` | character | code | CPR type |  |
-| `cpr_kom` | character | code | Municipality of residence (CPR) on the dispensing date | 2005 to 2025 |
-| `cpr_reg` | character | code | Region of residence (CPR) on the dispensing date | 2005 to 2025 |
-| `dosform` | character | code | Pharmaceutical form |  |
-| `doso` | character | code | Dosage code | 2004 to 2025 |
-| `edbl` | character | code |  | 2020 to 2025 |
-| `ejs` | character | code | Substitution opted out | 1997 to 2025 |
-| `eksp` | numeric | value | Total price of the dispensing |  |
-| `ekst` | character | code | Dispensing type |  |
-| `etid` | numeric | date | Dispensing time | 1997 to 2025 |
-| `ibgp` | numeric | value | Reported subsidy calculation price | 2000 to 2025 |
-| `ibnr` | character | code | Reporter number |  |
-| `itype` | character | code | Reporter type |  |
-| `kom` | character | code | Municipality code (paying municipality) |  |
-| `korr` | character | code | Correction code |  |
-| `name` | character | code | Product name |  |
-| `ovnr` | character | code | Prescribed item number | 1997 to 2025 |
-| `packtext` | character | code | Package text |  |
-| `patt` | character | code | Patient type | 2000 to 2025 |
-| `pksubgr` | character | code | Package substitution group | 2007 to 2025 |
-| **`pnr12`** | character | join key | CPR number |  |
-| `pprs` | character | code | Dispensing restriction |  |
-| `ptp` | character | code | Patient payment |  |
-| `ramt` | character | code | County/region code (paying authority) |  |
-| `reca` | character | code | Authorisation code of the prescriber | 2005 to 2025 |
-| `recu` | character | code | Prescriber |  |
-| `rgl1` | character | code | Municipal rule number 1 |  |
-| `rgl2` | character | code | Municipal rule number 2 |  |
-| `rgla` | character | code | Regional subsidy rule number |  |
-| `rimb` | character | code | Subsidy code |  |
-| `rinr` | character | code | Repeat (reiteration) number |  |
-| `sektor` | character | code | Sector |  |
-| `streng` | character | code | Strength, plain text |  |
-| `takd` | date | date | Tariff date |  |
-| `tard` | date | date | Pricing date | 2000 to 2025 |
-| `tilpris` | numeric | value | Subsidy price per package |  |
-| `tsk1` | character | code | Municipal subsidy 1 |  |
-| `tsk2` | character | code | Municipal subsidy 2 |  |
-| `tsk3` | character | code | Other subsidies |  |
-| `tska` | character | code | Regional medicine subsidy |  |
-| `udlv` | character | code | Place of dispensing |  |
-| `voltypecode` | character | code |  |  |
-| `voltypetxt` | character | code |  |  |
-| `volume` | character | code | Volume (unit given by voltypecode) |  |
+| `indo` | Indication code | character | code | 2004-Q2 to 2025-Q2 |
+| `packsize` | Package size | numeric | value |  |
+| `strnum` | Strength, numeric | numeric | value |  |
+| `strunit` | Unit for the numeric strength | character | value |  |
+| `aldr` | Age at dispensing | numeric | value |  |
+| `abc` | ABC code (price rank within substitution group) | character | code | 2007 to 2025 |
+| `aip` | Pharmacy purchase price per package | numeric | value |  |
+| `aref` | Other reimbursement schemes | character | code |  |
+| `aup` | Pharmacy retail price per package | numeric | value |  |
+| `bald` | Child's age (code) | character | code | 1995 to 2011 |
+| `cprtjek` | CPR check | character | code |  |
+| `cprtype` | CPR type | character | code |  |
+| `cpr_kom` | Municipality of residence (CPR) on the dispensing date | character | code | 2005 to 2025 |
+| `cpr_reg` | Region of residence (CPR) on the dispensing date | character | code | 2005 to 2025 |
+| `dosform` | Pharmaceutical form | character | code |  |
+| `doso` | Dosage code | character | code | 2004 to 2025 |
+| `edbl` |  | character | code | 2020 to 2025 |
+| `ejs` | Substitution opted out | character | code | 1997 to 2025 |
+| `eksp` | Total price of the dispensing | numeric | value |  |
+| `ekst` | Dispensing type | character | code |  |
+| `etid` | Dispensing time | numeric | date | 1997 to 2025 |
+| `ibgp` | Reported subsidy calculation price | numeric | value | 2000 to 2025 |
+| `ibnr` | Reporter number | character | code |  |
+| `itype` | Reporter type | character | code |  |
+| `kom` | Municipality code (paying municipality) | character | code |  |
+| `korr` | Correction code | character | code |  |
+| `name` | Product name | character | code |  |
+| `ovnr` | Prescribed item number | character | code | 1997 to 2025 |
+| `packtext` | Package text | character | code |  |
+| `patt` | Patient type | character | code | 2000 to 2025 |
+| `pksubgr` | Package substitution group | character | code | 2007 to 2025 |
+| **`pnr12`** | CPR number | character | join key |  |
+| `pprs` | Dispensing restriction | character | code |  |
+| `ptp` | Patient payment | character | code |  |
+| `ramt` | County/region code (paying authority) | character | code |  |
+| `reca` | Authorisation code of the prescriber | character | code | 2005 to 2025 |
+| `recu` | Prescriber | character | code |  |
+| `rgl1` | Municipal rule number 1 | character | code |  |
+| `rgl2` | Municipal rule number 2 | character | code |  |
+| `rgla` | Regional subsidy rule number | character | code |  |
+| `rimb` | Subsidy code | character | code |  |
+| `rinr` | Repeat (reiteration) number | character | code |  |
+| `sektor` | Sector | character | code |  |
+| `streng` | Strength, plain text | character | code |  |
+| `takd` | Tariff date | date | date |  |
+| `tard` | Pricing date | date | date | 2000 to 2025 |
+| `tilpris` | Subsidy price per package | numeric | value |  |
+| `tsk1` | Municipal subsidy 1 | character | code |  |
+| `tsk2` | Municipal subsidy 2 | character | code |  |
+| `tsk3` | Other subsidies | character | code |  |
+| `tska` | Regional medicine subsidy | character | code |  |
+| `udlv` | Place of dispensing | character | code |  |
+| `voltypecode` |  | character | code |  |
+| `voltypetxt` |  | character | code |  |
+| `volume` | Volume (unit given by voltypecode) | character | code |  |
 
 :::
 
@@ -170,15 +170,46 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (3)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>atc</code> ATC (Anatomical Therapeutic Chemical), not listed</summary>
 
-| Code system | Values |
-| --- | --- |
-| `atc` | Not listed here - see [DST's classification](https://atcddd.fhi.no/atc/structure_and_principles/) |
-| `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
-| `reg` | `0` Uoplyst, `81` Region Nordjylland, `82` Region Midtjylland, `83` Region Syddanmark, `84` Region Hovedstaden, `85` Region Sjælland |
+Not listed here - see [DST's classification](https://atcddd.fhi.no/atc/structure_and_principles/)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>kom</code> Kommunekode (municipality code), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>reg</code> Region, 6 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Uoplyst
+
+`81`
+:   Region Nordjylland
+
+`82`
+:   Region Midtjylland
+
+`83`
+:   Region Syddanmark
+
+`84`
+:   Region Hovedstaden
+
+`85`
+:   Region Sjælland
 
 :::
+
+</details>
 
 - **`atc`:** As a rule, filter on the full 7-character code rather than on the level columns: `atc2` holds three characters, so a longer pattern matched against it can never match, and it returns nothing at all with no error. The level columns are well suited to grouping, and to filtering when every code you want is the same length as the column.
 - **`kom`:** These codes are valid from 1 January 2007. A study reaching further back needs the pre-reform classification, where the same number can mean a different municipality - confirmed for two reused codes against a current-only DST source: 707 is Norddjurs today, not its pre-2007 meaning, and likewise 849 is Jammerbugt. `lookup:` below covers only this post-2007 set (99 entries), not the full 278-code `values_from` file. Christiansø (411) is included in `lookup:` even though it is not a municipality (see description above): it is a real value a `kom` column can hold, and DST's own current-only classification lists it as its own area code alongside the 98 municipalities. Excluding it would just move the "unhandled code" problem this fix is meant to solve onto that one value.

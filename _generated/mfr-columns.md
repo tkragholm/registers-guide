@@ -2,105 +2,105 @@
 
 [All of MFR on one page](registers/mfr.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `alder_moder` | numeric | value | Mother's age |  |
-| `bmi_moder` | numeric | value | Mother's BMI | 2003 to 2018 |
-| **`cpr_barn`** | character | join key | Child's CPR number |  |
-| **`cpr_moder`** | character | join key | Mother's CPR number |  |
-| `flerfoldsfoedsel_beregnet` | character | code | Child's order in a multiple birth (derived) |  |
-| `gestationsalder_dage` | numeric | value | Gestational age in days |  |
-| `hoejde_moder` | numeric | value | Mother's height (cm) | 2003 to 2018 |
-| `laengde_barn` | character | code | Child's length (cm) |  |
-| `paritet` | numeric | value | Parity: completed pregnancies including stillbirths, counting this birth |  |
-| `rygerstatus_moder` | character | code | Mother's smoking status in pregnancy |  |
-| `vaegt_barn` | numeric | value | Child's weight (grams) |  |
-| `vaegt_moder` | numeric | value | Mother's weight | 2003 to 2018 |
+| `alder_moder` | Mother's age | numeric | value |  |
+| `bmi_moder` | Mother's BMI | numeric | value | 2003 to 2018 |
+| **`cpr_barn`** | Child's CPR number | character | join key |  |
+| **`cpr_moder`** | Mother's CPR number | character | join key |  |
+| `flerfoldsfoedsel_beregnet` | Child's order in a multiple birth (derived) | character | code |  |
+| `gestationsalder_dage` | Gestational age in days | numeric | value |  |
+| `hoejde_moder` | Mother's height (cm) | numeric | value | 2003 to 2018 |
+| `laengde_barn` | Child's length (cm) | character | code |  |
+| `paritet` | Parity: completed pregnancies including stillbirths, counting this birth | numeric | value |  |
+| `rygerstatus_moder` | Mother's smoking status in pregnancy | character | code |  |
+| `vaegt_barn` | Child's weight (grams) | numeric | value |  |
+| `vaegt_moder` | Mother's weight | numeric | value | 2003 to 2018 |
 
 <details>
 <summary>All other columns (79)</summary>
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `abdominalomfang` | numeric | value | Child's abdominal circumference (cm) |  |
-| `abruptio` | character | code | Placental abruption (ICD-10 code) |  |
-| `afdeling` | character | code | Hospital department |  |
-| `alderveddoed_dage_barn` | numeric | value | Child's age at death (days) |  |
-| `alder_fader` | numeric | value | Father's age |  |
-| `amnioinfusion` | character | code | Amnioinfusion during birth (SKS procedure code) | 1998 to 2018 |
-| `amnitomi_under_foedsel_hsp` | character | code | Amniotomy (SKS procedure code, or 1 = performed) |  |
-| `andensutur` | character | code | Other suture after birth (SKS procedure code) |  |
-| `apgarscore_efter5minutter` | numeric | value | Apgar score at 5 minutes (0-10, 99 = unknown) |  |
-| `barnslevendenr_flerfoldfoedsel` | numeric | value | Live-born number in a multiple birth |  |
-| `barnsnummer_flerfoldsfoedsel` | numeric | value | Number in a multiple birth |  |
-| `besoeghosjordemoder` | character | code | Number of midwife visits during pregnancy |  |
-| `besoeghoslaege` | character | code | Number of GP visits during pregnancy |  |
-| `besoeghosspeciallaege` | character | code | Number of specialist visits during pregnancy |  |
-| `bopaelskommune_moder` | character | code | Mother's municipality of residence |  |
-| `cpapbeh_neonatalafdeling` | character | code | Admitted to neonatal unit and given CPAP (SKS treatment code) | 2000 to 2018 |
-| **`cpr_fader`** | character | join key | Father's CPR number |  |
-| `disproportio` | character | code | Disproportion (obstructed labour from abnormal pelvis, ICD-10 code) |  |
-| `doedsdato_barn` | date | date | Child's date of death |  |
-| `doedsdato_moder` | date | date | Mother's date of death |  |
-| `epiduralblokade` | character | code | Epidural block (SKS treatment or anaesthesia code) | 2000 to 2018 |
-| `episiotomi` | character | code | Episiotomy (SKS procedure code, or 1 = performed) |  |
-| `fastsiddendemoderkage` | character | code | Retained placenta and membranes without bleeding (ICD-10 code) |  |
-| `flerfoldsgraviditet` | character | code | Multiple pregnancy diagnosis (ICD-10 code) |  |
-| `foedested` | character | code | Place of birth (SKS code) |  |
-| `foedselsaar` | character | code | Year of birth |  |
-| `foedselsdato` | date | date | Child's date of birth |  |
-| `foedselsdiagnose_moder` | character | code | Mother's birth diagnosis |  |
-| `foedselsloebenummer` | numeric | value | Birth serial number |  |
-| `foedselstime` | character | code | Hour of birth |  |
-| `fosterpraesentation` | character | code | Fetal presentation (DUP codes) |  |
-| `hjemmebesoeg` | character | code | Home visit | 2003 to 2018 |
-| `hovedomfang` | numeric | value | Child's head circumference |  |
-| `intrauterin_asfyxi` | character | code | Intrauterine asphyxia, threatened fetal hypoxia (SKS diagnosis code) |  |
-| `intrauterin_palpation` | character | code | Manual exploration of the uterus after birth (SKS procedure code) |  |
-| `kejsersnit_modersoenske` | character | code | Caesarean section at the mother's request | 2002 to 2018 |
-| `koen_barn` | character | code | Child's sex |  |
-| `levende_eller_doedfoedt` | character | code | Live birth or stillbirth |  |
-| `markoer_accreta` | character | code | Marker: Placenta accreta |  |
-| `markoer_anaestesi_til_operation` | character | code | Marker: Anaesthesia for surgery | 2000 to 2018 |
-| `markoer_andre_foedselskomplikati` | character | code | Marker: Other birth complications |  |
-| `markoer_b_misdannelse` | character | code | Marker: Malformation in the child |  |
-| `markoer_cardiomyopati` | character | code | Marker: Cardiomyopathy |  |
-| `markoer_graviditetskomplikatio` | character | code | Marker: Pregnancy complications |  |
-| `markoer_haemoperitoneum` | character | code | Marker: Haemoperitoneum |  |
-| `markoer_hjemmefoedsel_beregnet` | character | code | Marker: Home birth (derived) |  |
-| `markoer_igangsaettelse` | character | code | Marker: Induction of labour |  |
-| `markoer_infektioner` | character | code | Marker: Infections |  |
-| `markoer_kejsersnit` | character | code | Marker: Caesarean section |  |
-| `markoer_medicinske_sygdomme` | character | code | Marker: Medical conditions |  |
-| `markoer_navlesnorsblod_analyse` | character | code | Marker: Umbilical cord blood analysis | 2003 to 2018 |
-| `markoer_perineal_bristning` | character | code | Marker: Perineal tear |  |
-| `markoer_post_partum_bloedning` | character | code | Marker: Postpartum haemorrhage |  |
-| `markoer_ruptur` | character | code | Marker: Uterine rupture |  |
-| `markoer_smertelindring` | character | code | Marker: Pain relief | 1999 to 2018 |
-| `markoer_ultralyd` | character | code | Marker: Ultrasound | 1999 to 2018 |
-| `markoer_vestimulation` | character | code | Marker: Labour stimulation | 1999 to 2018 |
-| `markoer_ydre_vending` | character | code | Marker: External cephalic version |  |
-| `navlesnorsfremfald` | character | code | Umbilical cord prolapse (SKS diagnosis code) |  |
-| `pk_mfr` | character | code | Primary key, joins to fk_mfr in the satellite tables |  |
-| `placentavaegt` | numeric | value | Placental weight (grams) |  |
-| `polyhydramnios` | character | code | Polyhydramnios (SKS diagnosis code) |  |
-| `pprom` | character | code | Preterm prelabour rupture of membranes (ICD-10 code) |  |
-| `praevia` | character | code | Placenta praevia (ICD-10 code) |  |
-| `prom` | character | code | Prelabour rupture of membranes (ICD-10 code) |  |
-| `respiratorbeh_neonatalafdeling` | character | code | Admitted to neonatal unit and given ventilator treatment (1 = yes) | 2000 to 2018 |
-| `sengedage_beregnet_barn` | numeric | value | Child's bed days for the birth admission (derived) |  |
-| `sengedage_beregnet_moder` | numeric | value | Mother's bed days for the birth admission (derived) |  |
-| `sengedage_neonatalafdeling_barn` | numeric | value | Bed days in a neonatal unit, if transferred |  |
-| `sepsis_barn` | character | code | Sepsis in the child (ICD-10 code) |  |
-| `skalp_blodproeve` | character | code | Fetal scalp blood sampling, scalp pH (SKS treatment code) | 2000 to 2018 |
-| `suturcollum` | character | code | Suture of the cervix after birth (SKS procedure code) |  |
-| `sygehus` | character | code | Hospital code |  |
-| `tang_forloesning` | character | code | Forceps delivery (SKS procedure code) |  |
-| `tegn_paa_asphyxi` | character | code | Signs of asphyxia (ICD-10 code) |  |
-| `tidligerefoedsler_i_danmark` | character | code | Number of previous births in Denmark |  |
-| `tidligerekejsersnit_i_danmark` | character | code | Number of previous caesarean sections in Denmark |  |
-| `tidligerespontaneaborter` | character | code | Number of previous spontaneous abortions |  |
-| `vakuumekstraktion` | character | code | Vacuum extraction (SKS procedure code) |  |
+| `abdominalomfang` | Child's abdominal circumference (cm) | numeric | value |  |
+| `abruptio` | Placental abruption (ICD-10 code) | character | code |  |
+| `afdeling` | Hospital department | character | code |  |
+| `alderveddoed_dage_barn` | Child's age at death (days) | numeric | value |  |
+| `alder_fader` | Father's age | numeric | value |  |
+| `amnioinfusion` | Amnioinfusion during birth (SKS procedure code) | character | code | 1998 to 2018 |
+| `amnitomi_under_foedsel_hsp` | Amniotomy (SKS procedure code, or 1 = performed) | character | code |  |
+| `andensutur` | Other suture after birth (SKS procedure code) | character | code |  |
+| `apgarscore_efter5minutter` | Apgar score at 5 minutes (0-10, 99 = unknown) | numeric | value |  |
+| `barnslevendenr_flerfoldfoedsel` | Live-born number in a multiple birth | numeric | value |  |
+| `barnsnummer_flerfoldsfoedsel` | Number in a multiple birth | numeric | value |  |
+| `besoeghosjordemoder` | Number of midwife visits during pregnancy | character | code |  |
+| `besoeghoslaege` | Number of GP visits during pregnancy | character | code |  |
+| `besoeghosspeciallaege` | Number of specialist visits during pregnancy | character | code |  |
+| `bopaelskommune_moder` | Mother's municipality of residence | character | code |  |
+| `cpapbeh_neonatalafdeling` | Admitted to neonatal unit and given CPAP (SKS treatment code) | character | code | 2000 to 2018 |
+| **`cpr_fader`** | Father's CPR number | character | join key |  |
+| `disproportio` | Disproportion (obstructed labour from abnormal pelvis, ICD-10 code) | character | code |  |
+| `doedsdato_barn` | Child's date of death | date | date |  |
+| `doedsdato_moder` | Mother's date of death | date | date |  |
+| `epiduralblokade` | Epidural block (SKS treatment or anaesthesia code) | character | code | 2000 to 2018 |
+| `episiotomi` | Episiotomy (SKS procedure code, or 1 = performed) | character | code |  |
+| `fastsiddendemoderkage` | Retained placenta and membranes without bleeding (ICD-10 code) | character | code |  |
+| `flerfoldsgraviditet` | Multiple pregnancy diagnosis (ICD-10 code) | character | code |  |
+| `foedested` | Place of birth (SKS code) | character | code |  |
+| `foedselsaar` | Year of birth | character | code |  |
+| `foedselsdato` | Child's date of birth | date | date |  |
+| `foedselsdiagnose_moder` | Mother's birth diagnosis | character | code |  |
+| `foedselsloebenummer` | Birth serial number | numeric | value |  |
+| `foedselstime` | Hour of birth | character | code |  |
+| `fosterpraesentation` | Fetal presentation (DUP codes) | character | code |  |
+| `hjemmebesoeg` | Home visit | character | code | 2003 to 2018 |
+| `hovedomfang` | Child's head circumference | numeric | value |  |
+| `intrauterin_asfyxi` | Intrauterine asphyxia, threatened fetal hypoxia (SKS diagnosis code) | character | code |  |
+| `intrauterin_palpation` | Manual exploration of the uterus after birth (SKS procedure code) | character | code |  |
+| `kejsersnit_modersoenske` | Caesarean section at the mother's request | character | code | 2002 to 2018 |
+| `koen_barn` | Child's sex | character | code |  |
+| `levende_eller_doedfoedt` | Live birth or stillbirth | character | code |  |
+| `markoer_accreta` | Marker: Placenta accreta | character | code |  |
+| `markoer_anaestesi_til_operation` | Marker: Anaesthesia for surgery | character | code | 2000 to 2018 |
+| `markoer_andre_foedselskomplikati` | Marker: Other birth complications | character | code |  |
+| `markoer_b_misdannelse` | Marker: Malformation in the child | character | code |  |
+| `markoer_cardiomyopati` | Marker: Cardiomyopathy | character | code |  |
+| `markoer_graviditetskomplikatio` | Marker: Pregnancy complications | character | code |  |
+| `markoer_haemoperitoneum` | Marker: Haemoperitoneum | character | code |  |
+| `markoer_hjemmefoedsel_beregnet` | Marker: Home birth (derived) | character | code |  |
+| `markoer_igangsaettelse` | Marker: Induction of labour | character | code |  |
+| `markoer_infektioner` | Marker: Infections | character | code |  |
+| `markoer_kejsersnit` | Marker: Caesarean section | character | code |  |
+| `markoer_medicinske_sygdomme` | Marker: Medical conditions | character | code |  |
+| `markoer_navlesnorsblod_analyse` | Marker: Umbilical cord blood analysis | character | code | 2003 to 2018 |
+| `markoer_perineal_bristning` | Marker: Perineal tear | character | code |  |
+| `markoer_post_partum_bloedning` | Marker: Postpartum haemorrhage | character | code |  |
+| `markoer_ruptur` | Marker: Uterine rupture | character | code |  |
+| `markoer_smertelindring` | Marker: Pain relief | character | code | 1999 to 2018 |
+| `markoer_ultralyd` | Marker: Ultrasound | character | code | 1999 to 2018 |
+| `markoer_vestimulation` | Marker: Labour stimulation | character | code | 1999 to 2018 |
+| `markoer_ydre_vending` | Marker: External cephalic version | character | code |  |
+| `navlesnorsfremfald` | Umbilical cord prolapse (SKS diagnosis code) | character | code |  |
+| `pk_mfr` | Primary key, joins to fk_mfr in the satellite tables | character | code |  |
+| `placentavaegt` | Placental weight (grams) | numeric | value |  |
+| `polyhydramnios` | Polyhydramnios (SKS diagnosis code) | character | code |  |
+| `pprom` | Preterm prelabour rupture of membranes (ICD-10 code) | character | code |  |
+| `praevia` | Placenta praevia (ICD-10 code) | character | code |  |
+| `prom` | Prelabour rupture of membranes (ICD-10 code) | character | code |  |
+| `respiratorbeh_neonatalafdeling` | Admitted to neonatal unit and given ventilator treatment (1 = yes) | character | code | 2000 to 2018 |
+| `sengedage_beregnet_barn` | Child's bed days for the birth admission (derived) | numeric | value |  |
+| `sengedage_beregnet_moder` | Mother's bed days for the birth admission (derived) | numeric | value |  |
+| `sengedage_neonatalafdeling_barn` | Bed days in a neonatal unit, if transferred | numeric | value |  |
+| `sepsis_barn` | Sepsis in the child (ICD-10 code) | character | code |  |
+| `skalp_blodproeve` | Fetal scalp blood sampling, scalp pH (SKS treatment code) | character | code | 2000 to 2018 |
+| `suturcollum` | Suture of the cervix after birth (SKS procedure code) | character | code |  |
+| `sygehus` | Hospital code | character | code |  |
+| `tang_forloesning` | Forceps delivery (SKS procedure code) | character | code |  |
+| `tegn_paa_asphyxi` | Signs of asphyxia (ICD-10 code) | character | code |  |
+| `tidligerefoedsler_i_danmark` | Number of previous births in Denmark | character | code |  |
+| `tidligerekejsersnit_i_danmark` | Number of previous caesarean sections in Denmark | character | code |  |
+| `tidligerespontaneaborter` | Number of previous spontaneous abortions | character | code |  |
+| `vakuumekstraktion` | Vacuum extraction (SKS procedure code) | character | code |  |
 
 - **`cpapbeh_neonatalafdeling`:** DST's variable list gives this column from 2000, but Sundhedsdatastyrelsen's documentation of the birth register for 1997-2018 (Dokumentation_Foedselsregisteret_1997_2018.xlsx) gives it as valid from 2001. Check the first years in your own data before relying on them.
 - **`levende_eller_doedfoedt`:** DST gives no values for this column. DST also delivers a separate stillbirth dataset, mfrdfoed, with the key FK_MFR. DST's documentation does not say whether stillborn children have rows in this table: count the values in your own delivery.
@@ -144,9 +144,41 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `mfr_rygerstatus` | `00` Moder ryger ikke, `10` Moder ophørt med rygning i 1. trimester, `11` Moder ophørt med rygning efter 1. trimester, `20` Moder ryger op til 5 cigaretter dagligt, `21` Moder ryger fra 6-10 cigaretter dagligt, `22` Moder ryger fra 11-20 cigaretter dagligt, `23` Moder ryger over 20 cigaretter dagligt, `29` Moder ryger, mængde ikke oplyst, `99` Moders rygestatus uoplyst |
+<details class="rg-sys">
+<summary><code>mfr_rygerstatus</code> Rygerstatus moder (MFR 1997-2018, two-digit code), 9 codes</summary>
+
+::: {.rg-values}
+
+`00`
+:   Moder ryger ikke
+
+`10`
+:   Moder ophørt med rygning i 1. trimester
+
+`11`
+:   Moder ophørt med rygning efter 1. trimester
+
+`20`
+:   Moder ryger op til 5 cigaretter dagligt
+
+`21`
+:   Moder ryger fra 6-10 cigaretter dagligt
+
+`22`
+:   Moder ryger fra 11-20 cigaretter dagligt
+
+`23`
+:   Moder ryger over 20 cigaretter dagligt
+
+`29`
+:   Moder ryger, mængde ikke oplyst
+
+`99`
+:   Moders rygestatus uoplyst
+
+:::
+
+</details>
 
 - **`mfr_rygerstatus`:** Two kinds of missing, and R only sees one of them. 99 means the status was reported as unknown. An empty string ("") means nothing was recorded at all. is.na("") is FALSE, so empty strings pass every filter(!is.na(...)) and end up as their own category: convert them first with na_if(rygerstatus_moder, ""). Whether 99 and "" should be one missing category or two is a choice for the analysis.
 

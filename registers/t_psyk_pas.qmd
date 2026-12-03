@@ -47,7 +47,7 @@ This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -59,27 +59,27 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
+| **`recnum`** | Contact identifier | character | join key |
 
 :::
 
 <details>
 <summary>All other columns (6)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_passarsag` | character | code | Passive waiting time reason code |
-| `d_passldto` | date | date | Passive waiting time end date |
-| `d_passtdto` | date | date | Passive waiting time start date |
-| `c_tilbafd` | character | code | Return department code |
-| `c_tilbsgh` | character | code | Return hospital code |
-| `d_tilbdto` | date | date | Return date |
+| `c_passarsag` | Passive waiting time reason code | character | code |
+| `d_passldto` | Passive waiting time end date | date | date |
+| `d_passtdto` | Passive waiting time start date | date | date |
+| `c_tilbafd` | Return department code | character | code |
+| `c_tilbsgh` | Return hospital code | character | code |
+| `d_tilbdto` | Return date | date | date |
 
 :::
 

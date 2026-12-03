@@ -1,17 +1,17 @@
 <!-- Generated from schema/registers/t_psyk_vente.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
+| **`recnum`** | Contact identifier | character | join key |
 
 <details>
 <summary>All other columns (3)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_vstatus` | character | code | Waiting period status code |
-| `d_vsldto` | date | date | Waiting period end date |
-| `d_vstdto` | date | date | Waiting period start date |
+| `c_vstatus` | Waiting period status code | character | code |
+| `d_vsldto` | Waiting period end date | date | date |
+| `d_vstdto` | Waiting period start date | date | date |
 
 - **`d_vsldto`:** Read as the END date, following the SLDTO=slut(end) convention confirmed on lpr_vente.yaml's matching pair.
 - **`d_vstdto`:** Read as the START date under the same SLDTO/STDTO convention as d_vsldto above.

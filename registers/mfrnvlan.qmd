@@ -51,7 +51,7 @@ This register is closed. Check that it still covers your period.
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -63,26 +63,26 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`FK_MFR`** | character | join key |  |
+| **`FK_MFR`** |  | character | join key |
 
 :::
 
 <details>
 <summary>All other columns (5)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `KODETYPE` | character | code |  |
-| `SKSKODE` | character | code |  |
-| `TILLAEGSKODE` | character | code |  |
-| `PH_VAERDI` | numeric | value |  |
-| `BASE_EXCESS` | numeric | value |  |
+| `KODETYPE` |  | character | code |
+| `SKSKODE` |  | character | code |
+| `TILLAEGSKODE` |  | character | code |
+| `PH_VAERDI` |  | numeric | value |
+| `BASE_EXCESS` |  | numeric | value |
 
 :::
 

@@ -2,60 +2,60 @@
 
 [All of UAF_ADM on one page](registers/uaf_adm.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
-| `pnr` | character | identifier | Personal identifier |
-| `d_inddto` | date | date | Date of admission |
-| `d_uddto` | date | date | Date of discharge |
-| `c_pattype` | character | code | Patient type |
-| `c_sgh` | character | code | Hospital |
-| `c_afd` | character | code | Department |
-| `year` | integer | date | Register year |
+| **`recnum`** | Contact identifier | character | join key |
+| `pnr` | Personal identifier | character | identifier |
+| `d_inddto` | Date of admission | date | date |
+| `d_uddto` | Date of discharge | date | date |
+| `c_pattype` | Patient type | character | code |
+| `c_sgh` | Hospital | character | code |
+| `c_afd` | Department | character | code |
+| `year` | Register year | integer | date |
 
 <details>
 <summary>All other columns (38)</summary>
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `v_indtime` | numeric | date | Hour the contact started |  |
-| `v_indminut` | numeric | value | Minute the contact started |  |
-| `c_spec` | character | code | Specialty |  |
-| `c_adiag` | character | code | Action diagnosis |  |
-| `c_indm` | character | code | Admission mode |  |
-| `c_udm` | character | code | Discharge mode |  |
-| `c_amt` | character | code | County | 2005 to 2019 |
-| `c_blok` | character | code | Specialty block |  |
-| `c_bopamt` | character | code | County of residence | 1996 to 2004 |
-| `c_eakt` | character | code | Activity at the time of the accident | 1996 to 2003 |
-| `c_emek` | character | code | Accident mechanism | 1996 to 2003 |
-| `c_emodpart` | character | code | Mode of transport of the counterpart in a traffic accident | 1996 to 2003 |
-| `c_epart` | character | code | Injured person's mode of transport in a traffic accident | 1996 to 2003 |
-| `c_ested` | character | code | Place of accident | 1996 to 2003 |
-| `c_etraf` | character | code | Traffic accident or not | 1996 to 2003 |
-| `c_hafd` | character | code | Referring department | 2004 to 2019 |
-| `c_henm` | character | code | Referral mode |  |
-| `c_hsgh` | character | code | Referring hospital | 2004 to 2019 |
-| `c_kom` | character | code | Patient's municipality of residence |  |
-| `c_kontaars` | character | code | Reason for the contact |  |
-| `c_nyafd` | character | code |  | 2005 to 2019 |
-| `c_sex` | character | code | Sex |  |
-| `c_sghamt` | character | code | Hospital county |  |
-| `cprtjek` | character | code | CPR check |  |
-| `cprtype` | character | code | CPR type |  |
-| `d_ebhdto` | date | date | Date of final treatment | 1998 to 2019 |
-| `d_fusdto` | date | date | Date of preliminary examination | 1998 to 2019 |
-| `d_hendto` | date | date | Referral date |  |
-| `d_opdatdto` | date | date | Internal date the contact was last updated | 2005 to 2019 |
-| `k_afd` | character | code | Department code | 2005 to 2019 |
-| `leverancedato` | date | date |  |  |
-| `v_alddg` | numeric | value | Age in days at the start of the contact |  |
-| `v_alder` | numeric | value | Age at the start of the contact |  |
-| `v_aldmdr` | numeric | value | Age in months at the start of the contact |  |
-| `v_behdage` | numeric | value | Treatment days |  |
-| `v_sengdage` | numeric | value | Bed days |  |
-| `v_udtime` | numeric | value | Hour the contact ended | 2005 to 2019 |
-| `version` | character | code | Version |  |
+| `v_indtime` | Hour the contact started | numeric | date |  |
+| `v_indminut` | Minute the contact started | numeric | value |  |
+| `c_spec` | Specialty | character | code |  |
+| `c_adiag` | Action diagnosis | character | code |  |
+| `c_indm` | Admission mode | character | code |  |
+| `c_udm` | Discharge mode | character | code |  |
+| `c_amt` | County | character | code | 2005 to 2019 |
+| `c_blok` | Specialty block | character | code |  |
+| `c_bopamt` | County of residence | character | code | 1996 to 2004 |
+| `c_eakt` | Activity at the time of the accident | character | code | 1996 to 2003 |
+| `c_emek` | Accident mechanism | character | code | 1996 to 2003 |
+| `c_emodpart` | Mode of transport of the counterpart in a traffic accident | character | code | 1996 to 2003 |
+| `c_epart` | Injured person's mode of transport in a traffic accident | character | code | 1996 to 2003 |
+| `c_ested` | Place of accident | character | code | 1996 to 2003 |
+| `c_etraf` | Traffic accident or not | character | code | 1996 to 2003 |
+| `c_hafd` | Referring department | character | code | 2004 to 2019 |
+| `c_henm` | Referral mode | character | code |  |
+| `c_hsgh` | Referring hospital | character | code | 2004 to 2019 |
+| `c_kom` | Patient's municipality of residence | character | code |  |
+| `c_kontaars` | Reason for the contact | character | code |  |
+| `c_nyafd` |  | character | code | 2005 to 2019 |
+| `c_sex` | Sex | character | code |  |
+| `c_sghamt` | Hospital county | character | code |  |
+| `cprtjek` | CPR check | character | code |  |
+| `cprtype` | CPR type | character | code |  |
+| `d_ebhdto` | Date of final treatment | date | date | 1998 to 2019 |
+| `d_fusdto` | Date of preliminary examination | date | date | 1998 to 2019 |
+| `d_hendto` | Referral date | date | date |  |
+| `d_opdatdto` | Internal date the contact was last updated | date | date | 2005 to 2019 |
+| `k_afd` | Department code | character | code | 2005 to 2019 |
+| `leverancedato` |  | date | date |  |
+| `v_alddg` | Age in days at the start of the contact | numeric | value |  |
+| `v_alder` | Age at the start of the contact | numeric | value |  |
+| `v_aldmdr` | Age in months at the start of the contact | numeric | value |  |
+| `v_behdage` | Treatment days | numeric | value |  |
+| `v_sengdage` | Bed days | numeric | value |  |
+| `v_udtime` | Hour the contact ended | numeric | value | 2005 to 2019 |
+| `version` | Version | character | code |  |
 
 - **`c_spec`:** DST publishes what each specialty code means in its department and specialty overview: https://www.dst.dk/da/Statistik/dokumentation/Times/moduldata-for-sociale-forhold--sundhedsvaesen--retsvaesen/spec (in Danish). The codes are not self-explanatory, so look them up rather than grouping on the digits.
 - **`c_adiag`:** A copy of the contact's action diagnosis. Use uaf_diag instead: it holds every diagnosis on the contact, not only the action one.
@@ -74,22 +74,450 @@
 <details>
 <summary>Value sets for the coded columns (14)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `pattype` | `0` Heldoegnspatient (to 2001), Indlagt patient (2002-), `1` Dagpatient (to 1986), Deldoegnspatient (1987-2001), `2` Natpatient (to 1986), Ambulant patient (1987-), `3` Skadestuepatient |
-| `icd10_sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
-| `indm` | `1` Akut, `2` Ikke akut, `9` Uoplyst |
-| `c_udm` | `1` Udskrevet/afsluttet til alment praktiserende læge, `2` Udskrevet/afsluttet til praktiserende speciallæge, `3` Udskrevet/afsluttet til eget heldøgnsafsnit eller eget deldøgnsafsnit, `4` Ingen lægelig opfølgning (må kun anvendes for psykiatriske afdelinger), `5` Udskrevet/afsluttet til andet heldøgnsafsnit eller andet deldøgnsafsnit, `6` Udskrevet/afsluttet til ambulatorium, `7` Udeblevet (kun ambulante patienter), `8` Død, `9` Uoplyst, `A` Andet, `B` Udskrevet/afsluttet til eget ambulatorium, `C` Udskrevet/afsluttet til andet ambulatorium, `E` Behandling i udlandet (hvor sygehus beslutter behandling i udlandet), `F` Afsluttet til sygehusafsnit, `G` Afsluttet til sygehusafsnit, venteforløb, `K` Afsluttet til sygehusafsnit (hjemmet), `L` Afsluttet til sygehusafsnit, venteforløb (hjemmet) |
-| `c_blok` | `1` Medicinsk blok, `2` Kirurgisk blok, `5` Psykiatrisk blok, `6` Laboratorie blok, `8` Øvrige specialer, `9` Andre specialer, `99` Uden for specialer |
-| `c_eakt` | `1` Idræt, sport og motion, `2` Leg, hobby og and fritidsvirksomhed, `3` Erhvervsarbejde, `4` Vitalaktivitet, `5` Ulønnet arbejde, `8` Anden aktivitet, `9` Ikke specificeret aktivitet |
-| `c_emek` | `0` Slag, stød grundet fald på samme niveau, `1` Slag, stød grundet fald på trappe eller til lavere niveau, `2` Slag, stød grundet kontakt med anden genstand, person eller dyr, `3` Klemning, snit eller stik, `4` Fremmedlegeme, `5` Kvælning, `6` Kemisk påvirkning, `7` Termisk, elektrisk eller strålingspåvirkning, `8` Akut overbelastning af legeme eler legemesdel, `9` Anden og ukendt skadesmekanisme |
-| `c_emodpart` | `0` Ingen modpart, `1` Til fods, `2` Cykel, `3` Knallert, `4` Motorcykel eller scooter, `5` Personbil, `6` Varevogn, `7` Lastbil, bus, m.m., `8` Anden transportform, modpart, `9` Ikke specificeret transportform, modpart |
-| `c_epart` | `1` Til fods, `2` Cykel, `3` Knallert, `4` Motorcykel eller scooter, `5` Personbil, `6` Varevogn, `7` Lastbil, bus, m.m., `8` Anden transportform, tilskadekomne, `9` Ikke specificeret transportform, tilskadekomne |
-| `c_ested` | `0` Trafikområde, `1` Boligområde, `2` Produktions- og værkstedsområde, `3` Butiks- handels- og serviceområde, `4` Skole, offentlig administrations- og institutionsområde, `5` Idræts- og sportsområdet, `6` Forlystelses- og parkområdet, `7` Fri natur, `8` Hav, sø og vådområder, `9` Uoplyst |
-| `c_etraf` | `1` Færdselsuheld, `2` Ikke færdselsuheld |
-| `c_henm` | `0` Ingen henvisning, `1` Henvist fra alment praktiserende læge, `2` Henvist fra praktiserende speciallæge, `3` Henvist fra eget heldøgnsafsnit eller eget deldøgnsafsnit, `5` Henvist fra andet heldøgnsafsnit eller andet deldøgnsafsnit, `6` Henvist fra skadestue eller ambulatorium, `8` Herfødt, `9` Uoplyst, `A` Andet, `B` Eget ambulatorium, `C` Andet ambulatorium, `D` Skadestue, `E` Udlandet (kun direkte henvisninger), `F` Henvist fra sygehusafsnit, `G` Henvist fra sygehusafsnit, venteforløb |
-| `c_kontaars` | `1` Sygdom og tilstand uden direkte sammenhæng med udefra påført læsion, `2` Ulykke, `3` Voldshandling, `4` Selvmord/selvmordsforsøg, `5` Senfølge, `6` Komplet skaderegistrering foretages på efterfølgende kontakt, `7` Komplet skaderegistrering foretaget på tidligere kontakt, `8` Andet, `9` Uoplyst |
-| `sex_lpr` | `1` Mand (to 2004), `2` Kvinde (to 2004), `M` Mand (2005-), `K` Kvinde (2005-) |
+<details class="rg-sys">
+<summary><code>pattype</code> Patienttype (LPR2 c_pattype), 4 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Heldoegnspatient (to 2001), Indlagt patient (2002-)
+
+`1`
+:   Dagpatient (to 1986), Deldoegnspatient (1987-2001)
+
+`2`
+:   Natpatient (to 1986), Ambulant patient (1987-)
+
+`3`
+:   Skadestuepatient
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>icd10_sks</code> ICD-10, Danish SKS form (D-prefixed), not listed</summary>
+
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>indm</code> Indlaeggelsesmaade (LPR2 c_indm), 3 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Akut
+
+`2`
+:   Ikke akut
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_udm</code> Udskrivningsmaade (LPR2 c_udm), 17 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Udskrevet/afsluttet til alment praktiserende læge
+
+`2`
+:   Udskrevet/afsluttet til praktiserende speciallæge
+
+`3`
+:   Udskrevet/afsluttet til eget heldøgnsafsnit eller eget deldøgnsafsnit
+
+`4`
+:   Ingen lægelig opfølgning (må kun anvendes for psykiatriske afdelinger)
+
+`5`
+:   Udskrevet/afsluttet til andet heldøgnsafsnit eller andet deldøgnsafsnit
+
+`6`
+:   Udskrevet/afsluttet til ambulatorium
+
+`7`
+:   Udeblevet (kun ambulante patienter)
+
+`8`
+:   Død
+
+`9`
+:   Uoplyst
+
+`A`
+:   Andet
+
+`B`
+:   Udskrevet/afsluttet til eget ambulatorium
+
+`C`
+:   Udskrevet/afsluttet til andet ambulatorium
+
+`E`
+:   Behandling i udlandet (hvor sygehus beslutter behandling i udlandet)
+
+`F`
+:   Afsluttet til sygehusafsnit
+
+`G`
+:   Afsluttet til sygehusafsnit, venteforløb
+
+`K`
+:   Afsluttet til sygehusafsnit (hjemmet)
+
+`L`
+:   Afsluttet til sygehusafsnit, venteforløb (hjemmet)
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_blok</code> Blokdiagnose (LPR2 c_blok), 7 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Medicinsk blok
+
+`2`
+:   Kirurgisk blok
+
+`5`
+:   Psykiatrisk blok
+
+`6`
+:   Laboratorie blok
+
+`8`
+:   Øvrige specialer
+
+`9`
+:   Andre specialer
+
+`99`
+:   Uden for specialer
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_eakt</code> Skade: aktivitet (LPR2 c_eakt), 7 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Idræt, sport og motion
+
+`2`
+:   Leg, hobby og and fritidsvirksomhed
+
+`3`
+:   Erhvervsarbejde
+
+`4`
+:   Vitalaktivitet
+
+`5`
+:   Ulønnet arbejde
+
+`8`
+:   Anden aktivitet
+
+`9`
+:   Ikke specificeret aktivitet
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_emek</code> Skade: mekanisme (LPR2 c_emek), 10 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Slag, stød grundet fald på samme niveau
+
+`1`
+:   Slag, stød grundet fald på trappe eller til lavere niveau
+
+`2`
+:   Slag, stød grundet kontakt med anden genstand, person eller dyr
+
+`3`
+:   Klemning, snit eller stik
+
+`4`
+:   Fremmedlegeme
+
+`5`
+:   Kvælning
+
+`6`
+:   Kemisk påvirkning
+
+`7`
+:   Termisk, elektrisk eller strålingspåvirkning
+
+`8`
+:   Akut overbelastning af legeme eler legemesdel
+
+`9`
+:   Anden og ukendt skadesmekanisme
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_emodpart</code> Skade: modpart (LPR2 c_emodpart), 10 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Ingen modpart
+
+`1`
+:   Til fods
+
+`2`
+:   Cykel
+
+`3`
+:   Knallert
+
+`4`
+:   Motorcykel eller scooter
+
+`5`
+:   Personbil
+
+`6`
+:   Varevogn
+
+`7`
+:   Lastbil, bus, m.m.
+
+`8`
+:   Anden transportform, modpart
+
+`9`
+:   Ikke specificeret transportform, modpart
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_epart</code> Skade: kropsdel (LPR2 c_epart), 9 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Til fods
+
+`2`
+:   Cykel
+
+`3`
+:   Knallert
+
+`4`
+:   Motorcykel eller scooter
+
+`5`
+:   Personbil
+
+`6`
+:   Varevogn
+
+`7`
+:   Lastbil, bus, m.m.
+
+`8`
+:   Anden transportform, tilskadekomne
+
+`9`
+:   Ikke specificeret transportform, tilskadekomne
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_ested</code> Skade: sted (LPR2 c_ested), 10 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Trafikområde
+
+`1`
+:   Boligområde
+
+`2`
+:   Produktions- og værkstedsområde
+
+`3`
+:   Butiks- handels- og serviceområde
+
+`4`
+:   Skole, offentlig administrations- og institutionsområde
+
+`5`
+:   Idræts- og sportsområdet
+
+`6`
+:   Forlystelses- og parkområdet
+
+`7`
+:   Fri natur
+
+`8`
+:   Hav, sø og vådområder
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_etraf</code> Skade: trafik (LPR2 c_etraf), 2 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Færdselsuheld
+
+`2`
+:   Ikke færdselsuheld
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_henm</code> Henvisningsmaade (LPR2 c_henm), 15 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Ingen henvisning
+
+`1`
+:   Henvist fra alment praktiserende læge
+
+`2`
+:   Henvist fra praktiserende speciallæge
+
+`3`
+:   Henvist fra eget heldøgnsafsnit eller eget deldøgnsafsnit
+
+`5`
+:   Henvist fra andet heldøgnsafsnit eller andet deldøgnsafsnit
+
+`6`
+:   Henvist fra skadestue eller ambulatorium
+
+`8`
+:   Herfødt
+
+`9`
+:   Uoplyst
+
+`A`
+:   Andet
+
+`B`
+:   Eget ambulatorium
+
+`C`
+:   Andet ambulatorium
+
+`D`
+:   Skadestue
+
+`E`
+:   Udlandet (kun direkte henvisninger)
+
+`F`
+:   Henvist fra sygehusafsnit
+
+`G`
+:   Henvist fra sygehusafsnit, venteforløb
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_kontaars</code> Kontaktaarsag (LPR2 c_kontaars), 9 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Sygdom og tilstand uden direkte sammenhæng med udefra påført læsion
+
+`2`
+:   Ulykke
+
+`3`
+:   Voldshandling
+
+`4`
+:   Selvmord/selvmordsforsøg
+
+`5`
+:   Senfølge
+
+`6`
+:   Komplet skaderegistrering foretages på efterfølgende kontakt
+
+`7`
+:   Komplet skaderegistrering foretaget på tidligere kontakt
+
+`8`
+:   Andet
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>sex_lpr</code> Koen in LPR2 (c_sex), 4 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Mand (to 2004)
+
+`2`
+:   Kvinde (to 2004)
+
+`M`
+:   Mand (2005-)
+
+`K`
+:   Kvinde (2005-)
+
+:::
+
+</details>
 
 - **`pattype`:** There are four codes, not six, and three of them changed meaning. Code `1` was Dagpatient until 1986 and Deldoegnspatient from 1987, and then stops entirely at the end of 2001. Code `2` was Natpatient until 1986 and Ambulant from 1987. Code `0` was Heldoegnspatient until 2001 and Indlagt patient from 2002. The register only started using `1`, `2` and `3` in 1994, so before that essentially every contact is `0`. Code `3` was discontinued at the end of 2013, and from 2014 an emergency-room visit arrives as `2` with an acute admission mode in `c_indm`. Reading `2` as outpatient across the whole register therefore mislabels night patients before 1987 and emergency visits after 2013.
 - **`icd10_sks`:** The D prefix is a Danish addition, not part of the WHO code. Matching WHO codes directly against LPR without allowing for it returns nothing. Do not carry the habit across to the cause-of-death registers: they hold the plain code, so stripping a D there removes the first real character instead.

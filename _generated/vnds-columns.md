@@ -2,20 +2,20 @@
 
 [All of VNDS on one page](registers/vnds.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `indud_kode` | character | code | Immigration or emigration |
-| `haend_dato` | date | date | Date of the migration event |
-| `indud_land` | character | code | Country migrated from or to |
+| **`pnr`** | Personal identifier | character | join key |
+| `indud_kode` | Immigration or emigration | character | code |
+| `haend_dato` | Date of the migration event | date | date |
+| `indud_land` | Country migrated from or to | character | code |
 
 <details>
 <summary>All other columns (2)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `cprtjek` | character | value | CPR check |
-| `cprtype` | character | value | CPR type |
+| `cprtjek` | CPR check | character | value |
+| `cprtype` | CPR type | character | value |
 
 </details>
 
@@ -30,9 +30,20 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `indud_kode` | `I` Indvandring, `U` Udvandring |
+<details class="rg-sys">
+<summary><code>indud_kode</code> Indud_kode (migration direction), 2 codes</summary>
+
+::: {.rg-values}
+
+`I`
+:   Indvandring
+
+`U`
+:   Udvandring
+
+:::
+
+</details>
 
 - **`indud_kode`:** Use `U` for censoring at emigration. People who never emigrated have no `U` event at all, so they are simply absent rather than carrying a missing date. Two caveats from the guide: CPR only has complete immigration and emigration data from 1971, so someone who immigrated before that has no event and looks resident since birth; and a move to Greenland is a status of its own in CPR rather than an emigration. Confirm the values on your own delivery.
 

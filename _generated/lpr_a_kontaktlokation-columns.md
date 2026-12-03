@@ -2,25 +2,25 @@
 
 [All of LPR_A_KONTAKTLOKATION on one page](registers/lpr_a_kontaktlokation.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `KONT_LOK_ENH` | character | code | Location SOR unit code |
+| `KONT_LOK_ENH` | Location SOR unit code | character | code |
 
 <details>
 <summary>All other columns (10)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`DW_EK_KONTAKT`** | character | join key | Contact identifier |
-| `DW_EK_KONTAKTLOKATION` | character | identifier | Contact location identifier |
-| `FLAG_FRAVAER` | character | code | Absence flag |
-| `KONT_LOK_ENH_HOVEDSPEC` | character | code | Location unit main specialty code |
-| `KONT_LOK_FRAVAER` | character | code | Location absence/leave code |
-| `KONT_LOK_FRAVAER_TEKST` | character | derived | Location absence/leave, text |
-| `KONT_LOK_INDB_TIDSPUNKT` | datetime | date | Location reporting time |
-| `KONT_LOK_INST` | character | code | Location institution code |
-| `KONT_LOK_SLUTTIDSPUNKT` | datetime | date | Location end |
-| `KONT_LOK_STARTTIDSPUNKT` | datetime | date | Location start |
+| **`DW_EK_KONTAKT`** | Contact identifier | character | join key |
+| `DW_EK_KONTAKTLOKATION` | Contact location identifier | character | identifier |
+| `FLAG_FRAVAER` | Absence flag | character | code |
+| `KONT_LOK_ENH_HOVEDSPEC` | Location unit main specialty code | character | code |
+| `KONT_LOK_FRAVAER` | Location absence/leave code | character | code |
+| `KONT_LOK_FRAVAER_TEKST` | Location absence/leave, text | character | derived |
+| `KONT_LOK_INDB_TIDSPUNKT` | Location reporting time | datetime | date |
+| `KONT_LOK_INST` | Location institution code | character | code |
+| `KONT_LOK_SLUTTIDSPUNKT` | Location end | datetime | date |
+| `KONT_LOK_STARTTIDSPUNKT` | Location start | datetime | date |
 
 - **`FLAG_FRAVAER`:** Whether this location row represents an absence/leave rather than a physical stay - see kont_lok_fravaer for the specific absence code.
 

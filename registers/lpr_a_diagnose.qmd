@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -59,32 +59,32 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`dw_ek_kontakt`** | character | join key | Contact identifier |
-| `diag_kode` | character | code | Diagnosis code |
-| `diag_kode_type` | character | code | Diagnosis type |
-| `senere_afkraeftet` | character | code | Later retracted |
-| `diag_kode_tekst` | character | value | Diagnosis code, text |
-| `year` | integer | date | Register year |
+| **`dw_ek_kontakt`** | Contact identifier | character | join key |
+| `diag_kode` | Diagnosis code | character | code |
+| `diag_kode_type` | Diagnosis type | character | code |
+| `senere_afkraeftet` | Later retracted | character | code |
+| `diag_kode_tekst` | Diagnosis code, text | character | value |
+| `year` | Register year | integer | date |
 
 :::
 
 <details>
 <summary>All other columns (6)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `diag_parent_kode` | character | code | Parent diagnosis code |
-| `lprindberetningssystem` | character | code | Reporting system |
-| `diag_kode_type_tekst` | character | value | Diagnosis type, text |
-| `diag_parent_kode_tekst` | character | value | Parent diagnosis code, text |
-| `diag_parent_kode_type` | character | code | Parent diagnosis type |
-| `diag_parent_kode_type_tekst` | character | value | Parent diagnosis type, text |
+| `diag_parent_kode` | Parent diagnosis code | character | code |
+| `lprindberetningssystem` | Reporting system | character | code |
+| `diag_kode_type_tekst` | Diagnosis type, text | character | value |
+| `diag_parent_kode_tekst` | Parent diagnosis code, text | character | value |
+| `diag_parent_kode_type` | Parent diagnosis type | character | code |
+| `diag_parent_kode_type_tekst` | Parent diagnosis type, text | character | value |
 
 :::
 
@@ -97,15 +97,48 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (3)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>icd10_sks</code> ICD-10, Danish SKS form (D-prefixed), not listed</summary>
 
-| Code system | Values |
-| --- | --- |
-| `icd10_sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
-| `lpr3_diagtype` | `A` Aktionsdiagnose, `B` Bidiagnose |
-| `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>lpr3_diagtype</code> Diagnosis type (LPR3 diag_kode_type), 2 codes</summary>
+
+::: {.rg-values}
+
+`A`
+:   Aktionsdiagnose
+
+`B`
+:   Bidiagnose
 
 :::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>lprindberetningssystem</code> Reporting system (LPR_A lprindberetningssystem), 4 codes</summary>
+
+::: {.rg-values}
+
+`LPR3`
+:   \ 
+
+`MiniPAS`
+:   \ 
+
+`LPR2`
+:   \ 
+
+`LPR1`
+:   \ 
+
+:::
+
+</details>
 
 - **`icd10_sks`:** The D prefix is a Danish addition, not part of the WHO code. Matching WHO codes directly against LPR without allowing for it returns nothing. Do not carry the habit across to the cause-of-death registers: they hold the plain code, so stripping a D there removes the first real character instead.
 - **`lpr3_diagtype`:** A (main) and B (secondary), plus add-on codes, which get their own rows and point to their diagnosis through diag_parent_kode and diag_parent_kode_type. G (grundmorbus) is LPR2 only and does not occur here. Run `count(diag_kode_type)` on your own delivery to see the exact strings before filtering.

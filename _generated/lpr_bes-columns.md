@@ -1,9 +1,9 @@
 <!-- Generated from schema/registers/lpr_bes.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
-| `d_ambdto` | date | date | Date of outpatient visit |
+| **`recnum`** | Contact identifier | character | join key |
+| `d_ambdto` | Date of outpatient visit | date | date |
 
 **Join key:** `recnum`.
 

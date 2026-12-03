@@ -2,75 +2,75 @@
 
 [All of DRG_SGHFORLOB on one page](registers/drg_sghforlob.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `adiag_drgsghf` | character | code | Action diagnosis of the hospital course |
-| `aktivitetsaar` | integer | date | Activity year |
-| `drg_drgsghf` | character | code | DRG group of the course after settlement rules |
-| **`id`** | character | join key | Unique row identifier |
-| `indtidspunkt_drgsghf` | datetime | date | Start of the hospital course |
-| `liggedage_drgsghf` | integer | value | Bed days the hospital course spans |
-| `pnr` | character | identifier | Personal identifier |
-| `pris_drg_drgsghf` | numeric | value | DRG tariff of the hospital course's DRG group |
-| `sygehus` | character | code | Hospital (SOR code) |
-| `totalpris_drgsghf` | numeric | value | Total price (price plus long-stay price) |
-| `udtidspunkt_drgsghf` | datetime | date | End of the hospital course |
+| `adiag_drgsghf` | Action diagnosis of the hospital course | character | code |
+| `aktivitetsaar` | Activity year | integer | date |
+| `drg_drgsghf` | DRG group of the course after settlement rules | character | code |
+| **`id`** | Unique row identifier | character | join key |
+| `indtidspunkt_drgsghf` | Start of the hospital course | datetime | date |
+| `liggedage_drgsghf` | Bed days the hospital course spans | integer | value |
+| `pnr` | Personal identifier | character | identifier |
+| `pris_drg_drgsghf` | DRG tariff of the hospital course's DRG group | numeric | value |
+| `sygehus` | Hospital (SOR code) | character | code |
+| `totalpris_drgsghf` | Total price (price plus long-stay price) | numeric | value |
+| `udtidspunkt_drgsghf` | End of the hospital course | datetime | date |
 
 <details>
 <summary>All other columns (50)</summary>
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `adiag_drgsgh_ind` | character | code | Action diagnosis on the first contact of the course |  |
-| `adiag_drgsgh_ud` | character | code | Action diagnosis on the last contact of the course |  |
-| `afslutningsmaade_drgsghf` | character | code | Mode of ending, from the last contact |  |
-| `alder_aar_drgsghf` | integer | value | Age in years at start of the course |  |
-| `alder_dage_drgsghf` | integer | value | Age in days at start of the course |  |
-| `antal_i_forlob` | integer | value | Number of contacts in the hospital course |  |
-| `betaler_drgsghf` | character | code | Payer (SKS code ALFB), from the last contact |  |
-| `betaler_kom_drgsghf` | character | code | Payer municipality |  |
-| `betaler_region_drgsghf` | character | code | Payer region |  |
-| `betalingsaftale_drgsghf` | character | code | Payment agreement (SKS code ALFA), from the heaviest contact |  |
-| `bo_kom_drgsghf` | character | code | Municipality of residence, as on the last contact |  |
-| `bo_kom_source_drgsghf` | character | code | Source of the municipality of residence |  |
-| `bo_region_drgsghf` | character | code | Region of residence, as on the last contact |  |
-| `cprtjek` | character | code | CPR check |  |
-| `cprtype` | character | code | CPR type |  |
-| `d90ua04_drgsghf` | integer | code | Marker: responsible department belongs to other specialties | 2021 to 2023 |
-| `d90ua05_drgsghf` | integer | code | Marker: all contacts fall under the research settlement rule (ALFA6) |  |
-| `drgkontakttype_drgsghf` | integer | code | DRG contact type of the course |  |
-| **`drgkontakt_id_ind`** | character | join key | Identifier of the first contact in the course |  |
-| **`drgkontakt_id_ud`** | character | join key | Identifier of the last contact in the course |  |
-| `drgsghforlob_type` | character | code | Hospital course type |  |
-| `drg_grouper_drgsghf` | character | code | DRG group from the grouper, for the whole course |  |
-| **`drg_kontakt_id_drgsghf`** | character | join key | Identifier of the contact that decides the course |  |
-| `henvisendeinstans_drgsghf` | character | code | Referring institution (SOR code) |  |
-| `henvisningsaarsag_drgsghf` | character | code | Referral reason |  |
-| `henvisningsmaade_drgsghf` | character | code | Referral mode |  |
-| `henvisningstidspunkt_drgsghf` | datetime | date | Referral received time |  |
-| `koen` | character | code | Sex |  |
-| `kontaktaarsag_drgsghf` | character | code | Contact reason, from the first contact |  |
-| `kontaktdage_drgsghf` | integer | value | Contact days |  |
-| `langliggerdage_drgsghf` | integer | value | Long-stay days (days beyond the trim point) |  |
-| `langliggerpris_drgsghf` | numeric | value | Long-stay price (long-stay rate times long-stay days) |  |
-| `lonsumafgift_langliggerpris` | numeric | value | Payroll tax on the long-stay price |  |
-| `lonsumafgift_pris_drgsghf` | numeric | value | Payroll tax on the DRG tariff |  |
-| `maaned_drgsghf` | integer | date | Activity month |  |
-| `mdc_drgsghf` | character | code | Major Diagnostic Category of the course's action diagnosis |  |
-| `mrk_kirurgi` | integer | code | Marker: surgical activity | 2022 to 2025 |
-| `mrk_naerhed_1` | integer | code | Marker: proximity financing goal 1 |  |
-| `mrk_naerhed_2` | integer | code | Marker: proximity financing goal 2 |  |
-| `mrk_naerhed_4` | integer | code | Marker: proximity financing goal 4 |  |
-| `prioritet_drgsghf` | character | code | Priority, from the first contact |  |
-| `regel_drgsghf` | character | code | Grouping rule that produced the result |  |
-| `rtc_drgsghf` | integer | code | Grouper return code |  |
-| `specialiseringsniveau_drgsghf` | character | code | Specialisation level (SKS code ALFC), from the heaviest contact |  |
-| `sygdomsforlob_id` | character | code | Disease course identifier |  |
-| `sygehustype` | character | code | Hospital type |  |
-| `sygehus_region` | character | code | Region of the hospital |  |
-| `trimpunkt_drgsghf` | integer | value | Trim point of the course's DRG group |  |
-| `varighed_time_drgsghf` | integer | value | Duration of the course in whole hours | 2022 to 2025 |
-| `varighed_time_type_drgsghf` | character | code | Duration class of the course | 2022 to 2025 |
+| `adiag_drgsgh_ind` | Action diagnosis on the first contact of the course | character | code |  |
+| `adiag_drgsgh_ud` | Action diagnosis on the last contact of the course | character | code |  |
+| `afslutningsmaade_drgsghf` | Mode of ending, from the last contact | character | code |  |
+| `alder_aar_drgsghf` | Age in years at start of the course | integer | value |  |
+| `alder_dage_drgsghf` | Age in days at start of the course | integer | value |  |
+| `antal_i_forlob` | Number of contacts in the hospital course | integer | value |  |
+| `betaler_drgsghf` | Payer (SKS code ALFB), from the last contact | character | code |  |
+| `betaler_kom_drgsghf` | Payer municipality | character | code |  |
+| `betaler_region_drgsghf` | Payer region | character | code |  |
+| `betalingsaftale_drgsghf` | Payment agreement (SKS code ALFA), from the heaviest contact | character | code |  |
+| `bo_kom_drgsghf` | Municipality of residence, as on the last contact | character | code |  |
+| `bo_kom_source_drgsghf` | Source of the municipality of residence | character | code |  |
+| `bo_region_drgsghf` | Region of residence, as on the last contact | character | code |  |
+| `cprtjek` | CPR check | character | code |  |
+| `cprtype` | CPR type | character | code |  |
+| `d90ua04_drgsghf` | Marker: responsible department belongs to other specialties | integer | code | 2021 to 2023 |
+| `d90ua05_drgsghf` | Marker: all contacts fall under the research settlement rule (ALFA6) | integer | code |  |
+| `drgkontakttype_drgsghf` | DRG contact type of the course | integer | code |  |
+| **`drgkontakt_id_ind`** | Identifier of the first contact in the course | character | join key |  |
+| **`drgkontakt_id_ud`** | Identifier of the last contact in the course | character | join key |  |
+| `drgsghforlob_type` | Hospital course type | character | code |  |
+| `drg_grouper_drgsghf` | DRG group from the grouper, for the whole course | character | code |  |
+| **`drg_kontakt_id_drgsghf`** | Identifier of the contact that decides the course | character | join key |  |
+| `henvisendeinstans_drgsghf` | Referring institution (SOR code) | character | code |  |
+| `henvisningsaarsag_drgsghf` | Referral reason | character | code |  |
+| `henvisningsmaade_drgsghf` | Referral mode | character | code |  |
+| `henvisningstidspunkt_drgsghf` | Referral received time | datetime | date |  |
+| `koen` | Sex | character | code |  |
+| `kontaktaarsag_drgsghf` | Contact reason, from the first contact | character | code |  |
+| `kontaktdage_drgsghf` | Contact days | integer | value |  |
+| `langliggerdage_drgsghf` | Long-stay days (days beyond the trim point) | integer | value |  |
+| `langliggerpris_drgsghf` | Long-stay price (long-stay rate times long-stay days) | numeric | value |  |
+| `lonsumafgift_langliggerpris` | Payroll tax on the long-stay price | numeric | value |  |
+| `lonsumafgift_pris_drgsghf` | Payroll tax on the DRG tariff | numeric | value |  |
+| `maaned_drgsghf` | Activity month | integer | date |  |
+| `mdc_drgsghf` | Major Diagnostic Category of the course's action diagnosis | character | code |  |
+| `mrk_kirurgi` | Marker: surgical activity | integer | code | 2022 to 2025 |
+| `mrk_naerhed_1` | Marker: proximity financing goal 1 | integer | code |  |
+| `mrk_naerhed_2` | Marker: proximity financing goal 2 | integer | code |  |
+| `mrk_naerhed_4` | Marker: proximity financing goal 4 | integer | code |  |
+| `prioritet_drgsghf` | Priority, from the first contact | character | code |  |
+| `regel_drgsghf` | Grouping rule that produced the result | character | code |  |
+| `rtc_drgsghf` | Grouper return code | integer | code |  |
+| `specialiseringsniveau_drgsghf` | Specialisation level (SKS code ALFC), from the heaviest contact | character | code |  |
+| `sygdomsforlob_id` | Disease course identifier | character | code |  |
+| `sygehustype` | Hospital type | character | code |  |
+| `sygehus_region` | Region of the hospital | character | code |  |
+| `trimpunkt_drgsghf` | Trim point of the course's DRG group | integer | value |  |
+| `varighed_time_drgsghf` | Duration of the course in whole hours | integer | value | 2022 to 2025 |
+| `varighed_time_type_drgsghf` | Duration class of the course | character | code | 2022 to 2025 |
 
 - **`d90ua04_drgsghf`:** Not defined in SDS's documentation for tariff system 2025. DST lists the column for 2021 to 2023 here and for 2021 to 2024 in DRG_KONTAKTER. See the note on `d90ua04` there.
 - **`d90ua05_drgsghf`:** SDS: taken from the first contact if all contacts in the course fall under the settlement rule.
@@ -109,10 +109,30 @@
 <details>
 <summary>Value sets for the coded columns (2)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `icd10_sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
-| `koen` | `1` Mand, `2` Kvinde, `9` Uoplyst |
+<details class="rg-sys">
+<summary><code>icd10_sks</code> ICD-10, Danish SKS form (D-prefixed), not listed</summary>
+
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>koen</code> Køn (sex), 3 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Mand
+
+`2`
+:   Kvinde
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
 
 - **`icd10_sks`:** The D prefix is a Danish addition, not part of the WHO code. Matching WHO codes directly against LPR without allowing for it returns nothing. Do not carry the habit across to the cause-of-death registers: they hold the plain code, so stripping a D there removes the first real character instead.
 - **`koen`:** DST's classification KOEN_V1_1980 also defines `9` for not stated, which a delivery may not contain but a value set should. Sex is taken from the tenth digit of the CPR number: even is female, odd is male.

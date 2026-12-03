@@ -91,10 +91,10 @@ type, number of groups, paired/unpaired and distribution.
 New to the concepts? Expand them under [Concepts in
 brief](#concepts-in-brief-click-to-expand) at the bottom.
 
-::: {.panel-tabset}
+::: {.panel-tabset .column-page-right}
 #### Numeric / continuous data
 
-<div class="table-responsive">
+::: {.ref-table .rg-wide}
 <table class="table">
 <thead>
 <tr><th>Analysis type</th><th>Paired?</th><th>Purpose</th><th>Parametric?</th><th>Test</th><th>Assumptions</th><th>R</th></tr>
@@ -148,15 +148,15 @@ brief](#concepts-in-brief-click-to-expand) at the bottom.
 <td>Parametric</td><td>Pearson correlation</td><td>Linear relationship; normal; independent</td><td><code>cor.test(x, y)</code></td>
 </tr>
 <tr>
-<td>Nonparametric</td><td>Spearman rank correlation</td><td>Monotonic relationship; independent</td><td><code>cor.test(x, y, method = "spearman")</code></td>
+<td>Nonparametric</td><td>Spearman rank correlation</td><td>Monotonic relationship; independent</td><td>`cor.test(x, y, method = "spearman")`</td>
 </tr>
 </tbody>
 </table>
-</div>
+:::
 
 #### Binary / dichotomous data
 
-<div class="table-responsive">
+::: {.ref-table .rg-wide}
 <table class="table">
 <thead>
 <tr><th>Analysis type</th><th>Paired?</th><th>Purpose</th><th>Parametric?</th><th>Test</th><th>Assumptions</th><th>R</th></tr>
@@ -183,7 +183,7 @@ brief](#concepts-in-brief-click-to-expand) at the bottom.
 <td>Regression</td>
 <td>Unpaired</td>
 <td>Binary regression for relative risk</td>
-<td>Parametric</td><td>Log-binomial regression</td><td>Binomial; probability modelled by covariates</td><td><code>glm(y ~ x, family = binomial(link = "log"))</code></td>
+<td>Parametric</td><td>Log-binomial regression</td><td>Binomial; probability modelled by covariates</td><td>`glm(y ~ x, family = binomial(link = "log"))`</td>
 </tr>
 <tr>
 <td>Regression</td>
@@ -205,7 +205,7 @@ brief](#concepts-in-brief-click-to-expand) at the bottom.
 </tr>
 </tbody>
 </table>
-</div>
+:::
 
 \* *Chi-square, Fisher's exact, McNemar and the binomial test are called
 **nonparametric** in many textbooks (they assume no normal distribution). Here
@@ -225,7 +225,7 @@ logistic regression is explained in [Regression](regression.qmd).*
 
 #### Time to event
 
-<div class="table-responsive">
+::: {.ref-table .rg-wide}
 <table class="table">
 <thead>
 <tr><th>Analysis type</th><th>Paired?</th><th>Purpose</th><th>Parametric?</th><th>Test</th><th>Assumptions</th><th>R</th></tr>
@@ -263,7 +263,7 @@ logistic regression is explained in [Regression](regression.qmd).*
 </tr>
 </tbody>
 </table>
-</div>
+:::
 :::
 
 ::: {.callout-tip}

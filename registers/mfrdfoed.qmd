@@ -51,7 +51,7 @@ This register is closed. Check that it still covers your period.
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -64,39 +64,39 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`FK_MFR`** | character | join key |  |
-| `LEVENDE_ELLER_DOEDFOEDT` | character | code |  |
+| **`FK_MFR`** |  | character | join key |
+| `LEVENDE_ELLER_DOEDFOEDT` |  | character | code |
 
 :::
 
 <details>
 <summary>All other columns (17)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`CPR_MODER`** | character | join key |  |
-| **`CPR_FADER`** | character | join key |  |
-| `FOEDSELSDATO` | date | date |  |
-| `FOEDSELSKLOKKESLAET` | character | value |  |
-| `KOEN_BARN` | character | code |  |
-| `BARNSNUMMER_FLERFOLDSFOEDSEL` | numeric | value |  |
-| `GESTATIONSALDER_UGER` | numeric | value |  |
-| `GESTATIONSALDER_DAGE_EFTER_UGER` | numeric | value |  |
-| `FOSTERPRAESENTATION` | character | code |  |
-| `VAEGT_BARN` | numeric | value |  |
-| `LAENGDE_BARN` | numeric | value |  |
-| `HOVEDOMFANG` | numeric | value |  |
-| `ABDOMINALOMFANG` | numeric | value |  |
-| `PLACENTAVAEGT` | numeric | value |  |
-| `MISDANNELSER` | character | code |  |
-| `SYGEHUS` | character | code |  |
-| `BEMAERKNING` | character | value |  |
+| **`CPR_MODER`** |  | character | join key |
+| **`CPR_FADER`** |  | character | join key |
+| `FOEDSELSDATO` |  | date | date |
+| `FOEDSELSKLOKKESLAET` |  | character | value |
+| `KOEN_BARN` |  | character | code |
+| `BARNSNUMMER_FLERFOLDSFOEDSEL` |  | numeric | value |
+| `GESTATIONSALDER_UGER` |  | numeric | value |
+| `GESTATIONSALDER_DAGE_EFTER_UGER` |  | numeric | value |
+| `FOSTERPRAESENTATION` |  | character | code |
+| `VAEGT_BARN` |  | numeric | value |
+| `LAENGDE_BARN` |  | numeric | value |
+| `HOVEDOMFANG` |  | numeric | value |
+| `ABDOMINALOMFANG` |  | numeric | value |
+| `PLACENTAVAEGT` |  | numeric | value |
+| `MISDANNELSER` |  | character | code |
+| `SYGEHUS` |  | character | code |
+| `BEMAERKNING` |  | character | value |
 
 :::
 

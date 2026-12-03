@@ -51,7 +51,7 @@ This register is closed. Check that it still covers your period.
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -64,52 +64,52 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`FK_MFR`** | character | join key |  |
+| **`FK_MFR`** |  | character | join key |
 
 :::
 
 <details>
 <summary>All other columns (31)</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-last-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols .nowrap-last-col}
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| **`CPR_MODER`** | character | join key |  |  |
-| `FOEDSELSDATO` | date | date |  |  |
-| `FOEDSELSKLOKKESLAET` | character | value |  |  |
-| `KOEN_BARN` | character | code |  |  |
-| `LEVENDE_ELLER_DOEDFOEDT` | character | code |  |  |
-| `ENKELT_ELLER_FLERFOLDSFOEDSEL` | character | code |  |  |
-| `BARNSNUMMER_FLERFOLDSFOEDSEL` | numeric | value |  | 1997 to 2008 |
-| `GESTATIONSALDER_UGER` | numeric | value |  |  |
-| `GESTATIONSALDER_DAGE_EFTER_UGER` | numeric | value |  |  |
-| `TERMINSDATO` | date | date |  |  |
-| `PARITET` | numeric | value |  |  |
-| `NORMAL_GRAVIDITET` | character | code |  | 2002 to 2018 |
-| `RISIKOFAKTORER` | character | value |  |  |
-| `RYGERSTATUS_MODER` | character | code |  |  |
-| `VAEGT_BARN` | numeric | value |  |  |
-| `LAENGDE_BARN` | numeric | value |  |  |
-| `HOVEDOMFANG` | numeric | value |  |  |
-| `ABDOMINALOMFANG` | numeric | value |  |  |
-| `PLACENTAVAEGT` | numeric | value |  |  |
-| `APGARSCORE_EFTER5MINUTTER` | numeric | value |  |  |
-| `TEGN_PAA_ASPHXI` | character | code |  |  |
-| `FOSTERPRAESENTATION` | character | code |  |  |
-| `MISDANNELSER` | character | code |  |  |
-| `AMNITOMI_UNDER_FOEDSEL_HSP` | character | code | AMNITOMI_UNDER_FOEDSEL_HSP |  |
-| `EPISIOTOMI` | character | code |  |  |
-| `FOEDSELSKODER` | character | code |  |  |
-| `BESOEGHOSJORDEMODER` | character | value |  |  |
-| `BESOEGHOSLAEGE` | character | value |  |  |
-| `BESOEGHOSSPECIALLAEGE` | character | value |  |  |
-| `INSTITUTION_INTERN` | character | code |  |  |
-| `TIMES` | numeric | value |  |  |
+| **`CPR_MODER`** |  | character | join key |  |
+| `FOEDSELSDATO` |  | date | date |  |
+| `FOEDSELSKLOKKESLAET` |  | character | value |  |
+| `KOEN_BARN` |  | character | code |  |
+| `LEVENDE_ELLER_DOEDFOEDT` |  | character | code |  |
+| `ENKELT_ELLER_FLERFOLDSFOEDSEL` |  | character | code |  |
+| `BARNSNUMMER_FLERFOLDSFOEDSEL` |  | numeric | value | 1997 to 2008 |
+| `GESTATIONSALDER_UGER` |  | numeric | value |  |
+| `GESTATIONSALDER_DAGE_EFTER_UGER` |  | numeric | value |  |
+| `TERMINSDATO` |  | date | date |  |
+| `PARITET` |  | numeric | value |  |
+| `NORMAL_GRAVIDITET` |  | character | code | 2002 to 2018 |
+| `RISIKOFAKTORER` |  | character | value |  |
+| `RYGERSTATUS_MODER` |  | character | code |  |
+| `VAEGT_BARN` |  | numeric | value |  |
+| `LAENGDE_BARN` |  | numeric | value |  |
+| `HOVEDOMFANG` |  | numeric | value |  |
+| `ABDOMINALOMFANG` |  | numeric | value |  |
+| `PLACENTAVAEGT` |  | numeric | value |  |
+| `APGARSCORE_EFTER5MINUTTER` |  | numeric | value |  |
+| `TEGN_PAA_ASPHXI` |  | character | code |  |
+| `FOSTERPRAESENTATION` |  | character | code |  |
+| `MISDANNELSER` |  | character | code |  |
+| `AMNITOMI_UNDER_FOEDSEL_HSP` | AMNITOMI_UNDER_FOEDSEL_HSP | character | code |  |
+| `EPISIOTOMI` |  | character | code |  |
+| `FOEDSELSKODER` |  | character | code |  |
+| `BESOEGHOSJORDEMODER` |  | character | value |  |
+| `BESOEGHOSLAEGE` |  | character | value |  |
+| `BESOEGHOSSPECIALLAEGE` |  | character | value |  |
+| `INSTITUTION_INTERN` |  | character | code |  |
+| `TIMES` |  | numeric | value |  |
 
 :::
 

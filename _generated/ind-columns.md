@@ -2,259 +2,259 @@
 
 [All of IND on one page](registers/ind.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |  |
-| `perindkialt_13` | numeric | value | Total personal income excluding imputed rent |  |
-| `loenmv_13` | numeric | value | Total wage income |  |
-| `erhvervsindk_13` | numeric | value | Earned income: wages and net profit from self-employment, including certain fees |  |
-| `dispon_13` | numeric | value | Disposable income |  |
-| `aekvivadisp_13` | numeric | value | Equivalised disposable income | 1987 to 2025 |
-| `beskst13` | integer | code | Main source of income |  |
-| `pre_socio` | integer | code | Socioeconomic classification (preliminary version of socio13) |  |
-| `year` | integer | date | Register year |  |
+| **`pnr`** | Personal identifier | character | join key |  |
+| `perindkialt_13` | Total personal income excluding imputed rent | numeric | value |  |
+| `loenmv_13` | Total wage income | numeric | value |  |
+| `erhvervsindk_13` | Earned income: wages and net profit from self-employment, including certain fees | numeric | value |  |
+| `dispon_13` | Disposable income | numeric | value |  |
+| `aekvivadisp_13` | Equivalised disposable income | numeric | value | 1987 to 2025 |
+| `beskst13` | Main source of income | integer | code |  |
+| `pre_socio` | Socioeconomic classification (preliminary version of socio13) | integer | code |  |
+| `year` | Register year | integer | date |  |
 
 <details>
 <summary>All other columns (236)</summary>
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `adagp` | numeric | value | Sickness and maternity benefit paid by municipalities, excluding the self-employed |  |
-| `adagpagn` | numeric | value | Sickness benefit paid by the employer | 2002 to 2025 |
-| `afhform` | numeric | value | Gains and losses on disposal of assets and other unclassified capital income, excluding share income and business capital income | 1983 to 2025 |
-| `aindk94` | numeric | value | Wages etc. (income liable to labour market contribution, with preliminary tax withheld before payment) | 1994 to 2025 |
-| `akapskl` | numeric | value | Business capital income other than interest income, excluding foreign capital income | 2002 to 2025 |
-| `akihubs` | numeric | value | Dividends from Danish shares with dividend tax withheld | 1997 to 2025 |
-| `akiihubs` | numeric | value | Gains and losses on Danish shares and investment fund certificates, and dividends or distributions without dividend tax withheld | 1997 to 2025 |
-| `aktieindk` | numeric | value | Dividends and gains or losses on shares and certain share-based investment fund certificates |  |
-| `aktiudl` | numeric | value | Dividends from foreign shares and certain gains and losses on foreign shares | 1995 to 2025 |
-| `aktkoeb` | numeric | value | Share option remuneration, taxable | 2002 to 2025 |
-| `alder_ult_ink` | integer | value | Age at 31 December of the income year |  |
-| `amtssk` | numeric | value | County tax | 1980 to 2006 |
-| `andakas` | numeric | value | Other support from unemployment insurance funds | 1994 to 2025 |
-| `andbistandyd` | numeric | value | Other benefits from municipalities and unemployment insurance funds | 1980 to 2013 |
-| `andfrad` | numeric | value | Deductions in personal income | 2002 to 2025 |
-| `andoverforsel` | numeric | value | Other transfers (student grants, housing benefit and child benefit) | 1984 to 2013 |
-| `ankapper` | numeric | value | Other capital income than interest income, excluding business and certain foreign capital income | 2002 to 2025 |
-| `anperind` | numeric | value | Other personal income | 1997 to 2025 |
-| `anudlak` | numeric | value | Gains and losses on foreign shares not covered by a tax relief rule | 1997 to 2025 |
-| `arbbidmvalm` | numeric | value | Labour market contribution and special pension contribution on earned income | 1994 to 2025 |
-| `arbfors` | numeric | value | Unemployment insurance, union fees, and early retirement and flexible benefit contributions (box 52) | 1984 to 2025 |
-| `arblhu` | numeric | value | Unemployment benefit |  |
-| `arblhumv` | numeric | value | Unemployment benefit and training allowance |  |
-| `askpli` | numeric | value | Other A-income not liable to labour market contribution | 2002 to 2025 |
-| `atpabes` | numeric | value | ATP contributions at rate A for an employment, employee and employer share together | 1997 to 2025 |
-| `atpbbes` | numeric | value | ATP contribution at rate B for an employment | 1997 to 2025 |
-| `atpcbes` | numeric | value | ATP contribution at rate C for an employment | 1997 to 2025 |
-| `atpdbes` | numeric | value | ATP contribution at rate D for an employment (from 2009) | 2006 to 2025 |
-| `atpebes` | numeric | value | ATP contribution at rate E for an employment (from 2010) | 2010 to 2025 |
-| `atpfbes` | numeric | value | ATP contribution at rate F for an employment (from 2011) | 2011 to 2025 |
-| `atpsaml` | numeric | value | Total ATP contribution for the year | 1997 to 2025 |
-| `bankakt` | numeric | value | Bank deposits at 31 December | 1995 to 2025 |
-| `bankgaeld` | numeric | value | Debt to banks etc. at 31 December | 1987 to 2025 |
-| `barnep` | numeric | value | Unemployment benefit paid during childcare leave | 1994 to 2013 |
-| `bdagp` | numeric | value | Sickness and maternity benefit paid by municipalities to the self-employed |  |
-| `befordr` | numeric | value | Declared commuting deduction | 1984 to 2025 |
-| `beskst` | integer | code | Employment status, 1980-2001 | 1980 to 2001 |
-| `beskst02` | integer | code | Employment status, 2002-2013 | 2002 to 2013 |
-| `bosboern` | numeric | value | Housing benefit and child benefit | 2002 to 2025 |
-| `brutto` | numeric | value | Taxable gross income before deductions (1980-2013) | 1980 to 2013 |
-| `bunska` | numeric | value | Calculated basic state tax | 1994 to 2025 |
-| `corfryns` | numeric | value | Taxable value of fringe benefits from employment | 1993 to 2025 |
-| `corloen` | numeric | value | Cash wages from the tax authority's wage reporting registers | 2002 to 2025 |
-| `cprtjek` | character | code | CPR check |  |
-| `cprtype` | character | code | CPR type |  |
-| `dagpenge_kontant_13` | numeric | value | Unemployment benefit and social assistance etc., total |  |
-| `daktie` | numeric | value | Dividends and gains or losses on Danish shares and certain share-based investment fund certificates | 2002 to 2025 |
-| `delpens` | numeric | value | Partial pension | 1988 to 2005 |
-| `dispon_ny` | numeric | value | Disposable income, before the 2013 revision | 1980 to 2013 |
-| `dspsum` | numeric | value | Special pension contribution | 1998 to 2008 |
-| `eftlevhj` | numeric | value | Survivor's assistance | 2000 to 2025 |
-| `eftloen` | numeric | value | Early retirement pay (including flexible benefit from 2009) |  |
-| `ejd_skat_ejer_bolig` | numeric | value | Property tax (land tax) for home owners | 2010 to 2025 |
-| `ejd_skat_lejer_bolig` | numeric | value | Property tax (land tax) for tenants | 2010 to 2025 |
-| `ejendomsvurdering` | numeric | value | Cash value of property in Denmark owned at 31 December | 1994 to 2025 |
-| `ejvskat` | numeric | value | Property value tax | 2000 to 2025 |
-| `erhvervsindk` | numeric | value | Earned income, before the 2013 revision | 1994 to 2013 |
-| `erhvervsindk_gl` | numeric | value | Earned income, old definition | 1980 to 2013 |
-| `etabhui` | numeric | value | Deposits to establishment account (box 57) | 1984 to 2025 |
-| `fagfkdb` | numeric | value | Union fees, deductible amount | 1993 to 2025 |
-| `ferie_dagpenge` | numeric | value | Unemployment benefit paid to fund members on holiday | 2009 to 2025 |
-| `flexlon_tilskud` | numeric | value | Flexible wage subsidy | 2013 to 2025 |
-| `flexyd` | numeric | value | Flexible benefit | 2010 to 2025 |
-| `folkefortid_13` | numeric | value | Old-age and disability pension etc. |  |
-| `form` | numeric | value | Net wealth for tax purposes at year end, excluding pension wealth | 1980 to 1997 |
-| `formrest_ny05` | numeric | value | Net residual wealth at year end, excluding pension wealth | 1997 to 2025 |
-| `formueindk_brutto` | numeric | value | Interest income and realised gains or losses on securities, excluding imputed rent |  |
-| `formueindk_ny` | numeric | value | Total capital income including imputed rent, before the 2013 revision | 1980 to 2013 |
-| `fosfufrd` | numeric | value | Pension contributions to private instalment pension schemes, deductible part |  |
-| `fradrag` | numeric | value | Total calculated deductions from taxable income |  |
-| `fradragbes` | numeric | value | Employment deduction | 2007 to 2025 |
-| `frdudl` | numeric | value | Tax deductions for income from abroad eligible for relief | 2002 to 2025 |
-| `friofbef` | numeric | code | Indicator for free public transport card | 1996 to 2025 |
-| `gaeld_til_off` | numeric | value | Interest-bearing arrears to the tax authority | 2013 to 2016 |
-| `gevafkap` | numeric | value | Recaptured depreciation and capital income from certain gains and losses | 1996 to 2025 |
-| `gron_check` | numeric | value | Green cheque, compensation for green taxes | 2010 to 2025 |
-| `haedgavs` | numeric | value | Honorary gifts etc. without labour market contribution or preliminary tax | 1996 to 2025 |
-| `honny` | numeric | value | Fee remuneration liable to labour market contribution | 1994 to 2025 |
-| `indbeeft` | numeric | value | Payments into early retirement (early retirement contribution) | 1999 to 2025 |
-| `indestpi` | numeric | value | Deposits in banks etc., market value of bonds and mortgage deeds in custody at 31 December | 1983 to 2025 |
-| `indskib` | numeric | value | Net income from ship shares, including wind turbines covered by the share rules | 1986 to 2025 |
-| `intgrayd` | numeric | value | Integration benefit for refugees, social assistance to foreigners | 1999 to 2025 |
-| `invudl` | numeric | value | Distribution from investment funds with dividend tax withheld | 1991 to 2025 |
-| `jubjub` | numeric | value | Anniversary bonus and severance pay excluding pension | 2002 to 2025 |
-| `kapindkp` | numeric | value | Taxable capital income calculated by the tax authority | 1987 to 2025 |
-| `kapitialt` | numeric | value | Total capital income excluding share income | 2002 to 2025 |
-| `kapitpriv` | numeric | value | Total capital income excluding share income and business capital income | 2002 to 2025 |
-| `kapitvirk` | numeric | value | Total business capital income | 2002 to 2025 |
-| `kappens` | numeric | value | Deduction from personal income for private capital pension and capital insurance | 1987 to 2013 |
-| `kapvaers` | numeric | value | Reserve fund distributions from credit associations and capital value increases of capital-type pension schemes | 1993 to 2025 |
-| `khflygt` | numeric | value | Activation benefit, social assistance recipients | 1994 to 2025 |
-| `kiskat` | numeric | value | Church tax for members of the national church |  |
-| `kmskat` | numeric | value | Municipal tax |  |
-| `koejd` | numeric | value | Cash value of property in Denmark owned at 31 December | 1983 to 2025 |
-| `kom_res_forlob` | numeric | value | Municipal resource programme, resource programme benefit | 2013 to 2025 |
-| `kontanthj_13` | numeric | value | Social assistance (maintenance) | 1994 to 2025 |
-| `konthj` | numeric | value | Taxable social assistance (maintenance) | 1994 to 2025 |
-| `kontskfri` | numeric | value | Tax-free social assistance | 2002 to 2025 |
-| `kont_gl` | numeric | value | Social assistance 1980-1993 | 1980 to 1993 |
-| `korstoett` | numeric | value | Housing support and housing benefit | 1984 to 2025 |
-| `korydial` | numeric | value | Child benefit and family allowance paid, scaled to a full calendar year | 1984 to 2025 |
-| `kursakt` | numeric | value | Market value of Danish shares and investment fund certificates in custody at 31 December | 1984 to 2025 |
-| `kursgevinster` | numeric | value | Capital gains | 2019 to 2025 |
-| `kursusg` | numeric | value | Allowance for courses and travel in labour market training and single subjects | 1994 to 2025 |
-| `ledighedsydelse` | numeric | value | Benefit paid to unemployed people assigned to flexible jobs | 2005 to 2025 |
-| `lejev_egen_bolig` | numeric | value | Imputed rent of own home |  |
-| `lejindt` | numeric | value | Taxable net rental income from renting out a home part of the year, and summer house and room rental | 1993 to 2025 |
-| `lignfrdp` | numeric | value | Assessment deductions | 1987 to 2025 |
-| `loenmio` | numeric | value | Other employee expenses (box 58) | 1984 to 2025 |
-| `loenmv` | numeric | value | Total wage income, before the 2013 revision | 1980 to 2013 |
-| `loenskpl` | numeric | value | Taxable wage income including fringe benefits and taxable wages from abroad | 2002 to 2025 |
-| `mllska` | numeric | value | Calculated middle-bracket state tax | 1994 to 2009 |
-| `netovskud` | numeric | value | Net profit from self-employment, before capital income and expenses, before the 2013 revision | 1994 to 2013 |
-| `netovskud_13` | numeric | value | Net profit from self-employment (from 1987 after capital income and expenses) |  |
-| `netovskud_gl` | numeric | value | Net profit from self-employment, before capital income and expenses, old definition | 1980 to 2013 |
-| `nystgr` | character | code | Occupational grouping, 1980-1995 | 1980 to 1995 |
-| `oblakt` | numeric | value | Market value of bonds in custody (assets) at 31 December | 1995 to 2025 |
-| `oblgaeld` | numeric | value | Market value of bond debt at 31 December | 1995 to 2025 |
-| `offpens` | numeric | value | Old-age and disability pension |  |
-| `offpens_efterlon_13` | numeric | value | Old-age and disability pension, heating aid, early retirement pay and flexible benefit |  |
-| `off_overforsel_13` | numeric | value | Public transfers |  |
-| `omfang` | character | code | Extent of tax liability |  |
-| `omfskpl` | numeric | code | Code for the extent of tax liability, 1980-2001 | 1980 to 2001 |
-| `overforsindk` | numeric | value | Transfer income including payments from pension funds, instalment pensions etc. | 1980 to 2013 |
-| `overg` | numeric | value | Transitional benefit | 1994 to 2006 |
-| `ovrig_dagpenge_akas_13` | numeric | value | All payments from unemployment insurance funds except early retirement, transitional benefit, unemployment benefit and similar |  |
-| `ovrig_kontanthjalp_13` | numeric | value | Activation, unemployment and rehabilitation benefits etc. | 1983 to 2025 |
-| `ovrig_overforsel_13` | numeric | value | Other transfers (student grants, housing benefit, green cheque and child benefit) | 1983 to 2025 |
-| `ovskejd` | numeric | value | Imputed rent of own home (calculated by the tax authority) | 1980 to 1999 |
-| `ovskejd02_ny` | numeric | value | Imputed rent of own home, 1984-2006 | 1984 to 2006 |
-| `ovskejd07` | numeric | value | Imputed rent of own home, 2007-2013 | 2007 to 2013 |
-| `pantakt` | numeric | value | Market value of mortgage deeds in custody (assets) at 31 December | 1995 to 2025 |
-| `pantgaeld` | numeric | value | Mortgage deed debt at 31 December | 1987 to 2025 |
-| `pasboern` | numeric | value | Benefits from municipalities other than social assistance, activation, rehabilitation, introduction benefit and survivor's assistance | 1994 to 2004 |
-| `penbpa` | numeric | value | Pension payments liable to labour market contribution | 1994 to 2025 |
-| `penbpb` | numeric | value | Pension payments from former employers, not liable to labour market contribution | 1994 to 2025 |
-| `pensblb2` | numeric | value | Pension paid by an insurance company or bank | 1990 to 2025 |
-| `pensblb7` | numeric | value | Pension from a pension fund | 1991 to 2025 |
-| `perindkialt` | numeric | value | Total personal income excluding imputed rent, before deduction of interest expenses, before the 2013 revision | 1980 to 2013 |
-| `perindkp` | numeric | value | Taxable personal income calculated by the tax authority | 1987 to 2025 |
-| `peroevrigformue` | numeric | value | Share income, profit or loss from ship shares, summer house rental income etc., before the 2013 revision | 1980 to 2013 |
-| `peroevrigformue_13` | numeric | value | Share income, profit or loss from ship shares, summer house rental income etc., 2013 definition |  |
-| `persamlinknetrent_ny` | numeric | value | Total income including imputed rent less deductible interest expenses, before the 2013 revision | 1980 to 2013 |
-| `personindk` | numeric | value | Total personal income without capital income, before deduction of labour market contribution and special pension contribution |  |
-| `pfrdkm` | numeric | value | Personal allowance for municipality, county or health contribution, and church tax | 1983 to 2025 |
-| `pfrdst` | numeric | value | Personal allowance for state tax |  |
-| `privat_pension_13` | numeric | value | Private pensions paid out | 1991 to 2025 |
-| `qaktie` | numeric | value | Value of share option remuneration | 2002 to 2025 |
-| `qaktivf` | numeric | value | Total assets at year end excluding pension wealth | 1980 to 2005 |
-| `qaktivf_ny05` | numeric | value | Assets at year end excluding pension wealth | 1995 to 2025 |
-| `qaktska` | numeric | value | Tax on share income reported to the tax authority | 1994 to 2025 |
-| `qanden` | numeric | value | Fees that are taxable but carry no labour market contribution or preliminary tax | 2002 to 2025 |
-| `qandpens` | numeric | value | Payments from labour market pensions (excluding civil servant pensions) and private pensions | 1991 to 2025 |
-| `qarblos` | numeric | value | Payments from unemployment insurance funds of unemployment benefit and similar | 2002 to 2025 |
-| `qbistyd` | numeric | value | Social assistance, activation, rehabilitation, integration and unemployment benefits | 1994 to 2025 |
-| `qbistyd2` | numeric | value | Taxable social assistance, activation and rehabilitation benefits | 1994 to 2025 |
-| `qeftlon` | numeric | value | Early retirement pay, transitional benefit and (from 2008) flexible benefit |  |
-| `qhvirksk` | numeric | value | Preliminary tax on amounts withdrawn from business schemes | 1988 to 2025 |
-| `qivark` | numeric | value | Benefit paid by unemployment insurance funds to entrepreneurs | 1988 to 2001 |
-| `qmidyd` | numeric | value | Temporary transfer income (social assistance, benefits including leave benefits) | 1980 to 2013 |
-| `qorlov` | numeric | value | Benefit during childcare leave and sabbatical | 2002 to 2003 |
-| `qorlov2` | numeric | value | Benefit paid by unemployment insurance funds during leave for childcare, education and sabbatical | 1994 to 2013 |
-| `qpassiv` | numeric | value | Liabilities at year end for tax purposes | 1980 to 1996 |
-| `qpassivn` | numeric | value | Liabilities at year end | 1995 to 2025 |
-| `qpensialt` | numeric | value | All pension income | 1980 to 2013 |
-| `qpensny` | numeric | value | Old-age and disability pension, partial pension and tax-free supplements to disability pensioners | 1980 to 2013 |
-| `qpenspri` | numeric | value | Payments from labour market pensions (excluding civil servant pensions) and private pensions from Denmark | 1991 to 2025 |
-| `qrentind` | numeric | value | Total taxable interest income from Denmark except interest income in self-employment |  |
-| `qrentud2` | numeric | value | Total deductible interest expenses including business interest | 1980 to 2013 |
-| `qsar` | numeric | value | A range of one-off incomes and profit on sale of property under certain conditions | 1980 to 1995 |
-| `qskatfri` | numeric | value | Tax-free wages from police and judiciary in Greenland, DANIDA and others | 1994 to 2025 |
-| `qsplindk` | numeric | value | Taxable income |  |
-| `qtilpens` | numeric | value | Pensions paid by ATP (ATP, special and temporary pension) |  |
-| `qtjpens` | numeric | value | Civil servant pension including pension to surviving spouses and children | 1991 to 2025 |
-| `quddydl` | numeric | value | Training allowance to unemployed people | 1988 to 2025 |
-| `qudink` | numeric | value | Personal income from abroad other than wages | 2002 to 2025 |
-| `rentbank` | numeric | value | Interest income from bonds, mortgage deeds in custody and bank deposits in Denmark |  |
-| `renteindk` | numeric | value | Total taxable interest income from Denmark | 1980 to 2013 |
-| `rentpbed` | numeric | value | Interest income from mortgage deeds not in custody | 1993 to 2009 |
-| `rentudgpr` | numeric | value | Deductible interest expenses, excluding interest expenses abroad and in self-employment |  |
-| `rentudio` | numeric | value | Other interest expenses | 1984 to 2025 |
-| `rentupri` | numeric | value | Interest expense on mortgage debt | 1984 to 2025 |
-| `rentvirk` | numeric | value | Interest income related to business, including net interest income from abroad | 2002 to 2025 |
-| `resuink` | numeric | value | Residual income including child maintenance, before the 2013 revision | 1994 to 2013 |
-| `resuink_13` | numeric | value | Residual income including child maintenance |  |
-| `resuink_gl` | numeric | value | Residual income including fee remuneration and child maintenance, old definition | 1980 to 2013 |
-| `reval` | numeric | value | Rehabilitation benefit | 1994 to 2025 |
-| `rntiovir` | numeric | value | Interest income from Denmark in business | 1987 to 2025 |
-| `rntudiov` | numeric | value | Interest expenses in business | 1987 to 2025 |
-| `rntudstu` | numeric | value | Interest expense on student loans | 1988 to 2025 |
-| `rnt_udg_off_gaeld` | numeric | value | Interest expense on debt to the public sector | 2013 to 2019 |
-| `rudgbank` | numeric | value | Interest expense to banks including mortgage deeds in custody | 1987 to 2025 |
-| `samlink_ny` | numeric | value | Total income including imputed rent before deduction of interest expenses, before the 2013 revision | 1980 to 2013 |
-| `samskat` | numeric | code | Code for whether a person is jointly taxed with another person |  |
-| `sfrifond` | numeric | value | Tax-free distributions from foundations and associations | 1995 to 2025 |
-| `skatfriyd` | numeric | value | Tax-free income |  |
-| `skatmvialt_13` | numeric | value | Tax, labour market contribution and special pension in total, excluding church tax |  |
-| `skatmvialt_ny` | numeric | value | Tax, labour market contribution and special pension in total, before the 2013 revision | 1980 to 2013 |
-| `skattot_13` | numeric | value | Total personal final tax including foreign tax paid, excluding church tax |  |
-| `skattot_ny` | numeric | value | Total personal final tax including foreign tax paid, before the 2013 revision | 1980 to 2013 |
-| `skpldgan` | numeric | value | Number of taxable days in the year | 1980 to 2001 |
-| `sluskat` | numeric | value | Total final tax |  |
-| `slutbid` | numeric | value | Total labour market contribution | 1994 to 2025 |
-| `slut_lignet` | numeric | code | Indicator for final assessment | 2014 to 2025 |
-| `soemand` | numeric | value | Wage income from employment as a seaman | 1994 to 2025 |
-| `st12pct` | numeric | value | 12 per cent state tax | 1987 to 1993 |
-| `st22pct` | numeric | value | 22 per cent state tax | 1987 to 1993 |
-| `st6pct` | numeric | value | 6 per cent state tax | 1987 to 1993 |
-| `stip` | numeric | value | Student grants from the State Educational Grant and Loan Scheme (SU) | 1983 to 2025 |
-| `stskat` | numeric | value | State tax |  |
-| `sundhedsbidrag` | numeric | value | Health contribution | 2007 to 2018 |
-| `syg_barsel_13` | numeric | value | Sickness benefit paid by municipalities |  |
-| `tbkont` | numeric | value | Repaid social assistance and other deductions | 2002 to 2025 |
-| `tbkonthj` | numeric | value | Repaid social assistance | 1997 to 2025 |
-| `tilbtot` | numeric | value | Tax-free supplement to old-age and disability pensioners | 1984 to 2025 |
-| `topska` | numeric | value | Calculated top-bracket state tax | 1994 to 2025 |
-| `udbytter` | numeric | value | Dividends | 2019 to 2025 |
-| `uddan` | numeric | value | Unemployment benefit paid during leave for education | 1994 to 2003 |
-| `udd_yd` | numeric | value | Education benefit, unemployment benefit and labour market benefit for unemployed people who exhaust their benefit entitlement | 2013 to 2025 |
-| `udkainvr` | numeric | value | Net interest in foreign business | 1987 to 2025 |
-| `udlakt` | numeric | value | Foreign assets | 2002 to 2025 |
-| `udlfakf` | numeric | value | Foreign capital income covered by a tax relief rule | 1986 to 2025 |
-| `udlin2ka` | numeric | value | Foreign capital income exempt under a double taxation agreement (old exemption) | 1987 to 2025 |
-| `udloen` | numeric | value | Wages for work abroad, the part identifiable separately from other foreign personal income | 2002 to 2025 |
-| `udlpens` | numeric | value | Pensions from abroad | 1998 to 2025 |
-| `udlskat` | numeric | value | Foreign tax paid on income abroad | 2002 to 2025 |
-| `udprigael` | numeric | value | Debt to mortgage credit institutions, banks etc. abroad | 1997 to 2025 |
-| `ulaktie` | numeric | value | Dividends from foreign shares and gains and losses on foreign shares etc. | 2002 to 2025 |
-| `underhol` | numeric | value | Maintenance paid (deduction from taxable income) |  |
-| `unhindk` | numeric | value | Maintenance and child maintenance received | 1997 to 2025 |
-| `varmehjalp` | numeric | value | Heating aid for old-age pensioners | 2002 to 2025 |
-| `version` | numeric | code | Module data version | 2004 to 2025 |
-| `virkkod` | numeric | code | Code for whether tax is calculated within or outside the business scheme | 1987 to 2025 |
-| `virkordind` | numeric | value | Net amount paid into the business schemes (special scheme for the self-employed and artists) | 1987 to 2025 |
-| `virksk` | numeric | value | Preliminary tax on amounts transferred to the business scheme, the cyclical equalisation scheme and the artists' scheme | 1987 to 2025 |
-| `virksomheds_praktik` | numeric | value | Unemployment benefit to people in work placements | 2009 to 2025 |
+| `adagp` | Sickness and maternity benefit paid by municipalities, excluding the self-employed | numeric | value |  |
+| `adagpagn` | Sickness benefit paid by the employer | numeric | value | 2002 to 2025 |
+| `afhform` | Gains and losses on disposal of assets and other unclassified capital income, excluding share income and business capital income | numeric | value | 1983 to 2025 |
+| `aindk94` | Wages etc. (income liable to labour market contribution, with preliminary tax withheld before payment) | numeric | value | 1994 to 2025 |
+| `akapskl` | Business capital income other than interest income, excluding foreign capital income | numeric | value | 2002 to 2025 |
+| `akihubs` | Dividends from Danish shares with dividend tax withheld | numeric | value | 1997 to 2025 |
+| `akiihubs` | Gains and losses on Danish shares and investment fund certificates, and dividends or distributions without dividend tax withheld | numeric | value | 1997 to 2025 |
+| `aktieindk` | Dividends and gains or losses on shares and certain share-based investment fund certificates | numeric | value |  |
+| `aktiudl` | Dividends from foreign shares and certain gains and losses on foreign shares | numeric | value | 1995 to 2025 |
+| `aktkoeb` | Share option remuneration, taxable | numeric | value | 2002 to 2025 |
+| `alder_ult_ink` | Age at 31 December of the income year | integer | value |  |
+| `amtssk` | County tax | numeric | value | 1980 to 2006 |
+| `andakas` | Other support from unemployment insurance funds | numeric | value | 1994 to 2025 |
+| `andbistandyd` | Other benefits from municipalities and unemployment insurance funds | numeric | value | 1980 to 2013 |
+| `andfrad` | Deductions in personal income | numeric | value | 2002 to 2025 |
+| `andoverforsel` | Other transfers (student grants, housing benefit and child benefit) | numeric | value | 1984 to 2013 |
+| `ankapper` | Other capital income than interest income, excluding business and certain foreign capital income | numeric | value | 2002 to 2025 |
+| `anperind` | Other personal income | numeric | value | 1997 to 2025 |
+| `anudlak` | Gains and losses on foreign shares not covered by a tax relief rule | numeric | value | 1997 to 2025 |
+| `arbbidmvalm` | Labour market contribution and special pension contribution on earned income | numeric | value | 1994 to 2025 |
+| `arbfors` | Unemployment insurance, union fees, and early retirement and flexible benefit contributions (box 52) | numeric | value | 1984 to 2025 |
+| `arblhu` | Unemployment benefit | numeric | value |  |
+| `arblhumv` | Unemployment benefit and training allowance | numeric | value |  |
+| `askpli` | Other A-income not liable to labour market contribution | numeric | value | 2002 to 2025 |
+| `atpabes` | ATP contributions at rate A for an employment, employee and employer share together | numeric | value | 1997 to 2025 |
+| `atpbbes` | ATP contribution at rate B for an employment | numeric | value | 1997 to 2025 |
+| `atpcbes` | ATP contribution at rate C for an employment | numeric | value | 1997 to 2025 |
+| `atpdbes` | ATP contribution at rate D for an employment (from 2009) | numeric | value | 2006 to 2025 |
+| `atpebes` | ATP contribution at rate E for an employment (from 2010) | numeric | value | 2010 to 2025 |
+| `atpfbes` | ATP contribution at rate F for an employment (from 2011) | numeric | value | 2011 to 2025 |
+| `atpsaml` | Total ATP contribution for the year | numeric | value | 1997 to 2025 |
+| `bankakt` | Bank deposits at 31 December | numeric | value | 1995 to 2025 |
+| `bankgaeld` | Debt to banks etc. at 31 December | numeric | value | 1987 to 2025 |
+| `barnep` | Unemployment benefit paid during childcare leave | numeric | value | 1994 to 2013 |
+| `bdagp` | Sickness and maternity benefit paid by municipalities to the self-employed | numeric | value |  |
+| `befordr` | Declared commuting deduction | numeric | value | 1984 to 2025 |
+| `beskst` | Employment status, 1980-2001 | integer | code | 1980 to 2001 |
+| `beskst02` | Employment status, 2002-2013 | integer | code | 2002 to 2013 |
+| `bosboern` | Housing benefit and child benefit | numeric | value | 2002 to 2025 |
+| `brutto` | Taxable gross income before deductions (1980-2013) | numeric | value | 1980 to 2013 |
+| `bunska` | Calculated basic state tax | numeric | value | 1994 to 2025 |
+| `corfryns` | Taxable value of fringe benefits from employment | numeric | value | 1993 to 2025 |
+| `corloen` | Cash wages from the tax authority's wage reporting registers | numeric | value | 2002 to 2025 |
+| `cprtjek` | CPR check | character | code |  |
+| `cprtype` | CPR type | character | code |  |
+| `dagpenge_kontant_13` | Unemployment benefit and social assistance etc., total | numeric | value |  |
+| `daktie` | Dividends and gains or losses on Danish shares and certain share-based investment fund certificates | numeric | value | 2002 to 2025 |
+| `delpens` | Partial pension | numeric | value | 1988 to 2005 |
+| `dispon_ny` | Disposable income, before the 2013 revision | numeric | value | 1980 to 2013 |
+| `dspsum` | Special pension contribution | numeric | value | 1998 to 2008 |
+| `eftlevhj` | Survivor's assistance | numeric | value | 2000 to 2025 |
+| `eftloen` | Early retirement pay (including flexible benefit from 2009) | numeric | value |  |
+| `ejd_skat_ejer_bolig` | Property tax (land tax) for home owners | numeric | value | 2010 to 2025 |
+| `ejd_skat_lejer_bolig` | Property tax (land tax) for tenants | numeric | value | 2010 to 2025 |
+| `ejendomsvurdering` | Cash value of property in Denmark owned at 31 December | numeric | value | 1994 to 2025 |
+| `ejvskat` | Property value tax | numeric | value | 2000 to 2025 |
+| `erhvervsindk` | Earned income, before the 2013 revision | numeric | value | 1994 to 2013 |
+| `erhvervsindk_gl` | Earned income, old definition | numeric | value | 1980 to 2013 |
+| `etabhui` | Deposits to establishment account (box 57) | numeric | value | 1984 to 2025 |
+| `fagfkdb` | Union fees, deductible amount | numeric | value | 1993 to 2025 |
+| `ferie_dagpenge` | Unemployment benefit paid to fund members on holiday | numeric | value | 2009 to 2025 |
+| `flexlon_tilskud` | Flexible wage subsidy | numeric | value | 2013 to 2025 |
+| `flexyd` | Flexible benefit | numeric | value | 2010 to 2025 |
+| `folkefortid_13` | Old-age and disability pension etc. | numeric | value |  |
+| `form` | Net wealth for tax purposes at year end, excluding pension wealth | numeric | value | 1980 to 1997 |
+| `formrest_ny05` | Net residual wealth at year end, excluding pension wealth | numeric | value | 1997 to 2025 |
+| `formueindk_brutto` | Interest income and realised gains or losses on securities, excluding imputed rent | numeric | value |  |
+| `formueindk_ny` | Total capital income including imputed rent, before the 2013 revision | numeric | value | 1980 to 2013 |
+| `fosfufrd` | Pension contributions to private instalment pension schemes, deductible part | numeric | value |  |
+| `fradrag` | Total calculated deductions from taxable income | numeric | value |  |
+| `fradragbes` | Employment deduction | numeric | value | 2007 to 2025 |
+| `frdudl` | Tax deductions for income from abroad eligible for relief | numeric | value | 2002 to 2025 |
+| `friofbef` | Indicator for free public transport card | numeric | code | 1996 to 2025 |
+| `gaeld_til_off` | Interest-bearing arrears to the tax authority | numeric | value | 2013 to 2016 |
+| `gevafkap` | Recaptured depreciation and capital income from certain gains and losses | numeric | value | 1996 to 2025 |
+| `gron_check` | Green cheque, compensation for green taxes | numeric | value | 2010 to 2025 |
+| `haedgavs` | Honorary gifts etc. without labour market contribution or preliminary tax | numeric | value | 1996 to 2025 |
+| `honny` | Fee remuneration liable to labour market contribution | numeric | value | 1994 to 2025 |
+| `indbeeft` | Payments into early retirement (early retirement contribution) | numeric | value | 1999 to 2025 |
+| `indestpi` | Deposits in banks etc., market value of bonds and mortgage deeds in custody at 31 December | numeric | value | 1983 to 2025 |
+| `indskib` | Net income from ship shares, including wind turbines covered by the share rules | numeric | value | 1986 to 2025 |
+| `intgrayd` | Integration benefit for refugees, social assistance to foreigners | numeric | value | 1999 to 2025 |
+| `invudl` | Distribution from investment funds with dividend tax withheld | numeric | value | 1991 to 2025 |
+| `jubjub` | Anniversary bonus and severance pay excluding pension | numeric | value | 2002 to 2025 |
+| `kapindkp` | Taxable capital income calculated by the tax authority | numeric | value | 1987 to 2025 |
+| `kapitialt` | Total capital income excluding share income | numeric | value | 2002 to 2025 |
+| `kapitpriv` | Total capital income excluding share income and business capital income | numeric | value | 2002 to 2025 |
+| `kapitvirk` | Total business capital income | numeric | value | 2002 to 2025 |
+| `kappens` | Deduction from personal income for private capital pension and capital insurance | numeric | value | 1987 to 2013 |
+| `kapvaers` | Reserve fund distributions from credit associations and capital value increases of capital-type pension schemes | numeric | value | 1993 to 2025 |
+| `khflygt` | Activation benefit, social assistance recipients | numeric | value | 1994 to 2025 |
+| `kiskat` | Church tax for members of the national church | numeric | value |  |
+| `kmskat` | Municipal tax | numeric | value |  |
+| `koejd` | Cash value of property in Denmark owned at 31 December | numeric | value | 1983 to 2025 |
+| `kom_res_forlob` | Municipal resource programme, resource programme benefit | numeric | value | 2013 to 2025 |
+| `kontanthj_13` | Social assistance (maintenance) | numeric | value | 1994 to 2025 |
+| `konthj` | Taxable social assistance (maintenance) | numeric | value | 1994 to 2025 |
+| `kontskfri` | Tax-free social assistance | numeric | value | 2002 to 2025 |
+| `kont_gl` | Social assistance 1980-1993 | numeric | value | 1980 to 1993 |
+| `korstoett` | Housing support and housing benefit | numeric | value | 1984 to 2025 |
+| `korydial` | Child benefit and family allowance paid, scaled to a full calendar year | numeric | value | 1984 to 2025 |
+| `kursakt` | Market value of Danish shares and investment fund certificates in custody at 31 December | numeric | value | 1984 to 2025 |
+| `kursgevinster` | Capital gains | numeric | value | 2019 to 2025 |
+| `kursusg` | Allowance for courses and travel in labour market training and single subjects | numeric | value | 1994 to 2025 |
+| `ledighedsydelse` | Benefit paid to unemployed people assigned to flexible jobs | numeric | value | 2005 to 2025 |
+| `lejev_egen_bolig` | Imputed rent of own home | numeric | value |  |
+| `lejindt` | Taxable net rental income from renting out a home part of the year, and summer house and room rental | numeric | value | 1993 to 2025 |
+| `lignfrdp` | Assessment deductions | numeric | value | 1987 to 2025 |
+| `loenmio` | Other employee expenses (box 58) | numeric | value | 1984 to 2025 |
+| `loenmv` | Total wage income, before the 2013 revision | numeric | value | 1980 to 2013 |
+| `loenskpl` | Taxable wage income including fringe benefits and taxable wages from abroad | numeric | value | 2002 to 2025 |
+| `mllska` | Calculated middle-bracket state tax | numeric | value | 1994 to 2009 |
+| `netovskud` | Net profit from self-employment, before capital income and expenses, before the 2013 revision | numeric | value | 1994 to 2013 |
+| `netovskud_13` | Net profit from self-employment (from 1987 after capital income and expenses) | numeric | value |  |
+| `netovskud_gl` | Net profit from self-employment, before capital income and expenses, old definition | numeric | value | 1980 to 2013 |
+| `nystgr` | Occupational grouping, 1980-1995 | character | code | 1980 to 1995 |
+| `oblakt` | Market value of bonds in custody (assets) at 31 December | numeric | value | 1995 to 2025 |
+| `oblgaeld` | Market value of bond debt at 31 December | numeric | value | 1995 to 2025 |
+| `offpens` | Old-age and disability pension | numeric | value |  |
+| `offpens_efterlon_13` | Old-age and disability pension, heating aid, early retirement pay and flexible benefit | numeric | value |  |
+| `off_overforsel_13` | Public transfers | numeric | value |  |
+| `omfang` | Extent of tax liability | character | code |  |
+| `omfskpl` | Code for the extent of tax liability, 1980-2001 | numeric | code | 1980 to 2001 |
+| `overforsindk` | Transfer income including payments from pension funds, instalment pensions etc. | numeric | value | 1980 to 2013 |
+| `overg` | Transitional benefit | numeric | value | 1994 to 2006 |
+| `ovrig_dagpenge_akas_13` | All payments from unemployment insurance funds except early retirement, transitional benefit, unemployment benefit and similar | numeric | value |  |
+| `ovrig_kontanthjalp_13` | Activation, unemployment and rehabilitation benefits etc. | numeric | value | 1983 to 2025 |
+| `ovrig_overforsel_13` | Other transfers (student grants, housing benefit, green cheque and child benefit) | numeric | value | 1983 to 2025 |
+| `ovskejd` | Imputed rent of own home (calculated by the tax authority) | numeric | value | 1980 to 1999 |
+| `ovskejd02_ny` | Imputed rent of own home, 1984-2006 | numeric | value | 1984 to 2006 |
+| `ovskejd07` | Imputed rent of own home, 2007-2013 | numeric | value | 2007 to 2013 |
+| `pantakt` | Market value of mortgage deeds in custody (assets) at 31 December | numeric | value | 1995 to 2025 |
+| `pantgaeld` | Mortgage deed debt at 31 December | numeric | value | 1987 to 2025 |
+| `pasboern` | Benefits from municipalities other than social assistance, activation, rehabilitation, introduction benefit and survivor's assistance | numeric | value | 1994 to 2004 |
+| `penbpa` | Pension payments liable to labour market contribution | numeric | value | 1994 to 2025 |
+| `penbpb` | Pension payments from former employers, not liable to labour market contribution | numeric | value | 1994 to 2025 |
+| `pensblb2` | Pension paid by an insurance company or bank | numeric | value | 1990 to 2025 |
+| `pensblb7` | Pension from a pension fund | numeric | value | 1991 to 2025 |
+| `perindkialt` | Total personal income excluding imputed rent, before deduction of interest expenses, before the 2013 revision | numeric | value | 1980 to 2013 |
+| `perindkp` | Taxable personal income calculated by the tax authority | numeric | value | 1987 to 2025 |
+| `peroevrigformue` | Share income, profit or loss from ship shares, summer house rental income etc., before the 2013 revision | numeric | value | 1980 to 2013 |
+| `peroevrigformue_13` | Share income, profit or loss from ship shares, summer house rental income etc., 2013 definition | numeric | value |  |
+| `persamlinknetrent_ny` | Total income including imputed rent less deductible interest expenses, before the 2013 revision | numeric | value | 1980 to 2013 |
+| `personindk` | Total personal income without capital income, before deduction of labour market contribution and special pension contribution | numeric | value |  |
+| `pfrdkm` | Personal allowance for municipality, county or health contribution, and church tax | numeric | value | 1983 to 2025 |
+| `pfrdst` | Personal allowance for state tax | numeric | value |  |
+| `privat_pension_13` | Private pensions paid out | numeric | value | 1991 to 2025 |
+| `qaktie` | Value of share option remuneration | numeric | value | 2002 to 2025 |
+| `qaktivf` | Total assets at year end excluding pension wealth | numeric | value | 1980 to 2005 |
+| `qaktivf_ny05` | Assets at year end excluding pension wealth | numeric | value | 1995 to 2025 |
+| `qaktska` | Tax on share income reported to the tax authority | numeric | value | 1994 to 2025 |
+| `qanden` | Fees that are taxable but carry no labour market contribution or preliminary tax | numeric | value | 2002 to 2025 |
+| `qandpens` | Payments from labour market pensions (excluding civil servant pensions) and private pensions | numeric | value | 1991 to 2025 |
+| `qarblos` | Payments from unemployment insurance funds of unemployment benefit and similar | numeric | value | 2002 to 2025 |
+| `qbistyd` | Social assistance, activation, rehabilitation, integration and unemployment benefits | numeric | value | 1994 to 2025 |
+| `qbistyd2` | Taxable social assistance, activation and rehabilitation benefits | numeric | value | 1994 to 2025 |
+| `qeftlon` | Early retirement pay, transitional benefit and (from 2008) flexible benefit | numeric | value |  |
+| `qhvirksk` | Preliminary tax on amounts withdrawn from business schemes | numeric | value | 1988 to 2025 |
+| `qivark` | Benefit paid by unemployment insurance funds to entrepreneurs | numeric | value | 1988 to 2001 |
+| `qmidyd` | Temporary transfer income (social assistance, benefits including leave benefits) | numeric | value | 1980 to 2013 |
+| `qorlov` | Benefit during childcare leave and sabbatical | numeric | value | 2002 to 2003 |
+| `qorlov2` | Benefit paid by unemployment insurance funds during leave for childcare, education and sabbatical | numeric | value | 1994 to 2013 |
+| `qpassiv` | Liabilities at year end for tax purposes | numeric | value | 1980 to 1996 |
+| `qpassivn` | Liabilities at year end | numeric | value | 1995 to 2025 |
+| `qpensialt` | All pension income | numeric | value | 1980 to 2013 |
+| `qpensny` | Old-age and disability pension, partial pension and tax-free supplements to disability pensioners | numeric | value | 1980 to 2013 |
+| `qpenspri` | Payments from labour market pensions (excluding civil servant pensions) and private pensions from Denmark | numeric | value | 1991 to 2025 |
+| `qrentind` | Total taxable interest income from Denmark except interest income in self-employment | numeric | value |  |
+| `qrentud2` | Total deductible interest expenses including business interest | numeric | value | 1980 to 2013 |
+| `qsar` | A range of one-off incomes and profit on sale of property under certain conditions | numeric | value | 1980 to 1995 |
+| `qskatfri` | Tax-free wages from police and judiciary in Greenland, DANIDA and others | numeric | value | 1994 to 2025 |
+| `qsplindk` | Taxable income | numeric | value |  |
+| `qtilpens` | Pensions paid by ATP (ATP, special and temporary pension) | numeric | value |  |
+| `qtjpens` | Civil servant pension including pension to surviving spouses and children | numeric | value | 1991 to 2025 |
+| `quddydl` | Training allowance to unemployed people | numeric | value | 1988 to 2025 |
+| `qudink` | Personal income from abroad other than wages | numeric | value | 2002 to 2025 |
+| `rentbank` | Interest income from bonds, mortgage deeds in custody and bank deposits in Denmark | numeric | value |  |
+| `renteindk` | Total taxable interest income from Denmark | numeric | value | 1980 to 2013 |
+| `rentpbed` | Interest income from mortgage deeds not in custody | numeric | value | 1993 to 2009 |
+| `rentudgpr` | Deductible interest expenses, excluding interest expenses abroad and in self-employment | numeric | value |  |
+| `rentudio` | Other interest expenses | numeric | value | 1984 to 2025 |
+| `rentupri` | Interest expense on mortgage debt | numeric | value | 1984 to 2025 |
+| `rentvirk` | Interest income related to business, including net interest income from abroad | numeric | value | 2002 to 2025 |
+| `resuink` | Residual income including child maintenance, before the 2013 revision | numeric | value | 1994 to 2013 |
+| `resuink_13` | Residual income including child maintenance | numeric | value |  |
+| `resuink_gl` | Residual income including fee remuneration and child maintenance, old definition | numeric | value | 1980 to 2013 |
+| `reval` | Rehabilitation benefit | numeric | value | 1994 to 2025 |
+| `rntiovir` | Interest income from Denmark in business | numeric | value | 1987 to 2025 |
+| `rntudiov` | Interest expenses in business | numeric | value | 1987 to 2025 |
+| `rntudstu` | Interest expense on student loans | numeric | value | 1988 to 2025 |
+| `rnt_udg_off_gaeld` | Interest expense on debt to the public sector | numeric | value | 2013 to 2019 |
+| `rudgbank` | Interest expense to banks including mortgage deeds in custody | numeric | value | 1987 to 2025 |
+| `samlink_ny` | Total income including imputed rent before deduction of interest expenses, before the 2013 revision | numeric | value | 1980 to 2013 |
+| `samskat` | Code for whether a person is jointly taxed with another person | numeric | code |  |
+| `sfrifond` | Tax-free distributions from foundations and associations | numeric | value | 1995 to 2025 |
+| `skatfriyd` | Tax-free income | numeric | value |  |
+| `skatmvialt_13` | Tax, labour market contribution and special pension in total, excluding church tax | numeric | value |  |
+| `skatmvialt_ny` | Tax, labour market contribution and special pension in total, before the 2013 revision | numeric | value | 1980 to 2013 |
+| `skattot_13` | Total personal final tax including foreign tax paid, excluding church tax | numeric | value |  |
+| `skattot_ny` | Total personal final tax including foreign tax paid, before the 2013 revision | numeric | value | 1980 to 2013 |
+| `skpldgan` | Number of taxable days in the year | numeric | value | 1980 to 2001 |
+| `sluskat` | Total final tax | numeric | value |  |
+| `slutbid` | Total labour market contribution | numeric | value | 1994 to 2025 |
+| `slut_lignet` | Indicator for final assessment | numeric | code | 2014 to 2025 |
+| `soemand` | Wage income from employment as a seaman | numeric | value | 1994 to 2025 |
+| `st12pct` | 12 per cent state tax | numeric | value | 1987 to 1993 |
+| `st22pct` | 22 per cent state tax | numeric | value | 1987 to 1993 |
+| `st6pct` | 6 per cent state tax | numeric | value | 1987 to 1993 |
+| `stip` | Student grants from the State Educational Grant and Loan Scheme (SU) | numeric | value | 1983 to 2025 |
+| `stskat` | State tax | numeric | value |  |
+| `sundhedsbidrag` | Health contribution | numeric | value | 2007 to 2018 |
+| `syg_barsel_13` | Sickness benefit paid by municipalities | numeric | value |  |
+| `tbkont` | Repaid social assistance and other deductions | numeric | value | 2002 to 2025 |
+| `tbkonthj` | Repaid social assistance | numeric | value | 1997 to 2025 |
+| `tilbtot` | Tax-free supplement to old-age and disability pensioners | numeric | value | 1984 to 2025 |
+| `topska` | Calculated top-bracket state tax | numeric | value | 1994 to 2025 |
+| `udbytter` | Dividends | numeric | value | 2019 to 2025 |
+| `uddan` | Unemployment benefit paid during leave for education | numeric | value | 1994 to 2003 |
+| `udd_yd` | Education benefit, unemployment benefit and labour market benefit for unemployed people who exhaust their benefit entitlement | numeric | value | 2013 to 2025 |
+| `udkainvr` | Net interest in foreign business | numeric | value | 1987 to 2025 |
+| `udlakt` | Foreign assets | numeric | value | 2002 to 2025 |
+| `udlfakf` | Foreign capital income covered by a tax relief rule | numeric | value | 1986 to 2025 |
+| `udlin2ka` | Foreign capital income exempt under a double taxation agreement (old exemption) | numeric | value | 1987 to 2025 |
+| `udloen` | Wages for work abroad, the part identifiable separately from other foreign personal income | numeric | value | 2002 to 2025 |
+| `udlpens` | Pensions from abroad | numeric | value | 1998 to 2025 |
+| `udlskat` | Foreign tax paid on income abroad | numeric | value | 2002 to 2025 |
+| `udprigael` | Debt to mortgage credit institutions, banks etc. abroad | numeric | value | 1997 to 2025 |
+| `ulaktie` | Dividends from foreign shares and gains and losses on foreign shares etc. | numeric | value | 2002 to 2025 |
+| `underhol` | Maintenance paid (deduction from taxable income) | numeric | value |  |
+| `unhindk` | Maintenance and child maintenance received | numeric | value | 1997 to 2025 |
+| `varmehjalp` | Heating aid for old-age pensioners | numeric | value | 2002 to 2025 |
+| `version` | Module data version | numeric | code | 2004 to 2025 |
+| `virkkod` | Code for whether tax is calculated within or outside the business scheme | numeric | code | 1987 to 2025 |
+| `virkordind` | Net amount paid into the business schemes (special scheme for the self-employed and artists) | numeric | value | 1987 to 2025 |
+| `virksk` | Preliminary tax on amounts transferred to the business scheme, the cyclical equalisation scheme and the artists' scheme | numeric | value | 1987 to 2025 |
+| `virksomheds_praktik` | Unemployment benefit to people in work placements | numeric | value | 2009 to 2025 |
 
 - **`adagp`:** The variable list gives no years for this variable.
 - **`aktieindk`:** DST flags a data break within this variable.
@@ -352,13 +352,228 @@
 <details>
 <summary>Value sets for the coded columns (5)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `beskst02` | `01` Selvstændig, `02` Medarbejdende ægtefælle, `03` Lønmodtager og ejer af virksomhed, `04` Lønmodtager, `05` Lønmodtager med understøttelse, `06` Pensionist og ejer af virksomhed, `07` Pensionist, `08` Øvrige, `09` Efterlønsmodtager, `10` Arbejdsløs mindst halvdelen af året (nettoledighed), `11` Modtager af dagpenge (aktivering og lign., sygdom, barsel og orlov), `12` Kontanthjælpsmodtager, `99` Ikke i AKM |
-| `socio13` | `11` Selvstændige, `110` Selvstændige, `111` Selvstændige erhvervsdrivende med 10 eller flere ansatte, `112` Selvstændige erhvervsdrivende med 5-9 ansatte, `113` Selvstændige erhvervsdrivende med 1-4 ansatte, `114` Selvstændige erhvervsdrivende uden ansatte, `12` Medarbejdende ægtefælle, `120` Medarbejdende ægtefælle, `13` Lønmodtagere, `131` Lønmodtagere med ledelsesarbejde, `132` Lønmodtager i arbejde der forudsætter færdigheder på højeste niveau, `133` Lønmodtager i arbejde der forudsætter færdigheder på mellemniveau, `134` Lønmodtager i arbejde der forudsætter færdigheder på grundniveau, `135` Andre lønmodtagere, `139` Lønmodtager uden nærmere angivelse, `21` Arbejdsløs mindst halvdelen af året, `210` Arbejdsløse mindst halvdelen af året, `22` Sygedagpenge, orlov mv., `220` Modtager af sygedagpenge, uddannelsesgodtgørelse, orlovsydelser mv., `31` Uddannelsessøgende, `310` Under uddannelse, inkl. skoleelever på min. 15 år, `32` Pensionist/efterløn, `321` Førtidspensionister, `322` Folkepensionister, `323` Efterlønsmodtagere mv., `33` Kontanthjælp, `330` Kontanthjælpsmodtagere, `41` Andre, `410` Andre, `42` Børn, `420` Børn under 15 år, ultimo året |
-| `beskst` | `01` Selvstændig, `02` Medarbejd., `03` Lønmodt. m. virksom., `04` Lønmodtager, `05` Lønmodtager med understøt., `06` Pensionist m. virksom., `07` Pensionist, `08` Øvrige, `99` Ikke i AKM |
-| `nystgr` | Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/NYSTGR) |
-| `omfang` | `0` Børn under 15 år og uden indkomst og formue (1998-2001), `1` Fuldt skattepligtig og har bopæl både primo og ultimo året, `2` Har ikke boet i Danmark hele året, eller er død i løbet af året, `3` Findes i oplysningsseddelregisteret men ikke i slutligningsregisteret (fra 2002), `4` Personer under 15 år uden indkomst, samt personer der ikke er skattepligtige, `5` Er død (bobehandlingskode) og ingen indkomst i slutligningsregisteret, `6` Indkomst usandsynlig for mindst en person i familien, kan ikke rettes konsistent |
+<details class="rg-sys">
+<summary><code>beskst02</code> Beskaeftigelsesstatus, 2002 onwards (AKM/Indkomst), 13 codes</summary>
+
+::: {.rg-values}
+
+`01`
+:   Selvstændig
+
+`02`
+:   Medarbejdende ægtefælle
+
+`03`
+:   Lønmodtager og ejer af virksomhed
+
+`04`
+:   Lønmodtager
+
+`05`
+:   Lønmodtager med understøttelse
+
+`06`
+:   Pensionist og ejer af virksomhed
+
+`07`
+:   Pensionist
+
+`08`
+:   Øvrige
+
+`09`
+:   Efterlønsmodtager
+
+`10`
+:   Arbejdsløs mindst halvdelen af året (nettoledighed)
+
+`11`
+:   Modtager af dagpenge (aktivering og lign., sygdom, barsel og orlov)
+
+`12`
+:   Kontanthjælpsmodtager
+
+`99`
+:   Ikke i AKM
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>socio13</code> Socioøkonomisk klassifikation (SOCIO13), 31 codes</summary>
+
+::: {.rg-values}
+
+`11`
+:   Selvstændige
+
+`110`
+:   Selvstændige
+
+`111`
+:   Selvstændige erhvervsdrivende med 10 eller flere ansatte
+
+`112`
+:   Selvstændige erhvervsdrivende med 5-9 ansatte
+
+`113`
+:   Selvstændige erhvervsdrivende med 1-4 ansatte
+
+`114`
+:   Selvstændige erhvervsdrivende uden ansatte
+
+`12`
+:   Medarbejdende ægtefælle
+
+`120`
+:   Medarbejdende ægtefælle
+
+`13`
+:   Lønmodtagere
+
+`131`
+:   Lønmodtagere med ledelsesarbejde
+
+`132`
+:   Lønmodtager i arbejde der forudsætter færdigheder på højeste niveau
+
+`133`
+:   Lønmodtager i arbejde der forudsætter færdigheder på mellemniveau
+
+`134`
+:   Lønmodtager i arbejde der forudsætter færdigheder på grundniveau
+
+`135`
+:   Andre lønmodtagere
+
+`139`
+:   Lønmodtager uden nærmere angivelse
+
+`21`
+:   Arbejdsløs mindst halvdelen af året
+
+`210`
+:   Arbejdsløse mindst halvdelen af året
+
+`22`
+:   Sygedagpenge, orlov mv.
+
+`220`
+:   Modtager af sygedagpenge, uddannelsesgodtgørelse, orlovsydelser mv.
+
+`31`
+:   Uddannelsessøgende
+
+`310`
+:   Under uddannelse, inkl. skoleelever på min. 15 år
+
+`32`
+:   Pensionist/efterløn
+
+`321`
+:   Førtidspensionister
+
+`322`
+:   Folkepensionister
+
+`323`
+:   Efterlønsmodtagere mv.
+
+`33`
+:   Kontanthjælp
+
+`330`
+:   Kontanthjælpsmodtagere
+
+`41`
+:   Andre
+
+`410`
+:   Andre
+
+`42`
+:   Børn
+
+`420`
+:   Børn under 15 år, ultimo året
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>beskst</code> Beskaeftigelsesstatus, 1976-2001 (AKM/Indkomst), 9 codes</summary>
+
+::: {.rg-values}
+
+`01`
+:   Selvstændig
+
+`02`
+:   Medarbejd.
+
+`03`
+:   Lønmodt. m. virksom.
+
+`04`
+:   Lønmodtager
+
+`05`
+:   Lønmodtager med understøt.
+
+`06`
+:   Pensionist m. virksom.
+
+`07`
+:   Pensionist
+
+`08`
+:   Øvrige
+
+`99`
+:   Ikke i AKM
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>nystgr</code> Stillingsgruppering, 1980-1995 (AKM), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/NYSTGR)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>omfang</code> Omfang af skattepligt (AKM/Indkomst), 7 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Børn under 15 år og uden indkomst og formue (1998-2001)
+
+`1`
+:   Fuldt skattepligtig og har bopæl både primo og ultimo året
+
+`2`
+:   Har ikke boet i Danmark hele året, eller er død i løbet af året
+
+`3`
+:   Findes i oplysningsseddelregisteret men ikke i slutligningsregisteret (fra 2002)
+
+`4`
+:   Personer under 15 år uden indkomst, samt personer der ikke er skattepligtige
+
+`5`
+:   Er død (bobehandlingskode) og ingen indkomst i slutligningsregisteret
+
+`6`
+:   Indkomst usandsynlig for mindst en person i familien, kan ikke rettes konsistent
+
+:::
+
+</details>
 
 - **`beskst02`:** Not comparable with beskst (see beskst's own reader_note): DST states this directly, not just a difference of degree. Comparable with beskst13 with named exceptions: self-employment income is measured net of capital income in beskst13 rather than gross, and beskst13's amount thresholds are price-adjusted where beskst02's are not. A study spanning both should read DST's own change note before treating them as one continuous series.
 - **`socio13`:** Two codes are easy to misread. `410` is **Andre** (other), not unemployed: the unemployed are `210`. And `420` is **children under 15**, a known category rather than a missing value, so it appearing in an adult cohort means the index date is wrong rather than the data being incomplete.

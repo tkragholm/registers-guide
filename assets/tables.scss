@@ -1,0 +1,202 @@
+/*-- scss:rules --*/
+
+// Tables. tools/tables.lua puts every table in div.ref-table and right aligns
+// number columns; this file draws them. It loads after custom.scss and
+// overrides its .ref-table rules where they differ.
+
+// Cell padding and alignment, as Bootstrap sets them for .table. Repeated
+// here so a table keeps its spacing when the compiled theme leaves
+// Bootstrap's table block out.
+.table {
+  width: 100%;
+  margin-bottom: 1rem;
+  vertical-align: top;
+}
+.table > :not(caption) > * > * {
+  padding: 0.5rem;
+}
+.table > thead {
+  vertical-align: bottom;
+}
+.table > tbody {
+  vertical-align: inherit;
+}
+.caption-top {
+  caption-side: top;
+}
+.ref-table table {
+  font-variant-numeric: tabular-nums;
+}
+.ref-table col {
+  width: auto !important;
+}
+
+// A column that Pandoc aligned right gets its header right aligned too.
+.ref-table th[style*="text-align: right"],
+.ref-table td[style*="text-align: right"] {
+  text-align: right;
+}
+
+// The header stays at the top of the window while a long table scrolls. The
+// navbar slides back in when the reader scrolls up (Quarto's headroom), so the
+// header moves down by the navbar's height while it is shown. The rule under
+// the header is a shadow, because a border on a stuck cell is lost when
+// borders collapse.
+.ref-table {
+  --rg-nav-h: 80px;
+}
+.ref-table thead th {
+  top: 0;
+  border-bottom: 0;
+  box-shadow: 0 2px 0 var(--rg-ink);
+  transition: top 0.2s linear;
+}
+body:has(#quarto-header.headroom--pinned) .ref-table thead th {
+  top: var(--rg-nav-h);
+}
+
+// Wide comparison tables: the table is as wide as its content, inside the
+// content column, and code in a cell is never clipped.
+.ref-table.rg-wide {
+  overflow-x: auto;
+}
+.ref-table.rg-wide table {
+  width: 100%;
+  min-width: 56rem;
+}
+.ref-table.rg-wide {
+  background:
+    linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) 0 0,
+    linear-gradient(to right, rgba(255, 255, 255, 0), #fff 70%) 100% 0,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0)) 0 0,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0)) 100% 0;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-size: 40px 100%, 40px 100%, 12px 100%, 12px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+.ref-table.rg-wide td code {
+  white-space: nowrap;
+}
+.ref-table.rg-wide thead th {
+  position: static;
+  box-shadow: none;
+  border-bottom: 2px solid var(--rg-ink);
+}
+.ref-table.rg-wide td:first-child,
+.ref-table.rg-wide th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+// Column and join tables of the register pages: muted type and role.
+.ref-table.rg-cols td:nth-child(n + 3) {
+  color: var(--rg-muted);
+  font-size: 0.875rem;
+}
+
+// Code systems of a register page: one fold per system, one code and its
+// meaning per line.
+details.rg-sys {
+  border-top: 1px solid var(--rg-rule);
+  padding: 0.25rem 0;
+  margin: 0;
+}
+details.rg-sys > summary {
+  font-weight: 600;
+  color: var(--rg-ink);
+}
+details.rg-sys > summary code {
+  font-weight: 500;
+}
+.rg-values dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.9375rem;
+}
+.rg-values dt {
+  margin: 0;
+  font-weight: 500;
+}
+.rg-values dd {
+  margin: 0;
+}
+
+// Phones: one card per row. The header row stays in the page for screen
+// readers (tools/tables.lua adds the table roles that display: block would
+// otherwise remove).
+@media (max-width: 576px) {
+  .ref-table.rg-cards {
+    background: none;
+    overflow: visible;
+  }
+  .ref-table.rg-cards table,
+  .ref-table.rg-cards tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .ref-table.rg-cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ref-table.rg-cards tr {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.375rem;
+    padding: 0.625rem 0.25rem;
+    border-bottom: 1px solid var(--rg-rule);
+  }
+  #quarto-document-content .ref-table.rg-cards td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    white-space: normal;
+  }
+  .ref-table.rg-cards td:first-child {
+    flex: 0 0 100%;
+    font-weight: 600;
+  }
+  .ref-table.rg-cards.nowrap-cells td {
+    white-space: normal;
+  }
+  .ref-table.rg-cards td code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ref-table.rg-cards td:nth-child(n + 3) {
+    font-size: 0.8125rem;
+    color: var(--rg-muted);
+  }
+  .ref-table.rg-cols td:nth-child(2) {
+    flex: 0 0 100%;
+    font-size: 1rem;
+    color: var(--rg-text);
+  }
+  .ref-table.rg-cols td:nth-child(n + 4):not(:empty)::before {
+    content: "\00b7";
+    margin-right: 0.375rem;
+  }
+  .ref-table.rg-joins td:nth-child(n + 3)::before {
+    content: "\00b7";
+    margin-right: 0.375rem;
+  }
+  .ref-table.rg-joins td:nth-child(2) {
+    font-size: 0.8125rem;
+  }
+  .ref-table.rg-joins td:last-child::before {
+    content: "\00b7\00a0years\00a0";
+    margin-right: 0;
+  }
+  .ref-table.rg-wide {
+    overflow-x: auto;
+  }
+}

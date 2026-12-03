@@ -1,16 +1,16 @@
 <!-- Generated from schema/registers/mfrkjsnt.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`FK_MFR`** | character | join key |  |
+| **`FK_MFR`** |  | character | join key |
 
 <details>
 <summary>All other columns (2)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `KODETYPE` | character | code |  |
-| `SKSKODE` | character | code |  |
+| `KODETYPE` |  | character | code |
+| `SKSKODE` |  | character | code |
 
 - **`KODETYPE`:** Type of the SKSKODE value on this row (e.g. diagnosis vs procedure), by the variable name. No values documented anywhere DST publishes.
 - **`SKSKODE`:** No `code_system` attached: an open SKS code space restricted (by the register's own name and its correspondence to mfr.yaml's markoer_kejsersnit) to codes relevant to caesarean section, but the exact restriction is not documented by DST - same reasoning as mfr_nyfoedte.yaml's Kejsersnit column.

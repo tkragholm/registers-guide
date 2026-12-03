@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -59,38 +59,38 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `hfaudd` | character | code | Highest completed education |
-| `udd` | character | code | Education code |
-| `hf_vfra` | date | date | Date the education was completed |
-| `year` | integer | date | Register year |
+| **`pnr`** | Personal identifier | character | join key |
+| `hfaudd` | Highest completed education | character | code |
+| `udd` | Education code | character | code |
+| `hf_vfra` | Date the education was completed | date | date |
+| `year` | Register year | integer | date |
 
 :::
 
 <details>
 <summary>All other columns (13)</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-last-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols .nowrap-last-col}
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `hf_kilde` | character | code | Source of the education record |  |
-| `hfinstnr` | character | code | Institution that awarded the education |  |
-| `almaudd` | character | code | Highest completed general education |  |
-| `erhaudd` | character | code | Highest completed vocational education |  |
-| `alm_vfra` | date | date | Date the general education was obtained |  |
-| `erh_vfra` | date | date | Date the vocational education was obtained |  |
-| `ig_vfra` | date | date | Start date of the ongoing education |  |
-| `alminstnr` | character | code | Institution, general education |  |
-| `erhinstnr` | character | code | Institution, vocational education |  |
-| `iginstnr` | character | code | Institution, ongoing education |  |
-| `cprtjek` | character | code | CPR check | 2005 to 2025 |
-| `cprtype` | character | code | CPR type | 2005 to 2025 |
-| `version` | character | code | Module data version | 2005 to 2025 |
+| `hf_kilde` | Source of the education record | character | code |  |
+| `hfinstnr` | Institution that awarded the education | character | code |  |
+| `almaudd` | Highest completed general education | character | code |  |
+| `erhaudd` | Highest completed vocational education | character | code |  |
+| `alm_vfra` | Date the general education was obtained | date | date |  |
+| `erh_vfra` | Date the vocational education was obtained | date | date |  |
+| `ig_vfra` | Start date of the ongoing education | date | date |  |
+| `alminstnr` | Institution, general education | character | code |  |
+| `erhinstnr` | Institution, vocational education | character | code |  |
+| `iginstnr` | Institution, ongoing education | character | code |  |
+| `cprtjek` | CPR check | character | code | 2005 to 2025 |
+| `cprtype` | CPR type | character | code | 2005 to 2025 |
+| `version` | Module data version | character | code | 2005 to 2025 |
 
 :::
 
@@ -106,13 +106,12 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>hfaudd</code> DISCED-15 AUDD (completed education), not listed</summary>
 
-| Code system | Values |
-| --- | --- |
-| `hfaudd` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disced15-audd) |
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disced15-audd)
 
-:::
+</details>
 
 - **`hfaudd`:** This is an identifier, not a scale. The level (short, medium, long) has to be looked up in a separate table, and cannot be read off the digits: 4112 is an electrician, and taking the first two digits as a level code makes it a long higher education. DST documents the ongoing-education codes separately as DISCED-15 UDD.
 

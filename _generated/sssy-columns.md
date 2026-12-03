@@ -2,39 +2,39 @@
 
 [All of SSSY on one page](registers/sssy.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `ydernr` | character | identifier | Provider number |
-| `speciale` | character | code | Specialty, 6-digit |
-| `ydlant` | numeric | value | Number of services under the specialty |
-| `afrper` | character | date | Settlement period |
-| `sikgrup` | character | code | Insurance group |
-| `year` | integer | date | Register year |
-| `spec2` | character | code | Specialty, 2-digit |
+| **`pnr`** | Personal identifier | character | join key |
+| `ydernr` | Provider number | character | identifier |
+| `speciale` | Specialty, 6-digit | character | code |
+| `ydlant` | Number of services under the specialty | numeric | value |
+| `afrper` | Settlement period | character | date |
+| `sikgrup` | Insurance group | character | code |
+| `year` | Register year | integer | date |
+| `spec2` | Specialty, 2-digit | character | code |
 
 <details>
 <summary>All other columns (17)</summary>
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `ydtyp` | character | code | Provider type |  |
-| `ydltid` | character | code | Service timing code |  |
-| `ydersamt` | character | code | Provider's county |  |
-| `bruhon` | numeric | value | Gross fee to the provider |  |
-| `honuge` | character | date | Fee week |  |
-| `barnmak` | character | code | Child marker |  |
-| `kontakt` | numeric | value | Contact |  |
-| `patgrp` | character | code | Patient group |  |
-| `koenimp` | character | code | Sex, imputed values included |  |
-| `alderimp` | numeric | value | Alder ultimo inkl. imputerede |  |
-| `behandlingsdato` | date | date |  | 2021 to 2025 |
-| `cprtjek` | character | code | CPR-tjek |  |
-| `cprtype` | character | code | CPR-type |  |
-| `registreringstid` | character | code |  | 2021 to 2025 |
-| `spec80` | character | code |  | 2021 to 2025 |
-| `statpop` | character | code |  | 2021 to 2025 |
-| `version` | numeric | date | Version pr. referencetidspunkt for Moduldata |  |
+| `ydtyp` | Provider type | character | code |  |
+| `ydltid` | Service timing code | character | code |  |
+| `ydersamt` | Provider's county | character | code |  |
+| `bruhon` | Gross fee to the provider | numeric | value |  |
+| `honuge` | Fee week | character | date |  |
+| `barnmak` | Child marker | character | code |  |
+| `kontakt` | Contact | numeric | value |  |
+| `patgrp` | Patient group | character | code |  |
+| `koenimp` | Sex, imputed values included | character | code |  |
+| `alderimp` | Alder ultimo inkl. imputerede | numeric | value |  |
+| `behandlingsdato` |  | date | date | 2021 to 2025 |
+| `cprtjek` | CPR-tjek | character | code |  |
+| `cprtype` | CPR-type | character | code |  |
+| `registreringstid` |  | character | code | 2021 to 2025 |
+| `spec80` |  | character | code | 2021 to 2025 |
+| `statpop` |  | character | code | 2021 to 2025 |
+| `version` | Version pr. referencetidspunkt for Moduldata | numeric | date |  |
 
 - **`bruhon`:** The fee the provider received, which is broadly the public health insurance subsidy. The patient's own co-payment is NOT included, and group 2 patients and several specialties (dentists, for example) pay part of the fee themselves, so this is public expenditure, not the total cost. In whole kroner from 2005 (SYSI before 2005 is in øre). The general practitioners' basic and practice fees, paid per listed patient whether or not the patient attended, are NOT in this column. From 2005 DST spreads them over the patients who received GP services, but only in the aggregated fee BRUHONAGG (register SSHO): "Denne ændring gælder ikke BRUHON men BRUHONAGG". From 2018 the chronic-care fee is paid manually and is not in the register at all (DST, Lægebesøg, comparability).
 - **`honuge`:** The week the provider invoiced the region (before 2007, the county) for the service. It is a billing week, not the date of the contact.
@@ -56,10 +56,281 @@
 <details>
 <summary>Value sets for the coded columns (2)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `koen` | `1` Mand, `2` Kvinde, `9` Uoplyst |
-| `spec2` | `00` Uoplyst, `01` Anæsthesiologi, `02` Fiktiv knækgrænse, `03` Diagn. radiologi Kbh., `04` Dermato-venerologi, `05` Diagnost. radiologi, `06` Reumatologi, `07` Gynækologi/obstetrik, `08` Intern medicin, `09` Kirurgi, `10` Histopatalogiske undersøgelser, `11` Klinisk kemi, `15` Ørelægevagt Kbh., `16` Ørelægevagt KAK, `17` Neurokirurgi, `18` Neuromedicin, `19` Øjenlægehjælp, `20` Ortopædisk kirurgi, `21` Ørelægehjælp, `22` Patologi, `23` Plastikkirurgi, `24` Psykiatri, `25` Pædiatri, `26` Børnepsykiatri, `28` Tropemedicin, `35` Distriktspsykiatri, `39` Øjenlægehjælp *kfa*, `41` Ørelægehjælp *kfa*, `42` Referencelaborator., `43` Diagnoselaboratoriet, `44` Københavns Praktiserende Lægers Laboratorium, `45` Medicinsk Laboratorium, `46` Omegnslaboratorier, `47` Århus Universitet, `48` Statens Seruminstitut, `49` Tandplejere, `50` Tandlægehjælp, `51` Fysioterapi 51, `52` Briller, `53` Kiropraktik, `54` Fodterapi, `55` Ortonyxi, `56` Klinikbehandling, `57` Ridefysioterapi, `58` Genoptræning, Øfeldt, `59` Fodbehandling arvævspat., `60` Fodbehandling, leddegigt, `61` Fysioterapi 61, `62` Vederlagsfri fysioterapi, `63` Psykologhjælp, `64` Kiropraktik kronikere, `65` Vederlagsfri ridefysioterapi, `68` Høreomsorg, `70` Almen læge, konsultation, dagtid, `71` Almen læge, konsultation, aften mv., `72` Almen læge, telefonkonsultation, dagtid, `73` Almen læge, telefonkonsultation, aften mv., `74` Almen læge, besøg, dagtid, `75` Almen læge, besøg, aften mv., `76` Almen læge, email-konsultation, `77` Almen læge, andre ydelser, `78` Almen læge, kontakter, forebyggelse mv., `79` Almen læge, basishonorar mv., `80` Almen lægehjælp 80, `81` KFA-vagtordning 81, `82` Kak vagtlægehjælp 82, `83` Vagtlægehjælp 83, `84` Kak vagtlægehjælp 84, `85` Præhospital, `86` Ø-læger, `87` Visitat kønssygdomme, `88` Læge u/ overenskomst, `89` KFA-vagtordning 89, `90` Offentl. sygesikring, `91` Disp. f. Sundhedsst., `92` Rekv.lægem. mv., `93` Rekvis. speciallæger, `94` Tilskud ernæringspræparater, `95` Begravelseshjælp, `96` Tolkebistand, `97` Fonde, `98` Bef. af alm. læger, `99` Diverse ydelser |
+<details class="rg-sys">
+<summary><code>koen</code> Køn (sex), 3 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Mand
+
+`2`
+:   Kvinde
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>spec2</code> 2-cifret speciale (SPEC2), 83 codes</summary>
+
+::: {.rg-values}
+
+`00`
+:   Uoplyst
+
+`01`
+:   Anæsthesiologi
+
+`02`
+:   Fiktiv knækgrænse
+
+`03`
+:   Diagn. radiologi Kbh.
+
+`04`
+:   Dermato-venerologi
+
+`05`
+:   Diagnost. radiologi
+
+`06`
+:   Reumatologi
+
+`07`
+:   Gynækologi/obstetrik
+
+`08`
+:   Intern medicin
+
+`09`
+:   Kirurgi
+
+`10`
+:   Histopatalogiske undersøgelser
+
+`11`
+:   Klinisk kemi
+
+`15`
+:   Ørelægevagt Kbh.
+
+`16`
+:   Ørelægevagt KAK
+
+`17`
+:   Neurokirurgi
+
+`18`
+:   Neuromedicin
+
+`19`
+:   Øjenlægehjælp
+
+`20`
+:   Ortopædisk kirurgi
+
+`21`
+:   Ørelægehjælp
+
+`22`
+:   Patologi
+
+`23`
+:   Plastikkirurgi
+
+`24`
+:   Psykiatri
+
+`25`
+:   Pædiatri
+
+`26`
+:   Børnepsykiatri
+
+`28`
+:   Tropemedicin
+
+`35`
+:   Distriktspsykiatri
+
+`39`
+:   Øjenlægehjælp *kfa*
+
+`41`
+:   Ørelægehjælp *kfa*
+
+`42`
+:   Referencelaborator.
+
+`43`
+:   Diagnoselaboratoriet
+
+`44`
+:   Københavns Praktiserende Lægers Laboratorium
+
+`45`
+:   Medicinsk Laboratorium
+
+`46`
+:   Omegnslaboratorier
+
+`47`
+:   Århus Universitet
+
+`48`
+:   Statens Seruminstitut
+
+`49`
+:   Tandplejere
+
+`50`
+:   Tandlægehjælp
+
+`51`
+:   Fysioterapi 51
+
+`52`
+:   Briller
+
+`53`
+:   Kiropraktik
+
+`54`
+:   Fodterapi
+
+`55`
+:   Ortonyxi
+
+`56`
+:   Klinikbehandling
+
+`57`
+:   Ridefysioterapi
+
+`58`
+:   Genoptræning, Øfeldt
+
+`59`
+:   Fodbehandling arvævspat.
+
+`60`
+:   Fodbehandling, leddegigt
+
+`61`
+:   Fysioterapi 61
+
+`62`
+:   Vederlagsfri fysioterapi
+
+`63`
+:   Psykologhjælp
+
+`64`
+:   Kiropraktik kronikere
+
+`65`
+:   Vederlagsfri ridefysioterapi
+
+`68`
+:   Høreomsorg
+
+`70`
+:   Almen læge, konsultation, dagtid
+
+`71`
+:   Almen læge, konsultation, aften mv.
+
+`72`
+:   Almen læge, telefonkonsultation, dagtid
+
+`73`
+:   Almen læge, telefonkonsultation, aften mv.
+
+`74`
+:   Almen læge, besøg, dagtid
+
+`75`
+:   Almen læge, besøg, aften mv.
+
+`76`
+:   Almen læge, email-konsultation
+
+`77`
+:   Almen læge, andre ydelser
+
+`78`
+:   Almen læge, kontakter, forebyggelse mv.
+
+`79`
+:   Almen læge, basishonorar mv.
+
+`80`
+:   Almen lægehjælp 80
+
+`81`
+:   KFA-vagtordning 81
+
+`82`
+:   Kak vagtlægehjælp 82
+
+`83`
+:   Vagtlægehjælp 83
+
+`84`
+:   Kak vagtlægehjælp 84
+
+`85`
+:   Præhospital
+
+`86`
+:   Ø-læger
+
+`87`
+:   Visitat kønssygdomme
+
+`88`
+:   Læge u/ overenskomst
+
+`89`
+:   KFA-vagtordning 89
+
+`90`
+:   Offentl. sygesikring
+
+`91`
+:   Disp. f. Sundhedsst.
+
+`92`
+:   Rekv.lægem. mv.
+
+`93`
+:   Rekvis. speciallæger
+
+`94`
+:   Tilskud ernæringspræparater
+
+`95`
+:   Begravelseshjælp
+
+`96`
+:   Tolkebistand
+
+`97`
+:   Fonde
+
+`98`
+:   Bef. af alm. læger
+
+`99`
+:   Diverse ydelser
+
+:::
+
+</details>
 
 - **`koen`:** DST's classification KOEN_V1_1980 also defines `9` for not stated, which a delivery may not contain but a value set should. Sex is taken from the tenth digit of the CPR number: even is female, odd is male.
 - **`spec2`:** All codes are valid from 1 January 2005. Only code 10 has an end date, 31 December 2006. General practice appears as 80 and as the subdivided codes 70 to 79 (daytime or evening, consultation, telephone, e-mail, home visit). DST says it makes that subdivision itself for its published contact tables, and that SSSY has the same split in spec80 from 2023, so check which of 70 to 80 your delivery holds before you filter on general practice. From 2021 DST no longer registers after-hours doctor contacts under 83, and the group 03 (diagnostic radiology, Copenhagen) is placed under diagnostic radiology (DST, Lægebesøg, comparability over time). Laboratory contacts fall sharply from 2015 to 2016 because general practitioners' blood tests in the Capital Region moved to Region Hovedstaden's hospitals on 1 January 2016 (DST, SPEC2).

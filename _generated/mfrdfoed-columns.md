@@ -2,33 +2,33 @@
 
 [All of MFRDFOED on one page](registers/mfrdfoed.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`FK_MFR`** | character | join key |  |
-| `LEVENDE_ELLER_DOEDFOEDT` | character | code |  |
+| **`FK_MFR`** |  | character | join key |
+| `LEVENDE_ELLER_DOEDFOEDT` |  | character | code |
 
 <details>
 <summary>All other columns (17)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`CPR_MODER`** | character | join key |  |
-| **`CPR_FADER`** | character | join key |  |
-| `FOEDSELSDATO` | date | date |  |
-| `FOEDSELSKLOKKESLAET` | character | value |  |
-| `KOEN_BARN` | character | code |  |
-| `BARNSNUMMER_FLERFOLDSFOEDSEL` | numeric | value |  |
-| `GESTATIONSALDER_UGER` | numeric | value |  |
-| `GESTATIONSALDER_DAGE_EFTER_UGER` | numeric | value |  |
-| `FOSTERPRAESENTATION` | character | code |  |
-| `VAEGT_BARN` | numeric | value |  |
-| `LAENGDE_BARN` | numeric | value |  |
-| `HOVEDOMFANG` | numeric | value |  |
-| `ABDOMINALOMFANG` | numeric | value |  |
-| `PLACENTAVAEGT` | numeric | value |  |
-| `MISDANNELSER` | character | code |  |
-| `SYGEHUS` | character | code |  |
-| `BEMAERKNING` | character | value |  |
+| **`CPR_MODER`** |  | character | join key |
+| **`CPR_FADER`** |  | character | join key |
+| `FOEDSELSDATO` |  | date | date |
+| `FOEDSELSKLOKKESLAET` |  | character | value |
+| `KOEN_BARN` |  | character | code |
+| `BARNSNUMMER_FLERFOLDSFOEDSEL` |  | numeric | value |
+| `GESTATIONSALDER_UGER` |  | numeric | value |
+| `GESTATIONSALDER_DAGE_EFTER_UGER` |  | numeric | value |
+| `FOSTERPRAESENTATION` |  | character | code |
+| `VAEGT_BARN` |  | numeric | value |
+| `LAENGDE_BARN` |  | numeric | value |
+| `HOVEDOMFANG` |  | numeric | value |
+| `ABDOMINALOMFANG` |  | numeric | value |
+| `PLACENTAVAEGT` |  | numeric | value |
+| `MISDANNELSER` |  | character | code |
+| `SYGEHUS` |  | character | code |
+| `BEMAERKNING` |  | character | value |
 
 - **`CPR_FADER`:** The father's CPR-number - a column mfr.yaml and mfrhjmfo.yaml do not carry, specific to this stillbirth-detail table.
 - **`KOEN_BARN`:** Value codes not given by DST's page - not confirmed to share `koen` or `mfr_koen`'s encoding.

@@ -2,37 +2,37 @@
 
 [All of LPR_A_RESULTATER on one page](registers/lpr_a_resultater.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `RES_INDB` | character | code | Result report type code |
+| `RES_INDB` | Result report type code | character | code |
 
 <details>
 <summary>All other columns (22)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`DW_EK_FORLOEB`** | character | join key | Course identifier |
-| **`DW_EK_KONTAKT`** | character | join key | Contact identifier |
-| **`DW_EK_PROCEDUREREGISTRERING`** | character | join key | Procedure registration identifier |
-| `DW_EK_RESULTATINDBERETNING` | character | identifier | Result report identifier |
-| `LPRINDBERETNINGSSYSTEM` | character | code | Reporting system |
-| `RES_INDB_ANS` | character | code | Result reported by code |
-| `RES_INDB_ANS_INST` | character | code | Responsible institution code |
-| `RES_INDB_LPR_ENTITY_ID` | character | code | Result report LPR entity ID |
-| `RES_INDB_STATUS` | character | code | Result report status code |
-| `RES_INDB_STATUS_TEKST` | character | derived | Result report status, text |
-| `RES_INDB_TEKST` | character | derived | Result report type, text |
-| `RES_INDB_TIDSPUNKT` | datetime | date | Result report time |
-| `RES_TYPE` | character | code | Result value type code |
-| `RES_TYPE_TEKST` | character | derived | Result value type, text |
-| `RES_UDFOERT_TIDSPUNKT` | datetime | date | Result performed time |
-| `RES_VAERDI_PNR` | character | value | Result value, personal-number type |
-| `RES_VAERDI_TAL` | numeric | value | Result value, numeric type |
-| `RES_VAERDI_TEKST` | character | value | Result value, text type |
-| `RES_VAERDI_TIDSPUNKT` | datetime | value | Result value, datetime type |
-| `TRIGGERKODE` | character | code | Trigger code |
-| `TRIGGERKODE_TEKST` | character | derived | Trigger, text |
-| `TRIGGERTYPE` | character | code | Trigger type code |
+| **`DW_EK_FORLOEB`** | Course identifier | character | join key |
+| **`DW_EK_KONTAKT`** | Contact identifier | character | join key |
+| **`DW_EK_PROCEDUREREGISTRERING`** | Procedure registration identifier | character | join key |
+| `DW_EK_RESULTATINDBERETNING` | Result report identifier | character | identifier |
+| `LPRINDBERETNINGSSYSTEM` | Reporting system | character | code |
+| `RES_INDB_ANS` | Result reported by code | character | code |
+| `RES_INDB_ANS_INST` | Responsible institution code | character | code |
+| `RES_INDB_LPR_ENTITY_ID` | Result report LPR entity ID | character | code |
+| `RES_INDB_STATUS` | Result report status code | character | code |
+| `RES_INDB_STATUS_TEKST` | Result report status, text | character | derived |
+| `RES_INDB_TEKST` | Result report type, text | character | derived |
+| `RES_INDB_TIDSPUNKT` | Result report time | datetime | date |
+| `RES_TYPE` | Result value type code | character | code |
+| `RES_TYPE_TEKST` | Result value type, text | character | derived |
+| `RES_UDFOERT_TIDSPUNKT` | Result performed time | datetime | date |
+| `RES_VAERDI_PNR` | Result value, personal-number type | character | value |
+| `RES_VAERDI_TAL` | Result value, numeric type | numeric | value |
+| `RES_VAERDI_TEKST` | Result value, text type | character | value |
+| `RES_VAERDI_TIDSPUNKT` | Result value, datetime type | datetime | value |
+| `TRIGGERKODE` | Trigger code | character | code |
+| `TRIGGERKODE_TEKST` | Trigger, text | character | derived |
+| `TRIGGERTYPE` | Trigger type code | character | code |
 
 - **`DW_EK_FORLOEB`:** A result report is always tied to at least a course, per LPR3_F's guidance (section 3.7) - dw_ek_forloeb should be the most reliably populated of the three join keys here.
 - **`RES_INDB_ANS`:** Reads as the responsible (ansvarlig) reporter of the result - not confirmed by DST documentation beyond the column name.
@@ -55,9 +55,26 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
+<details class="rg-sys">
+<summary><code>lprindberetningssystem</code> Reporting system (LPR_A lprindberetningssystem), 4 codes</summary>
+
+::: {.rg-values}
+
+`LPR3`
+:   \ 
+
+`MiniPAS`
+:   \ 
+
+`LPR2`
+:   \ 
+
+`LPR1`
+:   \ 
+
+:::
+
+</details>
 
 - **`lprindberetningssystem`:** Confirm the exact strings with `count(lprindberetningssystem)` before relying on "LPR2" or "LPR1" in a filter: they are well-established as concepts in this guide, but nobody has confirmed the literal value on a delivery the way it was done for "LPR3". "MiniPAS" is safe to rely on, since kont_type.yaml's coalescing logic already depends on it being exactly that string. This column is unrelated to LPR_F vs LPR_A: that choice is made before you open a file, this one lives inside the file you already chose.
 

@@ -2,20 +2,20 @@
 
 [All of MFRNVLAN on one page](registers/mfrnvlan.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`FK_MFR`** | character | join key |  |
+| **`FK_MFR`** |  | character | join key |
 
 <details>
 <summary>All other columns (5)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `KODETYPE` | character | code |  |
-| `SKSKODE` | character | code |  |
-| `TILLAEGSKODE` | character | code |  |
-| `PH_VAERDI` | numeric | value |  |
-| `BASE_EXCESS` | numeric | value |  |
+| `KODETYPE` |  | character | code |
+| `SKSKODE` |  | character | code |
+| `TILLAEGSKODE` |  | character | code |
+| `PH_VAERDI` |  | numeric | value |
+| `BASE_EXCESS` |  | numeric | value |
 
 - **`SKSKODE`:** No `code_system` attached: an open SKS code space restricted to cord-blood-analysis-related codes by this register's own scope, not documented as a specific list anywhere DST publishes.
 - **`TILLAEGSKODE`:** An SKS add-on code to SKSKODE, by the variable name (tillæg = addition) - the same +-type concept as mfr_diagnose_type.yaml's add-on codes, not confirmed to share that exact mechanism.

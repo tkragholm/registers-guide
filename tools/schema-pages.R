@@ -41,7 +41,10 @@ guide_page_title <- function(file) {
 # Wrap every table in the .ref-table div, so the register pages share the look
 # of the hand-written look-up tables: names that do not break mid-word, a table
 # that scrolls inside itself on a phone. The cells of a join table, and the
-# years column of a column table, stay on one line.
+# years column of a column table, stay on one line. Below 576 px a column or
+# join table is drawn as one card per row (assets/tables.scss): rg-cols puts
+# the label under the column name, rg-joins puts the key, cardinality and
+# years on one line under the register.
 wrap_tables <- function(lines) {
   out <- character()
   i <- 1
@@ -54,11 +57,14 @@ wrap_tables <- function(lines) {
     j <- i
     while (j < length(lines) && startsWith(lines[j + 1], "| ")) j <- j + 1
     join_table <- grepl("^\\| (Joins to|Documented on) ", lines[i])
+    column_table <- grepl("^\\| Column \\| Label \\| Type \\| Role ", lines[i])
     years_last <- !join_table && grepl("Years \\|$", lines[i])
     out <- c(out,
              if (length(out) && nzchar(out[length(out)])) "",
              paste0("::: {.ref-table .nowrap-first-col",
-                    if (join_table) " .nowrap-cells" else if (years_last) " .nowrap-last-col" else "", "}"),
+                    if (join_table) " .nowrap-cells .rg-cards .rg-joins" else "",
+                    if (column_table) " .rg-cards .rg-cols" else "",
+                    if (years_last) " .nowrap-last-col" else "", "}"),
              "", lines[i:j], "", ":::")
     i <- j + 1
     if (i <= length(lines) && nzchar(lines[i])) out <- c(out, "")

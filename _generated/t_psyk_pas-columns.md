@@ -2,21 +2,21 @@
 
 [All of T_PSYK_PAS on one page](registers/t_psyk_pas.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
+| **`recnum`** | Contact identifier | character | join key |
 
 <details>
 <summary>All other columns (6)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_passarsag` | character | code | Passive waiting time reason code |
-| `d_passldto` | date | date | Passive waiting time end date |
-| `d_passtdto` | date | date | Passive waiting time start date |
-| `c_tilbafd` | character | code | Return department code |
-| `c_tilbsgh` | character | code | Return hospital code |
-| `d_tilbdto` | date | date | Return date |
+| `c_passarsag` | Passive waiting time reason code | character | code |
+| `d_passldto` | Passive waiting time end date | date | date |
+| `d_passtdto` | Passive waiting time start date | date | date |
+| `c_tilbafd` | Return department code | character | code |
+| `c_tilbsgh` | Return hospital code | character | code |
+| `d_tilbdto` | Return date | date | date |
 
 - **`d_passldto`:** Read as the END date, following the SLDTO=slut(end) convention confirmed on lpr_vente.yaml's/lpr_pas.yaml's matching column pairs.
 - **`d_passtdto`:** Read as the START date under the same SLDTO/STDTO convention as d_passldto above.

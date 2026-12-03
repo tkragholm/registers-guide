@@ -2,28 +2,28 @@
 
 [All of LAB_DM_FORSKER on one page](registers/lab_dm_forsker.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`patient_cpr`** | character | join key | Personal identifier |
-| `samplingdate` | date | date | Sampling date |
-| `analysiscode` | character | code | Analyte code |
-| `value` | character | value | Result |
-| `unit` | character | code | Unit |
+| **`patient_cpr`** | Personal identifier | character | join key |
+| `samplingdate` | Sampling date | date | date |
+| `analysiscode` | Analyte code | character | code |
+| `value` | Result | character | value |
+| `unit` | Unit | character | code |
 
 <details>
 <summary>All other columns (9)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `samplingtime` | character | value | Sampling time |
-| `resulttype` | character | code | Result type |
-| `laboratorium_idcode` | character | code | Laboratory identifier |
-| `referenceinterval_lowerlimit` | character | value | Reference interval, lower limit |
-| `referenceinterval_upperlimit` | character | value | Reference interval, upper limit |
-| `resultvalidation` | character | code | Result validation |
-| `rekvirent_id` | character | code | Requester identifier |
-| `rekvirent_idtype` | character | code | Requester identifier type |
-| `operator` | character | code | Operator |
+| `samplingtime` | Sampling time | character | value |
+| `resulttype` | Result type | character | code |
+| `laboratorium_idcode` | Laboratory identifier | character | code |
+| `referenceinterval_lowerlimit` | Reference interval, lower limit | character | value |
+| `referenceinterval_upperlimit` | Reference interval, upper limit | character | value |
+| `resultvalidation` | Result validation | character | code |
+| `rekvirent_id` | Requester identifier | character | code |
+| `rekvirent_idtype` | Requester identifier type | character | code |
+| `operator` | Operator | character | code |
 
 - **`samplingtime`:** Not in the narrower `lab_forsker` table.
 - **`resulttype`:** Whether the result is numeric or alphanumeric. Use it to split the two before converting anything.

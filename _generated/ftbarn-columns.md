@@ -2,48 +2,48 @@
 
 [All of FTBARN on one page](registers/ftbarn.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`PNR`** | character | join key | Personal identifier |
-| `FOED_DAG` | date | date | Date of birth |
-| `LEVENDE_ELLER_DOEDFOEDT` | character | code | Live birth or stillbirth |
+| **`PNR`** | Personal identifier | character | join key |
+| `FOED_DAG` | Date of birth | date | date |
+| `LEVENDE_ELLER_DOEDFOEDT` | Live birth or stillbirth | character | code |
 
 <details>
 <summary>All other columns (31)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `FOEDAAR` | numeric | value | Year of birth |
-| `KOEN` | character | code | Sex |
-| `FLERFOLD` | character | code | Multiple birth (single, twin, triplet, quadruplet) |
-| `VAEGT_BARN` | numeric | value | Birth weight in grams (from MFR) |
-| `LAENGDE_BARN` | numeric | value | Birth length in cm (from MFR) |
-| `MFR_OPLYSNING` | character | code | Child found in the Medical Birth Register (MFR) |
-| `FOEDREG_DK` | character | code | Birth registered with a Danish authority code |
-| `FOEDREG_KODE` | character | code | Birth registration authority code |
-| `FOEDTE_POPULATION` | character | code | Population boundary relative to DST's births statistics |
-| `INDDAG` | numeric | value | Child's age in days at first CPR registration |
-| `CPRTJEK` | character | code | CPR check |
-| `CPRTYPE` | character | code | CPR type |
-| `MOR1` | character | code | Earliest registered mother |
-| `MOR2` | character | code | Latest mother, if different from mor1 |
-| `MOR_ALDER` | numeric | value | Mother's age |
-| `MOR_ALDER_ULT` | numeric | value | Mother's age at the end of the year |
-| `MOR_FOED_ADOP` | character | code | Mother's relation to the child (adoptive or other non-biological) |
-| `MOR_KOEN` | character | code | Mother's (mor1) sex |
-| `MOR_VFRA` | character | value | Date the current mother became the parent |
-| `M_KILDE` | character | code | Source of the mor1 information |
-| `FAR1` | character | code | Earliest registered father/co-mother |
-| `FAR2` | character | code | Latest father/co-mother, if different from far1 |
-| `FAR_ALDER` | numeric | value | Father's (far1) age on the child's birthday |
-| `FAR_ALDER_ULT` | numeric | value | Father's (far1) age at the end of the birth year |
-| `FAR_FOED_ADOP` | character | code | Father's relation to the child (adoptive or other non-biological) |
-| `FAR_KOEN` | character | code | Father's (far1) sex |
-| `FAR_VFRA` | character | value | Date the current father/co-mother became the parent |
-| `F_KILDE` | character | code | Source of the far1 information |
-| `B_KILDE` | character | code | Source of the child's data |
-| `MDOED` | character | code | Death marker (stillborn, died in first year, survived first year, died later) |
-| `VERSION` | character | value | Module data version |
+| `FOEDAAR` | Year of birth | numeric | value |
+| `KOEN` | Sex | character | code |
+| `FLERFOLD` | Multiple birth (single, twin, triplet, quadruplet) | character | code |
+| `VAEGT_BARN` | Birth weight in grams (from MFR) | numeric | value |
+| `LAENGDE_BARN` | Birth length in cm (from MFR) | numeric | value |
+| `MFR_OPLYSNING` | Child found in the Medical Birth Register (MFR) | character | code |
+| `FOEDREG_DK` | Birth registered with a Danish authority code | character | code |
+| `FOEDREG_KODE` | Birth registration authority code | character | code |
+| `FOEDTE_POPULATION` | Population boundary relative to DST's births statistics | character | code |
+| `INDDAG` | Child's age in days at first CPR registration | numeric | value |
+| `CPRTJEK` | CPR check | character | code |
+| `CPRTYPE` | CPR type | character | code |
+| `MOR1` | Earliest registered mother | character | code |
+| `MOR2` | Latest mother, if different from mor1 | character | code |
+| `MOR_ALDER` | Mother's age | numeric | value |
+| `MOR_ALDER_ULT` | Mother's age at the end of the year | numeric | value |
+| `MOR_FOED_ADOP` | Mother's relation to the child (adoptive or other non-biological) | character | code |
+| `MOR_KOEN` | Mother's (mor1) sex | character | code |
+| `MOR_VFRA` | Date the current mother became the parent | character | value |
+| `M_KILDE` | Source of the mor1 information | character | code |
+| `FAR1` | Earliest registered father/co-mother | character | code |
+| `FAR2` | Latest father/co-mother, if different from far1 | character | code |
+| `FAR_ALDER` | Father's (far1) age on the child's birthday | numeric | value |
+| `FAR_ALDER_ULT` | Father's (far1) age at the end of the birth year | numeric | value |
+| `FAR_FOED_ADOP` | Father's relation to the child (adoptive or other non-biological) | character | code |
+| `FAR_KOEN` | Father's (far1) sex | character | code |
+| `FAR_VFRA` | Date the current father/co-mother became the parent | character | value |
+| `F_KILDE` | Source of the far1 information | character | code |
+| `B_KILDE` | Source of the child's data | character | code |
+| `MDOED` | Death marker (stillborn, died in first year, survived first year, died later) | character | code |
+| `VERSION` | Module data version | character | value |
 
 - **`KOEN`:** Not confirmed against either `koen` (DST's numeric 1/2/9) or `mfr_koen` (SDS's letter K/M/Ukendt): DST's page for this register gives no value definitions at all, so which encoding this register actually uses is unverified. Check with `table()` on real data before assuming either.
 - **`FLERFOLD`:** 1 single, 2 twin, 3 triplet, 4 quadruplet (DST's TIMES page for FLERFOLD, https://www.dst.dk/da/Statistik/dokumentation/Times/fertilitetsdatabasen/flerfold). DST groups children as one multiple birth if they have the same mother and birth dates less than 30 days apart (births in the MFR) or at most one day apart (other births).
@@ -69,9 +69,65 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `foed_adop` | `0` Ingen forælder på pladsen, `11` Adoptivrelation iflg. Adoptionsregister, `12` Barn i Adoptionsregister, men adoptivrelationen kan være med anden forælder, `14` Forælder har andet køn (far er kvinde eller mor er mand), `15` Adoptionsmarkering i CPR, `16` Kun mødre: CPR-relation er først gældende fra efter barnet er 30 dage gammelt, `17` Kun mødre: Adoptionsmarkering i tidligere FTDB, `18` Kun mødre til børn født efter 1. januar 1991: Barnet er fødselsregistreret i udlandet, mens mor er bosiddende i DK, `21` Forælder registreret kort efter fødsel, `22` Forælder registreret kort efter fødsel, barnet adopteret efterfølgende, `23` Forælder registreret kort efter fødsel, barnet adopteret efterfølgende, adoption ophævet, `31` Barn er indvandrer, `32` Barn er fødselsregistreret i udlandet, `33` Barn født før 1973, `35` Barn født i udlandet eller før 1973 og efterfølgende adopteret, `39` Øvrige forælderrelationer, `99` Uoplyst |
+<details class="rg-sys">
+<summary><code>foed_adop</code> Forælderrelation (MOR_FOED_ADOP, FAR_FOED_ADOP), 17 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Ingen forælder på pladsen
+
+`11`
+:   Adoptivrelation iflg. Adoptionsregister
+
+`12`
+:   Barn i Adoptionsregister, men adoptivrelationen kan være med anden forælder
+
+`14`
+:   Forælder har andet køn (far er kvinde eller mor er mand)
+
+`15`
+:   Adoptionsmarkering i CPR
+
+`16`
+:   Kun mødre: CPR-relation er først gældende fra efter barnet er 30 dage gammelt
+
+`17`
+:   Kun mødre: Adoptionsmarkering i tidligere FTDB
+
+`18`
+:   Kun mødre til børn født efter 1. januar 1991: Barnet er fødselsregistreret i udlandet, mens mor er bosiddende i DK
+
+`21`
+:   Forælder registreret kort efter fødsel
+
+`22`
+:   Forælder registreret kort efter fødsel, barnet adopteret efterfølgende
+
+`23`
+:   Forælder registreret kort efter fødsel, barnet adopteret efterfølgende, adoption ophævet
+
+`31`
+:   Barn er indvandrer
+
+`32`
+:   Barn er fødselsregistreret i udlandet
+
+`33`
+:   Barn født før 1973
+
+`35`
+:   Barn født i udlandet eller før 1973 og efterfølgende adopteret
+
+`39`
+:   Øvrige forælderrelationer
+
+`99`
+:   Uoplyst
+
+:::
+
+</details>
 
 - **`foed_adop`:** DST groups the codes: 11-18 presumed non-biological, 21-23 presumed biological, 30-39 other (born abroad, born before 1973, or no sign of adoption or early registration). The relation is presumed, since DST says a biological relation can only be determined with a DNA test. The variable cannot be used to count adoptions. In version 2 of the tables for reference years 2019-2023 both columns are set to unknown (99). DST gives that code in the FTBARN register history, not in the value list. The grouping text for the father column gives 1991 instead of 1973 as the cut-off for the group 30-39.
 

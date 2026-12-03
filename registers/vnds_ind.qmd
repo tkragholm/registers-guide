@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -59,42 +59,42 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `haend_dato` | date | date | Date of immigration |
-| `indv_land` | character | code | Country immigration from |
-| `indvmd` | character | date | Month of immigration |
+| **`pnr`** | Personal identifier | character | join key |
+| `haend_dato` | Date of immigration | date | date |
+| `indv_land` | Country immigration from | character | code |
+| `indvmd` | Month of immigration | character | date |
 
 :::
 
 <details>
 <summary>All other columns (18)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `adresse_id` | character | code |  |
-| `alder_haend` | integer | value |  |
-| `alder_ult` | integer | value |  |
-| `bank_statsb` | character | code |  |
-| `civst` | character | code |  |
-| `cprtjek` | character | value |  |
-| `cprtype` | character | value |  |
-| `foedreg_kode` | character | code |  |
-| `foed_dag` | date | date |  |
-| `foed_land` | character | code |  |
-| `ie_type` | character | code |  |
-| `koen` | integer | code |  |
-| `kom` | character | code |  |
-| `opr_land` | character | code |  |
-| `referencetid` | date | date |  |
-| `reg` | character | code |  |
-| `statsb` | character | code |  |
-| `version` | character | value |  |
+| `adresse_id` |  | character | code |
+| `alder_haend` |  | integer | value |
+| `alder_ult` |  | integer | value |
+| `bank_statsb` |  | character | code |
+| `civst` |  | character | code |
+| `cprtjek` |  | character | value |
+| `cprtype` |  | character | value |
+| `foedreg_kode` |  | character | code |
+| `foed_dag` |  | date | date |
+| `foed_land` |  | character | code |
+| `ie_type` |  | character | code |
+| `koen` |  | integer | code |
+| `kom` |  | character | code |
+| `opr_land` |  | character | code |
+| `referencetid` |  | date | date |
+| `reg` |  | character | code |
+| `statsb` |  | character | code |
+| `version` |  | character | value |
 
 :::
 
@@ -120,17 +120,114 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (5)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>civst</code> Civilstand (marital status), 9 codes</summary>
 
-| Code system | Values |
-| --- | --- |
-| `civst` | `U` Ugift, `G` Gift (+ separeret), `F` Skilt, `E` Enke/Enkemand, `P` Registreret partnerskab, `O` Ophævet partnerskab, `L` Længstlevende af 2 partnere, `D` Død, `9` Uoplyst civilstand |
-| `herkomst` | `1` Personer med dansk oprindelse, `2` Indvandrere, `3` Efterkommere, `9` Uoplyst |
-| `koen` | `1` Mand, `2` Kvinde, `9` Uoplyst |
-| `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
-| `reg` | `0` Uoplyst, `81` Region Nordjylland, `82` Region Midtjylland, `83` Region Syddanmark, `84` Region Hovedstaden, `85` Region Sjælland |
+::: {.rg-values}
+
+`U`
+:   Ugift
+
+`G`
+:   Gift (+ separeret)
+
+`F`
+:   Skilt
+
+`E`
+:   Enke/Enkemand
+
+`P`
+:   Registreret partnerskab
+
+`O`
+:   Ophævet partnerskab
+
+`L`
+:   Længstlevende af 2 partnere
+
+`D`
+:   Død
+
+`9`
+:   Uoplyst civilstand
 
 :::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>herkomst</code> Herkomst (origin), 4 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Personer med dansk oprindelse
+
+`2`
+:   Indvandrere
+
+`3`
+:   Efterkommere
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>koen</code> Køn (sex), 3 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Mand
+
+`2`
+:   Kvinde
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>kom</code> Kommunekode (municipality code), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>reg</code> Region, 6 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Uoplyst
+
+`81`
+:   Region Nordjylland
+
+`82`
+:   Region Midtjylland
+
+`83`
+:   Region Syddanmark
+
+`84`
+:   Region Hovedstaden
+
+`85`
+:   Region Sjælland
+
+:::
+
+</details>
 
 - **`civst`:** Codes P, O and L came in with the registered-partnership act of 1 October 1989; before that the set was smaller. Registered partnerships could no longer be entered into from 15 June 2012.
 - **`herkomst`:** A descendant is born in Denmark: neither parent is both a Danish citizen and born in Denmark. So the category says something about the parents, not about where the person was born. It can still change over a lifetime: if a parent born in Denmark becomes a Danish citizen, the child is reclassified from descendant to Danish origin (DST's high-quality page for IE_TYPE, https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Udlaendinge/IE-TYPE). DST's high-quality page for IE_TYPE states that the variable has no value set; the codes here come from DST's herkomst classification, which does publish them. Used for IE_TYPE in BEF and in VNDS.

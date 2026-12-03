@@ -54,6 +54,11 @@ filters:
   # (tools/components.lua). Both are drawn by assets/components.scss.
   - tools/page-anatomy.lua
   - tools/components.lua
+  # One wrapper, header and number alignment for every table
+  # (assets/tables.scss). It runs after Quarto's own filters, which rebuild
+  # a table that has a link to a .qmd page in a cell and drop its attributes.
+  - quarto
+  - tools/tables.lua
 
 # The built-in search matches literal text. These two say so, and point at the
 # page that does not, exactly when a reader needs to hear it.
@@ -420,6 +425,7 @@ format:
       - flatly
       - assets/custom.scss
       - assets/components.scss
+      - assets/tables.scss
       - assets/frontdoor.scss
       - assets/figures.scss
     # "D MMMM YYYY": the day first, as the page-status line prints it.

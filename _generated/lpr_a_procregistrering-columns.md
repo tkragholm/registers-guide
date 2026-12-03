@@ -2,34 +2,34 @@
 
 [All of LPR_A_PROCREGISTRERING on one page](registers/lpr_a_procregistrering.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`dw_ek_kontakt`** | character | join key | Contact identifier |
-| `proc_kode` | character | code | Procedure code |
-| `proc_starttidspunkt` | datetime | date | Procedure start |
-| `proc_kode_type` | character | code | Procedure code type |
-| `proc_sluttidspunkt` | datetime | date | Procedure end |
-| `proc_parent_kode` | character | code | Parent procedure code |
-| `dw_ek_forloeb` | character | code | Course identifier |
-| `flag_proc_uden_kont` | character | code | Procedure without a contact |
-| `lprindberetningssystem` | character | code | Reporting system |
+| **`dw_ek_kontakt`** | Contact identifier | character | join key |
+| `proc_kode` | Procedure code | character | code |
+| `proc_starttidspunkt` | Procedure start | datetime | date |
+| `proc_kode_type` | Procedure code type | character | code |
+| `proc_sluttidspunkt` | Procedure end | datetime | date |
+| `proc_parent_kode` | Parent procedure code | character | code |
+| `dw_ek_forloeb` | Course identifier | character | code |
+| `flag_proc_uden_kont` | Procedure without a contact | character | code |
+| `lprindberetningssystem` | Reporting system | character | code |
 
 <details>
 <summary>All other columns (11)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `dw_ek_procedureregistrering` | character | identifier | Procedure registration identifier |
-| `dw_sk_sygehusophold` | character | code | Hospital stay identifier |
-| `proc_indb_tidspunkt` | datetime | date | Reporting time |
-| `proc_kode_tekst` | character | value | Procedure code, text |
-| `proc_kode_type_tekst` | character | value | Procedure code type, text |
-| `proc_parent_kode_tekst` | character | value | Parent procedure code, text |
-| `proc_parent_kode_type` | character | code | Parent procedure code type |
-| `proc_parent_kode_type_tekst` | character | value | Parent procedure code type, text |
-| `proc_lpr_entity_id` | character | code | LPR entity identifier |
-| `prod_enh` | character | code | Performing unit |
-| `prod_inst` | character | code | Performing institution |
+| `dw_ek_procedureregistrering` | Procedure registration identifier | character | identifier |
+| `dw_sk_sygehusophold` | Hospital stay identifier | character | code |
+| `proc_indb_tidspunkt` | Reporting time | datetime | date |
+| `proc_kode_tekst` | Procedure code, text | character | value |
+| `proc_kode_type_tekst` | Procedure code type, text | character | value |
+| `proc_parent_kode_tekst` | Parent procedure code, text | character | value |
+| `proc_parent_kode_type` | Parent procedure code type | character | code |
+| `proc_parent_kode_type_tekst` | Parent procedure code type, text | character | value |
+| `proc_lpr_entity_id` | LPR entity identifier | character | code |
+| `prod_enh` | Performing unit | character | code |
+| `prod_inst` | Performing institution | character | code |
 
 - **`dw_ek_procedureregistrering`:** Only filled for course procedures and for contact procedures with their own payer (different from the contact's payer). It is the key to the payment table (lpr_a_betalingsoplysninger), not a general procedure id (Vejledning til LPR3_F, sections 3.4-3.6).
 - **`proc_indb_tidspunkt`:** When the procedure was reported, not when it happened. Recent months look incomplete because reporting lags.
@@ -49,10 +49,33 @@
 <details>
 <summary>Value sets for the coded columns (2)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
-| `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
+<details class="rg-sys">
+<summary><code>sks</code> SKS procedure codes, not listed</summary>
+
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>lprindberetningssystem</code> Reporting system (LPR_A lprindberetningssystem), 4 codes</summary>
+
+::: {.rg-values}
+
+`LPR3`
+:   \ 
+
+`MiniPAS`
+:   \ 
+
+`LPR2`
+:   \ 
+
+`LPR1`
+:   \ 
+
+:::
+
+</details>
 
 - **`sks`:** The codes are hierarchical, so a prefix match selects a whole branch. That also makes it easy to select more than you meant: check how many characters your intended group actually needs before filtering with starts_with().
 - **`lprindberetningssystem`:** Confirm the exact strings with `count(lprindberetningssystem)` before relying on "LPR2" or "LPR1" in a filter: they are well-established as concepts in this guide, but nobody has confirmed the literal value on a delivery the way it was done for "LPR3". "MiniPAS" is safe to rely on, since kont_type.yaml's coalescing logic already depends on it being exactly that string. This column is unrelated to LPR_F vs LPR_A: that choice is made before you open a file, this one lives inside the file you already chose.

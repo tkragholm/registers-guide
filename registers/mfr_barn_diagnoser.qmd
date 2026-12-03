@@ -43,7 +43,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -57,41 +57,41 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`DW_EK_Nyfoedt`** | character | join key | Newborn key |
-| `DiagnoseKode` | character | code | Diagnosis, contact-reason, or add-on code |
-| `DiagnoseType` | character | code | Diagnosis role |
+| **`DW_EK_Nyfoedt`** | Newborn key | character | join key |
+| `DiagnoseKode` | Diagnosis, contact-reason, or add-on code | character | code |
+| `DiagnoseType` | Diagnosis role | character | code |
 
 :::
 
 <details>
 <summary>All other columns (18)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `DiagnoseType_Tekst` | character | derived | Diagnosis role (text) |
-| `SenereAfkraeftet` | character | code | Later disproven |
-| `DiagnoseKode_Parent` | character | code | Parent diagnosis code (when DiagnoseType = +) |
-| `DiagnoseType_Parent` | character | code | Role of the parent diagnosis (when DiagnoseType = +) |
-| `DiagnoseType_Parent_Tekst` | character | derived | Role of the parent diagnosis, text (when DiagnoseType = +) |
-| `SenereAfkraeftet_Parent` | character | code | Whether the parent diagnosis was later disproven (when DiagnoseType = +) |
-| `AktionsDiagnose` | character | code | Action diagnosis of the contact this row belongs to |
-| `StartDato_Kontakt` | date | date | Start date of the contact this row belongs to |
-| `SlutDato_Kontakt` | date | date | End date of the contact this row belongs to |
-| `ForloebLabel` | character | code | Course-element label (via the contact) |
-| `StartDato_Forloeb` | date | date | Start date of the course element (via the contact) |
-| `SlutDato_Forloeb` | date | date | End date of the course element (via the contact) |
-| `Indberetningssystem` | character | code | Reporting system for the diagnosis |
-| `PrioriteretFoedselsanmeldelse` | numeric | code | Priority birth-record indicator |
-| **`DW_EK_Kontakt`** | character | join key | LPR contact key |
-| `DW_EK_Forloeb` | character | code | LPR course-element key |
-| `DW_ID_Hjem` | character | code | Home/clinic birth paper-form key |
-| `DW_ID_Doed` | character | code | Stillbirth paper-form key |
+| `DiagnoseType_Tekst` | Diagnosis role (text) | character | derived |
+| `SenereAfkraeftet` | Later disproven | character | code |
+| `DiagnoseKode_Parent` | Parent diagnosis code (when DiagnoseType = +) | character | code |
+| `DiagnoseType_Parent` | Role of the parent diagnosis (when DiagnoseType = +) | character | code |
+| `DiagnoseType_Parent_Tekst` | Role of the parent diagnosis, text (when DiagnoseType = +) | character | derived |
+| `SenereAfkraeftet_Parent` | Whether the parent diagnosis was later disproven (when DiagnoseType = +) | character | code |
+| `AktionsDiagnose` | Action diagnosis of the contact this row belongs to | character | code |
+| `StartDato_Kontakt` | Start date of the contact this row belongs to | date | date |
+| `SlutDato_Kontakt` | End date of the contact this row belongs to | date | date |
+| `ForloebLabel` | Course-element label (via the contact) | character | code |
+| `StartDato_Forloeb` | Start date of the course element (via the contact) | date | date |
+| `SlutDato_Forloeb` | End date of the course element (via the contact) | date | date |
+| `Indberetningssystem` | Reporting system for the diagnosis | character | code |
+| `PrioriteretFoedselsanmeldelse` | Priority birth-record indicator | numeric | code |
+| **`DW_EK_Kontakt`** | LPR contact key | character | join key |
+| `DW_EK_Forloeb` | LPR course-element key | character | code |
+| `DW_ID_Hjem` | Home/clinic birth paper-form key | character | code |
+| `DW_ID_Doed` | Stillbirth paper-form key | character | code |
 
 :::
 
@@ -105,14 +105,45 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (2)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>icd10</code> ICD-10 (WHO form), not listed</summary>
 
-| Code system | Values |
-| --- | --- |
-| `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
-| `mfr_diagnose_type` | `A` Aktionsdiagnose, `B` Bidiagnose, `C` Komplikation, `G` Grundmorbus, `H` Henvisningsdiagnose, `K` Kontaktårsag, `M` Midlertidig diagnose, `+` Tillægskode, Lokal recidiv, Metastase eller Sideangivelse |
+Not listed here - see [DST's classification](https://icd.who.int/browse10/)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>mfr_diagnose_type</code> DiagnoseType (MFR 2019+ satellite tables), 8 codes</summary>
+
+::: {.rg-values}
+
+`A`
+:   Aktionsdiagnose
+
+`B`
+:   Bidiagnose
+
+`C`
+:   Komplikation
+
+`G`
+:   Grundmorbus
+
+`H`
+:   Henvisningsdiagnose
+
+`K`
+:   Kontaktårsag
+
+`M`
+:   Midlertidig diagnose
+
+`+`
+:   Tillægskode, Lokal recidiv, Metastase eller Sideangivelse
 
 :::
+
+</details>
 
 - **`icd10`:** Do not strip a leading D from these codes. The habit comes from LPR, where the D is really there, and applying it here removes the first character of a real code: E119 becomes 119, which matches nothing and raises no error. The danger is worst where a code genuinely begins with D. ICD-10 chapter D covers in-situ and benign neoplasms, so D46 is myelodysplastic syndrome, a whole code. Strip its "prefix" and you get 46, which looks like a code and is not one.
 - **`mfr_diagnose_type`:** When DiagnoseType is "+", DiagnoseKode is an add-on that only makes sense attached to another diagnosis: that parent diagnosis, its own type, and whether it was later disproven live in DiagnoseKode_Parent, DiagnoseType_Parent and SenereAfkraeftet_Parent on the same row, not in DiagnoseKode itself. `tobaksforbrug`'s DUT* codes and `mfr_fosterpraesentation`'s DUP* codes are exactly this kind of "+" add-on code before the LPR3 cutover.

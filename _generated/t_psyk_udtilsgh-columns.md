@@ -1,16 +1,16 @@
 <!-- Generated from schema/registers/t_psyk_udtilsgh.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
-| `c_udtilsgh` | character | code | Discharged to hospital code |
+| **`recnum`** | Contact identifier | character | join key |
+| `c_udtilsgh` | Discharged to hospital code | character | code |
 
 <details>
 <summary>All other columns (1)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_udtilafd` | character | code | Discharged to department code |
+| `c_udtilafd` | Discharged to department code | character | code |
 
 </details>
 
