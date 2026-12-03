@@ -155,6 +155,12 @@ fig_cif
 ggsave("output/figure_cumulative_incidence.pdf", fig_cif, width = 17, height = 12, units = "cm")
 ```
 
+With simulated numbers the figure looks like this:
+
+<!-- DRAFT for Sara: caption and alt text of this figure. -->
+
+![Cumulative incidence of the outcome in the exposed and unexposed group (simulated data), with death as the competing event and 95% confidence bands. The curves stop at 11 years, the last whole year with at least 5 people at risk in both groups.](figures/cif-example.svg){#fig-cif fig-alt="Two stepped curves of the cumulative incidence of the outcome against years since the index date, both rising from 0. At 5 years the exposed group is at about 6% and the unexposed group at about 4%. At 11 years they are at about 13% and 12%. The shaded 95% bands overlap throughout. A table under the axis gives the number at risk every 2 years."}
+
 The y-axis is not forced to run to 100%: for a rare outcome that would draw two
 flat lines at the bottom. Say in the figure legend of the paper that the axis is
 cut. There is no p-value in the figure. If you report Gray's test, it belongs
@@ -181,7 +187,9 @@ km %>%
 
 With simulated numbers the figure looks like this:
 
-![Kaplan-Meier curves with simulated data. `ggsurvplot()` typically also adds a risk table below the figure.](images/km_example.png){#fig-km fig-alt="Two stepped curves of the share without the event against days since the index date, from 1 at day 0. Both fall steadily. The exposed curve is lower throughout and reaches about 0.15 at 1800 days, the unexposed about 0.30."}
+<!-- DRAFT for Sara: caption and alt text of this figure. -->
+
+![One minus Kaplan-Meier for the exposed and unexposed group (simulated data), with 95% confidence bands. The curves stop at 11 years, the last whole year with at least 5 people at risk in both groups.](figures/km-example.svg){#fig-km fig-alt="Two stepped curves of the cumulative risk of the outcome against years since the index date, both rising from 0. At 5 years the exposed group is at about 7% and the unexposed group at about 5%. Both reach about 15% at 11 years. The shaded 95% bands overlap throughout. A table under the axis gives the number at risk every 2 years, from 150 and 600 at the start to 22 and 79 at 10 years."}
 
 ::: {.callout-warning}
 ## Before you export a curve

@@ -30,9 +30,3 @@ using `theme_registerguide()` from `tools/theme_registerguide.R`. It needs
 ggplot2 and svglite. `save_guide_figure()` writes the file 480 px wide with
 16 px text, so charts follow the same size rule. The code on the page and the
 code in the script must give the same figure.
-
-## Not yet remade
-
-The forest plot, the Kaplan-Meier figure and the bar charts on `figures.qmd`
-are still PNG files in `images/`. They are remade here once the code on their
-pages is final.
