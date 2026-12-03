@@ -65,7 +65,7 @@ columns:
       verified_against: "DST variable list UDDA"
       type_inferred: true
       # The section that carries the warning, not just the page it is on.
-      guide_page: socioeconomic-variables.qmd#education
+      guide_page: socioeconomic-variables-education.qmd
     reader_note: >-
       A code for which education, not for its level. UDDA carries no level
       column at all, so the level has to come from a lookup table.

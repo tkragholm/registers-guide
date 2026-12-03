@@ -1,0 +1,333 @@
+---
+title: "Income: FAIK via BEF (famaekvivadisp_13)"
+subtitle: "Turn family income in FAIK into low, medium and high, by sex, age and year, following SEPLINE"
+date: last-modified
+pagetitle: "Income from FAIK (famaekvivadisp_13) in Danish registers"
+description: "R recipe for equivalised disposable household income from FAIK via BEF in SEPLINE's three categories, with cutpoints computed in DuckDB."
+---
+
+Use this page when you need household income at baseline as a covariate or an
+exposure. Run the [setup on the Socioeconomic variables page](socioeconomic-variables.qmd#setup)
+first: it makes `cohort`, `year_baseline`, the DuckDB connection `con` and
+`open_register()`, which the code below uses. The recipe ends with `income_ses`,
+with `mean_income` and `income_cat` per cohort row.
+
+{{< include /includes/_code-status-not-at-dst.qmd >}}
+
+Every step is numbered in the code comments (`# 1.`, `# 2.`, ...), and the text
+between code blocks refers to them by number.
+
+What SEPLINE recommends (Tables 7-9):
+
+- **Measure:** equivalised disposable household income,
+  `famaekvivadisp_13`, as the default. Personal income (`perindkialt_13`) is
+  an alternative when the research question needs it; this recipe implements
+  the household measure.
+- **Time:** the mean of the three calendar years before the index year. If
+  one year is missing, the mean of the other two; if two, the one that exists;
+  if all three, missing.
+- **Standardisation:** quintiles of the general population with the same
+  sex and 5-year age group, not of your own cohort. The cutpoints are also
+  computed per calendar year: SEPLINE's text describes income "calculated
+  in income quintiles by calendar year", and incomes rise every year.
+- **Categories:** quintile 1 = Low, quintiles 2-4 = Medium, quintile 5
+  = High (Table 9).
+
+FAIK holds income per family (`familie_id`) and year. A person's family comes
+from BEF, so the recipe goes person → BEF → family → FAIK. Use the `_13`
+version of the variable for the whole period: in DST's variable list for FAIK
+the older `famaekvivadisp` runs 1990-2012 and has a different definition, while
+`famaekvivadisp_13` runs from 1987 on one definition. Check that your own
+delivery has the column under that name (`colnames(faik)`) before you run the
+recipe.
+
+The cutpoints are computed inside the database. Step 7 joins BEF and
+FAIK for everyone in Denmark and computes the cutpoints in DuckDB, so only
+one row per sex x age group x year comes back to R. Pulling the whole
+population into R instead would run out of memory (see the fold-out below).
+
+<details id="duckdb-why">
+<summary>Why one DuckDB connection, and what to do without it</summary>
+
+Education and employment filter to
+your cohort before `collect()`, so only a cohort-sized extract reaches R, and
+they would work just as well with `read_register()`, as on the guide's other
+pages. They use the same connection here so that all three recipes are opened
+the same way.
+
+Income needs it so R does not run out of memory and crash. Its cutpoints
+come from the whole Danish population: step 7 joins BEF and FAIK for everyone
+and computes the quantiles before anything can be reduced. Pulled into R, that
+is one row per person per reference year (about six million), which is more
+than R's memory holds on DST (Statistics Denmark): R stops with a memory error, or the whole
+session freezes and you lose what you had not saved. With both registers on
+one DuckDB connection the work happens inside the database instead, only the
+small table of cutpoints comes back to R, the quantiles are exact, and DuckDB
+writes to disk rather than filling the memory. How the pattern works:
+[Several registers on one DuckDB
+connection](parquet-and-fastreg.qmd#duckdb-views).
+
+If you cannot use the connection, the fallback is to compute the
+cutpoints in R on a random, representative sample of the population. Sample
+people, not rows: draw a random set of `pnr` first and keep all of their
+years, because sampling rows leaves most people with only part of their
+3-year window and silently weakens the mean. Keep the sample large (for
+example 10% of the population), since every sex x age band only gets its
+share and the oldest bands are small. Cutpoints from a sample are noisier and
+are a deviation from SEPLINE's "general population", so report it.
+
+</details>
+
+```r
+# 1. Open the registers. FAIK is reduced to one row per family per year:
+#    that changes nothing when FAIK already is that, and removes repeated
+#    copies when it is not (see "Check your FAIK" below).
+bef <- open_register("bef")
+faik <- open_register("faik") %>%
+  distinct(familie_id, year, famaekvivadisp_13)
+
+# BEF must hold one row per person per year here. If your year folders hold
+# several snapshots (BEF is quarterly from 2008), every join below repeats
+# rows. Then keep the December snapshot, see "Check your BEF" below the recipe.
+n_repeats <- bef %>% count(pnr, year) %>% filter(n > 1) %>% count() %>% pull(n)
+if (n_repeats > 0) {
+  bef <- bef %>% filter(month(referencetid) == 12) # the December snapshot only
+}
+
+# 2. The years needed: each baseline year and the two years before it
+income_years <- unique(c(cohort$year_baseline, cohort$year_baseline - 1, cohort$year_baseline - 2))
+
+# 3. One row per cohort row and year in its window, so each row keeps its
+#    own three years even when a pnr repeats with different index dates
+cohort_income_years <- bind_rows(
+  cohort %>% transmute(row_id, pnr, year = year_baseline),
+  cohort %>% transmute(row_id, pnr, year = year_baseline - 1),
+  cohort %>% transmute(row_id, pnr, year = year_baseline - 2)
+)
+
+# 4. Fetch the cohort's families and their income for those years. The join
+#    runs inside DuckDB, so only the cohort's rows reach R, not all of FAIK.
+cohort_family_income <- bef %>%
+  # only the cohort
+  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
+  filter(year %in% !!income_years) %>%
+  # koen + foed_dag for the sex x age strata in step 8
+  select(pnr, year, familie_id, koen, foed_dag) %>%
+  # that family's income
+  left_join(faik %>% filter(year %in% !!income_years), by = c("familie_id", "year")) %>%
+  collect()
+
+# 5. Each cohort row's 3-year mean. na.rm = TRUE gives exactly SEPLINE's
+#    missing-year rule; n_years records how many years were used. A missing
+#    year is usually migration: FAIK only has income for families with a
+#    member living in Denmark the whole calendar year (Table 7).
+income_mean <- cohort_income_years %>%
+  # this row's family income in that year
+  left_join(cohort_family_income, by = c("pnr", "year")) %>%
+  group_by(row_id) %>%
+  summarise(
+    n_years = sum(!is.na(famaekvivadisp_13)),
+    mean_income = mean(famaekvivadisp_13, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  # mean() of nothing is NaN, not NA
+  mutate(mean_income = if_else(n_years == 0L, NA_real_, mean_income))
+
+# At most 3 years per row. More means a join repeated rows: one of the
+# registers is not one row per person or family per year in your delivery.
+stopifnot(max(income_mean$n_years) <= 3)
+
+# 6. Negative means (Table 8): mostly the self-employed, and often wealthy.
+#    SEPLINE suggests excluding them, or two sensitivity analyses with them
+#    counted as Low and as High. Count them, then decide - do not ignore them.
+income_mean %>% summarise(n_negative = sum(mean_income < 0, na.rm = TRUE), total = n())
+
+# 7. Cutpoints from the whole population, computed inside DuckDB.
+#    A reference year is a cohort baseline year; its window is that year and
+#    the two before it, as in step 5. Each income row is stacked three times,
+#    labelled with the three reference years it belongs to (the 2014 row
+#    counts for 2014, 2015 and 2016), so one grouped mean gives every
+#    person's 3-year mean for every reference year at once.
+#    Reduce(union_all, list(...)) does the stacking. Do not write
+#    union_all(a, b, c): union_all() takes two tables and silently ignores
+#    a third, which gave cutpoints up to 13% wrong in testing.
+#    Age is fixed at the reference year (the age reached that year), so a
+#    birthday inside the window cannot split one person across two age bands.
+#    SEPLINE does not say when age is measured; step 8 must use the same rule.
+population <- bef %>%
+  # everyone, not just the cohort
+  filter(year %in% !!income_years) %>%
+  select(pnr, year, familie_id, koen, foed_dag) %>%
+  left_join(faik %>% filter(year %in% !!income_years), by = c("familie_id", "year"))
+
+ref_years <- tibble(ref_year = unique(cohort$year_baseline))
+
+cutpoints <- Reduce(union_all, list(
+  population %>% mutate(ref_year = year),
+  population %>% mutate(ref_year = year + 1L),
+  population %>% mutate(ref_year = year + 2L)
+)) %>%
+  # only the reference years the cohort uses
+  semi_join(ref_years, by = "ref_year", copy = TRUE) %>%
+  group_by(ref_year, pnr, koen, foed_dag) %>%
+  # each person's 3-year mean
+  summarise(mean_income = mean(famaekvivadisp_13, na.rm = TRUE), .groups = "drop") %>%
+  # year() runs inside DuckDB here: dbplyr turns it into SQL (EXTRACT(year ...)).
+  # That holds for this plain DuckDB connection, not necessarily for a
+  # duckplyr table such as read_register() from newer fastreg versions.
+  # 5-year bands: 0, 5, 10, ...
+  mutate(age_group = floor((ref_year - year(foed_dag)) / 5) * 5) %>%
+  group_by(koen, age_group, ref_year) %>%
+  summarise(
+    q20 = quantile(mean_income, 0.2, na.rm = TRUE),
+    q80 = quantile(mean_income, 0.8, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  collect() # only the cutpoints reach R
+
+# 8. Classify each cohort row against the cutpoints for its own sex, age band
+#    and baseline year - not against the cohort's own distribution.
+#    Sex and birth date are taken from any year in the window, not only the
+#    baseline year: someone who was abroad in the baseline year can still
+#    have income from the two years before it.
+person_info <- cohort_family_income %>%
+  filter(!is.na(foed_dag)) %>%
+  distinct(pnr, .keep_all = TRUE) %>% # one row per person
+  select(pnr, koen, foed_dag)
+
+cohort_income <- cohort %>%
+  select(row_id, pnr, year_baseline) %>%
+  left_join(person_info, by = "pnr") %>%
+  # same rule as step 7
+  mutate(age_group = floor((year_baseline - year(foed_dag)) / 5) * 5) %>%
+  left_join(income_mean, by = "row_id") %>%
+  left_join(cutpoints, by = c("koen", "age_group", "year_baseline" = "ref_year")) %>%
+  mutate(
+    income_cat = case_when(
+      is.na(mean_income) ~ "Missing", # no income in any of the three years
+      is.na(q20) ~ "Missing", # no cutpoints for this sex x age band x year; without this line the row would fall through to "Medium"
+      mean_income <= q20 ~ "Low", # quintile 1
+      mean_income > q80 ~ "High", # quintile 5
+      TRUE ~ "Medium" # quintiles 2-4
+    )
+  )
+
+income_ses <- cohort_income %>% select(row_id, mean_income, income_cat)
+stopifnot(nrow(income_ses) == nrow(cohort))
+```
+
+Only Q20 and Q80 are needed for Low/Medium/High. If you want all five
+quintiles, add `q40` and `q60` in step 7 the same way.
+
+<details>
+<summary>Check your FAIK: one row per family per year</summary>
+
+DST documents FAIK as one row per family per year, with no `pnr`. In at
+least one project delivery FAIK from 2022 onward also carries `pnr` and
+repeats each family's row once per family member. The `distinct()` in step 1
+removes those copies, but it is only safe if every copy carries the same
+income. Check both, and expect 0 from each:
+
+```r
+faik_raw <- open_register("faik") # before distinct()
+
+# Check 1: every copy of a family-year carries the same income
+faik_raw %>%
+  group_by(familie_id, year) %>%
+  summarise(n_values = n_distinct(famaekvivadisp_13), .groups = "drop") %>%
+  filter(n_values > 1) %>%
+  count() %>%
+  collect()
+
+# Check 2: after distinct(), one row per family-year is left
+faik_raw %>%
+  distinct(familie_id, year, famaekvivadisp_13) %>%
+  count(familie_id, year) %>%
+  filter(n > 1) %>%
+  count() %>%
+  collect()
+```
+
+Without the `distinct()`, each person would still be averaged on their own,
+but a duplicated year would count once per family member: `n_years` could
+exceed 3, and years with more copies would weigh more than the others.
+
+</details>
+
+<details>
+<summary>Check your BEF: one row per person per year</summary>
+
+BEF is a snapshot, delivered quarterly since 2008 ([Overview of
+registers](register-reference.qmd)). How the snapshots are laid out in your
+parquet files depends on the project: one per year, or four in each `year`
+folder. The recipe needs one per person per year, and the check in step 1
+shows which you have.
+
+When there is more than one row per person per year, step 1 keeps the December
+snapshot. That is the one to use: DST assigns FAIK income to the family a
+person belongs to on 31 December of the income year ([DST's documentation of
+`FAMAEKVIVADISP_13`](https://www.dst.dk/da/Statistik/dokumentation/Times/familieindkomst/famaekvivadisp-13)).
+Step 1 filters on BEF's column for the reference time (`referencetid` in DST's
+variable list). Check its name and type in your files with `colnames(bef)` and
+`head(bef)`, and change step 1 if yours differs. Steps 5 and 8 stop with an
+error if BEF still has repeated rows; step 7 does not.
+
+</details>
+
+<details>
+<summary>Choices and caveats for income</summary>
+
+- **Match the population's ages to your cohort's:** an age limit only changes
+  the youngest bands, and the rule is to use the same ages on both sides. Band
+  `15` covers 15-19: if your cohort starts at 18, add
+  `filter(ref_year - year(foed_dag) >= 18)` in step 7 before the age band is
+  computed, and the same limit in step 8.
+- **Young adults often carry their parents' income:** DST counts children
+  under 25 living at home as part of the family.
+- **Inflation:** SEPLINE says income should account for inflation, and names
+  quintiles by calendar year as one way. That is what the recipe does: the
+  cohort and the population are compared within the same year and window, so
+  a price index would change nothing. It matters only if you use income as a
+  continuous value across years.
+- **Continuous income:** SEPLINE warns that a linear term is biased and
+  recommends splines or fractional polynomials.
+- **A different reference population** (for example a comparator arm with
+  your own eligibility criteria) is a legitimate choice but a deviation from
+  SEPLINE's general population: report it. A random sample of the population
+  is a fallback only if you cannot use the DuckDB connection; [the fold-out on the DuckDB
+  connection](#duckdb-why) explains how to sample (people, not rows).
+- **Why not DST's published deciles:** StatBank's decile tables
+  ([IFOR25](https://www.statbank.dk/IFOR25) and IFOR20-22) are not split by sex
+  and age, and they are for one year's income, while SEPLINE classifies a
+  3-year mean. Averaging pulls incomes together, so annual bounds would put
+  fewer than 20% in Low and in High.
+- **2014-2016 have a small known error:** DST's documentation of
+  [`FAMAEKVIVADISP_13`](https://www.dst.dk/da/Statistik/dokumentation/Times/familieindkomst/famaekvivadisp-13)
+  says tax-free cash benefits were missing or wrong in some municipalities in
+  those years, corrected only on DST's datasets for income distribution and
+  the SDG (the UN Sustainable Development Goals) indicators (about 0.04 Gini points, or about 4,000 people in the
+  low-income groups).
+- **The same income in IND, on `pnr`:** IND (personal income) has
+  `aekvivadisp_13`, which DST describes as "den ækvivalerede familieindkomst
+  lagt på hver person i familien", with the same OECD modified scale ([DST's
+  documentation of
+  `AEKVIVADISP_13`](https://www.dst.dk/da/Statistik/dokumentation/Times/personindkomst/aekvivadisp-13)).
+  If your delivery has it, it could replace the BEF → family → FAIK join. We
+  have not compared the two on data, so check on a sample that they agree
+  before you switch. For 2014-2016, DST's page points to the corrected
+  `FAMAEKVIVADISP_13` and does not say that `AEKVIVADISP_13` was corrected.
+- **A ready-made function:** [`heaven::averageIncome()`](packages-overview.qmd#heaven---danish-register-data-toolkit)
+  computes the multi-year mean if you have already linked income to `pnr`. It
+  does not compute population cutpoints.
+
+</details>
+
+## See also
+
+- [Socioeconomic variables](socioeconomic-variables.qmd): SEPLINE, timing and the setup
+- [Several registers on one DuckDB
+  connection](parquet-and-fastreg.qmd#duckdb-views): why the recipes do not use
+  `read_register()`
+- [Overview of registers](register-reference.qmd): column names for FAIK and BEF
+- [Education](socioeconomic-variables-education.qmd) and
+  [Employment](socioeconomic-variables-employment.qmd), the other two recipes

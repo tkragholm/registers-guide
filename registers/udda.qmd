@@ -112,7 +112,7 @@ Where these values come from:
 
 ## Where the guide uses it
 
-- [Socioeconomic variables](../socioeconomic-variables.qmd): `hfaudd`.
+- [Education: UDDA (hfaudd)](../socioeconomic-variables-education.qmd): `hfaudd`.
 
 ## Sources and verification
 

@@ -168,7 +168,7 @@ These are explained in the general guide, with the DARTER case mentioned there:
 - [Death registers](https://registerguide.org/dst-pitfalls.html#death-registers): `dodsaars` stops in
   2001; use `dod`, which on DARTER is read from rawdata (see [Register paths
   and datastores](darter-register-paths-datastores.qmd#critical-notes)).
-- [FAIK (family income) from 2022 carries `pnr`](https://registerguide.org/socioeconomic-variables.html#faik-income) in
+- [FAIK (family income) from 2022 carries `pnr`](https://registerguide.org/socioeconomic-variables-income.html) in
   the DARTER delivery, repeating each family's row per member.
 - [The "a" in `lpr_a_diagnose`](https://registerguide.org/dst-pitfalls.html#lpr-a-not-a-diagnoses)
   does not mean A-type diagnoses (general pitfall 6), and [`nmi_count` is not

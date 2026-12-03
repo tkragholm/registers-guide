@@ -433,14 +433,14 @@ Registers at DST that carry the inputs:
   [DST, LOENMV_13](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/personindkomster/loenmv-13);
   [DST, ERHVERVSINDK_13](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/personindkomster/erhvervsindk-13)).
 - **AKM** (the labour classification module) gives the main labour-market status per year (see [Employment -
-  AKM](socioeconomic-variables.qmd#employment)).
+  AKM](socioeconomic-variables-employment.qmd)).
 - **DREAM**, a database of public benefit spells, gives the type of benefit
   week by week for each person who received one, such as sickness benefit or
   unemployment benefit ([DREAM vejledning, version
   51](https://aku.dst.dk/ext/36881106234/0/forskning/DREAM-Manual-Version-51--pdf)).
 
 FAIK (family income), used in this guide for SEPLINE's (the national guideline on socioeconomic position in register research) income measure, is household-equivalised
-disposable income ([FAIK](socioeconomic-variables.qmd#faik-income)), not a
+disposable income ([FAIK](socioeconomic-variables-income.qmd)), not a
 person's earnings.
 
 None of these registers records time spent caring for a relative. Informal

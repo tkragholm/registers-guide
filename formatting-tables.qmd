@@ -178,7 +178,7 @@ akm_with_labels <- akm_data %>%
 
 For analysis you usually want SEPLINE's (the national guideline on socioeconomic position in register research) four main groups rather than DST's
 labels. The grouping, with the subgroups, is in [Socioeconomic
-variables](socioeconomic-variables.qmd#employment).
+variables](socioeconomic-variables-employment.qmd).
 
 ### Education level (hfaudd) {#education-level}
 
@@ -351,7 +351,7 @@ Why the level has to be looked up at all - and what it costs to guess it from
 the digits - is in [Overview of
 registers](register-reference.qmd#udda---education-register). The full
 extraction, from opening UDDA to a categorised variable, is in [Socioeconomic
-variables](socioeconomic-variables.qmd#education), which also covers the
+variables](socioeconomic-variables-education.qmd), which also covers the
 `heaven` shortcut.
 
 ## Which variant to pick: `_k`, `_t` or `_kt` {#which-variant}

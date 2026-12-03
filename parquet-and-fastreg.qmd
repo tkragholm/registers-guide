@@ -249,7 +249,7 @@ lmdb %>%
 cohort-sized filter, a few columns, `collect()`. Some steps are different. They
 work on **the whole Danish population** and join two large registers before
 anything can be reduced, for example the income cutpoints in [Socioeconomic
-variables](socioeconomic-variables.qmd#faik-income). For those, open the
+variables](socioeconomic-variables-income.qmd). For those, open the
 registers yourself as **views on one plain DuckDB connection**:
 
 ```r {.dst-only}
@@ -317,7 +317,7 @@ no year subfolders, use `'.../faik/*.parquet'` and leave out
   DuckDB writes intermediate results to disk instead of running out of RAM.
 
 This pattern has been run on DST for the income cutpoints in [Socioeconomic
-variables](socioeconomic-variables.qmd#faik-income) and for extractions from
+variables](socioeconomic-variables-income.qmd) and for extractions from
 LMDB (the prescription register).
 
 ## Next step

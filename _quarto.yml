@@ -210,7 +210,13 @@ website:
               contents:
                 - outcomes.qmd
                 - follow-up.qmd
-                - socioeconomic-variables.qmd
+                - section: "Socioeconomic variables"
+                  href: socioeconomic-variables.qmd
+                  contents:
+                    - socioeconomic-variables-education.qmd
+                    - socioeconomic-variables-employment.qmd
+                    - socioeconomic-variables-income.qmd
+                    - socioeconomic-variables-assemble.qmd
                 - immigrants-and-descendants.qmd
                 - comorbidity.qmd
                 - medication.qmd

@@ -1,0 +1,165 @@
+---
+title: "Employment: AKM (socio13)"
+subtitle: "Turn the labour market status in AKM into SEPLINE's main groups"
+date: last-modified
+pagetitle: "Employment status from AKM (socio13) in Danish registers"
+description: "R recipe for labour market affiliation from AKM (SOCIO13) in SEPLINE's four main groups, with the 2014 data gap and AKM version checks."
+---
+
+Use this page when you need labour market affiliation at baseline as a covariate
+or an exposure. Run the [setup on the Socioeconomic variables page](socioeconomic-variables.qmd#setup)
+first: it makes `cohort`, `year_baseline` and `open_register()`, which the code
+below uses. The recipe ends with `employment_ses`, with `occupation_cat` and
+`occupation_sub` per cohort row. The status is taken from the year before index
+([when each dimension is measured](socioeconomic-variables.qmd#timing)).
+
+{{< include /includes/_code-status-not-at-dst.qmd >}}
+
+Every step is numbered in the code comments (`# 1.`, `# 2.`, ...), and the text
+between code blocks refers to them by number.
+
+`socio13` is DST's code for a person's main labour market status in the year,
+based on the activity that brought in the most income. The full code list is
+at [SOCIO (DST's socioeconomic classification) →](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/socio);
+to attach DST's labels in R, see [Format
+tables](formatting-tables.qmd#socio13-labels). DST's words are narrower than
+everyday ones ("beskæftiget", employed, has thresholds attached), so look a category up at
+[Hvad betyder →](https://www.dst.dk/da/Statistik/dokumentation/hvadbetyder)
+before you describe it in a methods section.
+
+The categories (SEPLINE Table 6, with the corrigendum):
+
+  | Main group                | `socio13` codes                         | Subgroups                                                                 |
+  | ------------------------- | ---------------------------------------- | ------------------------------------------------------------------------- |
+  | **A: Working**            | `110`-`114`, `120`, `131`-`135`, `139`, `310` | self-employed (`110`-`114`, `120`), managers (`131`, `132`), employees (`133`-`135`, `139`), students (`310`) |
+  | **B: Unemployed**         | `210`, `410`                              | at least half the year unemployed (`210`), other (`410`)                |
+  | **C: Outside workforce**  | `220`, `321`, `330`                       | sick or other leave (`220`), disability pension (`321`), social security incl. flex job (`330`) |
+  | **D: Retired**            | `322`, `323`                              | age retirement pension (`322`), post-employment pension, efterløn (`323`) |
+  | **Missing/other**         | `0`, `420`, no record, any other code     | `420` is children under 15                                               |
+
+Students belong to A: Working in SEPLINE, not to a group of their own. The
+original article also listed `410` under Missing/other; the corrigendum leaves
+it only under B.
+
+DST's own label for `410` is "Andre" (others), not unemployed: describe it as
+"other" in a methods section, and say that group B follows SEPLINE.
+
+```r
+# 1. Open the register
+akm <- open_register("akm")
+
+# 2. Fetch the status for the baseline years the cohort needs. unique() only
+#    avoids asking for the same year twice; step 3 pairs each row with its
+#    own year.
+baseline_years <- unique(cohort$year_baseline)
+
+akm_data <- akm %>%
+  # only the cohort
+  semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
+  filter(year %in% !!baseline_years) %>%
+  select(pnr, year, socio13) %>%
+  collect()
+
+# 3. Attach: each cohort row gets the status for its own baseline year
+cohort_akm <- cohort %>%
+  select(row_id, pnr, year_baseline) %>%
+  left_join(akm_data, by = c("pnr", "year_baseline" = "year"))
+
+stopifnot(nrow(cohort_akm) == nrow(cohort))
+
+# 4. Categorise per SEPLINE Table 6: the main group, and the subgroup for
+#    analyses that need it (SEPLINE notes the subgroups are not validated)
+cohort_akm <- cohort_akm %>%
+  mutate(
+    occupation_cat = case_when(
+      socio13 %in% c(110:114, 120, 131:135, 139, 310) ~ "A: Working",
+      socio13 %in% c(210, 410) ~ "B: Unemployed",
+      socio13 %in% c(220, 321, 330) ~ "C: Outside workforce",
+      socio13 %in% c(322, 323) ~ "D: Retired",
+      TRUE ~ "Missing/other" # 0, 420 (children under 15), no record, any other code
+    ),
+    occupation_sub = case_when(
+      socio13 %in% c(110:114, 120) ~ "A1.1 Self-employed",
+      socio13 %in% c(131, 132) ~ "A1.2 Manager or high-level employee",
+      socio13 %in% c(133:135, 139) ~ "A1.3 Employee",
+      socio13 == 310 ~ "A2 Student",
+      socio13 %in% c(210, 410) ~ "B1 Unemployed",
+      socio13 == 330 ~ "C1 Social security",
+      socio13 == 220 ~ "C2 Sick leave or other leave",
+      socio13 == 321 ~ "C3 Disability pension",
+      socio13 == 323 ~ "D1.1 Post-employment pension",
+      socio13 == 322 ~ "D1.2 Age retirement pension",
+      TRUE ~ "Missing/other"
+    )
+  )
+
+# 5. Check: 420 means a child under 15. In an adult cohort that points to a
+#    wrong index date or baseline year, not to incomplete data.
+cohort_akm %>% count(occupation_cat)
+
+employment_ses <- cohort_akm %>% select(row_id, occupation_cat, occupation_sub)
+stopifnot(nrow(employment_ses) == nrow(cohort))
+```
+
+::: {.callout-warning}
+**AKM has a data gap in 2014** (SEPLINE Table 4, which refers to DST's
+documentation for the details). If any baseline year is 2014, compare that
+year's counts with a neighbouring year before you trust it:
+`akm %>% filter(year %in% c(2013, 2014)) %>% count(year, socio13) %>% collect()`.
+:::
+
+<details>
+<summary>Choices SEPLINE leaves open for employment</summary>
+
+- **Timing:** SEPLINE suggests going further back than the year before index
+  when reverse causation is a strong concern for your outcome, or measuring
+  before retirement. DREAM (a register of public benefits, week by week) gives weekly status if you need to measure closer
+  to index, with its own caveats (Table 5).
+- **Coarser groups:** among people of working age, the main groups can be
+  merged into able-bodied (A + B) versus not (C), with some misclassification
+  because the reasons for leaving the labour market are unknown.
+- **Flex jobs:** they are inside `330` (C1) in `socio13`. IDA (the Integrated Database for Labour Market Research) and DREAM classify them
+  separately, if you need them as "working under special conditions".
+- **Students before 2012:** in the older classification (socio02), students
+  earning more than 60,000 DKK (Danish kroner) were counted as employees; `socio13` counts
+  them as students, so the share of students rises from 2012 (Table 4).
+
+</details>
+
+<details>
+<summary>Check your AKM: one row per person per year</summary>
+
+The recipe assumes one row per `pnr` per year. DST resolves several jobs into
+one main status before delivery, so that should hold. Check it:
+
+```r
+akm_data %>% count(pnr, year) %>% filter(n > 1)
+```
+
+If rows repeat with the same `socio13`, remove the copies with
+`distinct(pnr, year, socio13)` and run the check again. If the same
+person-year has different codes, check the `version` column. DST has delivered a
+corrected version 2 of AKM for 1991 to 2014 and, for a different error, for 2021
+([DST's register history for
+AKM](https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/AKM.html)).
+For 2021 DST says version 2 "erstatter" (replaces) the earlier one; for
+1991-2014 it says version 2 has been added. If more than one version is
+present, keep the highest (DST gives no rule for this; it is our reading). DST
+also notes that version 2 for 2004 has errors in how the self-employed are
+split by number of employees (`socio13` 111-114). In
+the 1991-2014 error, 15,000 to 30,000 people with a negative profit from
+self-employment were placed as efterløn recipients (`323`), most of whom
+should have been self-employed.
+If the codes still differ within one version, neither SEPLINE nor DST says
+which to keep. Pick a documented priority (for example A > B > C > D, by
+attachment to the labour market) and report it as your own choice.
+
+</details>
+
+## See also
+
+- [Socioeconomic variables](socioeconomic-variables.qmd): SEPLINE, timing and the setup
+- [Format tables](formatting-tables.qmd#socio13-labels): DST's labels for `socio13`
+- [Overview of registers](register-reference.qmd): column names for AKM
+- [Education](socioeconomic-variables-education.qmd) and
+  [Income](socioeconomic-variables-income.qmd), the other two recipes
