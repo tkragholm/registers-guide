@@ -147,17 +147,14 @@ intervals in particular become misleading:
 Overdispersion means the events vary more than a pure Poisson distribution allows. The consequence is confidence intervals that are too narrow. It matters for **aggregated counts** (events and person-years per group) and **recurrent events**; with one 0/1 row per person, as above, there is nothing to check, and the model's own standard errors hold. A Poisson model with log(time) as offset solves the same estimating equations as a survival model with a constant rate ([Holford 1980](https://doi.org/10.2307/2529982)), and each person contributes independently to the likelihood. On aggregated data, check first, then two common fixes:
 
 ```r
-# glm.nb(): negative binomial regression
-library(MASS)
-
 # df_agg: one row per group, outcome = number of events, followup_years = person-years
 model_agg <- glm(outcome ~ exposure + age + sex + offset(log(followup_years)),
                  data = df_agg, family = poisson)
 # about 1 = fine; well above 1 = overdispersion
 sum(residuals(model_agg, type = "pearson")^2) / df.residual(model_agg)
 
-# Negative binomial: like Poisson, but with an extra parameter that allows overdispersion
-glm.nb(outcome ~ exposure + age + sex + offset(log(followup_years)),
+# Negative binomial (MASS::glm.nb): like Poisson, but with an extra parameter that allows overdispersion
+MASS::glm.nb(outcome ~ exposure + age + sex + offset(log(followup_years)),
        data = df_agg) %>%
   # -> IRR with confidence intervals that account for overdispersion
   tbl_regression(exponentiate = TRUE)
