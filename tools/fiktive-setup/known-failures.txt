@@ -4,3 +4,6 @@
 # not problems with the page's code.
 laboratory-results.qmd: fiktive cannot make lab_dm_forsker (no NPU catalogue), the register the page reads
 analysing-costs.qmd: the Gamma model in the bootstrap does not converge on fiktive's DRG-priced costs
+time-to-event.qmd: the Cox model is singular on the 56 synthetic bariatric surgery patients the example study has, too few for its covariates
+rates-poisson.qmd: the Poisson model on the 56 synthetic surgery patients gives an estimate the table step cannot tidy
+packages-overview.qmd: the Publish plot of the Cox model has no finite confidence limits on the 56 synthetic surgery patients

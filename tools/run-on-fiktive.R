@@ -52,12 +52,17 @@
 #
 # --export <folder> copies the synthetic registers into <folder>/registers/ and
 # writes the code of the study steps (Build your study population to Export) as
-# one numbered script per page, 00_setup.R first. It does not run anything.
+# one numbered script per page, 00_setup.R first. Every script starts with
+# source("00_setup.R"), so a script runs in a new session as well. It does not
+# run anything.
 #
 # What the runner does NOT run:
 #   - Pseudocode marked ```{.r .no-check} (same rule as check-guide).
 #   - Blocks marked ```{.r .dst-only}: real R that needs something only DST's
 #     machines have (the E: drive, DST's SAS format catalogue).
+#   - Blocks marked ```{.r .alternative}: another way to do a step that the
+#     example study does not use (Example B on build-study-population), which
+#     would overwrite what the later steps need.
 #   - Blocks marked ```{.r .fragment}: a piece of code shown on its own, such
 #     as one mutate() line out of a pipeline, that is not meant to run by
 #     itself. check-guide still parses both kinds.
@@ -239,7 +244,7 @@ run_page_blocks <- function(blocks, setup, data_dir, work_dir, root, after = NUL
     other_setup <- file.path(root, "tools", "fiktive-setup", sub("\\.qmd$", ".R", page))
     if (file.exists(other_setup)) eval(parse(other_setup), envir = globalenv())
     for (b in extract_blocks(readLines(file.path(root, page), warn = FALSE))) {
-      if (is_r_block(b$info) && !grepl("dst-only|fragment", b$info)) {
+      if (is_r_block(b$info) && !grepl("dst-only|fragment|alternative", b$info)) {
         eval(parse(text = b$code), envir = globalenv())
         # up_to: stop after the block that contains this text
         if (!is.null(up_to) && any(grepl(up_to, b$code, fixed = TRUE))) return(invisible())
@@ -273,7 +278,7 @@ run_page_blocks <- function(blocks, setup, data_dir, work_dir, root, after = NUL
 run_page <- function(page) {
   lines <- readLines(file.path(ROOT, page), warn = FALSE)
   r_blocks <- Filter(function(b) is_r_block(b$info), extract_blocks(lines))
-  not_run <- vapply(r_blocks, function(b) grepl("dst-only|fragment", b$info), logical(1))
+  not_run <- vapply(r_blocks, function(b) grepl("dst-only|fragment|alternative", b$info), logical(1))
   blocks <- r_blocks[!not_run]
 
   setup_file <- file.path(SETUP_DIR, sub("\\.qmd$", ".R", page))
@@ -376,7 +381,7 @@ study_pages <- function() {
 # with install lines commented out.
 page_code <- function(page) {
   r_blocks <- Filter(function(b) is_r_block(b$info), extract_blocks(readLines(file.path(ROOT, page), warn = FALSE)))
-  r_blocks <- Filter(function(b) !grepl("dst-only|fragment", b$info), r_blocks)
+  r_blocks <- Filter(function(b) !grepl("dst-only|fragment|alternative", b$info), r_blocks)
   lapply(r_blocks, function(b) sub("^(\\s*)(install\\.packages|remotes::|pak::)", "\\1# \\2", b$code))
 }
 
@@ -456,7 +461,9 @@ export_study <- function(dir) {
   for (i in seq_along(pages)) {
     page <- pages[[i]]
     setup_file <- file.path(SETUP_DIR, sub("\\.qmd$", ".R", page))
-    out <- c(sprintf("# %s: the R code of %s", names(pages)[i], page), "")
+    out <- c(sprintf("# %s: the R code of %s", names(pages)[i], page), "",
+      "# Sets the options and folders for this session. Safe to run again.",
+      "source(\"00_setup.R\")", "")
     if (file.exists(setup_file)) {
       out <- c(out,
         "# What the page assumes you already have. The synthetic registers have no",
