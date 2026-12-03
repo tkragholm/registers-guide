@@ -2,16 +2,16 @@
 title: "Time-to-event"
 subtitle: >-
   Survival analysis: cumulative incidence and Kaplan-Meier curves, Cox
-  regression, competing risks and adjusted absolute risk
+  regression, competing risks, adjusted absolute risk and a results table
 date: last-modified
 pagetitle: "Time-to-event: survival analysis in R"
-description: "Survival analysis in R: cumulative incidence and Kaplan-Meier curves with numbers at risk, Cox regression, checking proportional hazards, competing risks with cause-specific Cox and Fine-Gray, and adjusted risk differences with riskRegression::ate()."
+description: "Survival analysis in R: cumulative incidence and Kaplan-Meier curves with numbers at risk, Cox regression, checking proportional hazards, competing risks with cause-specific Cox and Fine-Gray, adjusted risk differences with riskRegression::ate(), and a results table for Word."
 ---
 
 Use this page when your cohort is built and you want to analyse the time until the outcome.
 
 ::: {.page-aims}
-**You will be able to:** draw cumulative incidence and Kaplan-Meier curves, fit a Cox model for the hazard ratio, check proportional hazards, handle death (or another event) that can come first, and report an adjusted risk and risk difference. Time-to-event analysis (survival analysis) handles the fact that not everyone reaches the event during follow-up (censoring). You finish with curves and estimates to take through [output control](export.qmd).
+**You will be able to:** draw cumulative incidence and Kaplan-Meier curves, fit a Cox model for the hazard ratio, check proportional hazards, handle death (or another event) that can come first, report an adjusted risk and risk difference, and put the results in one table. Time-to-event analysis (survival analysis) handles the fact that not everyone reaches the event during follow-up (censoring). You finish with curves and estimates to take through [output control](export.qmd).
 
 **You need first:** the analysis-ready dataset with follow-up time and event status, from [Follow-up and censoring](follow-up.qmd#follow-up-time).
 
@@ -20,8 +20,8 @@ Use this page when your cohort is built and you want to analyse the time until t
 
 {{< include /includes/_code-status.qmd >}}
 
-`survival`, `ggsurvfit`, `tidycmprsk`, `riskRegression`, `prodlim` and `WeightIt`
-must be installed in your R environment on DST (Statistics Denmark).
+`survival`, `ggsurvfit`, `tidycmprsk`, `riskRegression`, `prodlim`, `WeightIt`
+and `flextable` must be installed in your R environment on DST (Statistics Denmark).
 
 ## Starting point
 
@@ -548,6 +548,115 @@ weighting](weighting-iptw.qmd#weighted-risk).
 Adjusted risks and curves are output like any other: each risk rests on the
 events behind it, so check small cells before export ([Export](export.qmd)).
 :::
+
+## A results table {#results-table}
+
+<!-- DRAFT for Sara: the columns of the results table, and hiding every estimate when a group has fewer than 5 events, are yours to decide. -->
+The paper's main table puts the numbers from this page side by side, one row
+per exposure group: events, person-years, the crude rate, the cumulative
+incidence at 5 years, the crude and adjusted hazard ratios, and the adjusted
+risk and risk difference. Readers can then see the absolute numbers next to
+the ratios ([STROBE](https://www.strobe-statement.org/), items 15 and 16).
+As in the Cox tables above, only the exposure is shown: the covariates'
+estimates are not effects of those variables.
+
+The code uses `df`, `status` and the `ate()` result `risk` from the sections
+above, with `exposure` as a factor.
+
+```r
+library(flextable) # flextable(), save_as_docx()
+
+# "estimate (lower to upper)" with a fixed number of decimals
+fmt_ci <- function(est, lower, upper, digits) {
+  f <- function(x) formatC(x, format = "f", digits = digits)
+  paste0(f(est), " (", f(lower), " to ", f(upper), ")")
+}
+
+# events, person-years and the crude rate per 1,000 person-years, with the
+# exact Poisson interval that poisson.test() gives
+counts <- df %>%
+  group_by(exposure) %>%
+  summarise(events = sum(outcome), person_years = sum(followup_years)) %>%
+  mutate(rate = fmt_ci(
+    1000 * events / person_years,
+    1000 * qchisq(0.025, 2 * events) / 2 / person_years,
+    1000 * qchisq(0.975, 2 * (events + 1)) / 2 / person_years,
+    digits = 1
+  ))
+
+# cumulative incidence at 5 years in % (Aalen-Johansen, death competing)
+aj5 <- summary(
+  survfit(Surv(time_days, status) ~ exposure, data = df, id = row_id),
+  times = 5 * 365.25
+)
+cif5 <- fmt_ci(100 * aj5$pstate[, "outcome"], 100 * aj5$lower[, "outcome"],
+               100 * aj5$upper[, "outcome"], digits = 1)
+
+# hazard ratio of the exposure, robust standard errors by person
+hr <- function(formula) {
+  ci <- summary(coxph(formula, data = df, cluster = pnr))$conf.int["exposure1", ]
+  fmt_ci(ci[1], ci[3], ci[4], digits = 2)
+}
+hr_crude <- hr(Surv(time_days, outcome) ~ exposure)
+hr_adjusted <- hr(Surv(time_days, outcome) ~ exposure + age + sex + education_cat + income_cat)
+
+# adjusted 5-year risk per group and the difference, in %, from ate()
+mean5 <- model.tables(risk, type = "meanRisk") %>% filter(time == 5 * 365.25)
+diff5 <- model.tables(risk, type = "diffRisk") %>% filter(time == 5 * 365.25)
+
+# one row per group, unexposed first (the reference)
+results <- tibble(
+  Group = c("Unexposed", "Exposed"),
+  `Events, n` = as.character(counts$events),
+  `Person-years` = format(round(counts$person_years), big.mark = ","),
+  `Rate per 1,000 person-years (95% CI)` = counts$rate,
+  `5-year cumulative incidence, % (95% CI)` = cif5,
+  `Hazard ratio, crude (95% CI)` = c("1 (reference)", hr_crude),
+  `Hazard ratio, adjusted (95% CI)` = c("1 (reference)", hr_adjusted),
+  `Adjusted 5-year risk, % (95% CI)` =
+    fmt_ci(100 * mean5$estimate, 100 * mean5$lower, 100 * mean5$upper, digits = 1),
+  `Adjusted 5-year risk difference, percentage points (95% CI)` =
+    c("0 (reference)", fmt_ci(100 * diff5$estimate, 100 * diff5$lower, 100 * diff5$upper, digits = 1))
+)
+results
+```
+
+Before the table leaves DST, check the events. Every number in a row rests
+on that group's events, and the other row's rate or hazard ratio, with the
+person-years, gives a hidden count back. So if a group has fewer than 5
+events, the code below hides every number that rests on events, in both rows,
+and keeps the person-years.
+
+```r
+# fewer than 5 events in a group: hide everything but group and person-years
+if (any(counts$events < 5)) {
+  results[, -c(1, 3)] <- ".."
+}
+
+results %>%
+  flextable() %>%
+  set_caption("Table 2. The outcome by exposure group") %>%
+  add_footer_lines(paste(
+    "Cumulative incidence by the Aalen-Johansen estimator, with death as a competing event.",
+    "Hazard ratios from Cox models with robust standard errors by person;",
+    "adjusted for age, sex, education and income.",
+    "Adjusted risks standardised to the whole cohort (g-formula).",
+    ".. hidden: fewer than 5 events in a group, or a number that would give such a count back."
+  )) %>%
+  fontsize(size = 9, part = "all") %>%
+  # the table takes the page's width, and Word wraps the long headers
+  set_table_properties(layout = "autofit", width = 1) %>%
+  # a wide table: a landscape page in Word
+  save_as_docx(
+    path = "output/table2_results.docx",
+    pr_section = officer::prop_section(page_size = officer::page_size(orient = "landscape"))
+  )
+```
+
+The hazard ratios here are cause-specific: `outcome` counts death as
+censoring, as in [Regression: pick the model](#competing-regression). If you
+also want a rate ratio from Poisson regression, add it as a column the same
+way ([Rates and rate ratios](rates-poisson.qmd)).
 
 ## Time-varying covariates (briefly)
 
