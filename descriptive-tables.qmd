@@ -53,7 +53,9 @@ df <- df %>%
       if_else(education_cat %in% c("Short", "Medium"), "Short or medium", education_cat),
       levels = c("Short or medium", "Long", "Missing")
     ),
-    income = factor(income_cat, levels = c("Low", "Medium", "High"))
+    income = factor(income_cat, levels = c("Low", "Medium", "High")),
+    # NMI score in groups: the higher scores each hold few people
+    nmi_group = cut(nmi, breaks = c(-Inf, 0, 2, Inf), labels = c("0", "1-2", "3 or more"))
   )
 ```
 
@@ -86,7 +88,7 @@ Run it on the categorical variables of the table, by exposure group:
 
 ```r
 # the categorical variables of Table 1, by exposure group
-small <- small_cells(df, by = "group", vars = c("sex", "education", "income"))
+small <- small_cells(df, by = "group", vars = c("sex", "nmi_group", "education", "income"))
 # no rows: every cell has at least 5 people
 small
 ```
@@ -114,9 +116,7 @@ table1 <- df %>%
     # one column per group (omit for an overall table)
     by = group,
     # variables to include
-    include = c(age, sex, nmi, education, income),
-    # NMI as median and quartiles, not one row per score
-    type = list(nmi ~ "continuous"),
+    include = c(age, sex, nmi_group, education, income),
     statistic = list(
       all_continuous() ~ "{median} ({p25}, {p75})",
       all_categorical() ~ "{n} ({p}%)"
@@ -125,7 +125,7 @@ table1 <- df %>%
     label = list(
       age ~ "Age (years)",
       sex ~ "Sex",
-      nmi ~ "NMI score",
+      nmi_group ~ "NMI score",
       education ~ "Education",
       income ~ "Income"
     ),
@@ -144,12 +144,12 @@ table1 <- df %>%
 table1
 ```
 
-The NMI score ([Comorbidity: NMI](nmi.qmd)) has few distinct values, so
-without `type =` the table would print one row per score, and the rare scores
-hold few people. Shown as a median and quartiles it has no small cells. If you
-would rather show groups of the score, such as 0 and 1 or more, make them in
-[Prepare the variables](#prepare) and add them to the `small_cells()` check:
-on a small cohort even two groups can leave a cell below 5.
+The NMI score ([Comorbidity: NMI](nmi.qmd)) goes into the table as groups,
+made in [Prepare the variables](#prepare). As a number, most people score 0,
+so a median and quartiles would print 0 (0, 0) and say nothing, and one row
+per score would leave the rare high scores with a few people each. The groups
+are in the `small_cells()` check too: on a small cohort even the top group can
+fall below 5, and then 1-2 and 3 or more become one group, 1 or more.
 
 <details>
 <summary>How `tbl_summary()` picks the statistics, and what each argument does</summary>
