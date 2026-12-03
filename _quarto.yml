@@ -125,10 +125,9 @@ website:
       # _metadata.yml attaches this sidebar to them by id.
       id: guide
       style: "floating"
-      # 2 = the stages start expanded; the step sub-lists inside them
-      # (9 to 13, Algorithms) start folded. All of them can be folded and
-      # unfolded by the reader.
-      collapse-level: 2
+      # 1 = every group starts folded except the one holding the current page.
+      # The reader can fold and unfold all of them.
+      collapse-level: 1
       # The step numbers live here and in the table on index.qmd, nowhere
       # else: pages link to each other by name, so the order can change here
       # without editing the pages. The order is the order a study is done in.
@@ -266,16 +265,18 @@ website:
             - text: "Learning resources"
               href: learning-resources.qmd
 
+        - text: "Want to help?"
+          href: contribute.qmd
+        - text: "About this guide"
+          href: about.qmd
+
+        # DRAFT for Sara: does the DARTER section belong in the main sidebar at
+        # all? It serves one project, so it sits last and starts folded.
         - section: "DARTER - Project 708421"
           href: darter-index.qmd
           contents:
             - darter-register-paths-datastores.qmd
             - darter-pitfalls.qmd
-
-        - text: "Want to help?"
-          href: contribute.qmd
-        - text: "About this guide"
-          href: about.qmd
 
   page-footer:
     left: "Sara Schwartz · [saras@clin.au.dk](mailto:saras@clin.au.dk) · [About this guide](/about.qmd)"
@@ -286,7 +287,7 @@ website:
 
 format:
   html:
-    # GoatCounter, the announcement and the feedback form are in
+    # GoatCounter and the feedback form are in
     # _quarto-online.yml, which is left out of the offline build.
     include-in-header:
       - file: includes/_speculation.html

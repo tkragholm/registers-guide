@@ -360,7 +360,27 @@ div.sourceCode code span.co {
   white-space: nowrap;
 }
 
-/* Docked under the right-hand TOC ("On this page") on wide screens, always open */
+/* Docked under the right-hand TOC ("On this page") on wide screens. The
+   button above it is a plain text link; the box opens below it. */
+#dsthelp-fb-tab.docked-tab {
+  position: static;
+  display: block;
+  writing-mode: horizontal-tb;
+  transform: none;
+  margin-top: 1.5rem;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--blue);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-align: left;
+}
+#dsthelp-fb-tab.docked-tab:hover { background: none; color: var(--blue-dark); }
 #dsthelp-fb-panel.docked {
   position: static;
   transform: none;
@@ -368,11 +388,10 @@ div.sourceCode code span.co {
   max-width: 100%;
   max-height: none;
   overflow: visible;
-  margin-top: 1.5rem;
+  margin-top: 0.6rem;
   box-shadow: none;
   background: var(--bg-soft);
 }
-#dsthelp-fb-panel.docked #dsthelp-fb-close { display: none; }
 #dsthelp-fb-panel.docked h2 { font-size: 0.95rem; }
 #dsthelp-fb-panel.docked p { font-size: 0.8rem; }
 #dsthelp-fb-panel.docked .dsthelp-fb-note { display: none; }
@@ -420,11 +439,21 @@ div.sourceCode code span.co {
   display: none;
 }
 
-/* Print: the page content only. Navigation, the announcement bar, the feedback
+/* Code status and the note about generic paths, one quiet line under the
+   opening paragraph. */
+.page-status {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--grey-text);
+}
+.page-status p { margin: 0; }
+.page-status em { font-style: normal; }
+
+/* Print: the page content only. Navigation, the feedback
    box and the repository links mean nothing on paper. */
 @media print {
   #quarto-header,
-  #quarto-announcement,
   #quarto-sidebar,
   #quarto-margin-sidebar,
   #quarto-back-to-top,
@@ -435,29 +464,6 @@ div.sourceCode code span.co {
   .page-navigation,
   .nav-footer {
     display: none !important;
-  }
-}
-
-/* Quarto fixes the header to the top and pads the body by a guessed 82px,
-   then corrects the padding once its script has measured the header. With the
-   announcement bar the header is taller, so the content jumps down. A sticky
-   header sits in the document flow, so the content starts below it from the
-   first paint and the script's padding is not needed. */
-@media screen {
-  #quarto-header.fixed-top {
-    position: sticky;
-  }
-
-  body.nav-fixed {
-    padding-top: 0 !important;
-  }
-
-  /* Quarto renders the announcement bar with display:none and shows it after
-     the page has loaded. Keeping it in the layout, invisible, until then
-     avoids a second jump. */
-  #quarto-announcement.hidden {
-    display: flex !important;
-    visibility: hidden;
   }
 }
 

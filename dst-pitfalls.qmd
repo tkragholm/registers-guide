@@ -161,7 +161,6 @@ quarter ([Nyt fra Forskningsservice
 4/2019](https://dst.dk/ext/2940168985/0/forskning/Ekstra-Nyt-fra-Forskningsservice-4-kvartal-2019--pdf),
 PDF, Danish). Check which reference dates your own delivery has.
 
-::: {.callout-note}
 **`year == 2020` meaning 1 January 2020 is a project convention.** In many
 projects BEF snapshots are renamed so that `year == 2020` refers to the
 population composition as of 1 January 2020, but that does not follow from DST's
@@ -169,7 +168,6 @@ delivery naming. Confirm the convention in your project guide.
 
 See DST's official BEF documentation: [statistikdokumentation/befolkningen
 →](https://www.dst.dk/da/Statistik/dokumentation/statistikdokumentation/befolkningen)
-:::
 
 A person is in a BEF file only if they were alive and living in Denmark on that
 file's reference date. DST's file `BEF202012` is the status on 31 December 2020,
@@ -278,14 +276,12 @@ bef %>% filter(year %in% year)
 bef %>% filter(year %in% !!year)
 ```
 
-::: {.callout-note}
 This guide puts `!!` in front of every local R object used inside `filter()`,
 `mutate()` etc. on a lazy Arrow or DuckDB table, typically code or year lists
 (`%in% !!codes`, `>= !!min_date`). To filter on `pnr` against the whole cohort,
 use `semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE)` instead: it
 takes a local table directly and needs no `!!`. The full explanation is in
 [Functions: overview](function-guide.qmd#bang-bang-two-exclamation-marks).
-:::
 
 ## 11. `year` is a folder name, not a date {#year-is-not-a-date}
 

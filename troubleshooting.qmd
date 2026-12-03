@@ -126,12 +126,10 @@ These are the ones you meet in a DST workflow rather than in R generally:
   | `Can't join ... due to incompatible types`       | Join on columns of different type (e.g. numeric vs. character) on data in R (dplyr) or on a duckplyr table. Arrow gives its own `Incompatible data types` error. A DuckDB table opened through dbplyr gives no error at all, see [No error, but zero rows](#zero-rows) | Use `mutate(pnr = as.character(pnr))` on both sides to match types                                            |
   | `object of type 'closure' is not subsettable`    | The object you meant was never created (or is misspelt), so R found the built-in *function* of that name (e.g. `data`, `df`, `c`) | Create the object first / check its name. Unique object names (not `data`, `df`, `c`) make this error easier to spot |
 
-::: {.callout-note}
 **`unsupported function` in Arrow** is not a mistake in your code - it is a gap
 in what the Arrow engine covers. Switch the connection to DuckDB with
 `to_duckdb()`, or `collect()` into R first and do the operation there. See
 [Arrow vs. DuckDB](extraction-step-by-step.qmd#arrow-vs-duckdb).
-:::
 
 ## No error, but zero rows {#zero-rows}
 

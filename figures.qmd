@@ -18,7 +18,6 @@ and repatriation](export.qmd#figures-and-curves).
 
 {{< include /includes/_code-status.qmd >}}
 
-*Paths and variable names in the examples are generic - replace them with your own.*
 `ggplot2` must be installed in your R environment on DST.
 
 ## Bar chart of counts {#example}

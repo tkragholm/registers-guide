@@ -89,7 +89,6 @@ Disced/                  ← education, SAS format catalog (see note)
 ... and more
 ```
 
-::: {.callout-note}
 **Education sits in two places, and the naming is confusing.** DST's guide
 says the formats for the current classification, **DISCED-15** (used from
 2015), are in the format catalog called **`DISCED`**, while the catalog called
@@ -97,16 +96,13 @@ says the formats for the current classification, **DISCED-15** (used from
 ISCED1997 and DUN). Look in both `SAS_datasaet/Disced/` and
 `SAS_datasaet/Uddannelser/` before you pick a file; see [Education
 level](#education-level) for how to tell them apart by name.
-:::
 
-::: {.callout-warning}
 **Find the specific filenames in the folder yourself.** The base path and
 subfolder structure above are confirmed on DST. But the **specific filenames and
 column names** further down the page (e.g. `c_kom_v4_t.sas7bdat`, `KOM_V4_T`)
 are **illustrative examples** - naming varies, and you must find the right file
 in the relevant subfolder yourself. Use the Star guide / PDF guide to find the
 file, and `names()`/`head()` to see the actual column names.
-:::
 
 ## Load a format table
 
@@ -122,12 +118,9 @@ mun_table <- read_sas(
 )
 ```
 
-::: {.callout-note}
 Format tables are loaded directly into R's memory (not lazy evaluation). You
 must `collect()` DuckDB data before joining with them.
-:::
 
-::: {.callout-tip}
 **Two of these lookups already exist in R.** The
 [`heaven`](packages-overview.qmd#heaven---danish-register-data-toolkit) package
 ships them as data, so you do not have to read a SAS format file at all:
@@ -144,7 +137,6 @@ machine), and elsewhere it installs from GitHub with
 `pak::pak("tagteam/heaven")` (it is not on the Comprehensive R Archive Network, where R packages are published, CRAN, so `install.packages()` will
 not find it). The format tables below are still the route for every code
 `heaven` does not cover, and they are what DST itself publishes.
-:::
 
 ## The tables you will use most often
 
@@ -194,23 +186,19 @@ variables](socioeconomic-variables.qmd#employment).
 thing almost every analysis actually needs - lives in a separate lookup, and the
 filename tells you exactly which lookup you are getting.
 
-::: {.callout-note}
 **These files are dictionaries, not data.** A `.sas7bdat` in the format folders
 holds no people and no register records. It is a two-column translation table -
 one row per code, with the code and what it means - and they are tiny, a few
 hundred KB. You read one into R and `left_join()` it onto your own data, exactly
 like the municipality example above. Nothing about your cohort changes; you are
 only adding a column that says what a code stands for.
-:::
 
-::: {.callout-warning}
 **What on this page has not been checked on the server.** The naming rules
 below come from DST's own guide (*Brugen af SAS formater i Danmarks Statistik*)
 and DST's published DISCED-15 classification. The **exact filenames** in the
 education folders have not been listed and checked for this section, so treat
 every filename here as a pattern to look for, not a path to copy. Run
 `list.files()` on the folder first, as in the code below.
-:::
 
 **How to read the file names.** DST's guide gives the name for turning `hfaudd` into
 the main area as `AUDD_HOVED_L1L5_KT` (`$AUDD_HOVED_L1L5_KT` in SAS, where `$`
@@ -283,7 +271,8 @@ and I return its level-5 group". A file named `l1l2` would instead return the
 level just above the code, which is still very detailed. For short, medium and
 long education you want the two-digit main areas, so an **L1 → L5** file.
 
-::: {.callout-tip title="Example: one education through all five levels"}
+**Example: one education through all five levels**
+
 Sygeplejerske, prof.bach. in the Hovedområde dimension, from DST's
 [DISCED-15 AUDD](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disced15-audd)
 classification:
@@ -300,7 +289,6 @@ An `l1l5` file turns `5166` into `50`; an `l1l2` file would turn it into
 `50893510`. Note that the level-4 group has four digits, like an education
 code, so a four-digit value is not by itself proof that you are looking at
 `hfaudd`.
-:::
 
 ```r {.dst-only}
 library(haven) # read_sas()
@@ -352,14 +340,12 @@ udda_data %>% summarise(unmatched = sum(is.na(.data[[names(udda_level)[2]]])), t
   file (`udd` instead of `audd`, or an old classification).
 :::
 
-::: {.callout-note}
 **Paths on DST.** The `E:/Formater/...` path above is the same for everyone
 working on a DST research machine, so it should work as written - but **check it
 yourself before you rely on it**, and expect it to differ if you are on a hosted
 machine. DST's own guide gives the network path for both kinds of machine.
 The full guide is the PDF *"Brugen af SAS formater i Danmarks Statistik"* under
 `E:/Formater/SAS formater i Danmarks Statistik/Vejledning mv/`.
-:::
 
 Why the level has to be looked up at all - and what it costs to guess it from
 the digits - is in [Overview of

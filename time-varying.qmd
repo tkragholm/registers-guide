@@ -23,7 +23,6 @@ a simple reshaping of the data (what we show here) to the causal methods for
 *time-varying treatments*; for the latter, see for example [What If, Part
 III](https://miguelhernan.org/whatifbook).
 
-*Paths and variable names in the examples are generic - replace them with your own.*
 `survival` must be installed in your R environment on DST (Statistics Denmark).
 
 ## What can vary?

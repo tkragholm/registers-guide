@@ -25,8 +25,7 @@ The other columns come from [Assemble and prepare the
 dataset](data-manipulation.qmd). You end with
 mean costs per group and an excess cost with a confidence interval.
 
-*Variable names in the examples are generic. Replace them with your own.* The
-models use `glm()` from base R and `dplyr` for data handling.
+The models use `glm()` from base R and `dplyr` for data handling.
 
 ## Start from the estimand {#estimand}
 

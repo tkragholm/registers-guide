@@ -20,7 +20,6 @@ Register data almost always have missing values. Some are **structural** (a
 variable was not collected in all years) - that is not random, so think about
 *why* a value is missing before you handle it.
 
-*Paths and variable names in the examples are generic - replace them with your own.*
 `naniar` and `mice` must be installed in your R environment on DST (Statistics Denmark).
 
 ::: {.callout-warning title="How far this page goes"}

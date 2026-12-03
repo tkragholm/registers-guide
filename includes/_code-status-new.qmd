@@ -1,8 +1,8 @@
 <!-- Code-status line for new pages whose code has not yet been through
 tools/run-on-fiktive.R. Switch to _code-status.qmd once it has. -->
-*Code status: checked on small made-up tables only, not yet run on synthetic
-data from the fiktive package or on a DST project. [How the code is
-tested](about.qmd#how-the-code-has-been-tested).*
 
+::: {.page-status}
+Code status: checked on small made-up tables only, not yet run on synthetic data from the fiktive package or on a DST project. Paths and variable names in the examples are generic, so replace them with your own. [How the code is tested](about.qmd#how-the-code-has-been-tested).
+:::
 
 {{< review-line >}}

@@ -19,8 +19,6 @@ joined on here like any other extract. When you are done you have
 
 {{< include /includes/_code-status.qmd >}}
 
-*Paths and variable names in the examples are generic - replace them with your own.*
-
 ::: {.callout-important}
 **First get each extract down to one row per key.** `left_join()` only
 behaves predictably when the table you join on has **one row per key**: one

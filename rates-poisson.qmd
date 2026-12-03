@@ -26,7 +26,6 @@ crude rate per group. A Poisson regression gives an IRR that is adjusted for
 confounding (age, sex, other covariates), the same way logistic regression
 gives an adjusted odds ratio.
 
-*Paths and variable names in the examples are generic - replace them with your own.*
 `survival`, `gtsummary` and `MASS` must be installed in your R environment on DST (Statistics Denmark).
 
 ## Poisson, Cox or logistic regression: which to choose {#when-do-you-choose-poisson}
