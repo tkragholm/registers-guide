@@ -28,6 +28,8 @@
 -- it, and nesting by indentation. A step is an entry whose text starts with a
 -- number ("10 - Build your study population", "10. ...", "10 ...").
 
+-- DRAFT for Sara: the short labels below are new wording, each a summary of
+-- the full text in its includes/_code-status*.qmd file.
 local STATUS_LABEL = {
   ["tested"] = { "Code run on synthetic data", "ok" },
   ["not-at-dst"] = { "Code run on synthetic data, not yet on a DST project", "warn" },
@@ -35,6 +37,7 @@ local STATUS_LABEL = {
   ["new"] = { "Code checked on small made-up tables only", "warn" },
 }
 
+-- DRAFT for Sara: the row labels of the At a glance panel.
 local GLANCE_LABEL = {
   ["You will be able to"] = "You will",
   ["You need first"] = "First",
