@@ -49,29 +49,27 @@ second language. These rules keep the pages alike.
 
 ## Adding a figure
 
-Figures are hand-written SVG files in `figures/`, one idea per file. Copy the
-closest existing file and change it. The rules that keep them looking alike:
-
-- Colours carry meaning. Teal is data you keep or the old format, amber is new
-  or needs care, blue is a marker or a break, grey is context. The values are
-  the custom properties at the top of `assets/custom.scss`. Each file repeats
-  them as fallbacks, `var(--teal, #0b6e5f)`, because an image loaded with
-  `<img>` cannot read the page's CSS.
-- Text is real text, 15 px in the `viewBox`, in the system font stack. Do not
-  turn text into paths. Keep the `viewBox` about 600 units wide. On a phone the
-  figure is scaled down and 15 px text ends up near 10 px, so do not go smaller.
-- Strokes are 1 to 2 px. Text must have at least 4.5:1 contrast with its
-  background.
-- Every file has a `<title>` and a `<desc>` that say what the figure shows.
-- Use made-up values only, never counts from real data.
+Explanatory figures are SVG files in `figures/`, one idea per file. There are
+two kinds. Diagrams and timelines are written by hand: copy
+`figures/_template.svg` and draw. Charts of data are made in R by
+`tools/build-figures.R`, which writes the SVG files into `figures/` (run
+`just build-figures`, then commit the files). The site never runs R when it is
+rendered. `figures/README.md` has the rules for both.
 
 Put the figure on the page with a caption and alternative text:
 
 ```
-![Caption that says what to look at.](figures/name.svg){#fig-name fig-alt="What the figure shows, for someone who cannot see it."}
+![Caption that says what the figure shows and what to notice.](figures/name.svg){#fig-name fig-alt="What a sighted reader takes from the figure, for someone who cannot see it."}
 ```
 
-Refer to it in the text as `@fig-name`.
+- Every figure has an `#fig-` id, so it is numbered and can be referred to as
+  `@fig-name`.
+- The caption is one short sentence on what the figure shows, then what to
+  notice. Write "simulated data" once.
+- `fig-alt` describes the pattern and the values that matter, in two to five
+  sentences. It does not repeat the caption and does not start with "Figure
+  of".
+- Use made-up values only, never counts from real data.
 
 ## Changing a register table
 

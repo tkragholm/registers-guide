@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="480" height="330" role="img" aria-labelledby="t d">
+  <title id="t">A causal diagram for bariatric surgery and hip fracture</title>
+  <desc id="d">Five boxes joined by arrows. Age points to surgery and to hip fracture, so it is a confounder: adjust for it. Surgery points to bone loss and bone loss to hip fracture, so bone loss is a mediator: do not adjust. Surgery and hip fracture both point to hospitalisation, so it is a collider: do not adjust. Confounders are drawn in teal, mediators and colliders in amber with a dashed border.</desc>
+  <style>
+    text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #16212e); }
+    .mut { fill: var(--mut, #4f5d6b); }
+    .b { font-weight: 600; }
+    .t-teal { fill: var(--teal, #0b6e5f); }
+    .t-amber { fill: var(--amber, #8a5a00); }
+    .box { fill: var(--bg-soft, #f4f6f9); stroke: var(--ink, #16212e); stroke-width: 1.5; }
+    .box-teal { fill: var(--teal-bg, #e6f2ef); stroke: var(--teal, #0b6e5f); stroke-width: 1.5; }
+    .box-amber { fill: var(--amber-bg, #fbf3e2); stroke: var(--amber, #8a5a00); stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .arr { stroke: var(--mut, #4f5d6b); stroke-width: 1.5; fill: none; }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#4f5d6b"/></marker></defs>
+  <rect width="480" height="330" fill="#fff"/>
+
+  <g class="arr" marker-end="url(#ah)">
+    <path d="M200 56 L92 138"/>
+    <path d="M280 56 L388 138"/>
+    <path d="M120 158 L183 158"/>
+    <path d="M295 158 L353 158"/>
+    <path d="M95 176 L198 268"/>
+    <path d="M385 176 L282 268"/>
+  </g>
+
+  <rect class="box-teal" x="180" y="20" width="120" height="36" rx="6"/>
+  <text x="240" y="44" text-anchor="middle" class="b">Age</text>
+  <text x="312" y="34" class="t-teal b">confounder</text>
+  <text x="312" y="54" class="mut">adjust</text>
+
+  <rect class="box" x="10" y="140" width="110" height="36" rx="6"/>
+  <text x="65" y="164" text-anchor="middle" class="b">Surgery</text>
+  <text x="56" y="200" text-anchor="middle" class="mut">exposure</text>
+
+  <rect class="box-amber" x="185" y="140" width="110" height="36" rx="6"/>
+  <text x="240" y="164" text-anchor="middle" class="b">Bone loss</text>
+  <text x="240" y="200" text-anchor="middle" class="t-amber b">mediator</text>
+  <text x="240" y="220" text-anchor="middle" class="mut">do not adjust</text>
+
+  <rect class="box" x="355" y="140" width="115" height="36" rx="6"/>
+  <text x="412" y="164" text-anchor="middle" class="b">Hip fracture</text>
+  <text x="420" y="200" text-anchor="middle" class="mut">outcome</text>
+
+  <rect class="box-amber" x="165" y="270" width="150" height="36" rx="6"/>
+  <text x="240" y="294" text-anchor="middle" class="b">Hospitalisation</text>
+  <text x="327" y="284" class="t-amber b">collider</text>
+  <text x="327" y="304" class="mut">do not adjust</text>
+</svg>

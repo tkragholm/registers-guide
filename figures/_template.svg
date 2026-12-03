@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img" aria-labelledby="t d">
+  <!-- Template for the guide's hand-written figures. Copy it, keep the style
+       block, change the drawing.
+       - viewBox 480 wide, and width/height equal to the viewBox: the figure is
+         then 480 px on a desktop and about 336 px on a phone.
+       - All text 16 px, one size; weight and colour carry the hierarchy. On a
+         phone 16 px becomes 11 px, the smallest size that stays readable.
+       - Teal: the group or time the figure is about. Grey: context or the
+         comparison. Amber: censoring, or something to take care with. Blue:
+         the outcome or a marker such as the index date. Never colour alone:
+         add a shape, a dash or a word.
+       - The white rectangle keeps the figure readable on the lightbox's dark
+         background. -->
+  <title id="t">One line: what the figure shows</title>
+  <desc id="d">Two to five sentences for someone who cannot see it.</desc>
+  <style>
+    text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #16212e); }
+    .mut { fill: var(--mut, #4f5d6b); }
+    .b { font-weight: 600; }
+    .t-teal { fill: var(--teal, #0b6e5f); }
+    .t-amber { fill: var(--amber, #8a5a00); }
+    .t-blue { fill: var(--blue, #1558b0); }
+    .ctx { stroke: var(--grey, #7b8794); stroke-width: 2; fill: none; }
+    .fu { stroke: var(--teal, #0b6e5f); stroke-width: 6; fill: none; }
+    .box { fill: var(--bg-soft, #f4f6f9); stroke: var(--mut, #4f5d6b); stroke-width: 1; }
+    .box-teal { fill: var(--teal-bg, #e6f2ef); stroke: var(--teal, #0b6e5f); stroke-width: 1.5; }
+    .box-amber { fill: var(--amber-bg, #fbf3e2); stroke: var(--amber, #8a5a00); stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .mark { stroke: var(--blue, #1558b0); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+    .axis { stroke: var(--mut, #4f5d6b); stroke-width: 1; fill: none; }
+    .cens { stroke: var(--amber, #8a5a00); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  </style>
+  <rect width="480" height="300" fill="#fff"/>
+</svg>
