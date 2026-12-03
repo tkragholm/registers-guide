@@ -147,6 +147,13 @@ local function walk_block(b, inside, cards)
     end
     return b
   elseif b.t == "Div" then
+    -- A table wider than the text column scrolls inside its box, so the box
+    -- must take keyboard focus.
+    if has_class(b, { ["rg-wide"] = true }) then
+      b.attributes["tabindex"] = "0"
+      b.attributes["role"] = "region"
+      b.attributes["aria-label"] = "Table, scrolls sideways"
+    end
     b.content = walk_blocks(b.content, inside or has_wrapper_class(b),
                             cards or has_class(b, CARD_CLASSES))
   elseif b.t == "BlockQuote" then
