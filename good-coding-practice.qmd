@@ -8,12 +8,15 @@ pagetitle: "Good R code practice for register research"
 description: "Write reproducible R code for register research: one script per step, run top to bottom, clear names, functions, early data checks and RAM use on DST."
 ---
 
-Use this page when you start writing your own scripts rather than running the
-guide's examples one at a time: how to split a project into scripts, name
-things, check your data early, and keep your memory use down on the shared DST (Statistics Denmark)
-server. Read it before the project grows, because habits are cheaper to set up
-than to retrofit. Come back to [Mind your RAM](#mind-your-ram) if your session
-slows down or is closed.
+Use this page when you start writing your own scripts rather than running the guide's examples one at a time. Read it before the project grows, because habits are cheaper to set up than to retrofit.
+
+::: {.page-aims}
+**You will be able to:** split a project into scripts, name things, check your data early, and keep your memory use down on the shared [DST](glossary.qmd#dst) (Statistics Denmark) server.
+
+**You need first:** a first script of your own, for example from [First extraction](first-extraction.qmd). Come back to [Mind your RAM](#mind-your-ram) if your session slows down or is closed.
+
+**Next:** [Check your delivery](delivery-check.qmd), or the next step of the guide that you have reached.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

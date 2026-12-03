@@ -6,15 +6,15 @@ pagetitle: "Follow-up time and censoring in register studies"
 description: "Calculate follow-up time from Danish registers in R: start at the index date, censor at death (DOD), emigration (VNDS), crossover or end of data, and build the event indicator and competing-risk status."
 ---
 
-Use this page when you know your outcome and need to work out, for each cohort
-row, when follow-up starts, when it ends and why. Follow-up starts at the index
-date and ends at the first of the outcome, death, emigration, crossover to the
-exposed group, or the end of your data. You need the cohort from [Build your
-study population](build-study-population.qmd) (`row_id`, `pnr`, `index_date`)
-and the first outcome event per row from [Outcomes](outcomes.qmd). You finish
-with `extract_followup.rds`: one row per `row_id` with the censoring date,
-follow-up time, the event indicator and a status for competing risks, ready to
-be joined onto the cohort in [Link your extracts](joins.qmd#follow-up-time).
+Use this page when you know your outcome and need to work out, for each cohort row, when follow-up starts, when it ends and why.
+
+::: {.page-aims}
+**You will be able to:** make `extract_followup.rds`: one row per `row_id` with the censoring date, follow-up time, the event indicator and a status for competing risks, ready to be joined onto the cohort in [Link your extracts](joins.qmd#follow-up-time). Follow-up starts at the index date and ends at the first of the outcome, death, emigration, crossover to the exposed group, or the end of your data.
+
+**You need first:** the cohort from [Build your study population](build-study-population.qmd) (`row_id`, `pnr`, `index_date`) and the first outcome event per row from [Outcomes](outcomes.qmd).
+
+**Next:** the covariate pages you need, such as [Socioeconomic variables](socioeconomic-variables.qmd) or [Comorbidity](comorbidity.qmd), then [Assemble and prepare the dataset](data-manipulation.qmd), step 12.
+:::
 
 {{< include /includes/_code-status-new.qmd >}}
 

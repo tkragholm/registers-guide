@@ -6,14 +6,15 @@ pagetitle: "Pitfalls with Statistics Denmark (DST) data"
 description: "Common errors with Danish registers at Statistics Denmark (DST): DODSAARS ends in 2001, BEF is a status snapshot, date formats and immortal time bias."
 ---
 
-Use this page as a checklist before you trust a result, and come back to it when
-a number looks too good or too small. Each item is a mistake that is easy to
-make with DST registers and hard to notice: most of them give no error message,
-and the result is just wrong. Each one links to the section that explains what
-goes wrong, how to check your own data, and what to do instead. Some of those
-sections are further down this page, the rest are on the page where the step is
-done. If your code stopped with an error, go to
-[Troubleshooting](troubleshooting.qmd) instead.
+Use this page as a checklist before you trust a result, and come back to it when a number looks too good or too small.
+
+::: {.page-aims}
+**You will be able to:** spot the mistakes that are easy to make with [DST](glossary.qmd#dst) registers and hard to notice. Most of them give no error message, and the result is just wrong. Each item links to the section that explains what goes wrong, how to check your own data and what to do instead. Some of those sections are further down this page, and the rest are on the page where the step is done.
+
+**You need first:** some results to check, or a step you are about to do.
+
+**Next:** if your code stopped with an error, go to [Troubleshooting](troubleshooting.qmd) instead.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

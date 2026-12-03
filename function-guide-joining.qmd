@@ -7,10 +7,15 @@ description: "Plain-language guide to inner_join, semi_join, left_join, bind_row
 toc-depth: 3
 ---
 
-Use this page when you need to know what a join or a pivot in the guide does. It
-covers `inner_join()`, `semi_join()`, `left_join()`, `bind_rows()`,
-`pivot_wider()` and `pivot_longer()`. The other function pages are listed on
-[Functions: overview](function-guide.qmd).
+Use this page when you need to know what a join or a pivot in the guide does.
+
+::: {.page-aims}
+**You will be able to:** say what `inner_join()`, `semi_join()`, `left_join()`, `bind_rows()`, `pivot_wider()` and `pivot_longer()` do.
+
+**You need first:** nothing. The other function pages are listed on [Functions: overview](function-guide.qmd).
+
+**Next:** [Functions: dates, numbers and loops](function-guide-dates.qmd).
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

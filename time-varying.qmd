@@ -8,13 +8,15 @@ pagetitle: "Time-varying variables in survival analysis"
 description: "When baseline values are enough: build start/stop data with survival::tmerge() for a time-varying covariate in a Cox model, and treatment-confounder feedback."
 ---
 
-Almost everything else in this guide builds on **one row per person** with
-variables measured at index (baseline). Use this page when something changes
-during follow-up and you need to decide whether that matters. It helps you
-decide when the baseline setup is enough, shows how to build start/stop data for
-a time-varying covariate with `survival::tmerge()`, and tells you when the
-problem is beyond a reshaping. You need the analysis-ready dataset from [Link
-your extracts](joins.qmd#follow-up-time).
+Almost everything else in this guide builds on one row per person with variables measured at index (baseline). Use this page when something changes during follow-up and you need to decide whether that matters.
+
+::: {.page-aims}
+**You will be able to:** decide when the baseline setup is enough, build start/stop data for a time-varying covariate with `survival::tmerge()`, and tell when the problem is beyond a reshaping.
+
+**You need first:** the analysis-ready dataset from [Link your extracts](joins.qmd#follow-up-time).
+
+**Next:** [Time-to-event](time-to-event.qmd), where start/stop data are analysed.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

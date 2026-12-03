@@ -8,48 +8,50 @@ pagetitle: "Logistic and linear regression in R"
 description: "Logistic, linear and conditional logistic regression (clogit) in R for register data: interaction, splines, reading output and cluster-robust standard errors."
 ---
 
-Use this page when you have the analysis-ready dataset ([Assemble and prepare
-the dataset](data-manipulation.qmd)) and want an adjusted estimate for an outcome without
-follow-up time: logistic regression for a binary outcome, linear regression for
-a continuous one, and conditional logistic regression for a matched case-control
-study. It also covers interaction, splines, how to read the output, and robust
-standard errors when the same person is in the data more than once. If your
-outcome is time to an event, go to [Time-to-event](time-to-event.qmd) or
-[Rates and rate ratios (Poisson)](rates-poisson.qmd) instead.
+Use this page when you want an adjusted estimate for an outcome without follow-up time. If your outcome is time to an event, go to [Time-to-event](time-to-event.qmd) or [Rates and rate ratios (Poisson)](rates-poisson.qmd) instead.
+
+::: {.page-aims}
+**You will be able to:** fit logistic regression for a binary outcome, linear regression for a continuous one, and conditional logistic regression for a matched case-control study. The page also covers interaction, splines, how to read the output, and robust standard errors when the same person is in the data more than once.
+
+**You need first:** the analysis-ready dataset from [Assemble and prepare the dataset](data-manipulation.qmd).
+
+**Next:** [Sensitivity analyses](sensitivity-analyses.qmd), then [Export and repatriation](export.qmd), step 14.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 
-Regression relates an outcome to one or more explanatory variables (your
-exposure plus covariates), and is how you adjust for confounding in the
-analysis. The outcome is also called the *dependent* variable and the
-explanatory variables the *independent* ones. Explanatory variables can be
-continuous (e.g. age) or categorical (e.g. sex).
+Regression relates an outcome to one or more explanatory variables, which are
+your exposure plus covariates. It is how you adjust for confounding in the
+analysis. The outcome is also called the *dependent* variable. The explanatory
+variables are also called the *independent* ones. Explanatory variables can be
+continuous, for example age, or categorical, for example sex.
 
-- **Linear regression** (`lm`): when the outcome is **continuous** (e.g. body mass index, BMI or
-  blood pressure). Gives differences in means.
-- **Logistic regression** (`glm` with `family = binomial`): when the outcome is
-  **binary** (yes/no, e.g. whether a person got a diagnosis). Gives **odds
-  ratios**.
-- **Conditional logistic regression** (`survival::clogit()`): for **matched**
-  data (e.g. matched case-control), where the analysis must respect the matched
-  sets.
-- **Cox regression** (`survival::coxph()`): when the outcome is
-  **time-to-event** (time until an event, with censoring). It models the *rate*
-  and gives **hazard ratios**. Cox is also a regression, but it lives under
-  [Time-to-event](time-to-event.qmd) because it needs a `Surv(time, event)`
-  object and builds on the censoring and survival concepts there. It is *not*
-  used on a plain continuous or binary outcome without time.
+- **Linear regression** (`lm`): use it when the outcome is **continuous**, for
+  example body mass index (BMI) or blood pressure. It gives differences in
+  means.
+- **Logistic regression** (`glm` with `family = binomial`): use it when the
+  outcome is **binary** (yes or no), for example whether a person got a
+  diagnosis. It gives **odds ratios**.
+- **Conditional logistic regression** (`survival::clogit()`): use it for
+  **matched** data, for example a matched case-control study. The analysis must
+  respect the matched sets.
+- **Cox regression** (`survival::coxph()`): use it when the outcome is
+  **time to an event**, with censoring. It models the *rate* and gives **hazard
+  ratios**. Cox is also a regression, but it is described under
+  [Time-to-event](time-to-event.qmd). It needs a `Surv(time, event)` object and
+  builds on the censoring and survival concepts there. Do not use it on a plain
+  continuous or binary outcome without time.
 
-`glm` stands for *generalized linear model*: one function that, via the `family`
-argument, can fit several model types (here `binomial` = logistic). `clogit()`
-is a "conditional" version of logistic regression that accounts for the
-matching. `gtsummary::tbl_regression()` shows the result as a publication-ready
-table.
+`glm` stands for *generalized linear model*. It is one function that can fit
+several model types, chosen with the `family` argument. Here `binomial` means
+logistic. `clogit()` is a "conditional" version of logistic regression that
+accounts for the matching. `gtsummary::tbl_regression()` shows the result as a
+publication-ready table.
 
 Each model also rests on some **assumptions**. They are noted with each model
-below, together with how to check them; if they do not hold, the estimates can
-be misleading. What this page does *not* do is teach the theory behind the
-models - for that, see [Learning resources](learning-resources.qmd).
+below, together with how to check them. If they do not hold, the estimates can
+be misleading. This page does *not* teach the theory behind the models. For
+that, see [Learning resources](learning-resources.qmd).
 
 `gtsummary`, `survival`, `sandwich` and `lmtest` must be installed in your R
 environment on DST (Statistics Denmark).
@@ -85,10 +87,10 @@ model %>%
 - `exponentiate = TRUE` shows **odds ratios** (OR) instead of log-odds
   coefficients.
 
-**Assumptions:** the observations are independent (one row per person -
-otherwise use robust standard errors, see below), and continuous variables are
-linearly related to the **log-odds**. If linearity does not hold, you can let
-the variable enter as a smooth curve instead of a straight line - see
+**Assumptions:** the observations are independent, and continuous variables are
+linearly related to the **log-odds**. Independent means one row per person.
+Otherwise use robust standard errors, see below. If linearity does not hold, you
+can let the variable enter as a smooth curve instead of a straight line. See
 [Non-linear relationships (splines)](#splines) below.
 
 Logistic regression ignores time. In a cohort where people are followed for
@@ -108,9 +110,9 @@ lm(bmi ~ exposure + age + sex, data = df) %>% # linear model for a continuous ou
 
 **Assumptions:** a linear relationship, constant variance (homoscedasticity),
 roughly normal residuals and independent observations. Save the model to a
-variable and check with `plot(model)`, which gives the classic residual plots;
-if they look skewed, a transformation of the outcome or a different model may be
-needed.
+variable and check with `plot(model)`, which gives the classic residual plots.
+If they look skewed, you may need a transformation of the outcome or a different
+model.
 
 ## Matched case-control: conditional logistic regression
 
@@ -140,22 +142,22 @@ clogit(
   already handle them. Add only covariates you did not match on, such as
   `education` above.
 - What the odds ratio estimates depends on how the controls were sampled. With
-  risk-set (incidence-density) sampling, where each case's controls are drawn
-  from those still at risk on the case's date, the matched odds ratio estimates
+  risk-set (incidence-density) sampling, each case's controls are drawn from
+  those still at risk on the case's date. Then the matched odds ratio estimates
   the incidence rate ratio (hazard ratio), and no rare-disease assumption is
   needed ([Greenland & Thomas
-  1982](https://doi.org/10.1093/oxfordjournals.aje.a113439)).
-  Report it as an odds ratio, but interpret it as a rate ratio.
+  1982](https://doi.org/10.1093/oxfordjournals.aje.a113439)). Report it as an
+  odds ratio, but interpret it as a rate ratio.
 
 **Assumptions:** as for logistic regression (continuous variables linear with
 the log-odds). The matching itself is handled by `strata()`.
 
 ## Interaction (effect modification)
 
-Sometimes an exposure's effect depends on a **third variable**: a drug may work
-more strongly in younger than older people, or a risk factor may hit men harder
-than women. This is called **effect modification** (or statistical
-**interaction**), and you examine it with a **product term** in the model.
+Sometimes an exposure's effect depends on a **third variable**. A drug may work
+more strongly in younger than in older people, or a risk factor may affect men
+more than women. This is called **effect modification**, or statistical
+**interaction**. You examine it with a **product term** in the model.
 
 ```r
 # `*` expands to: exposure + sex + exposure:sex (the interaction term itself)
@@ -170,22 +172,22 @@ model %>%
   tbl_regression(exponentiate = TRUE)
 ```
 
-- `exposure * sex` means "both variables plus their interplay". It is the
-  **interaction term** `exposure:sex` that you read off.
-- If the interaction term's OR sits close to 1 (and p is large), you have **no
-  clear evidence** that the effect differs between the groups - which is not
-  the same as showing it is equal (interaction tests have low power), so report
-  the stratum-specific estimates regardless. If it differs clearly from 1, the
-  effect (on the odds ratio scale) depends on sex, and you should then report group-specific
-  estimates (e.g. by running the model separately for each sex, or with
-  `emmeans` / `marginaleffects`).
+- `exposure * sex` means "both variables plus their interplay". You read off the
+  **interaction term** `exposure:sex`.
+- If the OR of the interaction term is close to 1 and p is large, you have **no
+  clear evidence** that the effect differs between the groups. This is not the
+  same as showing that the effect is equal, because interaction tests have low
+  power. Report the stratum-specific estimates regardless.
+- If the OR differs clearly from 1, the effect (on the odds ratio scale) depends
+  on sex. Then report group-specific estimates. For example, run the model
+  separately for each sex, or use `emmeans` or `marginaleffects`.
 
-A product term tests interaction on the multiplicative (ratio) scale: does the
-exposure change the odds ratio differently between groups? For public health
-the additive scale (differences in absolute risk) is often more relevant, and
-it is measured with RERI (relative excess risk due to interaction). The two
-scales can give different answers, so be explicit about which you report. See
-[Further information](#read-more-regression).
+A product term tests interaction on the multiplicative (ratio) scale. It asks
+whether the exposure changes the odds ratio differently between groups. For
+public health the additive scale, which uses differences in absolute risk, is
+often more relevant. It is measured with RERI (relative excess risk due to
+interaction). The two scales can give different answers, so say which one you
+report. See [Further information](#read-more-regression).
 
 ::: {.callout-warning}
 **A subgroup analysis is not an interaction test.** Running the model separately
@@ -213,16 +215,17 @@ The point estimate is the same (1.5); only the precision differs, because the wo
 
 ## Non-linear relationships (splines) {#splines}
 
-By default, the models above assume a continuous variable is related to the
-outcome in a **straight line** on the model's scale: in logistic regression each
-extra year of age changes the log-odds by the same amount (multiplies the odds by
-the same factor), whether you go from 30 to 31 or from 70 to 71. That often fits poorly - the risk of many outcomes rises only slowly at
-young ages and steeply later. That is a **curve**, not a straight line.
+By default, the models above assume that a continuous variable is related to
+the outcome in a **straight line** on the model's scale. In logistic regression,
+each extra year of age changes the log-odds by the same amount. It multiplies
+the odds by the same factor, whether you go from 30 to 31 or from 70 to 71.
+That often fits poorly. The risk of many outcomes rises only slowly at young
+ages and steeply later. That is a **curve**, not a straight line.
 
-A **spline** lets the variable enter as a **smooth curve** instead of a straight
-line, so the model finds the shape itself. You only decide how bendy the curve
-may be (via the number of *degrees of freedom* - how many "bends" the curve may
-have).
+A **spline** lets the variable enter as a **smooth curve**, so the model finds
+the shape itself. You only decide how flexible the curve may be. You do this
+with the number of *degrees of freedom*, which is the number of "bends" the
+curve may have.
 
 ```r
 # ns() = "natural spline" (a smooth curve)
@@ -236,18 +239,19 @@ glm(
 ```
 
 - `ns(age, df = 3)` replaces the straight line for `age` with a smooth curve.
-  `df = 3` sets how flexible the curve is: more degrees of freedom give a more
-  flexible curve. **3-4** is a common starting point.
-- It works in all the models on these pages (logistic, linear, Cox, Poisson) -
-  just wrap the continuous variable in `ns(...)`.
-- Especially useful when the variable is your **exposure** (so you see the
-  dose-response shape itself) or a **strong confounder** (so a too-rigid
-  straight line does not leave *residual confounding*, i.e. confounding left
-  after adjustment).
+  `df = 3` controls how flexible the curve is. More degrees of freedom give a
+  more flexible curve. A value of **3-4** is a common starting point.
+- It works in all the models on these pages (logistic, linear, Cox, Poisson).
+  Wrap the continuous variable in `ns(...)`.
+- It is especially useful when the variable is your **exposure**, so that you see
+  the dose-response shape itself. It is also useful for a **strong confounder**,
+  so that a too-rigid straight line does not leave *residual confounding*. This
+  is confounding left after adjustment.
 - **You no longer read off a single number.** A spline variable has no single
   odds ratio, because the effect changes across the values. Instead you **plot**
-  the fitted curve (e.g. predicted risk against age) to show the relationship.
-  The `ggeffects` or `marginaleffects` packages do this in a few lines.
+  the fitted curve, for example predicted risk against age, to show the
+  relationship. The `ggeffects` or `marginaleffects` packages do this in a few
+  lines.
 
 ## Reading your result {#read-the-output}
 
@@ -255,37 +259,38 @@ For each variable the regression table gives an **estimate**, a **confidence
 interval** and a **p-value**:
 
 - **The estimate** is the effect measure. For logistic regression it is an
-  **odds ratio (OR)**, for log-binomial a **relative risk (RR)**, and for Cox
-  ([Time-to-event](time-to-event.qmd)) a **hazard ratio (HR)** - all are
-  *ratios*, where **1 means no difference** (above 1 = higher odds/risk/rate,
-  below 1 = lower). For **linear** regression the estimate is instead a
-  difference in means, where **0** means no difference. Example: OR = 1.5 → 50%
-  higher odds; OR = 0.8 → 20% lower.
+  **odds ratio (OR)**. For log-binomial regression it is a **relative risk
+  (RR)**. For Cox ([Time-to-event](time-to-event.qmd)) it is a **hazard ratio
+  (HR)**. All of these are *ratios*, where **1 means no difference**. Above 1
+  means higher odds, risk or rate, and below 1 means lower. For **linear**
+  regression the estimate is a difference in means, where **0** means no
+  difference. For example, OR = 1.5 means 50% higher odds, and OR = 0.8 means
+  20% lower.
 - **The 95% confidence interval** shows the effect sizes that are compatible
-  with your data, given the model: an interval built this way covers the true
-  value in 95% of repeated studies. Narrow = precise, wide = much uncertainty.
-  For a ratio: if the interval includes 1, the effect is not statistically
-  significant at the 5% level.
+  with your data, given the model. An interval built this way covers the true
+  value in 95% of repeated studies. A narrow interval is precise, and a wide one
+  shows much uncertainty. For a ratio, if the interval includes 1, the effect is
+  not statistically significant at the 5% level.
 - **The p-value** is the probability of seeing an effect at least as extreme as
-  yours *if there were truly none* (and the model is right). A small p (typically < 0.05) argues against
-  "no effect", but does **not** tell you how large or important the effect is -
-  the estimate and confidence interval do. In very large register datasets even
-  tiny, unimportant differences often become "significant", so always look at
-  the **size** (the estimate), not just p.
+  yours *if there were truly none*, and if the model is right. A small p,
+  typically below 0.05, argues against "no effect". It does **not** tell you how
+  large or important the effect is. The estimate and the confidence interval do.
+  In very large register datasets even tiny, unimportant differences often
+  become "significant". Always look at the **size** (the estimate), not just p.
 
 ::: {.callout-note}
 **OR and HR are non-collapsible.** Unlike a risk difference or relative risk, an
 adjusted odds ratio (and hazard ratio) can differ from the crude one *even when
 there is no confounding*, purely because you added covariates. So an adjusted OR
-is a *conditional* effect (within strata of the covariates), not the
-population-average effect, and "adjusted ≠ crude" is not by itself evidence of
-confounding. If you need a marginal (population-average) effect, standardization
-or IPTW gives one - see [IP weighting](weighting-iptw.qmd).
+is a *conditional* effect, within strata of the covariates. It is not the
+population-average effect. "Adjusted is not equal to crude" is not by itself
+evidence of confounding. If you need a marginal (population-average) effect,
+standardization or IPTW gives one, see [IP weighting](weighting-iptw.qmd).
 :::
 
 ## Robust (clustered) standard errors {#clustered-standard-errors}
 
-When the same person appears several times in the dataset - e.g. if the comparison cohort is matched **with replacement**, or a comparison person later becomes exposed (crossover, see [Comparison cohort](comparison-cohort.qmd)) - the rows are not independent. If you ignore this, the confidence intervals come out too narrow. The fix is **clustered (robust) standard errors**: a way of computing the uncertainty that accounts for rows from the same person being linked. If each person appears only once, you do not need this.
+Sometimes the same person appears several times in the dataset. This happens if the comparison cohort is matched **with replacement**, or if a comparison person later becomes exposed (crossover, see [Comparison cohort](comparison-cohort.qmd)). The rows are then not independent. If you ignore this, the confidence intervals come out too narrow. The fix is **clustered (robust) standard errors**. They compute the uncertainty in a way that accounts for rows from the same person being linked. If each person appears only once, you do not need this.
 
 ```r
 # vcovCL(): "sandwich" estimator of the variance
@@ -300,18 +305,18 @@ coeftest(model,
          vcov = vcovCL(model, cluster = ~ pnr))  # ... with SEs clustered on person id
 ```
 
-- `vcovCL(model, cluster = ~ pnr)` is the cluster-robust covariance matrix (clustered on `pnr`). "Sandwich" only refers to the shape of the formula - the point is that it does not assume independent rows.
+- `vcovCL(model, cluster = ~ pnr)` is the cluster-robust covariance matrix, clustered on `pnr`. "Sandwich" only refers to the shape of the formula. The point is that it does not assume independent rows.
 - For a Cox model you do it with the `cluster` argument in `coxph()` instead (see [Time-to-event](time-to-event.qmd)).
 
 <details>
 <summary>Mixed models: when each cluster should have its own baseline level</summary>
 
-A **cluster** is a group of **rows** that belong together and are therefore more alike than two random rows - a group of *rows*, not necessarily of people. It can be **several rows from the same person** (e.g. repeated measurements over time), all patients at the **same hospital**, or **siblings** in the same family. So a person is a cluster only if they appear in several rows; if you have exactly one row per person, there is no person cluster. Rows in the same cluster are correlated because they share something, and that breaks the assumption of independent rows. You have two choices:
+A **cluster** is a group of **rows** that belong together and are therefore more alike than two random rows. It is a group of *rows*, not necessarily of people. It can be **several rows from the same person**, for example repeated measurements over time. It can be all patients at the **same hospital**. It can be **siblings** in the same family. A person is a cluster only if they appear in several rows. If you have exactly one row per person, there is no person cluster. Rows in the same cluster are correlated because they share something. This breaks the assumption of independent rows. You have two choices:
 
-- **Cluster-robust standard errors** (the section above): keep your model, but correct the confidence intervals so they account for the correlation. The effect estimate is **unchanged**; you still get **one overall effect**.
-- **Mixed model (random effects):** let each cluster have **its own baseline level** in the model (a *random intercept*) - e.g. each hospital gets its own baseline risk, instead of the model pretending all hospitals are the same. (To "model the cluster" means exactly that: building the groups' differences into the model instead of ignoring them.) "Mixed" = it mixes **fixed effects** (the usual coefficients, the same for everyone, e.g. the exposure effect) with **random effects** (the variation between clusters).
+- **Cluster-robust standard errors** (the section above): keep your model, but correct the confidence intervals so that they account for the correlation. The effect estimate is **unchanged**, and you still get **one overall effect**.
+- **Mixed model (random effects):** each cluster gets **its own baseline level**, called a *random intercept*. For example, each hospital has its own baseline risk, so the model does not treat all hospitals as the same. This is what "model the cluster" means: the differences between the groups are built into the model and not ignored. The model is called mixed because it combines **fixed effects** with **random effects**. Fixed effects are the usual coefficients, the same for everyone, such as the exposure effect. Random effects are the variation between clusters.
 
-Choose a **mixed model** when the clustering structure is itself of interest, when you have **repeated measurements** or **many small clusters**, or when you want to separate variation *within* and *between* clusters. In R: [`lme4`](https://CRAN.R-project.org/package=lme4) (`glmer()`/`lmer()`), and [`coxme`](https://CRAN.R-project.org/package=coxme) for a Cox model. A thorough treatment is beyond this page.
+Choose a **mixed model** when the clustering structure is itself of interest, when you have **repeated measurements** or **many small clusters**, or when you want to separate variation *within* clusters from variation *between* them. In R: [`lme4`](https://CRAN.R-project.org/package=lme4) (`glmer()`/`lmer()`), and [`coxme`](https://CRAN.R-project.org/package=coxme) for a Cox model. A thorough treatment is beyond this page.
 
 </details>
 

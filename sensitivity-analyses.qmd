@@ -8,80 +8,78 @@ pagetitle: "Sensitivity analyses in register studies"
 description: "Is your register-based estimate robust? Change one choice at a time, and probe unmeasured confounding with negative control outcomes and active comparators."
 ---
 
-Use this page once your main analysis runs and you want to know how much the
-estimate depends on the choices you made. It covers changing one choice at a
-time, and two design checks for confounding you cannot measure. You need your
-main model from [Regression](regression.qmd), [Time-to-event](time-to-event.qmd)
-or [Rates and rate ratios](rates-poisson.qmd); when you are done you have a set
-of supplementary estimates to report next to it.
+Use this page once your main analysis runs and you want to know how much the estimate depends on the choices you made.
+
+::: {.page-aims}
+**You will be able to:** repeat your main analysis with one changed choice at a time, and run two design checks for confounding you cannot measure. You finish with a set of supplementary estimates to report next to the main one.
+
+**You need first:** your main model from [Regression](regression.qmd), [Time-to-event](time-to-event.qmd) or [Rates and rate ratios](rates-poisson.qmd).
+
+**Next:** [Export and repatriation](export.qmd), step 14.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 
-Register data lacks important lifestyle variables (smoking, BMI, alcohol, diet),
-so reviewers will ask how robust your result is. A
-**sensitivity analysis** repeats the main analysis under a different but
+Register data lack lifestyle variables such as smoking, BMI, alcohol and diet.
+Reviewers will therefore ask how robust your result is.
+
+A **sensitivity analysis** repeats the main analysis with one different but
 plausible assumption and checks whether the conclusion holds. If it holds, the
-result stands stronger; if it collapses, you know a particular assumption is
-carrying the result, and you should be honest about that.
+result is stronger. If it does not, one assumption is carrying the result, and
+you should say so.
 
-Two principles: **pre-specify** your sensitivity analyses in the analysis plan
-(otherwise they look as if they were chosen to give the result you wanted), and **report them
-alongside** the main estimate, not instead of it.
+Two rules apply. **Pre-specify** your sensitivity analyses in the analysis plan,
+so that they cannot be chosen to give a nice number. **Report them next to** the
+main estimate, not instead of it.
 
-You
-rarely need new packages here: a sensitivity analysis is usually your main
+You rarely need new packages here. A sensitivity analysis is usually your main
 model run again with one changed choice.
 
 ## Robustness checks: change one choice at a time
 
-Most sensitivity analyses consist of changing one choice at a time and
-seeing whether the conclusion moves:
+Most sensitivity analyses change one choice at a time and check whether the
+conclusion moves.
 
-<div class="table-responsive">
-<table class="table">
-<thead>
-<tr><th>What you vary</th><th>Why</th><th>Example</th></tr>
-</thead>
-<tbody>
-<tr><td>Exposure definition</td><td>Are you capturing real use or just one incidental purchase?</td><td>Require <strong>2 filled prescriptions</strong> instead of 1</td></tr>
-<tr><td>Outcome definition</td><td>Strict vs. broad capture of the outcome</td><td>Only <strong>primary diagnosis</strong> vs. also secondary diagnoses</td></tr>
-<tr><td>Adjustment set</td><td>Does a single uncertain covariate carry the result?</td><td>Minimal vs. full adjustment; with/without a variable you are unsure is a confounder or a mediator</td></tr>
-<tr><td>Restriction / lag time</td><td>Reduce reverse causation and protopathic bias (early symptoms of a not yet diagnosed outcome lead to the exposure)</td><td>Start follow-up <strong>6-12 months</strong> after index, so both the early events and the person-time before the lag are left out</td></tr>
-<tr><td>Missing data</td><td>Does the estimate hold without the imputation assumptions?</td><td><strong>Complete-case</strong> vs. <strong>multiple imputation</strong> (see <a href="missing-data.qmd">Missing data</a>)</td></tr>
-<tr><td>Censoring / follow-up</td><td>Is dropout informative?</td><td>Alternative censoring rule, or <strong>IPCW</strong> (weighting against selective dropout, see <a href="weighting-iptw.qmd">inverse probability (IP) weighting</a>)</td></tr>
-</tbody>
-</table>
-</div>
+| What you vary | Why | Example |
+| --- | --- | --- |
+| Exposure definition | Are you capturing real use, or just one incidental purchase? | Require **2 filled prescriptions** instead of 1 |
+| Outcome definition | Strict or broad capture of the outcome | Only **primary diagnosis**, or also secondary diagnoses |
+| Adjustment set | Does one uncertain covariate carry the result? | Minimal and full adjustment, with and without a variable you are unsure is a confounder or a mediator |
+| Restriction / lag time | Reduces reverse causation and protopathic bias. Protopathic bias means that early symptoms of a not yet diagnosed outcome lead to the exposure. | Start follow-up **6-12 months** after index. This leaves out both the early events and the person-time before the lag. |
+| Missing data | Does the estimate hold without the imputation assumptions? | **Complete-case** and **multiple imputation**, see [Missing data](missing-data.qmd) |
+| Censoring / follow-up | Is dropout informative? | An alternative censoring rule, or **IPCW**, which weights against selective dropout, see [inverse probability (IP) weighting](weighting-iptw.qmd) |
 
-The conclusion need not be *numerically identical* across the analyses - it just
-has to **point the same way**. A hazard ratio moving from 1.8 to 1.6 is robust;
-one shifting from 1.8 to 0.9 means the changed choice is carrying the result.
+The estimates need not be *numerically identical* across the analyses. They
+have to **point the same way**. A hazard ratio that moves from 1.8 to 1.6 is
+robust. One that shifts from 1.8 to 0.9 shows that the changed choice is
+carrying the result.
 
 ## Probe for unmeasured confounding
 
-The checks above vary your **choices**. But register data also lacks variables
-you do not have at all (smoking, BMI, etc.). Two design checks are widely
-used against that kind of unmeasured confounding: a negative control outcome
-can reveal it, and an active comparator can reduce it.
+The checks above vary your **choices**. Register data also lack variables that
+you do not have at all, such as smoking and BMI. Two design checks are widely
+used against this kind of unmeasured confounding. A negative control outcome can
+reveal it. An active comparator can reduce it.
 
 ### Negative control outcome
 
-**Idea:** pick an extra outcome the exposure **cannot possibly cause**, but
-which is hit by the **same hidden confounders** as your real outcome. Run your
-main model on it. If you still find an "effect", that is a **warning flag**: the
-groups are systematically different (*residual confounding*, i.e. confounding
-left after adjustment), and your main result is probably biased by it too. If
-the estimate instead sits close to 1, it supports your main analysis, but it
-cannot rule out confounding that affects only your real outcome.
+**Idea:** pick an extra outcome that the exposure **cannot possibly cause**, but
+that is affected by the **same hidden confounders** as your real outcome. Run
+your main model on it. If you still find an "effect", that is a **warning
+flag**. It means the groups differ in a systematic way (*residual confounding*,
+which is confounding left after adjustment), and your main result is probably
+biased by it too. If the estimate is close to 1, this supports your main
+analysis. It cannot rule out confounding that affects only your real outcome.
 
 **Example (healthy-vaccinee bias).** Studies often find that
 influenza-vaccinated older adults have markedly **lower all-cause mortality**.
-But if you look at mortality **outside the influenza season** - a negative
+Now look at mortality **outside the influenza season**. This is a negative
 control outcome, because the vaccine cannot protect against influenza when there
-is no influenza - they are *still* "protected". That reveals the vaccinated are
-healthier and more resourceful to begin with (*healthy-vaccinee bias*), not that
-the vaccine itself lowers all-cause mortality that much. Jackson and
-colleagues ran this check, as described by Lipsitch et al. (see Read more).
+is no influenza. The vaccinated are *still* "protected". This shows that the
+vaccinated are healthier and have more resources to begin with
+(*healthy-vaccinee bias*). It does not show that the vaccine itself lowers
+all-cause mortality that much. Jackson and colleagues ran this check, as
+described by Lipsitch et al. (see Read more).
 
 ```r
 library(survival) # coxph(), Surv()
@@ -100,16 +98,16 @@ coxph(Surv(time_nco, nco_event) ~ exposure + age + sex, data = df)
 
 The active comparator, new user design compares people who start the drug with
 people who start another drug for the same condition, instead of with non-users.
-It is a design choice, described with an example under [Active comparator, new
-user](comparison-cohort-alternatives.qmd#active-comparator). As a sensitivity analysis, run
-the main analysis again against an active comparator: if the estimate moves
-far, confounding by indication is a likely reason.
+It is a design choice. It is described with an example under [Active
+comparator, new user](comparison-cohort-alternatives.qmd#active-comparator). As
+a sensitivity analysis, run the main analysis again against an active
+comparator. If the estimate moves far, confounding by indication is a likely
+reason.
 
 ::: {.callout-note}
-**Self-controlled designs** (where the person is their own control and all
-*time-invariant* confounding disappears) are a related approach in
-register research. See [Self-controlled and sibling
-designs](special-designs.qmd).
+**Self-controlled designs** are a related approach in register research. In
+them the person is their own control, and all *time-invariant* confounding
+disappears. See [Self-controlled and sibling designs](special-designs.qmd).
 :::
 
 ::: {.callout-tip title="Read more"}
@@ -122,8 +120,8 @@ designs](special-designs.qmd).
 - [Lipsitch, Tchetgen Tchetgen & Cohen
   2010](https://doi.org/10.1097/EDE.0b013e3181d61eeb), "Negative controls: a
   tool for detecting confounding and bias in observational studies",
-  *Epidemiology*: an introduction to negative controls (uses exactly the influenza vaccine
-  example above).
+  *Epidemiology*: an introduction to negative controls. It uses exactly the
+  influenza vaccine example above.
 :::
 
 ## Next step

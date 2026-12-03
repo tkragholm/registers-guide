@@ -6,13 +6,15 @@ pagetitle: "Comorbidity in Danish register studies"
 description: "Comorbidity as a covariate in Danish register studies: individual diagnoses or a combined measure, defined from LPR diagnoses, LMDB prescriptions or both."
 ---
 
-Use this page when your analysis plan has comorbidity at baseline as a
-covariate. It helps you decide between adjusting for individual conditions and
-adjusting for one combined measure, and whether to define a condition from
-hospital diagnoses, dispensed prescriptions or both. It then shows the
-extraction of diagnoses before index. It builds on [Extract from
-LPR](extract-from-lpr.qmd) and [Medication (ATC)](medication.qmd), and you end
-with one 0/1 flag per condition per person, saved as `.rds`.
+Use this page when your analysis plan has comorbidity at baseline as a covariate.
+
+::: {.page-aims}
+**You will be able to:** decide between adjusting for individual conditions and one combined measure, and whether to define a condition from hospital diagnoses, dispensed prescriptions or both. You finish with one 0/1 flag per condition per person, saved as `.rds`.
+
+**You need first:** [Extract from LPR](extract-from-lpr.qmd) and [Medication (ATC)](medication.qmd), which this page builds on, and your cohort.
+
+**Next:** [Assemble and prepare the dataset](data-manipulation.qmd), step 12. For one score instead of single conditions, see [NMI](nmi.qmd).
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

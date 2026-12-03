@@ -6,14 +6,15 @@ pagetitle: "Hospital medication (SMR, Sygehusmedicinregisteret)"
 description: "The Danish Hospital Medication Register (SMR) from the Danish Health Data Authority: coverage from 15 May 2018, gaps by region and drug, breaks at reporting guide 2.0, and a check per region and month in R."
 ---
 
-Use this page if your study needs medication given in hospital, which is not in
-the prescription register LMDB (see [Medication (ATC)](medication.qmd#coverage)).
-Cancer drugs and biologics given at a hospital are typical examples. SMR is not
-a DST (Statistics Denmark) register. It is held by the Danish Health Data Authority
-(Sundhedsdatastyrelsen, SDS), its data quality has not yet been evaluated, and
-some clinical specialties are missing ([Rosenkrantz et al.
-2024](https://doi.org/10.2147/CLEP.S487838)). This page says what to check
-before you rely on it.
+Use this page if your study needs medication given in hospital, which is not in the prescription register LMDB (see [Medication (ATC)](medication.qmd#coverage)). Cancer drugs and biologics given at a hospital are typical examples.
+
+::: {.page-aims}
+**You will be able to:** say what to check before you rely on SMR. SMR is not a [DST](glossary.qmd#dst) (Statistics Denmark) register. It is held by the Danish Health Data Authority (Sundhedsdatastyrelsen, SDS), its data quality has not yet been evaluated, and some clinical specialties are missing ([Rosenkrantz et al. 2024](https://doi.org/10.2147/CLEP.S487838)).
+
+**You need first:** the data from SDS on a separate application, see [Where your data come from](data-sources.qmd), and your cohort.
+
+**Next:** [Assemble and prepare the dataset](data-manipulation.qmd), step 12.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

@@ -8,12 +8,15 @@ pagetitle: "Long to wide format in R for register data"
 description: "Reshape Danish register extracts in R to one row per person: long vs wide format, group_by() with slice(), and tidyr pivot_wider() and pivot_longer() examples."
 ---
 
-Use this page when an extract has many rows per person and you need it down to
-one row per person before you join it onto the cohort ([Link your
-extracts](joins.qmd)). The registers you extract from are almost always in *long
-format* with many rows per person. This page explains the difference and shows
-the two ways you reshape an extract: `group_by() + slice()` and `pivot_wider()`
-/ `pivot_longer()`.
+Use this page when an extract has many rows per person and you need it down to one row per person before you join it onto the cohort.
+
+::: {.page-aims}
+**You will be able to:** reshape an extract with `group_by() + slice()` or with `pivot_wider()` and `pivot_longer()`. The registers you extract from are almost always in *long format*, with many rows per person, and this page explains the difference.
+
+**You need first:** an extract, and the cohort it will be joined onto.
+
+**Next:** [Link your extracts](joins.qmd).
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

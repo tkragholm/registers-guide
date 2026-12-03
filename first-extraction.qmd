@@ -11,13 +11,15 @@ moved:
   step-4---save-and-reload: first-extraction.qmd#part-4---save-and-reload
 ---
 
-Use this page to run one complete extraction yourself, on synthetic register
-data on your own computer: pick a small population from BEF, pull their
-hospital contacts from `lpr_adm`, add two variables and save the result. Do it
-after [Extracting data step by step](extraction-step-by-step.qmd),
-which explains the pattern you use here; this page is the practice, not the
-explanation. When you are done you have a script with the four steps that most
-extractions in a real project repeat.
+Use this page to run one complete extraction yourself, on synthetic register data on your own computer. This page is the practice, not the explanation.
+
+::: {.page-aims}
+**You will be able to:** pick a small population from BEF, pull their hospital contacts from `lpr_adm`, add two variables and save the result. You finish with a script with the four steps that most extractions in a real project repeat.
+
+**You need first:** the pattern from [Extracting data step by step](extraction-step-by-step.qmd), and R and RStudio on your own computer (see the warning below).
+
+**Next:** [Check your delivery](delivery-check.qmd) and [Inspect your data](inspect-data.qmd), step 9, on the server.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

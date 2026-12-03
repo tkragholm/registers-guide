@@ -8,14 +8,15 @@ pagetitle: "Time-to-event: survival analysis in R"
 description: "Survival analysis in R: Kaplan-Meier curves, Cox regression, checking proportional hazards, competing risks with cause-specific Cox and Fine-Gray, and adjusted risk differences with riskRegression::ate()."
 ---
 
-Use this page when your cohort is built and you want to analyse the time until
-the outcome: Kaplan-Meier curves, a Cox model for the hazard ratio, the check of
-proportional hazards, what to do when death (or another event) can come
-first, and how to report an adjusted risk and risk difference. Time-to-event analysis (survival analysis) handles the fact that not
-everyone reaches the event during follow-up (censoring). You need the
-analysis-ready dataset with follow-up time and event status from [Follow-up
-and censoring](follow-up.qmd#follow-up-time); when you are done you have curves and estimates
-to take through [output control](export.qmd).
+Use this page when your cohort is built and you want to analyse the time until the outcome.
+
+::: {.page-aims}
+**You will be able to:** draw Kaplan-Meier curves, fit a Cox model for the hazard ratio, check proportional hazards, handle death (or another event) that can come first, and report an adjusted risk and risk difference. Time-to-event analysis (survival analysis) handles the fact that not everyone reaches the event during follow-up (censoring). You finish with curves and estimates to take through [output control](export.qmd).
+
+**You need first:** the analysis-ready dataset with follow-up time and event status, from [Follow-up and censoring](follow-up.qmd#follow-up-time).
+
+**Next:** [Sensitivity analyses](sensitivity-analyses.qmd), then [Export and repatriation](export.qmd), step 14.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

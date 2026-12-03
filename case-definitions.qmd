@@ -6,12 +6,15 @@ pagetitle: "Case definitions from Danish validation studies"
 description: "ICD-10 codes for conditions in the Danish National Patient Register, each as published in a Danish validation study, with the period, the population and the positive predictive value the study found, and a CSV of the codes."
 ---
 
-Use this page when you need codes for a condition in LPR (the National
-Patient Register) and a published source for them. Each definition gives the
-codes as a Danish validation study used them, what data it searched and where
-the codes are at DST, the years and patients it covered, and what it found when it checked the codes
-against medical records. You end with a list of codes you can cite, and a CSV
-to read into R with the function under [Use the codes in R](#use-in-r).
+Use this page when you need codes for a condition in [LPR](glossary.qmd#lpr) (the National Patient Register) and a published source for them.
+
+::: {.page-aims}
+**You will be able to:** find a list of codes you can cite, and a CSV to read into R with the function under [Use the codes in R](#use-in-r). Each definition gives the codes as a Danish validation study used them, what data it searched and where the codes are at DST, the years and patients it covered, and what it found when it checked the codes against medical records.
+
+**You need first:** an understanding of the LPR periods and code types, from [Understand LPR](understand-lpr.qmd).
+
+**Next:** [Extract from LPR](extract-from-lpr.qmd) to use the codes. For diabetes, use [OSDC](osdc.qmd) instead of a list of codes.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

@@ -6,12 +6,15 @@ pagetitle: "Target trial emulation and time zero in register studies"
 description: "Write a register study as the protocol of the trial you would run: time zero, the example study's target trial, confounding by indication, immortal time bias, identifiability."
 ---
 
-Use this page when you settle when follow-up starts and what your comparison
-can estimate. It belongs to [Plan your study](plan-your-study.qmd) and writes
-the guide's example study out as the protocol of a trial: its time zero, its
-outcome codes, what its comparison can and cannot estimate, how immortal time
-bias arises, and the three conditions behind a causal estimate. The last
-section says how to run the example's code on synthetic registers.
+Use this page when you settle when follow-up starts and what your comparison can estimate. It belongs to [Plan your study](plan-your-study.qmd).
+
+::: {.page-aims}
+**You will be able to:** write your own study out as the protocol of a target trial, with its time zero and outcome codes, and say what your comparison can and cannot estimate. The page does this for the guide's example study. It also shows how immortal time bias arises and gives the three conditions behind a causal estimate. The last section says how to run the example's code on synthetic registers.
+
+**You need first:** the six answers from [Plan your study](plan-your-study.qmd), or at least a draft of them.
+
+**Next:** [Find your registers](find-your-registers.qmd), step 2. This page is for a first study too, but you can read it after step 1 and return to it when you write the analysis plan.
+:::
 
 ## Time zero and the target trial {#time-zero}
 

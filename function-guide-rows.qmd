@@ -7,10 +7,15 @@ description: "Plain-language guide to filter, %in%, distinct, slice, group_by, s
 toc-depth: 3
 ---
 
-Use this page when you need to know what a function that keeps rows, removes
-duplicates or summarises per person does. It covers `filter()`, `%in%`,
-`distinct()`, `slice()`, `group_by()`, `summarise()` and `count()`. The other
-function pages are listed on [Functions: overview](function-guide.qmd).
+Use this page when you need to know what a function that keeps rows, removes duplicates or summarises per person does.
+
+::: {.page-aims}
+**You will be able to:** say what `filter()`, `%in%`, `distinct()`, `slice()`, `group_by()`, `summarise()` and `count()` do.
+
+**You need first:** nothing. The other function pages are listed on [Functions: overview](function-guide.qmd).
+
+**Next:** [Functions: joining and reshaping](function-guide-joining.qmd).
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

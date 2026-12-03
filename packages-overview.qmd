@@ -6,13 +6,15 @@ pagetitle: "R packages and algorithms for register data"
 description: "R packages and validated algorithms for Danish register research, and whether they are on DST: heaven, fastreg, survival, gtsummary, riskRegression, OSDC, NMI."
 ---
 
-Look things up here when you need a tool for a task: a published algorithm
-for a covariate (diabetes type, mortality risk, socioeconomic position), a
-package for data management, or an analysis package, and whether it is
-available on DST. It is a reference page, not a step on the reading path; come
-back to it from whichever step you are at. The guide does not teach the
-statistical methods: for that you need a statistician, a course, or the
-packages' own documentation.
+Look things up here when you need a tool for a task. It is a reference page, not a step on the reading path, and you can come back to it from whichever step you are at.
+
+::: {.page-aims}
+**You will be able to:** find a published algorithm for a covariate (diabetes type, mortality risk, socioeconomic position), a package for data management, or an analysis package, and see whether it is available on [DST](glossary.qmd#dst). The guide does not teach the statistical methods: for that you need a statistician, a course, or the packages' own documentation.
+
+**You need first:** the task you want a tool for.
+
+**Next:** [Learning resources](learning-resources.qmd), or the guide step you came from.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

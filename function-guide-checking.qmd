@@ -7,10 +7,15 @@ description: "Plain-language guide to class, nrow, glimpse, stop, stopifnot and 
 toc-depth: 3
 ---
 
-Use this page when your code behaves strangely and you want to check what an
-object is, how many rows it has, or make the code stop when an assumption fails.
-The other function pages are listed on [Functions:
-overview](function-guide.qmd).
+Use this page when your code behaves strangely and you want to check what an object is, how many rows it has, or make the code stop when an assumption fails.
+
+::: {.page-aims}
+**You will be able to:** check an object and stop the code when an assumption fails.
+
+**You need first:** nothing. The other function pages are listed on [Functions: overview](function-guide.qmd).
+
+**Next:** [Good coding practice](good-coding-practice.qmd), or [Troubleshooting](troubleshooting.qmd) if your code gives an error.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

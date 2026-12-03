@@ -6,12 +6,15 @@ pagetitle: "Employment status from AKM (socio13) in Danish registers"
 description: "R recipe for labour market affiliation from AKM (SOCIO13) in SEPLINE's four main groups, with the 2014 data gap and AKM version checks."
 ---
 
-Use this page when you need labour market affiliation at baseline as a covariate
-or an exposure. Run the [setup on the Socioeconomic variables page](socioeconomic-variables.qmd#setup)
-first: it makes `cohort`, `year_baseline` and `open_register()`, which the code
-below uses. The recipe ends with `employment_ses`, with `occupation_cat` and
-`occupation_sub` per cohort row. The status is taken from the year before index
-([when each dimension is measured](socioeconomic-variables.qmd#timing)).
+Use this page when you need labour market affiliation at baseline as a covariate or an exposure.
+
+::: {.page-aims}
+**You will be able to:** make `employment_ses`, with `occupation_cat` and `occupation_sub` per cohort row. The status is taken from the year before index ([when each dimension is measured](socioeconomic-variables.qmd#timing)).
+
+**You need first:** the [setup on the Socioeconomic variables page](socioeconomic-variables.qmd#setup). It makes `cohort`, `year_baseline` and `open_register()`, which the code below uses.
+
+**Next:** [Income](socioeconomic-variables-income.qmd), or [Assemble the SES variables](socioeconomic-variables-assemble.qmd).
+:::
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
 

@@ -6,12 +6,15 @@ pagetitle: "Export and repatriation of results from DST"
 description: "What may leave Statistics Denmark (DST): aggregated tables, figures and model results. The small-cell rule (3 or 5), hidden-cell back-calculation, how the upload works and a checklist."
 ---
 
-This is the last step of a project: taking your results home from Statistics
-Denmark (DST), which DST calls *hjemtagelse* (repatriation). Read it before you
-build the tables and figures you plan to export ([Analysis](analysis.qmd)), and
-use the checklist at the bottom before you upload. The data on the research
-machine are microdata: they stay there, and results leave only through DST's
-repatriation tool, after you have checked them against DST's rules.
+Use this page when you take your results home from [Statistics Denmark (DST)](glossary.qmd#dst), which DST calls *hjemtagelse* (repatriation). It is the last step of a project. Read it before you build the tables and figures you plan to export, and use the checklist at the bottom before you upload.
+
+::: {.page-aims}
+**You will be able to:** export results that meet DST's rules. The data on the research machine are microdata: they stay there, and results leave only through DST's repatriation tool, after you have checked them against DST's rules.
+
+**You need first:** the tables and figures from [Analysis](analysis.qmd), step 13.
+
+**Next:** nothing after this step. Come back to [DST pitfalls](dst-pitfalls.qmd) and [Troubleshooting](troubleshooting.qmd) if something goes wrong.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

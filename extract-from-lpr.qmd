@@ -12,21 +12,17 @@ moved:
   step-4-stack: extract-from-lpr.qmd#part-4-stack
 ---
 
-Use this page for the code that pulls diagnoses out of LPR (the National Patient Register): for one outcome, for
-several outcomes at once, and as a reusable function, `get_lpr_diagnoses()`,
-that the later pages call. You need it whenever an outcome, an exposure or a
-comorbidity is defined by hospital diagnoses. When you are done you have one
-table with `pnr`, contact date and ICD (International Classification of Diseases) code from LPR2 and LPR3 (from 2019) combined, and you
-know how to reduce it to one row per person.
+Use this page for the code that pulls diagnoses out of [LPR](glossary.qmd#lpr) (the National Patient Register). You need it whenever an outcome, an exposure or a comorbidity is defined by hospital diagnoses.
+
+::: {.page-aims}
+**You will be able to:** extract diagnoses for one outcome, for several outcomes at once, and with the reusable function `get_lpr_diagnoses()` that the later pages call. You finish with one table with `pnr`, contact date and ICD (International Classification of Diseases) code from LPR2 and LPR3 (from 2019) combined, and you know how to reduce it to one row per person.
+
+**You need first:** [Understand LPR](understand-lpr.qmd). The code relies on the two periods (LPR2 and LPR3), the D prefix, the diagnosis types (A, B and G) and the filter for retracted diagnoses. The extraction pattern itself (open lazily, filter, `collect()`) is from [Extracting data step by step](extraction-step-by-step.qmd) and [First extraction](first-extraction.qmd).
+
+**Next:** [Build your study population](build-study-population.qmd), step 10, which calls `get_lpr_diagnoses()`. Then [Extract variables](extract-variables.qmd), step 11.
+:::
 
 {{< include /includes/_code-status.qmd >}}
-
-Read [Understand LPR](understand-lpr.qmd) first. The code relies on what that
-page explains: the two periods (LPR2 and LPR3), the D-prefix, the diagnosis
-types (A/B/G) and the filter for retracted diagnoses. The extraction pattern
-itself (open lazily, filter, `collect()`) is the one from [Extracting data step
-by step](extraction-step-by-step.qmd) and [First
-extraction](first-extraction.qmd), applied to each LPR period.
 
 Most examples extract for a cohort you already have: `cohort`, a data.frame
 with `row_id`, `pnr` and `index_date` per row, from [Build your study

@@ -5,13 +5,15 @@ date: last-modified
 description: "Compute the Nordic Multimorbidity Index (NMI) in R from LPR diagnoses and LMDB prescriptions: a validated score that predicts 5-year mortality."
 ---
 
-Use this page when you want to adjust for, or describe, mortality risk at
-baseline with one score. NMI (Nordic Multimorbidity Index) is a weighted score
-built from hospital diagnoses and filled prescriptions. It combines 50
-mortality predictors, 29 diagnosis-based and 21 prescription-based, into a
-single continuous score. You need your cohort from [Build your study
-population](build-study-population.qmd) (`row_id`, `pnr` and `index_date`), and you
-end with `extract_nmi.rds`: one score per cohort row.
+Use this page when you want to adjust for, or describe, mortality risk at baseline with one score.
+
+::: {.page-aims}
+**You will be able to:** make `extract_nmi.rds`: one score per cohort row. NMI (Nordic Multimorbidity Index) is a weighted score built from hospital diagnoses and filled prescriptions. It combines 50 mortality predictors, 29 diagnosis-based and 21 prescription-based, into a single continuous score.
+
+**You need first:** your cohort from [Build your study population](build-study-population.qmd) (`row_id`, `pnr` and `index_date`).
+
+**Next:** [Assemble and prepare the dataset](data-manipulation.qmd), step 12. If your goal is comorbidity burden, use [Comorbidity](comorbidity.qmd) instead.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

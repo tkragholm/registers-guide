@@ -5,12 +5,15 @@ date: last-modified
 description: "Build a Table 1 of baseline characteristics with gtsummary in R, add a crude incidence rate per 1000 person-years, and export it to Excel, Word or CSV."
 ---
 
-A **Table 1** describes your study population: age, sex and other baseline
-variables, usually split by exposure. It is almost always the first table in a
-register-based paper. This page builds one from the analysis-ready dataset with
-the [`gtsummary`](https://www.danieldsjoberg.com/gtsummary/) package, adds a
-crude incidence rate per group, and writes the table to a file you can take
-through output control.
+Use this page to describe your study population with a Table 1: age, sex and other baseline variables, usually split by exposure. It is almost always the first table in a register-based paper.
+
+::: {.page-aims}
+**You will be able to:** build a Table 1 from the analysis-ready dataset with the [`gtsummary`](https://www.danieldsjoberg.com/gtsummary/) package, add a crude incidence rate per group, and write the table to a file you can take through output control.
+
+**You need first:** the analysis-ready dataset from [Assemble and prepare the dataset](data-manipulation.qmd).
+
+**Next:** the model page that fits your outcome: [Regression](regression.qmd), [Time-to-event](time-to-event.qmd) or [Rates and rate ratios](rates-poisson.qmd).
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

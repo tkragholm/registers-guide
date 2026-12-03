@@ -6,13 +6,15 @@ pagetitle: "Laboratory results (LAB_F / RLRR)"
 description: "Extract laboratory results from LAB_F (RLRR) for your cohort in R: which cut to use, filtering before collect(), coverage from 2008, text values."
 ---
 
-Use this page when a laboratory value is part of your study: an exposure,
-a covariate at baseline or an outcome (for example HbA1c or creatinine). You
-need your cohort from [Build your study population](build-study-population.qmd) and the list of
-analysis codes you want. You end with an `.rds` file of results for your
-cohort, one row per result, filtered to the cohort before `collect()`. The
-column dictionary is [Laboratoriedatabasens
-Forskertabel](registers/lab_dm_forsker.qmd#lab-forsker).
+Use this page when a laboratory value is part of your study: an exposure, a covariate at baseline or an outcome (for example HbA1c or creatinine).
+
+::: {.page-aims}
+**You will be able to:** make an `.rds` file of results for your cohort, one row per result, filtered to the cohort before `collect()`. The column dictionary is [Laboratoriedatabasens Forskertabel](registers/lab_dm_forsker.qmd#lab-forsker).
+
+**You need first:** your cohort from [Build your study population](build-study-population.qmd) and the list of analysis codes you want.
+
+**Next:** [Assemble and prepare the dataset](data-manipulation.qmd), step 12.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

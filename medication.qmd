@@ -6,12 +6,15 @@ pagetitle: "Medication (ATC) from LMDB"
 description: "Extract drug exposure from LMDB, the Danish Prescription Register, in R: filter ATC codes for your cohort, define users, and tell products apart with vnr."
 ---
 
-Use this page to extract dispensed prescriptions for your cohort and turn them
-into a variable: a first dispensing date, a user/non-user flag, or the raw
-material for exposure time. You need your cohort from [Build your study
-population](build-study-population.qmd), and you end with an `.rds` file of
-dispensings, one row per fill, that the later steps on this page reduce to one
-row per person.
+Use this page to extract dispensed prescriptions for your cohort and turn them into a variable: a first dispensing date, a user/non-user flag, or the raw material for exposure time.
+
+::: {.page-aims}
+**You will be able to:** make an `.rds` file of dispensings, one row per fill, and reduce it to one row per person with the later parts of this page.
+
+**You need first:** your cohort from [Build your study population](build-study-population.qmd).
+
+**Next:** [Assemble and prepare the dataset](data-manipulation.qmd), step 12. Medication given in hospital is on [Hospital medication](hospital-medication.qmd).
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

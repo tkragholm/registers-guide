@@ -6,12 +6,15 @@ pagetitle: "R: the bare essentials for DST register work"
 description: "The minimum R to start register research at Statistics Denmark (DST): RStudio panels, running a script, functions, packages, library() and keyboard shortcuts."
 ---
 
-Use this page if you have never used R, before you log in to Statistics
-Denmark (DST). It covers the RStudio window, running a line of code, what an
-object, a function and a package are, and the six functions that appear in
-almost every extraction. It is the minimum for following the code in the rest
-of the guide and does not replace an R course. Commands for looking at data
-come in [Inspect your data](inspect-data.qmd), once you have data to look at.
+Use this page if you have never used R, before you log in to [Statistics Denmark (DST)](glossary.qmd#dst). It is the minimum for following the code in the rest of the guide and does not replace an R course.
+
+::: {.page-aims}
+**You will be able to:** use the RStudio window, run a line of code, say what an object, a function and a package are, and read the six functions that appear in almost every extraction.
+
+**You need first:** nothing. If you already use R, skip to step 4.
+
+**Next:** [Log in to DST](log-in-dst.qmd), step 4. The commands for looking at data come later, in [Inspect your data](inspect-data.qmd), once you have data to look at.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

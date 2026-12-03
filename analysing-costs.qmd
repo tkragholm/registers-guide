@@ -6,24 +6,17 @@ pagetitle: "Analysing healthcare costs in Danish register data"
 description: "Register-based cost analysis in R: the estimand, excess cost against a comparison cohort, two-part and GLM models for skewed costs with zeros, censored costs, bootstrap, price indices and discounting."
 ---
 
-Use this page when your outcome is a cost: healthcare costs, lost earnings or
-both, summed per person over follow-up. It covers the analysis side: what to
-estimate, how to describe costs, which models fit them, how to handle censoring
-and uncertainty, and how to bring costs to one price year. Where the cost of
-each hospital contact, prescription or service comes from is in [Healthcare
-costs](healthcare-costs.qmd).
+Use this page when your outcome is a cost: healthcare costs, lost earnings or both, summed per person over follow-up. It covers the analysis side. Where the cost of each hospital contact, prescription or service comes from is in [Healthcare costs](healthcare-costs.qmd).
+
+::: {.page-aims}
+**You will be able to:** decide what to estimate, describe costs, choose models that fit them, handle censoring and uncertainty, and bring costs to one price year. You finish with mean costs per group and an excess cost with a confidence interval.
+
+**You need first:** an analysis dataset with one row per person: the summed cost in DKK (Danish kroner) over follow-up, follow-up time, exposure and covariates. [Healthcare costs](healthcare-costs.qmd#cost-per-person) shows how to build the cost column. Each year's costs are brought to one price year and discounted before they are summed per person ([Prices](#price-year), [Discounting](#discounting)), so read those two sections before you build it. The other columns come from [Assemble and prepare the dataset](data-manipulation.qmd).
+
+**Next:** [Export and repatriation](export.qmd), step 14.
+:::
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
-
-You start from an analysis dataset with one row per person: the summed cost in
-DKK (Danish kroner) over follow-up, follow-up time, exposure and covariates.
-[Healthcare costs](healthcare-costs.qmd#cost-per-person) shows how to build
-the cost column from the registers. Each year's costs are brought to one price
-year and discounted before they are summed per person ([Prices](#price-year),
-[Discounting](#discounting)), so read those two sections before you build it.
-The other columns come from [Assemble and prepare the
-dataset](data-manipulation.qmd). You end with
-mean costs per group and an excess cost with a confidence interval.
 
 The models use `glm()` from base R and `dplyr` for data handling.
 

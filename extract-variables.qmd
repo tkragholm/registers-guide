@@ -6,17 +6,17 @@ pagetitle: "Extract variables from Danish registers"
 description: "Extract outcomes and covariates from Danish registers, filtered to your cohort before collect(), and which register to use for each type of variable."
 ---
 
-This page is the entry to extracting variables. You have built your cohort in
-[Build your study population](build-study-population.qmd): a table with `pnr`
-and `index_date` per
-person. Here you extract the outcomes and covariates for those people, one
-register at a time, and save each extraction as its own `.rds` file. The table
-below sends you to the page for each type of variable. In [Assemble and
-prepare the dataset](data-manipulation.qmd) you link the files into one
-analysis dataset.
+Use this page when your cohort is built and you need the outcomes and covariates for those people. This page is the entry to step 11.
 
-Gather everything you need from one register in one extraction: all the BEF (the population register)
-columns in one, all the LPR (the National Patient Register) diagnoses in one, and so on.
+::: {.page-aims}
+**You will be able to:** extract the outcomes and covariates for the people in your cohort, one register at a time, and save each extraction as its own `.rds` file.
+
+**You need first:** your cohort from [Build your study population](build-study-population.qmd): a table with [`pnr`](glossary.qmd#pnr) and `index_date` per person.
+
+**Next:** [Assemble and prepare the dataset](data-manipulation.qmd), step 12, where you link the files into one analysis dataset. For a first cohort study you need [Outcomes](outcomes.qmd) and [Follow-up and censoring](follow-up.qmd), then the pages for the covariates in your plan, often [Socioeconomic variables](socioeconomic-variables.qmd) and [Comorbidity](comorbidity.qmd). The table below lists every page, and the others are for when your study needs them.
+:::
+
+Gather everything you need from one register in one extraction: all the BEF (the population register) columns in one, all the [LPR](glossary.qmd#lpr) (the National Patient Register) diagnoses in one, and so on.
 
 ## Filter to your cohort before `collect()` {#filter-before-collect}
 

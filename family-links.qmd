@@ -8,10 +8,15 @@ moved:
   step-1: family-links.qmd#part-1
 ---
 
-Use this page if your study needs to link a child to its parents, and from
-there to siblings or to a parent's characteristics. It is the first step of a
-[sibling design](special-designs.qmd#sibling-designs), and also of any study
-that needs the mother's or father's education, income or diagnoses.
+Use this page if your study needs to link a child to its parents, and from there to siblings or to a parent's characteristics.
+
+::: {.page-aims}
+**You will be able to:** link a child to its parents and siblings. It is the first step of a [sibling design](special-designs.qmd#sibling-designs), and also of any study that needs the mother's or father's education, income or diagnoses.
+
+**You need first:** the cohort from [Build your study population](build-study-population.qmd).
+
+**Next:** [Extract variables](extract-variables.qmd), step 11, for the parent's characteristics.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

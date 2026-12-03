@@ -5,66 +5,78 @@ pagetitle: "Understand LPR: counts across the 2019 transition"
 description: "Diagnosis counts jump around 2019 and 2020 because LPR3 registers outpatient diagnoses per contact. How to check your own diagnoses."
 ---
 
-Use this page when your analysis counts diagnoses or contacts across 2019, or takes first and last diagnosis dates across the move from LPR2 to LPR3. It is part of [Understand LPR](understand-lpr.qmd).
+Use this page when your analysis counts diagnoses or contacts across 2019, or takes first and last diagnosis dates across the move from LPR2 to LPR3.
+
+::: {.page-aims}
+**You will be able to:** say why counts jump around 2019 and check your own diagnoses for the jump.
+
+**You need first:** the overview in [Understand LPR](understand-lpr.qmd), which this page is part of, and the two periods explained there.
+
+**Next:** [Extract from LPR](extract-from-lpr.qmd) for the code.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 
 ## Diagnosis counts jump around 2019-2020 {#lpr3-spike}
 
 The move to LPR3's contact-based model also changed how outpatient diagnoses
-are registered, and this can distort diagnosis counts across the transition.
+are registered. This can distort diagnosis counts across the transition.
 
-In LPR2, a course of outpatient visits was typically summarised with a
-single (action) diagnosis for the whole course. In LPR3, each contact
-can carry its own diagnoses. So a patient with 10 outpatient visits for
-depression that produced one diagnosis row in LPR2 can produce ten rows
-in LPR3: the same illness, many more registrations.
+In LPR2, a course of outpatient visits was typically summarised with a single
+(action) diagnosis for the whole course. In LPR3, each contact can carry its own
+diagnoses. So a patient with 10 outpatient visits for depression can have one
+diagnosis row in LPR2 and ten rows in LPR3. The illness is the same, but there
+are many more registrations.
 
 ::: {.callout-important}
-**Count-based analyses are clearly affected.** Number of contacts or
-diagnoses per person per year, healthcare utilisation or recurrence measures,
-episode counts, or anything comparing volume before and after 2019: the same
-clinical course can turn into many more registrations, and the apparent
-"spike" is a registration artifact, not a real change in disease incidence.
+**Count-based analyses are clearly affected.** This applies to the number of
+contacts or diagnoses per person per year, healthcare utilisation, recurrence
+measures, episode counts, and anything that compares volume before and after
+2019. The same clinical course can turn into many more registrations. The
+apparent "spike" is a registration artifact, not a real change in disease
+incidence.
 
 **For first- or last-diagnosis dates, part of the answer is documented.** In
-principle, fragmentation alone should not change a "first diagnosis of X" date -
-the earliest matching row is still the earliest row, whether the underlying
-course produced one registration or ten. For courses that ran across the
-transition, Sundhedsdatastyrelsen documents the following. About 27% of the 8.2
-million forløbselementer (course elements) that the public hospitals reported
-to LPR3 for 2019 are marked as transferred from LPR2. A transferred course
-element starts at the time of the transition, and the LPR2 contact it continues
-was closed at that time ([data quality report on the
+principle, fragmentation alone should not change a "first diagnosis of X" date.
+The earliest matching row is still the earliest row, whether the course produced
+one registration or ten. For courses that ran across the transition,
+Sundhedsdatastyrelsen (the Danish Health Data Authority) documents the
+following.
+
+About 27% of the 8.2 million forløbselementer (course elements) that the public
+hospitals reported to LPR3 for 2019 are marked as transferred from LPR2. A
+transferred course element starts at the time of the transition. The LPR2
+contact that it continues was closed at that time ([data quality report on the
 transition](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/media/16445/Datakvalitetsrapport%20om%20LPR%202019%20_%20overgangen%20fra%20LPR2%20til%20LPR3.pdf),
-section 6.1.2). So in LPR3 the course starts in 2019, and its earlier history
-is on the LPR2 contact, which ended in 2019 and is in `lpr_adm`. The report
-marks such contacts with the code `M`, "afsluttet til LPR3" (closed to LPR3).
-The guide's [code list for `c_udm`](registers/lpr_adm.qmd),
-taken from Sundhedsdatastyrelsen's code sheet, has no `M`, so check with `count(c_udm)` on your 2019 `lpr_adm` before
-you filter on it. A
-first-diagnosis date taken across LPR2 and LPR3 comes from that LPR2 contact,
-as long as it is in your extract. Contacts that were never closed are a
-separate case, see [Open contacts](understand-lpr-open-contacts.qmd#lpr2-open-contacts).
+section 6.1.2). So in LPR3 the course starts in 2019, and its earlier history is
+on the LPR2 contact. That contact ended in 2019 and is in `lpr_adm`.
+
+The report marks such contacts with the code `M`, "afsluttet til LPR3" (closed
+to LPR3). The guide's [code list for `c_udm`](registers/lpr_adm.qmd) is taken
+from Sundhedsdatastyrelsen's code sheet and has no `M`. Check with
+`count(c_udm)` on your 2019 `lpr_adm` before you filter on it. A first-diagnosis
+date taken across LPR2 and LPR3 comes from that LPR2 contact, as long as it is
+in your extract. Contacts that were never closed are a separate case, see [Open
+contacts](understand-lpr-open-contacts.qmd#lpr2-open-contacts).
 
 Sundhedsdatastyrelsen could link only about 58% of the transferred course
-elements back to an LPR2 contact (81% if the hour is left out of the match),
-and some course elements were marked as transferred without being so (same
-report). **Test this on your own data before relying on it**: check whether a
-first- or last-diagnosis date you compute shows any jump or shift around
-2019-2020, the same way you check counts below.
+elements back to an LPR2 contact. It could link 81% if the hour was left out of
+the match. Some course elements were also marked as transferred when they were
+not (same report). **Test this on your own data before relying on it.** Check
+whether a first- or last-diagnosis date that you compute shows a jump or shift
+around 2019-2020, in the same way as you check counts below.
 :::
 
-The visible effect, for a count-based analysis, is a spike in the number of
-diagnoses around 2019-2020, present for most diagnoses, and visible even if
-you restrict to the primary (action) diagnosis. It overlaps with COVID-19 in
-2020, which makes the period even harder to interpret.
+For a count-based analysis, the visible effect is a spike in the number of
+diagnoses around 2019-2020. The spike is present for most diagnoses. It is
+visible even if you restrict to the primary (action) diagnosis. It overlaps with
+COVID-19 in 2020, which makes the period even harder to interpret.
 
 ### Check your own diagnoses across the transition
 
-There is no single agreed fix, and the problem is largest for analyses that
-rely only on hospital diagnoses. Count the diagnoses used in your study per
-calendar year and look at the result:
+There is no single agreed fix. The problem is largest for analyses that rely
+only on hospital diagnoses. Count the diagnoses used in your study per calendar
+year and look at the result:
 
 ```r
 library(dplyr)     # mutate, count, arrange
@@ -79,13 +91,12 @@ all_dx %>%
 # plot n against contact_year and look for a jump around 2019-2020
 ```
 
-Most diagnoses show the spike. A few are stable across the transition (type 1
-diabetes, for example) and make a useful sanity check: if even a stable
+Most diagnoses show the spike. A few are stable across the transition, for
+example type 1 diabetes. They make a useful sanity check. If even a stable
 diagnosis jumps in your data, something else is wrong.
 
-For inspiration and for evaluating diagnostic stability across the transition,
-see
-[Aarhus-Psychiatry-Research/diagnostic-stability-lpr2-lpr3](https://github.com/Aarhus-Psychiatry-Research/diagnostic-stability-lpr2-lpr3)
-(methodological inspiration, not code for reuse).
+To evaluate diagnostic stability across the transition, see
+[Aarhus-Psychiatry-Research/diagnostic-stability-lpr2-lpr3](https://github.com/Aarhus-Psychiatry-Research/diagnostic-stability-lpr2-lpr3).
+It is methodological inspiration, not code for reuse.
 
 Back to [Understand LPR](understand-lpr.qmd).

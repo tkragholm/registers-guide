@@ -9,20 +9,17 @@ moved:
   step-2---sample-controls: case-control.qmd#part-2---sample-controls
 ---
 
-Use this page when your study is a nested case-control study inside the
-register population. It comes after [Build your study
-population](build-study-population.qmd), and it reuses the person table built
-on [Comparison cohort](comparison-cohort.qmd), so you need Parts 1 and 2 there
-even though you will not match a comparison cohort. The group you identified is
-here your cases (those who developed the outcome), and their index date is the
-outcome date. For each case you sample controls: people without the outcome who
-were at risk exactly when the case had the outcome. When you are done you have a
-matched dataset of cases and controls with a matched-set id.
+Use this page when your study is a nested case-control study inside the register population.
+
+::: {.page-aims}
+**You will be able to:** sample controls for each case: people without the outcome who were at risk exactly when the case had the outcome. You finish with a matched dataset of cases and controls with a matched-set id.
+
+**You need first:** [Build your study population](build-study-population.qmd), and the person table built on [Comparison cohort](comparison-cohort.qmd), Parts 1 and 2, even though you will not match a comparison cohort. The group you identified is here your cases (those who developed the outcome), and their index date is the outcome date. Confirm that `heaven::incidenceMatch()` and `Epi::ccwc()` are available on your project.
+
+**Next:** [Extract variables](extract-variables.qmd), step 11. The choice between cohort and case-control is in [Plan your study](plan-your-study.qmd#study-type).
+:::
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
-
-Confirm that `heaven::incidenceMatch()` and `Epi::ccwc()` are available on
-your project before you start.
 
 Case-control is especially efficient when the outcome is rare, or when a
 covariate is expensive to extract for the whole cohort. The design choice

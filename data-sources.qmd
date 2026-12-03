@@ -6,14 +6,15 @@ pagetitle: "Where register data come from: DST, SDS Forskerservice, clinical qua
 description: "Which Danish register data Statistics Denmark (DST) holds, which come from the Danish Health Data Authority (SDS Forskerservice) or the clinical quality databases on a separate application, and how each reaches a DST project."
 ---
 
-Use this page while you plan which data a study needs, before you apply. Not
-everything a health study uses is a DST (Statistics Denmark) register. Some
-data come from the Danish Health Data Authority (Sundhedsdatastyrelsen, SDS) on
-a separate application, some from a clinical quality database, and some from
-other holders. Each has its own application and its own wait, and they reach
-your DST project by different routes. When you are done you know which
-applications your study needs and in which order. The applications themselves
-are not covered by this guide: follow the links to each data holder.
+Use this page while you plan which data a study needs, before you apply. Not everything a health study uses is a [DST](glossary.qmd#dst) (Statistics Denmark) register.
+
+::: {.page-aims}
+**You will be able to:** say which applications your study needs and in which order. Some data come from the Danish Health Data Authority (Sundhedsdatastyrelsen, SDS) on a separate application, some from a clinical quality database, and some from other holders. Each has its own application and its own wait, and the data reach your DST project by different routes.
+
+**You need first:** the list of registers from [Find your registers](find-your-registers.qmd). The applications themselves are not covered here: follow the links to each data holder.
+
+**Next:** [R: the bare essentials](r-intro.qmd), step 3.
+:::
 
 The facts below are from the data holders' own pages, opened in December 2026.
 Rules and routes change, so check the linked page before you plan around one.

@@ -90,13 +90,15 @@ moved:
   "ymdx-dmyx-from-lubridate": function-guide-dates.qmd#ymdx-dmyx-from-lubridate
 ---
 
-Use this page to look up what a function in the guide's code does, when you meet
-it in an example and are not sure what it does or why it is there. It covers the
-functions for handling data (extract, clean, reshape, prepare), each with a
-plain explanation and a short example. Statistical models (`glm`, `coxph`, `lm`)
-are explained in [Analysis](analysis.qmd), where they are used. The functions
-are grouped on six pages. The index below lists each function and links to its
-place.
+Use this page to look up what a function in the guide's code does, when you meet it in an example and are not sure what it does or why it is there.
+
+::: {.page-aims}
+**You will be able to:** read the plain explanation and a short example for each function for handling data (extract, clean, reshape, prepare). Statistical models (`glm`, `coxph`, `lm`) are explained in [Analysis](analysis.qmd), where they are used.
+
+**You need first:** nothing. The functions are grouped on six pages, and the index below lists each function and links to its place.
+
+**Next:** the page for your function. A first reader needs the six functions in the table below and the [Loading data and column names](function-guide-reading.qmd) page. The other five pages are for when you meet a function you do not know.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

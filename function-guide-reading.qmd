@@ -7,11 +7,15 @@ description: "Plain-language guide to open_dataset, read_register, collect, read
 toc-depth: 3
 ---
 
-Use this page when you need to know what an opening or saving function in the
-guide does, or why column names are lower-cased straight after loading. It
-covers `open_dataset()`, `read_register()`, `collect()`, reading and writing
-files, the column-name functions, and `!!`. The other function pages are listed
-on [Functions: overview](function-guide.qmd).
+Use this page when you need to know what an opening or saving function in the guide does, or why column names are lower-cased straight after loading.
+
+::: {.page-aims}
+**You will be able to:** say what `open_dataset()`, `read_register()`, `collect()`, the functions for reading and writing files, the column-name functions and `!!` do.
+
+**You need first:** nothing. The other function pages are listed on [Functions: overview](function-guide.qmd).
+
+**Next:** [Functions: columns and text](function-guide-columns.qmd).
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

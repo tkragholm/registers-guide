@@ -18,19 +18,17 @@ moved:
   step-4---assemble-validate-and-save: comparison-cohort.qmd#part-4---assemble-validate-and-save
 ---
 
-Use this page when your study compares exposed people with a matched group of
-unexposed people from the population. It comes after [Build your study
-population](build-study-population.qmd), where you identified the exposed and
-kept those eligible on their index date (the object `exposed` with `pnr`,
-`index_date` and `exposed = 1`). Here you build the comparison cohort: people who are not exposed,
-resemble the exposed on the variables you match on, and were at risk on the
-index date they are assigned. When you are done you have `full_cohort.rds` with
-both groups, a matched-set id, the index date and a row id per row.
+Use this page when your study compares exposed people with a matched group of unexposed people from the population.
+
+::: {.page-aims}
+**You will be able to:** build the comparison cohort: people who are not exposed, resemble the exposed on the variables you match on, and were at risk on the [index date](glossary.qmd#index-date) they are assigned. You finish with `full_cohort.rds`, with both groups, a matched-set id, the index date and a row id on every row.
+
+**You need first:** the object `exposed` made in [Build your study population](build-study-population.qmd): one row per eligible exposed person, with `pnr`, `index_date` and `exposed = 1`. Confirm that `heaven::exposureMatch()` is available on your project.
+
+**Next:** [Extract variables](extract-variables.qmd), step 11. For a first matched study, this page is enough, with the checklist in [Matching in detail](comparison-cohort-details.qmd) before you trust the cohort. [Manual matching loop](comparison-cohort-manual-loop.qmd) and [Other comparison groups](comparison-cohort-alternatives.qmd) are for later, when `exposureMatch()` does not fit.
+:::
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
-
-Confirm that `heaven::exposureMatch()` is available on your
-project before you start.
 
 This page takes the main path: a matched sample of the general population,
 drawn with `exposureMatch()`. Three pages under it go further:

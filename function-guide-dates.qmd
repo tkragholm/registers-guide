@@ -7,11 +7,15 @@ description: "Plain-language guide to as.Date, ymd, year, difftime, pmin, is.na,
 toc-depth: 3
 ---
 
-Use this page when you need to know what a date, number or loop function in the
-guide does. It covers `as.Date()`, `ymd()`, `year()`, `difftime()`, `pmin()`,
-`set.seed()`, `split()` and the other small functions the matching code uses.
-The other function pages are listed on [Functions:
-overview](function-guide.qmd).
+Use this page when you need to know what a date, number or loop function in the guide does.
+
+::: {.page-aims}
+**You will be able to:** say what `as.Date()`, `ymd()`, `year()`, `difftime()`, `pmin()`, `set.seed()`, `split()` and the other small functions the matching code uses do.
+
+**You need first:** nothing. The other function pages are listed on [Functions: overview](function-guide.qmd).
+
+**Next:** [Functions: checking and debugging](function-guide-checking.qmd).
+:::
 
 {{< include /includes/_code-status.qmd >}}
 
