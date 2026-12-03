@@ -30,10 +30,20 @@ never has access to real register data.
 
 Sara decides what goes in and is responsible for the content.
 
-<!-- DRAFT for Sara: one or two sentences on what a person with register
-experience has checked, for example which pages you or a contributor have
-read in full against DST's documentation or run on a project. Readers use this
-to judge how far to trust a recipe. -->
+<!-- DRAFT for Sara: the paragraph below states only what the repository
+shows. Replace it with what you and the contributors have checked yourselves,
+for example which pages you have read in full against DST's documentation or
+run on a project. No page records a human review yet (the reviewed-by field
+that tools/page-status.lua reads is unused). -->
+
+::: {.callout-note appearance="simple"}
+## Draft: what a person has checked
+
+Sara decides what goes into the guide and is responsible for it. The code examples are run on synthetic data every week and the
+register overview is compared with DST's own overview every month, both by
+automated checks. The guide does not yet record, page by page, which pages a
+person has read against DST's documentation or run on a DST project.
+:::
 
 ## How the code has been tested
 
