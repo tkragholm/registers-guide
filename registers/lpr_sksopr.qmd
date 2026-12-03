@@ -5,11 +5,11 @@ pagetitle: "LPR_SKSOPR register: columns, joins and years covered"
 description: "One row per surgical procedure."
 ---
 
-<!-- Generated from schema/registers/lpr_sksopr.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/lpr_sksopr.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/lpr_sksopr.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#lpr_sksopr---lpr2-sks-procedures-1996-to-31-march-2019). [Search the columns of LPR_SKSOPR](../find-a-variable.html?register=lpr_sksopr) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_SKSOPR](../find-a-variable.html?register=lpr_sksopr) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One row per surgical procedure. Carries no pnr and no admission date: join to lpr_adm on recnum to reach the person.
 
@@ -30,6 +30,10 @@ One row per surgical procedure. Carries no pnr and no admission date: join to lp
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
 :::
+
+## Notes
+
+{{< include _notes/lpr_sksopr.md >}}
 
 ## Joins
 

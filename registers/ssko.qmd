@@ -5,11 +5,11 @@ pagetitle: "SSKO register: columns, joins and years covered"
 description: "Contacts with general practice, practising specialists and the other providers under the public health insurance, already summed per person and per 2-digit specialty (..."
 ---
 
-<!-- Generated from schema/registers/ssko.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/ssko.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/ssko.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#sysi-sssy). [Search the columns of SSKO](../find-a-variable.html?register=ssko) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of SSKO](../find-a-variable.html?register=ssko) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 Contacts with general practice, practising specialists and the other providers under the public health insurance, already summed per person and per 2-digit specialty (spec2). No fees, service codes or dates: use SSSY for those. DST's documentation says what the sum is taken over but not the time unit, which is why one_row_per is unknown; one row per person, specialty and year is the likely reading, so check it in your own delivery.
 
@@ -26,6 +26,10 @@ Contacts with general practice, practising specialists and the other providers u
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/SSKO%20-%20Sygesikring%20%28Kontakt%29.html) |
 
 :::
+
+## Notes
+
+{{< include _notes/ssko.md >}}
 
 ## Joins
 

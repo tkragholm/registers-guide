@@ -69,7 +69,7 @@ stage you are at.
 
 - [Get diagnoses from LPR](extract-from-lpr.qmd)
 - [Find validated codes for a disease](case-definitions.qmd)
-- [Find deaths and the date of death](register-reference.qmd#dod)
+- [Find deaths and the date of death](registers/dod.qmd)
 - [Convert SAS files to parquet](parquet-and-fastreg.qmd#convert-sas-to-parquet)
 - [Draw the flow of exclusions](build-study-population.qmd#participant-flow-diagram-strobe)
 - [Calculate follow-up time](follow-up.qmd)

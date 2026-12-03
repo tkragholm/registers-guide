@@ -5,11 +5,11 @@ pagetitle: "MFR_NYFOEDTE register: columns, joins and years covered"
 description: "One row per newborn (live-born or stillborn) in Denmark from 1 January 2019 onwards."
 ---
 
-<!-- Generated from schema/registers/mfr_nyfoedte.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/mfr_nyfoedte.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/mfr_nyfoedte.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#mfr-nyfoedte). [Search the columns of MFR_NYFOEDTE](../find-a-variable.html?register=mfr_nyfoedte) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of MFR_NYFOEDTE](../find-a-variable.html?register=mfr_nyfoedte) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One row per newborn (live-born or stillborn) in Denmark from 1 January 2019 onwards. Carries basic facts about the child, mother and father plus a curated set of medical facts (birth diagnosis, weight, Apgar score, smoking status, and more) resolved from LPR3 contacts within 42 days of birth (or, for the mother, from the start of pregnancy). Detailed diagnosis/procedure/result history sits in ten satellite tables (family mfr2019) joined via DW_EK_Nyfoedt (child) or DW_EK_Foedsel (mother).
 
@@ -26,6 +26,10 @@ One row per newborn (live-born or stillborn) in Denmark from 1 January 2019 onwa
 | Source | [variable list](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/foedselsregisteret) |
 
 :::
+
+## Notes
+
+{{< include _notes/mfr_nyfoedte.md >}}
 
 ## Joins
 
@@ -229,10 +233,6 @@ Where these values come from:
 
 - **`DW_EK_Nyfoedt`:** One row per newborn, not per birth: a twin birth produces two rows sharing one DW_EK_Foedsel but each with its own DW_EK_Nyfoedt. Use DW_EK_Nyfoedt to join Barn_* satellite tables, DW_EK_Foedsel to join Mor_* satellite tables.
 - **`CPRnummer_Barn`:** A stillborn child may never receive a real CPR-number. Check ErCPRnummerGyldigt_Barn before joining this onward to bef or any other CPR-keyed register.
-
-## Where the guide uses it
-
-- [Overview of registers](../register-reference.qmd).
 
 ## Sources and verification
 

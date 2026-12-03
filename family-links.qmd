@@ -221,7 +221,7 @@ MFR is the better source of the mother when:
   birth, live or stillborn ([register declaration](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/638650989716795161/Registerdeklaration%20for%20foedselsregisteret.pdf), section 1.1), and a child who died
   before the next BEF snapshot is in no snapshot at all. At DST, though, the
   1997-2018 births are split in two: `mfr` is titled live births and the
-  stillbirths are in [`mfrdfoed`](register-reference.qmd#mfrdfoed). A
+  stillbirths are in [`mfrdfoed`](registers/mfrdfoed.qmd). A
   stillborn child has had a CPR number only since 2002 ([Bliddal et al.
   2018](https://doi.org/10.1007/s10654-018-0356-1)), so before that there is
   no child id to join on;
@@ -292,7 +292,7 @@ presumed biological father only for children born from 1991. In the code below
 the father of an earlier child is then "unknown" even when nothing suggests an
 adoption, so excluding children with an "unknown" father would drop most
 children born before 1991. The full list
-is in the [value sets under FTBARN](register-reference.qmd#ftbarn).
+is in the [value sets under FTBARN](registers/ftbarn.qmd).
 
 Four points from DST's own documentation:
 

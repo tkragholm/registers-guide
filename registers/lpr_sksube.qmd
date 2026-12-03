@@ -5,11 +5,11 @@ pagetitle: "LPR_SKSUBE register: columns, joins and years covered"
 description: "One row per examination or treatment."
 ---
 
-<!-- Generated from schema/registers/lpr_sksube.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/lpr_sksube.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/lpr_sksube.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#lpr_sksube---sks-examinations-and-treatments-zz-codes). [Search the columns of LPR_SKSUBE](../find-a-variable.html?register=lpr_sksube) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_SKSUBE](../find-a-variable.html?register=lpr_sksube) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One row per examination or treatment. Structured exactly like LPR_SKSOPR, and joined to lpr_adm on recnum in the same way.
 
@@ -30,6 +30,10 @@ One row per examination or treatment. Structured exactly like LPR_SKSOPR, and jo
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
 :::
+
+## Notes
+
+{{< include _notes/lpr_sksube.md >}}
 
 ## Joins
 

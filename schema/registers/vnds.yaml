@@ -82,7 +82,7 @@ columns:
       verified_on: 2026-08-31
       verified_against: "DST variable list VNDS"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/vnds.qmd
 
   - id: haend_dato
     name: haend_dato
@@ -99,7 +99,7 @@ columns:
       verified_on: 2026-08-31
       verified_against: "DST variable list VNDS"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/vnds.qmd
 
   - id: indud_land
     name: indud_land

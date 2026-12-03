@@ -45,11 +45,11 @@ application: see [Where your data come from](data-sources.qmd).
   | An incident cancer diagnosis                         | The Danish Cancer Registry                  | `pnr` - see variable list                                                                                                                                                    |
   | A primary-sector contact (GP/specialist)             | National Health Insurance Service Register: sysi (older) / sssy (newer) | `pnr` - see variable list                                                                                                                                                    |
   | A laboratory result (e.g. HbA1c)                     | LAB_F, Laboratoriedatabasens Forskertabel (table name varies by project) | person id (`patient_cpr` or `cprnummer`), NPU (Nomenclature for Properties and Units, the code system for laboratory analyses) code, result value - column names differ between deliveries, see [Laboratory results](laboratory-results.qmd#one-delivery-several-names) |
-  | A surgical procedure / SKS (the Danish health care classification system) code                      | lpr_sksopr (LPR2) / lpr_a_procregistrering (LPR3) | `c_opr`, `recnum` (LPR2); `dw_ek_kontakt` (LPR3) - see [LPR3 procedures](register-reference.qmd#lpr3-procedures) |
+  | A surgical procedure / SKS (the Danish health care classification system) code                      | lpr_sksopr (LPR2) / lpr_a_procregistrering (LPR3) | `c_opr`, `recnum` (LPR2); `dw_ek_kontakt` (LPR3) - see [LPR3 procedures](registers/lpr_a_procregistrering.qmd#lpr3-procedures) |
   | An examination / treatment (ZZ code)                 | lpr_sksube                                  | `recnum` - [see variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_SKSUBE%20-%20Landspatientregistret%20-%20unders%C3%B8gelser%20og%20behandlinger.html) |
-  | Birth outcomes / newborn facts (2019+)               | mfr_nyfoedte + 10 satellite tables          | `CPRnummer_Barn`, `CPRnummer_Mor` - see [Overview of registers §Nyfoedte](register-reference.qmd#mfr-nyfoedte)                                                              |
-  | Birth outcomes / newborn facts (1997-2018)            | mfr                                         | `cpr_barn`, `cpr_moder` - see [Overview of registers §MFR (the Medical Birth Register)](register-reference.qmd#mfr---medical-birth-register)                                                             |
-  | Birth outcomes / newborn facts (before 1997)          | ftbarn / ftforael / ftnaevn                 | `PNR` - see [Overview of registers §FTBARN (the child file of DST's fertility database)](register-reference.qmd#ftbarn)                                                                                                  |
+  | Birth outcomes / newborn facts (2019+)               | mfr_nyfoedte + 10 satellite tables          | `CPRnummer_Barn`, `CPRnummer_Mor` - see [MFR_NYFOEDTE](registers/mfr_nyfoedte.qmd)                                                              |
+  | Birth outcomes / newborn facts (1997-2018)            | mfr                                         | `cpr_barn`, `cpr_moder` - see [MFR (the Medical Birth Register)](registers/mfr.qmd)                                                             |
+  | Birth outcomes / newborn facts (before 1997)          | ftbarn / ftforael / ftnaevn                 | `PNR` - see [FTBARN (the child file of DST's fertility database)](registers/ftbarn.qmd)                                                                                                  |
 
 Some diagnoses sit in both the somatic and the psychiatric register before 2019.
 Dementia is the typical case: most dementia diagnoses are made in somatic
@@ -77,7 +77,7 @@ The three socioeconomic registers - UDDA (education), FAIK (income) and AKM
 variables](socioeconomic-variables.qmd). One trap worth knowing before you start:
 UDDA's `hfaudd` is a code for the *specific* education, **not** its level, so
 getting a level out of it needs a lookup - see [Overview of
-registers](register-reference.qmd#udda---education-register).
+registers](registers/udda.qmd).
 
 ## Join keys
 

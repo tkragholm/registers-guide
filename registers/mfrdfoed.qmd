@@ -5,11 +5,11 @@ pagetitle: "MFRDFOED register: columns, joins and years covered"
 description: "Clinical detail on stillbirths from the 1997-2018 Medical Birth Register, with the key FK_MFR."
 ---
 
-<!-- Generated from schema/registers/mfrdfoed.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/mfrdfoed.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/mfrdfoed.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#mfrdfoed). [Search the columns of MFRDFOED](../find-a-variable.html?register=mfrdfoed) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of MFRDFOED](../find-a-variable.html?register=mfrdfoed) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 Clinical detail on stillbirths from the 1997-2018 Medical Birth Register, with the key FK_MFR. DST's documentation does not say whether every row here also has a row in mfr.yaml: check in your own delivery.
 
@@ -30,6 +30,10 @@ Clinical detail on stillbirths from the 1997-2018 Medical Birth Register, with t
 ::: {.callout-warning}
 This register is closed. Check that it still covers your period.
 :::
+
+## Notes
+
+{{< include _notes/mfrdfoed.md >}}
 
 ## Joins
 

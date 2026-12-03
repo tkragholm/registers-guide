@@ -186,7 +186,7 @@ missing on **every** row is not by design.
 In one delivery, a project-specific LPR3 procedure table had the
 contact key `dw_ek_kontakt` empty on every single row, so joining it to the
 contacts returned nothing. The general LPR3 procedure register,
-[`lpr_a_procregistrering`](register-reference.qmd#lpr3-procedures), had the key
+[`lpr_a_procregistrering`](registers/lpr_a_procregistrering.qmd#lpr3-procedures), had the key
 filled in and was the way out.
 
 ## 5. Is there one row per key, as documented?

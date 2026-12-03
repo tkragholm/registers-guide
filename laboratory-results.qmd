@@ -12,7 +12,7 @@ need your cohort from [Build your study population](build-study-population.qmd) 
 analysis codes you want. You end with an `.rds` file of results for your
 cohort, one row per result, filtered to the cohort before `collect()`. The
 column dictionary is [Laboratoriedatabasens
-Forskertabel](register-reference.qmd#lab-forsker).
+Forskertabel](registers/lab_dm_forsker.qmd#lab-forsker).
 
 {{< include /includes/_code-status.qmd >}}
 
@@ -33,7 +33,7 @@ result. It is very large, so `semi_join()` and
 same delivery, not separate registers. Using more than one double-counts.
 Column names are not the same in every cut.
 
-The [dictionary section](register-reference.qmd#lab-forsker) names the columns
+The [dictionary section](registers/lab_dm_forsker.qmd#lab-forsker) names the columns
 this extract uses on `lab_dm_forsker`: `patient_cpr`, `analysiscode`,
 `samplingdate`, `value`, `unit`. The Version 4 dictionary has more columns
 than that. A delivery may not include every column in the dictionary, so do
@@ -221,7 +221,7 @@ time. Keep `unit` in the extract.
 ## See also
 
 - [Overview of registers: Laboratoriedatabasens
-  Forskertabel](register-reference.qmd#lab-forsker): the column dictionary
+  Forskertabel](registers/lab_dm_forsker.qmd#lab-forsker): the column dictionary
 - [Build your study population](build-study-population.qmd): the
   cohort you filter to
 - [Assemble and prepare the dataset](data-manipulation.qmd): the

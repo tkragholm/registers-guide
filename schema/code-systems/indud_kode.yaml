@@ -10,7 +10,7 @@ lookup:
   U: {da: "Udvandring", en: "Emigration"}
 provenance:
   source_type: unverified
-  guide_page: register-reference.qmd
+  guide_page: registers/vnds.qmd
   verified_on: 2026-11-23
   verified_against: >-
     DST variable list for VNDS, which gives only the variable label ("Kode for

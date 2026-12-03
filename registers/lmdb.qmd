@@ -5,11 +5,11 @@ pagetitle: "LMDB register: columns, joins and years covered"
 description: "One row per dispensed prescription, so the same person appears many times."
 ---
 
-<!-- Generated from schema/registers/lmdb.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/lmdb.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/lmdb.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#lmdb). [Search the columns of LMDB](../find-a-variable.html?register=lmdb) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of LMDB](../find-a-variable.html?register=lmdb) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One row per dispensed prescription, so the same person appears many times. Covers prescriptions dispensed at community pharmacies.
 
@@ -26,6 +26,10 @@ One row per dispensed prescription, so the same person appears many times. Cover
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LMDB%20-%20L%C3%A6gemiddeldatabasen.html) |
 
 :::
+
+## Notes
+
+{{< include _notes/lmdb.md >}}
 
 ## Joins
 
@@ -186,7 +190,6 @@ Where these values come from:
 ## Where the guide uses it
 
 - [Medication (ATC)](../medication.qmd): `atc`, `atc2`, `vnr`, `indo`.
-- [Overview of registers](../register-reference.qmd): `pnr`, `eksd`, `year`.
 
 ## Sources and verification
 

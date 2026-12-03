@@ -5,11 +5,11 @@ pagetitle: "VNDS_IND register: columns, joins and years covered"
 description: "One row per immigration from 2005 onwards, with the person's demographics as at the event."
 ---
 
-<!-- Generated from schema/registers/vnds_ind.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/vnds_ind.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/vnds_ind.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#vnds_ind---immigrations-2005-onwards). [Search the columns of VNDS_IND](../find-a-variable.html?register=vnds_ind) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of VNDS_IND](../find-a-variable.html?register=vnds_ind) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One row per immigration from 2005 onwards, with the person's demographics as at the event.
 
@@ -26,6 +26,10 @@ One row per immigration from 2005 onwards, with the person's demographics as at 
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/VNDS_IND%20-%20Indvandringer.html) |
 
 :::
+
+## Notes
+
+{{< include _notes/vnds_ind.md >}}
 
 ## Joins
 

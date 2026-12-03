@@ -3,13 +3,19 @@
 # Sourced by build-schema-tables.R, which defines md_table, register_body,
 # overlap_years and grain_text. Pages go to registers/<id>.qmd, where Quarto
 # renders them at registerguide.org/registers/<id>.html. They are committed,
-# like _generated/, so a change to a fact shows up as a diff.
+# like _generated/, so a change to a fact shows up as a diff. A register's
+# hand-written notes sit in registers/_notes/<id>.md and are included, never
+# generated.
 
 # A register gets a page when it has a description and at least this many
 # columns. Below that the page would hold a name, a key and not much else.
 PAGE_MIN_COLUMNS <- 5
 
 REPO_ROOT <- normalizePath(file.path(schema_root(), ".."), mustWork = FALSE)
+
+# Hand-written notes, one file per register, included on its page. The folder
+# starts with an underscore, so Quarto does not render the files as pages.
+NOTES_DIR <- file.path(REPO_ROOT, "registers", "_notes")
 
 # Overridable so the drift check can write to a temp dir and compare.
 PAGES_OUT <- Sys.getenv("SCHEMA_PAGES_OUT", unset = file.path(REPO_ROOT, "registers"))
@@ -30,34 +36,6 @@ guide_page_title <- function(file) {
   t <- grep("^title:", hdr, value = TRUE)[1]
   if (is.na(t)) return(NA_character_)
   gsub("^[\"']|[\"']\\s*$", "", sub("^title:\\s*", "", t))
-}
-
-# The section of register-reference.qmd that includes a register's columns, as
-# an anchor, read from that page's headings. NA when the page has no section
-# for the register.
-reference_anchors <- function() {
-  lines <- readLines(file.path(REPO_ROOT, "register-reference.qmd"), warn = FALSE)
-  anchors <- character()
-  current <- NA_character_
-  for (ln in lines) {
-    if (grepl("^#{2,4} ", ln)) {
-      h <- sub("^#+ ", "", ln)
-      explicit <- regmatches(h, regexpr("\\{#[^}]+\\}\\s*$", h))
-      if (length(explicit)) {
-        current <- sub("^\\{#([^}]+)\\}\\s*$", "\\1", explicit)
-      } else {
-        # Pandoc's automatic identifier: lower case, spaces to hyphens, and
-        # only letters, digits, underscores, hyphens and dots kept.
-        h <- gsub("[`*]", "", h)
-        h <- tolower(gsub(" ", "-", trimws(h)))
-        h <- gsub("[^[:alnum:]_.-]", "", h)
-        current <- sub("^[^[:alpha:]]+", "", h)
-      }
-    }
-    m <- regmatches(ln, regexec("include _generated/([a-z0-9_]+)-columns\\.md", ln))[[1]]
-    if (length(m) == 2 && !is.na(current) && is.na(anchors[m[2]])) anchors[m[2]] <- current
-  }
-  anchors
 }
 
 # Wrap every table in the .ref-table div, so the register pages share the look
@@ -119,12 +97,14 @@ SOURCE_LABEL <- c(
   unknown = "no source recorded"
 )
 
-register_page <- function(id, schema, pages, anchors = reference_anchors()) {
+register_page <- function(id, schema, pages) {
   reg <- get_register(id, schema)
   up <- "../"
 
   # Front matter. The title is the register id, which is what people search for.
   desc <- gsub("\"", "'", first_sentence(reg$description))
+  notes_file <- file.path(NOTES_DIR, paste0(id, ".md"))
+  has_notes <- file.exists(notes_file)
   out <- c(
     "---",
     paste0("title: \"", toupper(id), "\""),
@@ -134,14 +114,15 @@ register_page <- function(id, schema, pages, anchors = reference_anchors()) {
     "---",
     "",
     paste0("<!-- Generated from schema/registers/", id,
-           ".yaml by tools/build-schema-tables.R. Do not edit by hand. -->"),
+           ".yaml by tools/build-schema-tables.R. Do not edit by hand.",
+           if (has_notes) paste0(" The notes are written by hand in registers/_notes/", id, ".md.") else "",
+           " -->"),
     "",
-    paste0("Part of [Overview of registers](", up, "register-reference.qmd",
-           if (!is.na(anchors[id])) paste0("#", anchors[id]) else "",
-           "). [Search the columns of ", toupper(id), "](", up, "find-a-variable.html?register=", id,
+    paste0("Part of [Overview of registers](", up, "register-reference.qmd). [Search the columns of ", toupper(id), "](", up, "find-a-variable.html?register=", id,
            ") or see [how the registers join](", up, "registers-join.qmd)."),
     "",
-    paste0("This page is generated from the schema and describes the register as ",
+    paste0(if (has_notes) "The tables on this page are generated from the schema. They describe the register as "
+           else "This page is generated from the schema and describes the register as ",
            "documented, not your delivery."),
     "",
     gsub("\\s+", " ", reg$description),
@@ -172,6 +153,11 @@ register_page <- function(id, schema, pages, anchors = reference_anchors()) {
   }
   if (!is.null(reg$overlap_note)) {
     out <- c(out, paste0("::: {.callout-note}\n", gsub("\\s+", " ", reg$overlap_note), "\n:::"), "")
+  }
+
+  # Notes written by hand: pitfalls and examples that are not in the schema.
+  if (has_notes) {
+    out <- c(out, "## Notes", "", paste0("{{< include _notes/", id, ".md >}}"), "")
   }
 
   # Joins
@@ -234,8 +220,9 @@ register_page <- function(id, schema, pages, anchors = reference_anchors()) {
   for (cl in reg$columns) add_use(cl$provenance$guide_page, cl$name)
   files <- unique(uses$file)
   files <- files[file.exists(file.path(REPO_ROOT, files))]
-  # The general column table comes last: the specific pages are the news.
-  files <- files[order(files == "register-reference.qmd", files)]
+  # The overview page only links here, and the page itself is not a use of the
+  # register.
+  files <- setdiff(files, c("register-reference.qmd", paste0("registers/", id, ".qmd")))
   gp <- setNames(lapply(files, function(f) unique(uses$col[uses$file == f & nzchar(uses$col)])), files)
   if (length(gp)) {
     lines <- vapply(names(gp), function(f) {
@@ -269,8 +256,7 @@ register_page <- function(id, schema, pages, anchors = reference_anchors()) {
 build_register_pages <- function(schema = load_schema()) {
   pages <- register_page_ids(schema)
   dir.create(PAGES_OUT, showWarnings = FALSE, recursive = TRUE)
-  anchors <- reference_anchors()
-  for (id in pages) writeLines(register_page(id, schema, pages, anchors), file.path(PAGES_OUT, paste0(id, ".qmd")))
+  for (id in pages) writeLines(register_page(id, schema, pages), file.path(PAGES_OUT, paste0(id, ".qmd")))
   cat("wrote", length(pages), "register pages to", normalizePath(PAGES_OUT, mustWork = FALSE), "\n")
 }
 

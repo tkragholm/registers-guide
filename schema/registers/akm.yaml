@@ -67,7 +67,7 @@ columns:
       verified_on: 2026-08-31
       verified_against: "DST variable list AKM"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/akm.qmd
     reader_note: >-
       This is the version to use. It runs from 1991, so it reaches back further
       than its name suggests and covers the periods of the three older versions
@@ -186,7 +186,7 @@ columns:
     added_by: fastreg
     provenance:
       source_type: unverified
-      guide_page: register-reference.qmd
+      guide_page: registers/akm.qmd
       verified_on: 2026-09-01
       verified_against: null
     reader_note: >-

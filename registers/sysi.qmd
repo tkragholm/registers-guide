@@ -5,11 +5,11 @@ pagetitle: "SYSI register: columns, joins and years covered"
 description: "Fees settled for primary-care activity: general practice, practising specialists, dentists, physiotherapists and so on."
 ---
 
-<!-- Generated from schema/registers/sysi.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/sysi.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/sysi.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#sysi-sssy). [Search the columns of SYSI](../find-a-variable.html?register=sysi) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of SYSI](../find-a-variable.html?register=sysi) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 Fees settled for primary-care activity: general practice, practising specialists, dentists, physiotherapists and so on. One row per settled service group, not one row per visit.
 
@@ -30,6 +30,10 @@ Fees settled for primary-care activity: general practice, practising specialists
 ::: {.callout-warning}
 This register is closed and replaced by [SSSY](sssy.qmd). Check that it still covers your period.
 :::
+
+## Notes
+
+{{< include _notes/sysi.md >}}
 
 ## Joins
 

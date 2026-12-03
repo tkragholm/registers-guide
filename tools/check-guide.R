@@ -42,6 +42,13 @@ qmd_files <- function() {
   files[!basename(files) %in% c("README.qmd", "404.qmd")]
 }
 
+# The hand-written notes of the register pages (registers/_notes/<id>.md). They
+# are included on the generated pages, so they have no front matter of their own
+# and only the checks of the code in them apply to them.
+notes_files <- function() {
+  list.files(file.path(ROOT, "registers", "_notes"), pattern = "\\.md$", full.names = TRUE)
+}
+
 rel <- function(path) sub(paste0("^", ROOT, "/"), "", path)
 
 # Shared: extract_blocks() and is_r_block() live in tools/code-blocks.R, which
@@ -77,7 +84,7 @@ check_code <- function() {
   n_blocks <- 0L
   n_bad <- 0L
 
-  for (f in qmd_files()) {
+  for (f in c(qmd_files(), notes_files())) {
     lines <- readLines(f, warn = FALSE)
     for (b in extract_blocks(lines)) {
       if (!is_r_block(b$info)) next
@@ -174,7 +181,7 @@ check_functions <- function() {
 
   # Which packages does the guide mention at all? (library(x), require(x), x::y)
   mentioned <- character()
-  for (f in qmd_files()) {
+  for (f in c(qmd_files(), notes_files())) {
     txt <- paste(readLines(f, warn = FALSE), collapse = "\n")
     mentioned <- c(
       mentioned,
@@ -239,7 +246,7 @@ check_functions <- function() {
   n_unverifiable <- 0L
   n_undeclared <- 0L
 
-  for (f in qmd_files()) {
+  for (f in c(qmd_files(), notes_files())) {
     lines <- readLines(f, warn = FALSE)
     txt <- paste(lines, collapse = "\n")
     exprs <- list()
@@ -683,6 +690,16 @@ check_schema <- function() {
     fail("registers/", f, " has no register in the schema, or the register no ",
          "longer has enough content for a page. Delete it.")
     n_drift <- n_drift + 1
+  }
+
+  # Hand-written notes are never regenerated, but they only appear on the page
+  # of the register they are named after.
+  for (f in list.files(file.path(pages_dir, "_notes"), pattern = "\\.md$")) {
+    if (!sub("\\.md$", ".qmd", f) %in% fresh_pages) {
+      fail("registers/_notes/", f, " has no register page. Name the file after a ",
+           "register that has a page in registers/")
+      n_drift <- n_drift + 1
+    }
   }
 
   # The variable index lives in assets/ rather than _generated/, because Quarto

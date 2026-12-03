@@ -192,16 +192,26 @@ not_an_answer <- basename(rel_path) %in% c("404.qmd", "search.qmd") |
   grepl("^registers/", rel_path)
 qmd <- qmd[!not_a_page & !not_an_answer]
 
+# The hand-written notes of a register page are indexed as that page: they are
+# the guide's own text about the register, while the rest of the page is a
+# generated table. They sit in a folder Quarto does not render, so the page the
+# reader lands on is registers/<id>.html.
+notes <- list.files(file.path(ROOT, "registers", "_notes"), pattern = "\\.md$", full.names = TRUE)
+
 entries <- list()
 # method = "radix" sorts the same way on every machine. A plain sort() follows
 # the computer's language settings, and they disagree on where "-" goes, so
 # extract-variables.qmd and extraction-step-by-step.qmd could swap places.
-for (path in sort(qmd, method = "radix")) {
+for (path in sort(c(qmd, notes), method = "radix")) {
   rel <- sub(paste0("^", ROOT, "/"), "", path)
   lines <- readLines(path, warn = FALSE)
 
-  # Page title from the front matter.
+  # Page title from the front matter. Notes have none: the page is the register.
   title <- rel
+  if (path %in% notes) {
+    rel <- paste0("registers/", sub("\\.md$", ".qmd", basename(path)))
+    title <- toupper(sub("\\.qmd$", "", basename(rel)))
+  }
   if (length(lines) > 2 && grepl("^---\\s*$", lines[1])) {
     close <- which(grepl("^---\\s*$", lines))[2]
     if (!is.na(close)) {

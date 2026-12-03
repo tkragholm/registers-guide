@@ -62,7 +62,7 @@ columns:
       source_type: dst_documentation
       verified_on: 2026-10-01
       verified_against: "DST's high-quality variable page: no data break, CPR number assignment rules"
-      guide_page: register-reference.qmd
+      guide_page: registers/bef.qmd
 
   - id: koen
     name: koen
@@ -78,7 +78,7 @@ columns:
       source_type: dst_documentation
       verified_on: 2026-10-01
       verified_against: "DST's high-quality variable page: no data break, derived from the 10th digit of PNR"
-      guide_page: register-reference.qmd
+      guide_page: registers/bef.qmd
 
   - id: foed_dag
     name: foed_dag
@@ -93,7 +93,7 @@ columns:
       source_type: dst_documentation
       verified_on: 2026-10-01
       verified_against: "DST's high-quality variable page: no data break, derived from PNR"
-      guide_page: register-reference.qmd
+      guide_page: registers/bef.qmd
     reader_note: >-
       Derived from the CPR number (format YYYYMMDD), not reported on its
       own. It is as reliable as the CPR number it comes from.
@@ -111,7 +111,7 @@ columns:
       source_type: dst_documentation
       verified_on: 2026-10-01
       verified_against: "DST's high-quality variable page: no data break, valid from 1986, rules for when the id changes"
-      guide_page: register-reference.qmd
+      guide_page: registers/bef.qmd
     reader_note: >-
       Identifies an E-family from 1986: a single person or a couple, with
       any children living at home. It is not a stable key over time. A
@@ -140,7 +140,7 @@ columns:
       source_type: dst_variable_list
       verified_on: 2026-08-31
       verified_against: "DST variable list BEF"
-      guide_page: register-reference.qmd
+      guide_page: registers/bef.qmd
 
   - id: civst
     name: civst
@@ -156,7 +156,7 @@ columns:
       source_type: dst_documentation
       verified_on: 2026-10-01
       verified_against: "DST's high-quality variable page: no data break, 2012 conversion of partnerships to marriage"
-      guide_page: register-reference.qmd
+      guide_page: registers/bef.qmd
     reader_note: >-
       Code G includes people who are separated but not divorced. From 15
       June 2012 a registered partnership entered into in Denmark could be
@@ -201,7 +201,7 @@ columns:
       source_type: unverified
       verified_on: 2026-08-31
       verified_against: null
-      guide_page: register-reference.qmd
+      guide_page: registers/bef.qmd
     reader_note: >-
       Not a DST variable. It comes from the parquet conversion, which
       concatenates the yearly deliveries, so it exists in the data you read but

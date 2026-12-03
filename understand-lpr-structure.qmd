@@ -68,7 +68,7 @@ psychiatric contacts and diagnoses are in the same tables, and no separate
 psychiatric query is needed.
 
 Psychiatric data older than 1995 exists but is not part of a standard LPR
-extract, see [Overview of registers](register-reference.qmd#psyk-before-1995).
+extract, see [Overview of registers](registers/t_psyk_adm.qmd#psyk-before-1995).
 
 ## LPR3 is delivered in the LPR_A files
 

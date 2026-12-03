@@ -39,7 +39,7 @@ columns:
       source_type: unverified
       verified_on: 2026-08-31
       verified_against: null
-      guide_page: register-reference.qmd
+      guide_page: registers/lmdb.qmd
     reader_note: >-
       DST's variable list calls this column `PNR12`. Check whether your variable
       is named `pnr` or `pnr12`. Do not confuse this with the `pnr` documented on
@@ -70,7 +70,7 @@ columns:
       verified_on: 2026-08-31
       verified_against: "DST variable list LMDB"
       type_source: "https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=14, Format Dato, Laengde 4"
-      guide_page: register-reference.qmd
+      guide_page: registers/lmdb.qmd
     reader_note: >-
       The date the prescription was collected at the pharmacy. Not the date it
       was prescribed, and not evidence that the medicine was taken.
@@ -281,7 +281,7 @@ columns:
     added_by: fastreg
     provenance:
       source_type: unverified
-      guide_page: register-reference.qmd
+      guide_page: registers/lmdb.qmd
       verified_on: 2026-09-01
       verified_against: null
     reader_note: >-

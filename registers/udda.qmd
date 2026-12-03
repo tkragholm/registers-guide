@@ -5,11 +5,11 @@ pagetitle: "UDDA register: columns, joins and years covered"
 description: "One record per person per year, updated when the education changes."
 ---
 
-<!-- Generated from schema/registers/udda.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/udda.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/udda.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#udda---education-register). [Search the columns of UDDA](../find-a-variable.html?register=udda) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of UDDA](../find-a-variable.html?register=udda) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One record per person per year, updated when the education changes. Holds the code for the education a person completed, not its level.
 
@@ -26,6 +26,10 @@ One record per person per year, updated when the education changes. Holds the co
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/UDDA%20-%20Uddannelser%20%28BUE%29.html) |
 
 :::
+
+## Notes
+
+{{< include _notes/udda.md >}}
 
 ## Joins
 

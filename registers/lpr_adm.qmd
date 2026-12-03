@@ -5,11 +5,11 @@ pagetitle: "LPR_ADM register: columns, joins and years covered"
 description: "One row per hospital contact."
 ---
 
-<!-- Generated from schema/registers/lpr_adm.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/lpr_adm.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/lpr_adm.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#lpr-adm). [Search the columns of LPR_ADM](../find-a-variable.html?register=lpr_adm) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_ADM](../find-a-variable.html?register=lpr_adm) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One row per hospital contact. This is the only LPR2 dataset that carries pnr, so every other one reaches the person through it.
 
@@ -30,6 +30,10 @@ One row per hospital contact. This is the only LPR2 dataset that carries pnr, so
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
 :::
+
+## Notes
+
+{{< include _notes/lpr_adm.md >}}
 
 ## Joins
 
