@@ -25,7 +25,7 @@ result stands stronger; if it collapses, you know a particular assumption is
 carrying the result, and you should be honest about that.
 
 Two principles: **pre-specify** your sensitivity analyses in the analysis plan
-(otherwise they look like fishing for a nice number), and **report them
+(otherwise they look as if they were chosen to give the result you wanted), and **report them
 alongside** the main estimate, not instead of it.
 
 You
@@ -70,7 +70,7 @@ can reveal it, and an active comparator can reduce it.
 which is hit by the **same hidden confounders** as your real outcome. Run your
 main model on it. If you still find an "effect", that is a **warning flag**: the
 groups are systematically different (*residual confounding*, i.e. confounding
-left after adjustment), and your main result is probably coloured by it too. If
+left after adjustment), and your main result is probably biased by it too. If
 the estimate instead sits close to 1, it supports your main analysis, but it
 cannot rule out confounding that affects only your real outcome.
 

@@ -200,7 +200,7 @@ interaction term (or compare the two estimates formally).
 Two reasons:
 
 1. **The two tests answer a different question.** A significance test *within* each group only asks: "is this group's effect different from **no effect** (OR = 1)?" It never asks whether the two groups' effects differ **from each other** - and only the latter is interaction.
-2. **Significance depends on precision (group size), not just on the size of the effect.** A smaller group gives a wider confidence interval and more easily lands "non-significant", even when the point estimate is the same.
+2. **Significance depends on precision (group size), not just on the size of the effect.** A smaller group gives a wider confidence interval and is more likely to be "non-significant", even when the point estimate is the same.
 
 Example with an **identical** effect in both groups:
 
@@ -236,8 +236,8 @@ glm(
 ```
 
 - `ns(age, df = 3)` replaces the straight line for `age` with a smooth curve.
-  `df = 3` controls the bendiness: more degrees of freedom = a more flexible
-  curve. **3-4** is a common starting point.
+  `df = 3` sets how flexible the curve is: more degrees of freedom give a more
+  flexible curve. **3-4** is a common starting point.
 - It works in all the models on these pages (logistic, linear, Cox, Poisson) -
   just wrap the continuous variable in `ns(...)`.
 - Especially useful when the variable is your **exposure** (so you see the

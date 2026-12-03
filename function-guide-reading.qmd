@@ -89,7 +89,7 @@ bef <- open_dataset("path/to/bef/") %>%
   rename_with(tolower)
 ```
 
-You do not need this step with `read_register()` (fastreg) - they hand you a
+You do not need this step with `read_register()` (fastreg) - they give you a
 DuckDB connection already, so the `to_duckdb()` conversion is built in. For when
 to use which, see [Arrow vs.
 DuckDB](extraction-step-by-step.qmd#arrow-vs-duckdb).
@@ -150,7 +150,7 @@ tables](formatting-tables.qmd) for practical examples.
 
 **`read_csv("path/file.csv")`** (from `readr`) is the equivalent for a `.csv`
 file - a plain text table, not a register format, but common for a code list
-or a small file someone hands you outside DST.
+or a small file someone gives you outside DST.
 
 ### `arrow::write_parquet(df, "path/file.parquet")` {#arrowwrite_parquetdf-pathfile.parquet}
 

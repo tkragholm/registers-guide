@@ -105,7 +105,7 @@ Danish)](https://www.dst.dk/Site/Dst/SingleFiles/GetArchiveFile.aspx?fi=45004151
   `read_register("bef")`, because you have told fastreg once where the parquet
   lives (see [Point fastreg at your
   registers](parquet-and-fastreg.qmd#fastreg-paths); every `read_register()`
-  example in this guide assumes that call has been made). It hands you a
+  example in this guide assumes that call has been made). It gives you a
   DuckDB-backed table, so more dplyr functions work without an extra
   `to_duckdb()` step. It requires that the registers were converted with
   fastreg.

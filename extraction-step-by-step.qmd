@@ -270,7 +270,7 @@ it.
 <details>
 <summary>Parquet, Arrow and DuckDB: what each one is and when each is used</summary>
 
-You do not need to know these names to use the pattern above, but here is what happens under the hood.
+You do not need to know these names to use the pattern above, but here is what happens inside.
 
 **Parquet** is a file format that stores data *column by column* rather than row by row. If you only want `pnr` and `year`, the computer reads only those two columns - not the rest. That is why it is fast. Getting your registers into parquet is covered on [Parquet and fastreg](parquet-and-fastreg.qmd#convert-sas-to-parquet).
 
@@ -288,7 +288,7 @@ To move an Arrow connection over to DuckDB, pipe through `to_duckdb()` (from the
 bef <- open_dataset("path/to/bef/") %>% to_duckdb()   # now queried by DuckDB
 ```
 
-`read_register()` hands you a DuckDB-backed table already, so this step is built in and you do not call `to_duckdb()` yourself.
+`read_register()` gives you a DuckDB-backed table already, so this step is built in and you do not call `to_duckdb()` yourself.
 
 If you hit an error about an *"unsupported function"* in Arrow, that is the coverage gap: switch to DuckDB with `to_duckdb()`, or `collect()` into R first and do the operation there.
 

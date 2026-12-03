@@ -327,7 +327,7 @@ characters, `A10BA` is five.
 
 **All codes the same length.** Cut `atc` down to that length, then keep the rows
 whose result is on your list. `semi_join()` does the "is it on my list" part.
-`filter(substr(atc, 1, 3) %in% my_codes)` reads more naturally, but on
+`filter(substr(atc, 1, 3) %in% my_codes)` is easier to read, but on
 `read_register()` from fastreg 0.14.1, the version on CRAN, `%in%` on a text
 column stops with the error "filter pushdown ... not supported yet" (see
 [Extract from LPR](extract-from-lpr.qmd#before-you-run)):
@@ -368,7 +368,7 @@ version, so it is never wrong.
 ::: {.callout-note collapse="true" title="Does it save memory to filter on `atc2` first? (No)"}
 It is a reasonable thing to wonder, since `atc2` is the short column, but the
 filter runs before anything is loaded: nothing reaches your memory until `collect()`, and what
-lands there is the rows that survived, which are the same rows either way.
+is loaded is the rows that survived, which are the same rows either way.
 `substr(atc, 1, 3)` gives you exactly what `atc2` contains, so the two are the
 same query.
 

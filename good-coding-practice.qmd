@@ -541,7 +541,7 @@ so you do not lose hours of work if your process is killed.
 
 Concrete habits that keep RAM use down:
 
-- **Load only what you need.** Select columns and rows *before* data lands in
+- **Load only what you need.** Select columns and rows *before* data is loaded into
   RAM - see [Lazy or full loading](file-formats.qmd#lazy-vs-full)
   (`open_dataset()` + `filter`/`select`, `read_sas(col_select=, n_max=)`).
 
@@ -576,7 +576,7 @@ look, for two reasons:
 - **It is fast on large tables in memory.** Grouping, sorting and joining are
   what it is built for.
 - **It can change a table in place.** Adding a column with `:=` changes the
-  existing table, where `mutate()` hands you a modified copy. On a table of
+  existing table, where `mutate()` returns a modified copy. On a table of
   several GB that saves both time and RAM.
 
 The syntax is `table[rows, what to do, by = group]`:
@@ -657,7 +657,7 @@ format(object.size(my_data), units = "auto") # e.g. "812.4 Mb"
 **RStudio shows it too.** The **Environment** pane lists every object with its
 size, and the dropdown at the top of that pane has a **Memory Usage...** report
 with the session total. It is the same numbers as above, without typing
-anything - handy while you work, though the code is what you want when you need
+anything - useful while you work, though the code is what you want when you need
 to compare two approaches.
 
 **`object.size()` measures the object, not the query.** A lazy parquet

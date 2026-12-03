@@ -27,7 +27,7 @@ Only quite unusual criteria require the manual loop.
 
 ## Route B: manual risk-set loop {#route-b}
 
-The loop also shows what `exposureMatch()` does under the hood. The manual loop gives full control, but you handle every step yourself, so there are more places it can go wrong; Route A is the safer starting point. Route B is needed when Route A cannot express what you need, e.g.:
+The loop also shows what `exposureMatch()` does inside. The manual loop gives full control, but you handle every step yourself, so there are more places it can go wrong; Route A is the safer starting point. Route B is needed when Route A cannot express what you need, e.g.:
 
 - **Interval / caliper matching:** `exposureMatch()` only matches exactly on fixed factor variables (e.g. same birth year). If you want to match within an interval around the case's value - e.g. birth year ±1, age ±2 years or BMI (body mass index) ±5 - that cannot be written as exact matching, so you have to loop yourself. (You can put e.g. age into groups and match exactly on the group in Route A; only a rolling ± around each case's value needs the loop.)
 - **Matching criteria computed relative to the case:** criteria that `date.terms`/`duration.terms` cannot express.

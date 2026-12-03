@@ -56,7 +56,7 @@ in each call.
 **Set it once, at the top of the script, next to the `library()` calls.** Every
 `read_register()` example in this guide assumes it has been set, and none of
 them repeat it: two lines of someone else's project paths in every code block
-would be noise, and it would suggest the call belongs next to each read rather
+would clutter the code, and it would suggest the call belongs next to each read rather
 than once at the top.
 
 Two things that otherwise cost you time:
@@ -120,7 +120,7 @@ parallel](https://dp-next.github.io/fastreg/articles/fastreg.html#converting-mul
 <details>
 <summary>If fastreg is not available on your project: convert manually with haven + arrow</summary>
 
-If you cannot install fastreg, you can convert a single register yourself. This is essentially what fastreg does under the hood:
+If you cannot install fastreg, you can convert a single register yourself. This is essentially what fastreg does internally:
 
 ```r {.dst-only}
 library(haven)    # read SAS file
@@ -199,7 +199,7 @@ In that case you use one of fastreg's two other reading functions:
   | `read_parquet_dataset("path/to/folder")`    | the **full path** to the folder | a folder of parquet files        |
   | `read_parquet_file("path/to/file.parquet")` | the **full path** to the file   | a single parquet file            |
 
-All three hand you a lazy **DuckDB table**, so the rest of your code is exactly
+All three give you a lazy **DuckDB table**, so the rest of your code is exactly
 the same whichever one you use. What kind of DuckDB table depends on the
 fastreg version: up to 0.14.2 (which includes the CRAN release, 0.14.1) it is a
 `tbl_duckdb_connection` made through arrow; from 0.14.3 (installed from
@@ -296,7 +296,7 @@ no year subfolders, use `'.../faik/*.parquet'` and leave out
 **Why this, and not `read_register()`, for these steps:**
 
 - **Nothing is computed in R behind your back.** From fastreg 0.14.3,
-  `read_register()` hands you a `duckplyr` table. duckplyr uses the same DuckDB
+  `read_register()` gives you a `duckplyr` table. duckplyr uses the same DuckDB
   engine, but when it cannot translate a step it falls back to computing that
   step in R's memory instead, with no warning. fastreg opens registers as
   "thrifty", so for a large table
