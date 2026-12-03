@@ -40,10 +40,10 @@ Serum Institut.
 Which SDS registers are in this guide, and what is different about each, is on
 [Find your registers](find-your-registers.qmd) and [Overview of
 registers](register-reference.qmd). Ordered from DST: LPR, the [Medical Birth
-Register](register-reference.qmd#mfr---medical-birth-register) and the
+Register](registers/mfr.qmd) and the
 [Cause of Death Register](outcomes.qmd#cause-of-death). On a separate
 application to SDS: LMDB, the [Cancer
-Register](register-reference.qmd#the-cancer-register), [laboratory
+Register](registers/cancer.qmd), [laboratory
 results](laboratory-results.qmd) and [hospital
 medication](hospital-medication.qmd).
 

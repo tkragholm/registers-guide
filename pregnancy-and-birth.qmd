@@ -15,7 +15,7 @@ your methods.
 {{< include /includes/_code-status.qmd >}}
 
 The columns of each MFR table are in [Overview of
-registers](register-reference.qmd#mfr---medical-birth-register), and this page
+registers](registers/mfr.qmd), and this page
 does not repeat them. The table below spells the names as DST (Statistics Denmark) does. The code
 uses lower case, as after `rename_with(tolower)`. Check the names in your own
 delivery with `colnames()`.
@@ -51,7 +51,7 @@ gives the example 283 days for 40 weeks and 3 days ([SDS, documentation from
 
 Before 1997 DST has no MFR table, and its fertility datasets (`ftbarn`,
 `ftforael`) do not hold gestational age. See [the pre-1997
-period](register-reference.qmd#ftbarn).
+period](registers/ftbarn.qmd).
 
 **Two things change in 2019.**
 
@@ -62,7 +62,7 @@ period](register-reference.qmd#ftbarn).
 - **Missing values.** In the 2019 table numeric fields such as `Vaegt_Barn`
   and `Paritet` use -1 for "not stated", not `NA`. Recode -1 to `NA` before you
   compute anything, or a mean is pulled down ([the Nyfoedte
-  section](register-reference.qmd#mfr-nyfoedte) lists the fields).
+  section](registers/mfr_nyfoedte.qmd) lists the fields).
 
 ## Gestational age and preterm birth {#gestational-age}
 
@@ -181,7 +181,7 @@ height, weight, parity and ethnic group ([Gardosi et al.
 1992](https://doi.org/10.1016/0140-6736(92)91342-6)). They need those
 inputs. In the MFR, maternal weight, height and BMI (body mass index) exist from 2003 (see
 `bmi_moder`, `hoejde_moder`, `vaegt_moder` in the [column
-table](register-reference.qmd#mfr---medical-birth-register)), so a customised
+table](registers/mfr.qmd)), so a customised
 reference is only possible for later births.
 
 For very preterm infants the choice of chart changes the SGA prevalence, and
@@ -266,7 +266,7 @@ are not counted, such as children born abroad who never received a CPR number,
 and children born before 1960 ([DST,
 MEDICINSK_PARITET](https://www.dst.dk/da/Statistik/dokumentation/Times/fertilitetsdatabasen/medicinsk-paritet)).
 DST gives no definition of the other parity columns beyond a short label, see
-[the column table](register-reference.qmd#ftbarn). `paritet` in `ftforael` is
+[the column table](registers/ftbarn.qmd). `paritet` in `ftforael` is
 "the mother's delivery number as stated in the MFR" ([DST,
 PARITET](https://www.dst.dk/da/Statistik/dokumentation/Times/fertilitetsdatabasen/paritet)).
 
@@ -293,7 +293,7 @@ midnight, or days apart, stay together. It also gives each delivery an id, `deli
 
 In the 2019 table `DW_EK_Foedsel` is the key of the birth event, shared by the
 children of one delivery ([the Nyfoedte
-section](register-reference.qmd#mfr-nyfoedte)). In the 1997-2018 table SDS
+section](registers/mfr_nyfoedte.qmd)). In the 1997-2018 table SDS
 describes `foedselsloebenummer` only as the birth serial number, so check with
 `count()` whether twins share a value before you rely on it.
 
@@ -506,7 +506,7 @@ derivation above](#parity-derive).
 
 ## See also
 
-- [Overview of registers](register-reference.qmd#mfr---medical-birth-register):
+- [MFR](registers/mfr.qmd):
   the MFR columns and tables
 - [Family links](family-links.qmd): the mother and father of a child, adoption
   and siblings

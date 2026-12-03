@@ -11,44 +11,44 @@
 query,expected
 
 # Danish words and phrases
-dødsdato,register-reference.qmd#dod | dst-pitfalls.qmd#death-registers
-udvandring,register-reference.qmd#vnds---migration-register | joins.qmd#follow-up-time
+dødsdato,registers/dod.qmd | dst-pitfalls.qmd#death-registers
+udvandring,registers/vnds.qmd | joins.qmd#follow-up-time
 indlæggelse,understand-lpr.qmd#patienttype
-uddannelse,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
-indkomst,socioeconomic-variables.qmd#faik-income | register-reference.qmd#faik---family-income
-recept,medication.qmd | register-reference.qmd#lmdb
-fødsel,register-reference.qmd#mfr---medical-birth-register
+uddannelse,socioeconomic-variables.qmd#education | registers/udda.qmd
+indkomst,socioeconomic-variables.qmd#faik-income | registers/faik.qmd
+recept,medication.qmd | registers/lmdb.qmd
+fødsel,registers/mfr.qmd
 diagnose,extract-from-lpr.qmd | understand-lpr.qmd
 kohorte,build-study-population.qmd | plan-your-study.qmd#study-type
 kontrolgruppe,comparison-cohort.qmd | case-control.qmd
 manglende data,missing-data.qmd
 
 # English synonyms and lay terms
-date of death,register-reference.qmd#dod | dst-pitfalls.qmd#death-registers
-emigration,register-reference.qmd#vnds---migration-register | joins.qmd#follow-up-time
+date of death,registers/dod.qmd | dst-pitfalls.qmd#death-registers | follow-up.qmd#death-emigration
+emigration,registers/vnds.qmd | joins.qmd#follow-up-time
 matching controls,comparison-cohort.qmd | case-control.qmd
 merge tables,joins.qmd#joins-link-two-tables
 missing values,missing-data.qmd | inspect-data.qmd#check-missing-values
 first diagnosis,extract-from-lpr.qmd#one-row-per-person | build-study-population.qmd
-prescriptions,medication.qmd | register-reference.qmd#lmdb
+prescriptions,medication.qmd | registers/lmdb.qmd
 hospital admission,understand-lpr.qmd#patienttype
-income,socioeconomic-variables.qmd#faik-income | register-reference.qmd#faik---family-income
-education,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
+income,socioeconomic-variables.qmd#faik-income | registers/faik.qmd
+education,socioeconomic-variables.qmd#education | registers/udda.qmd
 export results,export.qmd
 small numbers,export.qmd#which-cell-size-applies-to-you
 
 # Register and variable names
-bef,register-reference.qmd#bef---population-register | dst-pitfalls.qmd#bef-is-a-status-snapshot---not-a-live-register
+bef,registers/bef.qmd | dst-pitfalls.qmd#bef-is-a-status-snapshot---not-a-live-register
 lpr,understand-lpr.qmd | extract-from-lpr.qmd
-lmdb,register-reference.qmd#lmdb | medication.qmd
-dod,register-reference.qmd#dod | dst-pitfalls.qmd#death-registers
-vnds,register-reference.qmd#vnds---migration-register
-faik,socioeconomic-variables.qmd#faik-income | register-reference.qmd#faik---family-income
-udda,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
-akm,socioeconomic-variables.qmd#employment | register-reference.qmd#akm---labour-classification-module
-mfr,register-reference.qmd#mfr---medical-birth-register
+lmdb,registers/lmdb.qmd | medication.qmd
+dod,registers/dod.qmd | dst-pitfalls.qmd#death-registers
+vnds,registers/vnds.qmd
+faik,socioeconomic-variables.qmd#faik-income | registers/faik.qmd
+udda,socioeconomic-variables.qmd#education | registers/udda.qmd
+akm,socioeconomic-variables.qmd#employment | registers/akm.qmd
+mfr,registers/mfr.qmd
 c_diag,extract-from-lpr.qmd | register-reference.qmd
-hfaudd,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
+hfaudd,socioeconomic-variables.qmd#education | registers/udda.qmd
 pnr,find-your-registers.qmd#join-keys
 
 # Error messages, typed or pasted
@@ -70,43 +70,43 @@ table 1,descriptive-tables.qmd
 # chosen by reading the guide first and running the search afterwards.
 
 # Danish questions, the way they are typed
-hvem er udvandret,register-reference.qmd#vnds---migration-register | build-study-population.qmd#use-bef-and-vnds-together | joins.qmd#follow-up-time
-hvordan finder jeg dødsfald,register-reference.qmd#dod | dst-pitfalls.qmd#death-registers
+hvem er udvandret,registers/vnds.qmd | build-study-population.qmd#use-bef-and-vnds-together | joins.qmd#follow-up-time
+hvordan finder jeg dødsfald,registers/dod.qmd | dst-pitfalls.qmd#death-registers
 hvordan logger jeg ind,log-in-dst.qmd
 hvordan kobler jeg registre,joins.qmd
-hvor finder jeg indkomst,socioeconomic-variables.qmd#faik-income | register-reference.qmd#faik---family-income | find-your-registers.qmd
+hvor finder jeg indkomst,socioeconomic-variables.qmd#faik-income | registers/faik.qmd | find-your-registers.qmd
 hvilke registre skal jeg bruge,find-your-registers.qmd
 hjemtagelse af resultater,export.qmd
 små tal i tabeller,export.qmd
 
 # Danish words: letters typed both ways, endings and compounds
-dødsårsag,register-reference.qmd#dodsaars---cause-of-death-register-ends-2001 | dst-pitfalls.qmd#death-registers
-doedsaarsag,register-reference.qmd#dodsaars---cause-of-death-register-ends-2001 | dst-pitfalls.qmd#death-registers
+dødsårsag,registers/dodsaars.qmd | dst-pitfalls.qmd#death-registers
+doedsaarsag,registers/dodsaars.qmd | dst-pitfalls.qmd#death-registers
 indlaeggelser,understand-lpr.qmd#patienttype
 ambulante besøg,understand-lpr.qmd#patienttype
 opfølgningstid,joins.qmd#follow-up-time
 indeksdato,plan-your-study.qmd#key-concepts | build-study-population.qmd
 kommunekoder,formatting-tables.qmd | build-study-population.qmd
-lægemidler,medication.qmd | register-reference.qmd#lmdb
-blodprøver,laboratory-results.qmd | register-reference.qmd#lab-forsker
+lægemidler,medication.qmd | registers/lmdb.qmd
+blodprøver,laboratory-results.qmd | registers/lab_dm_forsker.qmd#lab-forsker
 komorbiditet,comorbidity.qmd | nmi.qmd
 overlevelsesanalyse,time-to-event.qmd
 tidsafhængige variable,time-varying.qmd
 sammenligningsgruppe,comparison-cohort.qmd
-kræft,register-reference.qmd#the-cancer-register
-psykiatriske diagnoser,register-reference.qmd#lpr2---psychiatric-1995-march-2019 | register-reference.qmd#t_psyk_diag---psychiatric-diagnoses | extract-from-lpr.qmd
-operationskoder,register-reference.qmd#lpr---sks-procedure-codes | build-study-population.qmd#step-2---identify-the-exposed-or-cases
+kræft,registers/cancer.qmd
+psykiatriske diagnoser,registers/t_psyk_adm.qmd | registers/t_psyk_diag.qmd | extract-from-lpr.qmd
+operationskoder,registers/lpr_sksopr.qmd | build-study-population.qmd#step-2---identify-the-exposed-or-cases
 manglende værdier,missing-data.qmd | inspect-data.qmd#check-missing-values
 dubletter,joins.qmd | delivery-check.qmd#is-there-one-row-per-key-as-documented | function-guide.qmd#distinctcol1-col2
 syntetiske data,first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data | packages-overview.qmd#fiktive---synthetic-danish-register-data
 uddannelsesniveau,socioeconomic-variables.qmd#education | formatting-tables.qmd#education-level
-civilstand,first-extraction.qmd | register-reference.qmd#bef---population-register
+civilstand,first-extraction.qmd | registers/bef.qmd
 landspatientregisteret,understand-lpr.qmd | extract-from-lpr.qmd | register-reference.qmd
-cancerregisteret,register-reference.qmd#the-cancer-register
+cancerregisteret,registers/cancer.qmd
 
 # English questions
-how do I find deaths,register-reference.qmd#dod | dst-pitfalls.qmd#death-registers
-who has emigrated,register-reference.qmd#vnds---migration-register | build-study-population.qmd#use-bef-and-vnds-together | joins.qmd#follow-up-time
+how do I find deaths,registers/dod.qmd | dst-pitfalls.qmd#death-registers
+who has emigrated,registers/vnds.qmd | build-study-population.qmd#use-bef-and-vnds-together | joins.qmd#follow-up-time
 how to define index date,plan-your-study.qmd#key-concepts | build-study-population.qmd
 exclude people with prior disease,build-study-population.qmd#step-3---exclude-prevalent-cases
 convert sas to parquet,parquet-and-fastreg.qmd#convert-sas-to-parquet | parquet-and-fastreg.qmd#recommended-convert-with-fastreg
@@ -140,13 +140,13 @@ atc,medication.qmd
 iptw,weighting-iptw.qmd
 icd-10,understand-lpr.qmd#icd-codes-and-the-d-prefix
 icd10,understand-lpr.qmd#icd-codes-and-the-d-prefix
-sks,register-reference.qmd#lpr---sks-procedure-codes | build-study-population.qmd#step-2---identify-the-exposed-or-cases
+sks,registers/lpr_sksopr.qmd | build-study-population.qmd#step-2---identify-the-exposed-or-cases
 nmi,nmi.qmd
 osdc,osdc.qmd
 sepline,socioeconomic-variables.qmd
 dag,plan-your-study.qmd#covariates-dag
 strobe,build-study-population.qmd#participant-flow-diagram-strobe
-lpr3,understand-lpr.qmd | register-reference.qmd#lpr3-march-2019-and-onwards
+lpr3,understand-lpr.qmd | registers/lpr_a_kontakt.qmd
 pdc,medication.qmd
 
 # Variable and function names
@@ -154,21 +154,21 @@ socio13,socioeconomic-variables.qmd#employment | formatting-tables.qmd#socio13-l
 famaekvivadisp_13,socioeconomic-variables.qmd#faik-income
 c_pattype,understand-lpr.qmd#patienttype
 senere_afkraeftet,understand-lpr.qmd#retracted-diagnoses-in-lpr3-senere_afkraeftet
-haend_dato,build-study-population.qmd#use-bef-and-vnds-together | register-reference.qmd#vnds---migration-register
-dodsaars,register-reference.qmd#dodsaars---cause-of-death-register-ends-2001 | dst-pitfalls.qmd#death-registers
+haend_dato,build-study-population.qmd#use-bef-and-vnds-together | registers/vnds.qmd
+dodsaars,registers/dodsaars.qmd | dst-pitfalls.qmd#death-registers
 read_register,parquet-and-fastreg.qmd | extraction-step-by-step.qmd
 left_join,joins.qmd | function-guide.qmd#left_joiny-by-key
 semi_join,function-guide.qmd#semi-join | joins.qmd#filter-joins---change-rows-only-not-columns
 collect,function-guide.qmd#lazy-query | extraction-step-by-step.qmd
 
 # Misspellings and missing hyphens
-emmigration,register-reference.qmd#vnds---migration-register | build-study-population.qmd#use-bef-and-vnds-together | joins.qmd#follow-up-time
+emmigration,registers/vnds.qmd | build-study-population.qmd#use-bef-and-vnds-together | joins.qmd#follow-up-time
 kaplan meier,time-to-event.qmd#kaplan-meier-curves
 kaplan meyer,time-to-event.qmd#kaplan-meier-curves
-perscription,medication.qmd | register-reference.qmd#lmdb
+perscription,medication.qmd | registers/lmdb.qmd
 comorbidty,comorbidity.qmd
 propensty score,weighting-iptw.qmd
-udannelse,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
+udannelse,socioeconomic-variables.qmd#education | registers/udda.qmd
 time varying,time-varying.qmd
 follow up time,joins.qmd#follow-up-time
 case control study,case-control.qmd
@@ -210,7 +210,7 @@ hvordan finder jeg forældre,family-links.qmd
 søskende,family-links.qmd#siblings
 siblings,family-links.qmd#siblings
 adoption,family-links.qmd#adoption
-ftbarn,family-links.qmd#adoption | register-reference.qmd#ftbarn
+ftbarn,family-links.qmd#adoption | registers/ftbarn.qmd
 mother's education,family-links.qmd#parent-characteristics
 
 # Healthcare costs
@@ -232,11 +232,11 @@ charlson index,comorbidity.qmd#charlson
 cci,comorbidity.qmd#charlson
 
 # General practice and other health insurance services
-lægebesøg,register-reference.qmd#sysi-sssy
-sygesikring,register-reference.qmd#sysi-sssy
-gp visits,register-reference.qmd#sysi-sssy
-sysi,register-reference.qmd#sysi-sssy
-tandlæge,register-reference.qmd#sysi-sssy
+lægebesøg,registers/sssy.qmd#sysi-sssy
+sygesikring,registers/sssy.qmd#sysi-sssy
+gp visits,registers/sssy.qmd#sysi-sssy
+sysi,registers/sssy.qmd#sysi-sssy
+tandlæge,registers/sssy.qmd#sysi-sssy
 
 # Pregnancy and birth variables
 paritet,pregnancy-and-birth.qmd#parity

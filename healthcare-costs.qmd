@@ -56,7 +56,7 @@ years can change. Compare with `colnames()` in your own data.
   psychiatric costs apart.
 - **Primary sector** (general practice, specialists etc.): fees in
   `sysi`/`sssy` ([Overview of
-  registers](register-reference.qmd#sysi-sssy)). These are the fees tied to a
+  registers](registers/sssy.qmd#sysi-sssy)). These are the fees tied to a
   service. General practitioners are also paid a basic fee and a practice fee
   per listed patient, and these are not in `sssy` ("basishonoraret ikke angivet i SSSY", [DST,
   Lægebesøg, statistical
@@ -72,7 +72,7 @@ years can change. Compare with `colnames()` in your own data.
   most for patients with chronic disease. If your exposed group has more
   chronic disease, that biases a difference in costs.
 - **Prescription medication:** patient co-payment and reimbursement in the
-  prescription register, [LMDB](register-reference.qmd#lmdb)
+  prescription register, [LMDB](registers/lmdb.qmd)
   (Lægemiddeldatabasen).
 - **Medication given in hospital:** [Hospital medication](hospital-medication.qmd)
   (the Hospital Medication Register, SMR), but read [What a DRG price
@@ -93,7 +93,7 @@ overview](https://www.dst.dk/extranet/ForskningVariabellister/Oversigt%20over%20
   | `DRG_DIAGNOSE`, `DRG_PROCEDURE` and three more              | LPR3, diagnoses, procedures and internal codes | Tariff years 2022-2025 | Updated yearly         |
 
 The columns of `DRG_KONTAKTER` and `DRG_SGHFORLOB` are listed on [Overview of
-registers](register-reference.qmd#drg-lpr3). Column names on this page are in
+registers](registers/drg_kontakter.qmd#drg-lpr3). Column names on this page are in
 lower case, as after `rename_with(tolower)`.
 
 <details>
@@ -309,7 +309,7 @@ How to analyse the result is on [Analysing costs](analysing-costs.qmd).
 
 - [Analysing costs](analysing-costs.qmd): the estimand, models for skewed
   costs with zeros, censoring, price year and discounting.
-- [Overview of registers](register-reference.qmd#drg-lpr3): the columns of
+- [DRG_KONTAKTER](registers/drg_kontakter.qmd#drg-lpr3): the columns of
   `DRG_KONTAKTER` and `DRG_SGHFORLOB`.
 - [The Plana-Ripoll group's code on the Open Science Framework
   (OSF)](https://osf.io/zhfyp/overview): the

@@ -144,7 +144,7 @@ psychiatric contacts and diagnoses are in the same tables, and no separate
 psychiatric query is needed.
 
 Psychiatric data older than 1995 exists but is not part of a standard LPR
-extract, see [Overview of registers](register-reference.qmd#psyk-before-1995).
+extract, see [T_PSYK_ADM](registers/t_psyk_adm.qmd#psyk-before-1995).
 
 ### Timeline of the LPR tables
 
@@ -542,7 +542,7 @@ transition](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/media/16445/Datakvali
 section 6.1.2). So in LPR3 the course starts in 2019, and its earlier history
 is on the LPR2 contact, which ended in 2019 and is in `lpr_adm`. The report
 marks such contacts with the code `M`, "afsluttet til LPR3" (closed to LPR3).
-The guide's [code list for `c_udm`](register-reference.qmd#lpr-adm),
+The guide's [code list for `c_udm`](registers/lpr_adm.qmd),
 taken from Sundhedsdatastyrelsen's code sheet, has no `M`, so check with `count(c_udm)` on your 2019 `lpr_adm` before
 you filter on it. A
 first-diagnosis date taken across LPR2 and LPR3 comes from that LPR2 contact,

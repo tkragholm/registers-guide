@@ -35,7 +35,7 @@ status, not ethnicity itself ([Hjorth et al.
 
 BEF is the population register and VNDS the migration register. DST closed
 VNDS in February 2026 and split it into `VNDS_ind`, `VNDS_ud` and `VNDS_hist`;
-see the [register reference](register-reference.qmd) for which one you have.
+see the [VNDS page](registers/vnds.qmd) for which one you have.
 Sources: [Hjorth et al. 2025](https://doi.org/10.2147/CLEP.S520772), Table 13,
 and [DST's variable list for
 BEF](https://www.dst.dk/extranet/ForskningVariabellister/BEF%20-%20Befolkningen.html).
@@ -142,8 +142,8 @@ grouping, define it in the methods.
 
 Which register holds the migration events, and how to use them to decide residence
 on an index date, are covered in
-[Build your study population](build-study-population.qmd#step-1) and in the [VNDS section of the
-register reference](register-reference.qmd).
+[Build your study population](build-study-population.qmd#step-1) and on the
+[VNDS page](registers/vnds.qmd).
 
 For the reason for migration, the registers say little. The ground of residence
 in OPHG is registered from 1997 and can be used to identify refugees. Before
