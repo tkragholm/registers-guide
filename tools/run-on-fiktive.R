@@ -323,6 +323,9 @@ RUN_LAST <- c("dst-pitfalls.qmd")
 # pages that read it. Pages not in the sidebar (about.qmd) go last.
 pages_in_order <- function() {
   yml <- readLines(file.path(ROOT, "_quarto.yml"), warn = FALSE)
+  # Only the sidebar gives the reading order. The navbar, above it, lists
+  # pages in menu order.
+  yml <- yml[seq(grep("^  sidebar:", yml)[1], length(yml))]
   in_sidebar <- unique(regmatches(yml, regexpr("[a-z0-9-]+\\.qmd", yml)))
   all_pages <- setdiff(basename(list.files(ROOT, pattern = "\\.qmd$")), c("README.qmd", "404.qmd"))
   ordered <- c(intersect(in_sidebar, all_pages), setdiff(all_pages, in_sidebar))
