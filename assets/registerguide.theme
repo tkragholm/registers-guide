@@ -1,0 +1,172 @@
+{
+  "custom-styles": {},
+  "editor-colors": {
+    "BackgroundColor": "#f4f6f9",
+    "BracketMatching": "#bef5cb",
+    "CodeFolding": "#f6f8fa",
+    "CurrentLine": "#f6f8fa",
+    "CurrentLineNumber": "#24292e",
+    "IconBorder": "#ffffff",
+    "IndentationLine": "#d7dbe0",
+    "LineNumbers": "#c7c2bc",
+    "MarkBookmark": "#8be9fd",
+    "MarkBreakpointActive": "#ff5555",
+    "MarkBreakpointDisabled": "#bd93f9",
+    "MarkBreakpointReached": "#f1fa8c",
+    "MarkError": "#b31d28",
+    "MarkExecution": "#44475a",
+    "MarkWarning": "#e36209",
+    "ModifiedLines": "#d73a49",
+    "ReplaceHighlight": "#50fa7b",
+    "SavedLines": "#28a745",
+    "SearchHighlight": "#ffea7f",
+    "Separator": "#e1e4e8",
+    "SpellChecking": "#ff5555",
+    "TabMarker": "#d1d5da",
+    "TemplateBackground": "#23241e",
+    "TemplateFocusedPlaceholder": "#22231d",
+    "TemplatePlaceholder": "#22231d",
+    "TemplateReadOnlyPlaceholder": "#262721",
+    "TextSelection": "#dee6fc",
+    "WordWrapMarker": "#e1e4e8"
+  },
+  "metadata": {
+    "name": "Register Guide",
+    "revision": 1,
+    "license": "SPDX-License-Identifier: MIT",
+    "copyright": [
+      "Derived from the GitHub Light theme, SPDX-FileCopyrightText: 2020 GitHub Inc."
+    ]
+  },
+  "text-styles": {
+    "Alert": {
+      "bold": true,
+      "selected-text-color": "#b02a2a",
+      "text-color": "#b02a2a"
+    },
+    "Annotation": {
+      "selected-text-color": "#56606b",
+      "text-color": "#56606b"
+    },
+    "Attribute": {
+      "selected-text-color": "#16212e",
+      "text-color": "#16212e"
+    },
+    "BaseN": {
+      "selected-text-color": "#8a5a00",
+      "text-color": "#8a5a00"
+    },
+    "BuiltIn": {
+      "selected-text-color": "#16212e",
+      "text-color": "#16212e"
+    },
+    "Char": {
+      "selected-text-color": "#0b6e5f",
+      "text-color": "#0b6e5f"
+    },
+    "Comment": {
+      "selected-text-color": "#56606b",
+      "text-color": "#56606b"
+    },
+    "CommentVar": {
+      "selected-text-color": "#56606b",
+      "text-color": "#56606b"
+    },
+    "Constant": {
+      "selected-text-color": "#8a5a00",
+      "text-color": "#8a5a00"
+    },
+    "ControlFlow": {
+      "selected-text-color": "#16212e",
+      "text-color": "#16212e",
+      "bold": true
+    },
+    "DataType": {
+      "selected-text-color": "#16212e",
+      "text-color": "#16212e"
+    },
+    "DecVal": {
+      "selected-text-color": "#8a5a00",
+      "text-color": "#8a5a00"
+    },
+    "Documentation": {
+      "selected-text-color": "#56606b",
+      "text-color": "#56606b"
+    },
+    "Error": {
+      "selected-text-color": "#b02a2a",
+      "text-color": "#b02a2a",
+      "underline": true
+    },
+    "Extension": {
+      "bold": true,
+      "selected-text-color": "#16212e",
+      "text-color": "#16212e"
+    },
+    "Float": {
+      "selected-text-color": "#8a5a00",
+      "text-color": "#8a5a00"
+    },
+    "Function": {
+      "selected-text-color": "#1d4f91",
+      "text-color": "#1d4f91"
+    },
+    "Import": {
+      "selected-text-color": "#16212e",
+      "text-color": "#16212e"
+    },
+    "Information": {
+      "selected-text-color": "#56606b",
+      "text-color": "#56606b"
+    },
+    "Keyword": {
+      "selected-text-color": "#16212e",
+      "text-color": "#16212e",
+      "bold": true
+    },
+    "Normal": {
+      "selected-text-color": "#16212e",
+      "text-color": "#16212e"
+    },
+    "Operator": {
+      "selected-text-color": "#56606b",
+      "text-color": "#56606b"
+    },
+    "Others": {
+      "selected-text-color": "#1d4f91",
+      "text-color": "#1d4f91"
+    },
+    "Preprocessor": {
+      "selected-text-color": "#16212e",
+      "text-color": "#16212e"
+    },
+    "RegionMarker": {
+      "selected-text-color": "#56606b",
+      "text-color": "#56606b"
+    },
+    "SpecialChar": {
+      "selected-text-color": "#8a5a00",
+      "text-color": "#8a5a00"
+    },
+    "SpecialString": {
+      "selected-text-color": "#0b6e5f",
+      "text-color": "#0b6e5f"
+    },
+    "String": {
+      "selected-text-color": "#0b6e5f",
+      "text-color": "#0b6e5f"
+    },
+    "Variable": {
+      "selected-text-color": "#16212e",
+      "text-color": "#16212e"
+    },
+    "VerbatimString": {
+      "selected-text-color": "#0b6e5f",
+      "text-color": "#0b6e5f"
+    },
+    "Warning": {
+      "selected-text-color": "#b02a2a",
+      "text-color": "#b02a2a"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Register Guide">
+  <!-- Proposed small mark: three follow-up bars from one index line, the top
+       one ending in an event dot. The same picture as the guide's follow-up
+       figure, reduced to a favicon. -->
+  <rect width="32" height="32" rx="7" fill="#00204d"/>
+  <path d="M8.5 7.5v17" stroke="#9fb3cc" stroke-width="1.6" stroke-linecap="round"/>
+  <g stroke="#fff" stroke-width="3" stroke-linecap="round">
+    <path d="M8.5 11h11"/>
+    <path d="M8.5 16h15"/>
+    <path d="M8.5 21h7"/>
+  </g>
+  <circle cx="22.5" cy="11" r="3" fill="#5fc4b0"/>
+</svg>
