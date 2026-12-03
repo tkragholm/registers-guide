@@ -150,8 +150,10 @@ website:
         # Everything here can be done before the project has a login.
         - section: "Before the server · 1-3"
           contents:
-            - text: "1 - Plan your study"
+            - section: "1 - Plan your study"
               href: plan-your-study.qmd
+              contents:
+                - plan-your-study-target-trial.qmd
             - text: "2 - Find your registers"
               href: find-your-registers.qmd
             - text: "Where your data come from"

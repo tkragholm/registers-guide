@@ -36,8 +36,8 @@ drawn with `exposureMatch()`. Three pages under it go further:
 - [Manual matching loop](comparison-cohort-manual-loop.qmd): matching without
   `exposureMatch()`, for caliper matching or criteria it cannot express.
 - [Other comparison groups](comparison-cohort-alternatives.qmd): a pool
-  restricted to people with the indication, and a comparison group without
-  matching.
+  restricted to people with the indication, active comparator new users, and a
+  comparison group without matching.
 
 ## Risk-set sampling: who can be a comparison person {#a-little-theory-before-you-match}
 
@@ -88,7 +88,8 @@ The code on this page draws the example's comparators from the general
 population, matched on age and sex. For bariatric surgery that compares people
 with severe obesity with people who mostly do not have it, and obesity is
 associated with hip fracture. What that comparison estimates, and what it
-cannot, is in [Plan your study](plan-your-study.qmd#example-comparison).
+cannot, is in [What the example
+compares](plan-your-study-target-trial.qmd#example-comparison).
 
 An indication-based pool, and the code that builds it, is under [An
 indication-based pool for the

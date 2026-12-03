@@ -1,21 +1,22 @@
 ---
 title: "Other comparison groups"
-subtitle: "An indication-based pool and a comparison group without matching"
+subtitle: "An indication-based pool, active comparator new users, and a comparison group without matching"
 date: last-modified
-pagetitle: "Indication-based and unmatched comparison groups"
-description: "Alternatives to a matched general-population comparison cohort in Danish registers: an indication-based pool and an unmatched comparison group."
+pagetitle: "Active comparator and unmatched comparison groups"
+description: "Alternatives to a matched general-population comparison cohort in Danish registers: an indication-based pool, the active comparator new user design, and an unmatched comparison group."
 ---
 
 Use this page when a matched sample of the general population, the comparison
 group built on [Comparison cohort](comparison-cohort.qmd), does not fit your
-question. It covers a pool restricted to people with the indication, and a
-comparison group that is not matched at all.
+question. It covers a pool restricted to people with the indication, the
+active comparator, new user design for drug studies, and a comparison group
+that is not matched at all.
 
 ## An indication-based pool for the example {#example-comparison-group}
 
 The example's comparators on Comparison cohort come from the general
 population. [What the example
-compares](plan-your-study.qmd#example-comparison) says what that
+compares](plan-your-study-target-trial.qmd#example-comparison) says what that
 comparison can estimate and describes the indication-based design.
 
 An indication-based pool keeps only people with a hospital diagnosis of
@@ -45,6 +46,37 @@ exposed <- exposed %>%
 
 Whether the diagnosis must come before the index date or may fall on it is a
 design choice. Use the same rule for both groups.
+
+## Active comparator, new user {#active-comparator}
+
+In drug studies, the **active comparator, new user** design compares people
+who start the drug with people who start another drug for the same condition,
+instead of with non-users ([Lund, Richardson & Stürmer
+2015](https://doi.org/10.1007/s40471-015-0053-5), *Curr Epidemiol Rep*):
+
+- **Active comparator.** Both groups have the indication, so confounding by
+  indication and by how sick people are is smaller than against non-users.
+- **New user.** Everyone enters at the first dispensing, after a period without
+  either drug. Time zero is then the start of treatment in both groups, as in a
+  trial. People who have taken the drug for years, and have survived and
+  tolerated it, do not enter.
+
+**Example.** You study whether glucagon-like peptide-1 (GLP-1) receptor agonists
+(glucose-lowering drugs for type 2 diabetes) affect the risk of an outcome. If you
+compare against **non-users**, you are really comparing people with and without
+treatment-requiring diabetes - two wildly different groups, where the disease
+itself confounds the picture. If you instead compare against new users of
+dipeptidyl peptidase-4 (DPP-4) inhibitors (another class of glucose-lowering drugs for the same condition), the
+groups are far more alike on indication and disease severity, and the estimate
+is less coloured by *why* people are on treatment.
+
+In the registers, both groups come from LMDB (the prescription register): the
+index date is each person's first dispensing of either drug, with a washout
+before it ([Exposure, outcome or covariate](medication.qmd#roles)). There is no
+matching step: both groups are defined the same way, and confounding is then
+handled in the analysis, for example with [IP weighting](weighting-iptw.qmd).
+The design is also a way to probe unmeasured confounding, see [Active
+comparator (new user)](sensitivity-analyses.qmd#active-comparator-new-user).
 
 ## Without matching: an unmatched comparison group {#without-matching-an-unmatched-comparison-group}
 

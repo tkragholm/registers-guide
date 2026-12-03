@@ -394,7 +394,7 @@ provenance:
   source_type: validation_study
   verified_on: 2026-12-02
   verified_against: >-       # the table or section each value came from
-  guide_page: plan-your-study.qmd#hip-fracture-codes
+  guide_page: plan-your-study-target-trial.qmd#hip-fracture-codes
   credit: null
 reviewed: null               # optional: {by: "Name", date: 2027-01-15}; shown only when set
 ```

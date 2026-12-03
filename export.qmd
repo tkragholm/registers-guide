@@ -275,7 +275,7 @@ results go home, and each is checked as above:
 - **The adjusted risks and risk difference.** Each risk rests on the hip
   fractures behind it, so check that count in each group. Label the difference as a
   comparison with the general population, not as the effect of surgery
-  ([What the example compares](plan-your-study.qmd#example-comparison)).
+  ([What the example compares](plan-your-study-target-trial.qmd#example-comparison)).
 
 ## Checklist before uploading
 

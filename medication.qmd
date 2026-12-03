@@ -540,7 +540,7 @@ classes of antihypertensive drugs.
 require a person to fill a prescription (or two) after index to count as
 exposed, then by construction they survived until that date, and the time
 between index and the fill makes the exposure look protective ([immortal time
-bias](plan-your-study.qmd#immortal-time-bias)). Start follow-up for the exposed at
+bias](plan-your-study-target-trial.qmd#immortal-time-bias)). Start follow-up for the exposed at
 the first dispensing, or treat medication as a [time-varying](time-varying.qmd)
 exposure.
 :::

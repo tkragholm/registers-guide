@@ -311,7 +311,7 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 
 **How to cite:** Hjelholt TJ, Edwards NM, Vesterager JD, Kristensen PK, Pedersen AB. The positive predictive value of hip fracture diagnoses and surgical procedure codes in the Danish Multidisciplinary Hip Fracture Registry and the Danish National Patient Registry. Clin Epidemiol. 2020;12:123-131. doi:10.2147/CLEP.S238722
 
-**Used in this guide:** [Plan your study](plan-your-study.qmd#hip-fracture-codes).
+**Used in this guide:** [Target trial and time zero](plan-your-study-target-trial.qmd#hip-fracture-codes).
 
 ### Venous thromboembolism {#venous-thromboembolism}
 
