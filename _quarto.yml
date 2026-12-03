@@ -97,11 +97,11 @@ website:
   navbar:
     # The mark, the wordmark and, on wide screens, the descriptor. custom.scss
     # sets the wordmark in the serif and hides the descriptor on narrow
-    # screens. The logo is decorative: the wordmark beside it names the site.
+    # screens. The logo is a second link to the front page and needs a name.
     # DRAFT for Sara: the name "Register Guide", the mark (assets/mark.svg),
     # the brand navy and the serif are placeholders to approve.
     logo: assets/mark.svg
-    logo-alt: ""
+    logo-alt: "Register Guide home"
     title: '<span class="brand-name">Register Guide</span><span class="brand-desc">Register-based research at Statistics Denmark</span>'
     # The brand title already links to the front page, so a separate Home entry
     # would be redundant.
