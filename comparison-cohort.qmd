@@ -22,7 +22,7 @@ Use this page when your study compares exposed people with a matched group of
 unexposed people from the population. It comes after [Build your study
 population](build-study-population.qmd), where you identified the exposed and
 kept those eligible on their index date (the object `exposed` with `pnr`,
-`index_date` and `exposed = 1`). Here you build the comparison group: people who are not exposed,
+`index_date` and `exposed = 1`). Here you build the comparison cohort: people who are not exposed,
 resemble the exposed on the variables you match on, and were at risk on the
 index date they are assigned. When you are done you have `full_cohort.rds` with
 both groups, a matched-set id, the index date and a row id per row.
@@ -42,7 +42,7 @@ drawn with `exposureMatch()`. Three pages under it go further:
   `exposureMatch()`, for caliper matching or criteria it cannot express.
 - [Other comparison groups](comparison-cohort-alternatives.qmd): a pool
   restricted to people with the indication, active comparator new users, and a
-  comparison group without matching.
+  comparison cohort without matching.
 
 ## Risk-set sampling: who can be a comparison person {#a-little-theory-before-you-match}
 

@@ -12,7 +12,7 @@ moved:
 Use this page when your study is a nested case-control study inside the
 register population. It comes after [Build your study
 population](build-study-population.qmd), and it reuses the person table built
-on [Comparison cohort](comparison-cohort.qmd), so you need Steps 1 and 2 there
+on [Comparison cohort](comparison-cohort.qmd), so you need Parts 1 and 2 there
 even though you will not match a comparison cohort. The group you identified is
 here your cases (those who developed the outcome), and their index date is the
 outcome date. For each case you sample controls: people without the outcome who

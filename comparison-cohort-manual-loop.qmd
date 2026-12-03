@@ -7,10 +7,10 @@ description: "Match a comparison cohort in Danish registers with a manual risk-s
 ---
 
 Use this page when `heaven::exposureMatch()` cannot express the matching you
-need, or is not available on your project. The loop here is Route B of Step 3
+need, or is not available on your project. The loop here is Route B of Part 3
 on [Comparison cohort](comparison-cohort.qmd), where Route A uses
 `exposureMatch()`. It starts from `exposed` and
-`pool` from Steps 1 and 2 of that page, and you go back to its Step 4 when the
+`pool` from Parts 1 and 2 of that page, and you go back to its Part 4 when the
 loop has run.
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}

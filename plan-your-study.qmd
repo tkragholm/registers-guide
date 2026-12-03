@@ -1,9 +1,9 @@
 ---
 title: "Plan your study"
-subtitle: "What to settle on paper before you open R: question, registers, covariates and comparison group"
+subtitle: "What to settle on paper before you open R: question, registers, covariates and comparison cohort"
 date: last-modified
 pagetitle: "Plan a Danish register-based study"
-description: "Plan a register-based study before coding: research question, which Danish registers cover exposure and outcome, covariates from a DAG, comparator cohort."
+description: "Plan a register-based study before coding: research question, which Danish registers cover exposure and outcome, covariates from a DAG, comparison cohort."
 moved:
   run-the-example: plan-your-study-target-trial.qmd#run-the-example
   hip-fracture-codes: plan-your-study-target-trial.qmd#hip-fracture-codes
@@ -19,7 +19,7 @@ Use this page before you write any code, ideally before you apply for data. It
 takes you through what to settle on paper: a precise research question and its
 time zero, which registers cover your exposure, outcome and covariates, which
 covariates to adjust for (chosen with a causal diagram), and who your comparison
-group is. When you
+cohort is. When you
 are done you have a one-page overview of the study and the start of an analysis
 plan. Nothing here needs R or access to Statistics Denmark (DST).
 

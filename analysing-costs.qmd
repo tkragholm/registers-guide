@@ -3,7 +3,7 @@ title: "Analysing costs"
 subtitle: "From costs per person to an excess cost with a confidence interval: skewed costs with zeros, censoring, price year and discounting"
 date: last-modified
 pagetitle: "Analysing healthcare costs in Danish register data"
-description: "Register-based cost analysis in R: the estimand, excess cost against a comparison group, two-part and GLM models for skewed costs with zeros, censored costs, bootstrap, price indices and discounting."
+description: "Register-based cost analysis in R: the estimand, excess cost against a comparison cohort, two-part and GLM models for skewed costs with zeros, censored costs, bootstrap, price indices and discounting."
 ---
 
 Use this page when your outcome is a cost: healthcare costs, lost earnings or

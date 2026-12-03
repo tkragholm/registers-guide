@@ -22,11 +22,11 @@ variables](extract-variables.qmd) to [Analysis](analysis.qmd).
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
 
-Steps 2 and 3 find exposed people, cases and prevalent cases in LPR (the
+Parts 2 and 3 find exposed people, cases and prevalent cases in LPR (the
 National Patient Register), with the function `get_lpr_diagnoses()` from
 [Extract from LPR](extract-from-lpr.qmd). If you have not worked with LPR
 before, read [Understand LPR](understand-lpr.qmd) and Extract from LPR, the
-two pages under this step, before Step 2. What you do after this page depends
+two pages under this step, before Part 2. What you do after this page depends
 on your study design, see [the end of this page](#what-now-choose-your-design).
 
 <details>
@@ -37,7 +37,7 @@ given person (the definition is under [Key
 concepts](plan-your-study.qmd#key-concepts)). On this page:
 
 - **Exposed:** the date the person received the exposure (e.g. surgery date, diagnosis date, first prescription dispensed)
-- **Comparator cohort:** the index date assigned from the matched exposed person
+- **Comparison cohort:** the index date assigned from the matched exposed person
 
 Everything that follows - outcome date, covariates at baseline, follow-up time - is calculated relative to index date. The definition of index date is crucial for study validity.
 
