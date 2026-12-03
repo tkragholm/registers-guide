@@ -1,6 +1,6 @@
 ---
 title: "LPR_ADM"
-subtitle: "Landspatientregistret - administrative oplysninger"
+subtitle: "Landspatientregistret: administrative oplysninger"
 pagetitle: "LPR_ADM register: columns, joins and years covered"
 description: "One row per hospital contact."
 sidebar-parent: register-reference.qmd

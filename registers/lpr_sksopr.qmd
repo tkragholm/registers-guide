@@ -1,6 +1,6 @@
 ---
 title: "LPR_SKSOPR"
-subtitle: "Landspatientregistret - operationer"
+subtitle: "Landspatientregistret: operationer"
 pagetitle: "LPR_SKSOPR register: columns, joins and years covered"
 description: "One row per surgical procedure."
 sidebar-parent: register-reference.qmd

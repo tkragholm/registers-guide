@@ -1,6 +1,6 @@
 ---
 title: "T_PSYK_ADM"
-subtitle: "Landspatientregistret psykiatri - administrative oplysninger"
+subtitle: "Landspatientregistret psykiatri: administrative oplysninger"
 pagetitle: "T_PSYK_ADM register: columns, joins and years covered"
 description: "One row per psychiatric hospital contact, up to March 2019."
 sidebar-parent: register-reference.qmd

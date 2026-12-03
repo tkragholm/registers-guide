@@ -1,6 +1,6 @@
 ---
 title: "LPR_SKSUBE"
-subtitle: "Landspatientregistret - undersoegelser og behandlinger"
+subtitle: "Landspatientregistret: undersoegelser og behandlinger"
 pagetitle: "LPR_SKSUBE register: columns, joins and years covered"
 description: "One row per examination or treatment."
 sidebar-parent: register-reference.qmd

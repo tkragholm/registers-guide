@@ -1,6 +1,6 @@
 ---
 title: "UAF_DIAG"
-subtitle: "Landspatientregistret uafsluttede kontakter - diagnoser"
+subtitle: "Landspatientregistret uafsluttede kontakter: diagnoser"
 pagetitle: "UAF_DIAG register: columns, joins and years covered"
 description: "One row per diagnosis on an open contact, so a contact can have several."
 sidebar-parent: register-reference.qmd

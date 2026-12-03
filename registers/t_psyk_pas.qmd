@@ -1,6 +1,6 @@
 ---
 title: "T_PSYK_PAS"
-subtitle: "PSYK_PAS - Landspatientregistret psykiatri - oplysninger om passiv ventetid"
+subtitle: "PSYK_PAS: Landspatientregistret psykiatri: oplysninger om passiv ventetid"
 pagetitle: "T_PSYK_PAS register: columns, joins and years covered"
 description: "One row per period of passive waiting time for a psychiatric contact, with a reason, its start/end dates, and which department/hospital the patient returned to when ac..."
 sidebar-parent: register-reference.qmd

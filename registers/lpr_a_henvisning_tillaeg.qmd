@@ -1,6 +1,6 @@
 ---
 title: "LPR_A_HENVISNING_TILLAEG"
-subtitle: "LPR_A_HENVISNING_TILLAEG - Landspatientregistret (LPR3) - Henvisning_tillaeg"
+subtitle: "Landspatientregistret (LPR3): Henvisning_tillaeg"
 pagetitle: "LPR_A_HENVISNING_TILLAEG register: columns, joins and years covered"
 description: "One row per addendum code to a referral reason (henvisningsaarsag) registered on a contact or a course."
 sidebar-parent: register-reference.qmd

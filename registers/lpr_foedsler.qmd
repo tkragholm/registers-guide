@@ -1,6 +1,6 @@
 ---
 title: "LPR_FOEDSLER"
-subtitle: "LPR_FOEDSLER - Landspatientregistret - foedsler"
+subtitle: "Landspatientregistret: foedsler"
 pagetitle: "LPR_FOEDSLER register: columns, joins and years covered"
 description: "One row per birth-related contact, with maternity-specific facts (parity, antenatal visit counts, the newborn's weight and length)."
 sidebar-parent: register-reference.qmd

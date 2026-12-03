@@ -1,6 +1,6 @@
 ---
 title: "LPR_A_SGHOPHOLD"
-subtitle: "LPR_A_SGHOPHOLD - Landspatientregistret (LPR3) - sygehusophold"
+subtitle: "Landspatientregistret (LPR3): sygehusophold"
 pagetitle: "LPR_A_SGHOPHOLD register: columns, joins and years covered"
 description: "One row per hospital stay, grouping the contacts (lpr_a_kontakt) that belong to one continuous admission episode."
 sidebar-parent: register-reference.qmd

@@ -1,6 +1,6 @@
 ---
 title: "T_PSYK_OPR"
-subtitle: "PSYK_OPR - Landspatientregistret psykiatri - operationer efter ICD8 klassifikationen"
+subtitle: "PSYK_OPR: Landspatientregistret psykiatri: operationer efter ICD8 klassifikationen"
 pagetitle: "T_PSYK_OPR register: columns, joins and years covered"
 description: "One row per psychiatric operation coded under the pre-1996 (ICD8-era) classification."
 sidebar-parent: register-reference.qmd

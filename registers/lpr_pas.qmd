@@ -1,6 +1,6 @@
 ---
 title: "LPR_PAS"
-subtitle: "Landspatientregistret - passiv ventetid"
+subtitle: "Landspatientregistret: passiv ventetid"
 pagetitle: "LPR_PAS register: columns, joins and years covered"
 description: "One row per period of passive waiting time (ventetid patienten selv har forlaenget, fx ved udsaettelse), with a reason, its start/end dates, and which department/hospi..."
 sidebar-parent: register-reference.qmd

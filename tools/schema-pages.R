@@ -97,6 +97,15 @@ SOURCE_LABEL <- c(
   unknown = "no source recorded"
 )
 
+# The register's name as a subtitle. The schema keeps DST's wording, which
+# often starts with the register code ("FTBARN - Fertilitet: børn") and joins
+# parts with " - ". The title already shows the code, so it is left out here,
+# and the joins are written as a colon.
+display_name <- function(name, id) {
+  name <- sub(paste0("^", toupper(id), " - "), "", name, ignore.case = TRUE)
+  gsub(" - ", ": ", name, fixed = TRUE)
+}
+
 register_page <- function(id, schema, pages) {
   reg <- get_register(id, schema)
   up <- "../"
@@ -108,7 +117,7 @@ register_page <- function(id, schema, pages) {
   out <- c(
     "---",
     paste0("title: \"", toupper(id), "\""),
-    paste0("subtitle: \"", gsub("\"", "'", reg$name), "\""),
+    paste0("subtitle: \"", gsub("\"", "'", display_name(reg$name, id)), "\""),
     paste0("pagetitle: \"", toupper(id), " register: columns, joins and years covered\""),
     paste0("description: \"", desc, "\""),
     # The eyebrow above the title names this page's place in the sidebar

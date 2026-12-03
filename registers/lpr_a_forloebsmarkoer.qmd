@@ -1,6 +1,6 @@
 ---
 title: "LPR_A_FORLOEBSMARKOER"
-subtitle: "LPR_A_FORLOEBSMARKOER - Landspatientregistret (LPR3) - Forloebsmarkoerer"
+subtitle: "Landspatientregistret (LPR3): Forloebsmarkoerer"
 pagetitle: "LPR_A_FORLOEBSMARKOER register: columns, joins and years covered"
 description: "One row per course marker: a timestamped event within a health course (helbredsforloeb), such as 'referred for diagnostic workup', 'informed consent given', or 'specia..."
 sidebar-parent: register-reference.qmd

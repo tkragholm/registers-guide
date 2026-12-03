@@ -1,6 +1,6 @@
 ---
 title: "LPR_A_FORLOEB"
-subtitle: "LPR_A_FORLOEB - Landspatientregistret (LPR3) - forloeb"
+subtitle: "Landspatientregistret (LPR3): forloeb"
 pagetitle: "LPR_A_FORLOEB register: columns, joins and years covered"
 description: "One row per LPR3 course element ('forloebselement') for the whole population, not restricted to birth-related courses the way mfr_barn_forloeb/mfr_mor_forloeb are."
 sidebar-parent: register-reference.qmd

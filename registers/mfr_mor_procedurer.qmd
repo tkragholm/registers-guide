@@ -1,6 +1,6 @@
 ---
 title: "MFR_MOR_PROCEDURER"
-subtitle: "Mor_Procedurer - MFR 2019+ satellite table"
+subtitle: "Mor_Procedurer: MFR 2019+ satellite table"
 pagetitle: "MFR_MOR_PROCEDURER register: columns, joins and years covered"
 description: "One row per procedure, indication, or procedure add-on code for the mother, tied to a contact or course element from the start of pregnancy through 42 days after birth."
 sidebar-parent: register-reference.qmd

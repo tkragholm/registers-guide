@@ -1,6 +1,6 @@
 ---
 title: "LPR_A_RESULTATER"
-subtitle: "LPR_A_RESULTATER - Landspatientregistret (LPR3) - Oplysninger om resultatindberetninger"
+subtitle: "Landspatientregistret (LPR3): Oplysninger om resultatindberetninger"
 pagetitle: "LPR_A_RESULTATER register: columns, joins and years covered"
 description: "One row per mandatory result report (resultatindberetning): a report required to a specific external registry or purpose, triggered by a specific value elsewhere in th..."
 sidebar-parent: register-reference.qmd

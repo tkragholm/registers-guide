@@ -1,6 +1,6 @@
 ---
 title: "MFRHJMFO"
-subtitle: "MFRHJMFO - Hjemmefødsler fra det medicinske fødselsregister"
+subtitle: "Hjemmefødsler fra det medicinske fødselsregister"
 pagetitle: "MFRHJMFO register: columns, joins and years covered"
 description: "Supplementary clinical detail for home births within the 1997-2018 Medical Birth Register era, joined to mfr.yaml via FK_MFR."
 sidebar-parent: register-reference.qmd
