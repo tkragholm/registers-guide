@@ -146,7 +146,7 @@ matched <- incidenceMatch(ptid = "pnr", event = "event",
 # linking each case to its controls.
 ```
 
-**Average income over the years before a date:** what [Socioeconomic variables](socioeconomic-variables.qmd#faik-income) does by hand:
+**Average income over the years before a date:** what [Socioeconomic variables](socioeconomic-variables-income.qmd) does by hand:
 
 ```r
 # averageIncome() only accepts data.tables: a tibble or data.frame stops with

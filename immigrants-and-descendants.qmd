@@ -175,7 +175,7 @@ stay can be calculated from the migration events or taken from
   event date and not at the end of the quarter.
 - **No history before arrival.** Births, diagnoses and education abroad are not
   in the Danish registers. For education, see how [missing education is
-  handled](socioeconomic-variables.qmd#education). A sensitivity analysis
+  handled](socioeconomic-variables-education.qmd). A sensitivity analysis
   restricted to people born in Denmark reduces the problem for your outcome, but
   it also removes the immigrants, who may be the group your question is about.
 - **Not a measure of ethnicity.** The definitions depend on citizenship and

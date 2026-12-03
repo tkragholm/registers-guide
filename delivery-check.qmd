@@ -208,7 +208,7 @@ read_register("faik") %>%
 
 In one delivery, FAIK (family income) from 2022 onward also
 carried `pnr` and repeated each family's row once per family member. See
-[Socioeconomic variables](socioeconomic-variables.qmd#faik-income) for the full
+[Socioeconomic variables](socioeconomic-variables-income.qmd) for the full
 check and the fix. BEF (the population register) can do the same with quarterly snapshots.
 
 ## 6. Is every register in the parquet folder?

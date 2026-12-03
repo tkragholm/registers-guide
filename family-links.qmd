@@ -199,7 +199,7 @@ from the two filters, and write `slice_min(year, n = 1, with_ties = FALSE)`. A
 child is in BEF only from birth, so this takes the first year with an id. If
 your delivery has several snapshots a year, keep one per year first, as under
 "Check your BEF" in [Socioeconomic
-variables](socioeconomic-variables.qmd#faik-income).
+variables](socioeconomic-variables-income.qmd).
 :::
 
 ### The mother at birth: the Medical Birth Register {#mfr}

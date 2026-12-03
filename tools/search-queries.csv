@@ -14,8 +14,8 @@ query,expected
 dødsdato,register-reference.qmd#dod | dst-pitfalls.qmd#death-registers
 udvandring,register-reference.qmd#vnds---migration-register | joins.qmd#follow-up-time
 indlæggelse,understand-lpr.qmd#patienttype
-uddannelse,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
-indkomst,socioeconomic-variables.qmd#faik-income | register-reference.qmd#faik---family-income
+uddannelse,socioeconomic-variables-education.qmd | register-reference.qmd#udda---education-register
+indkomst,socioeconomic-variables-income.qmd | register-reference.qmd#faik---family-income
 recept,medication.qmd | register-reference.qmd#lmdb
 fødsel,register-reference.qmd#mfr---medical-birth-register
 diagnose,extract-from-lpr.qmd | understand-lpr.qmd
@@ -32,8 +32,8 @@ missing values,missing-data.qmd | inspect-data.qmd#check-missing-values
 first diagnosis,extract-from-lpr.qmd#one-row-per-person | build-study-population.qmd
 prescriptions,medication.qmd | register-reference.qmd#lmdb
 hospital admission,understand-lpr.qmd#patienttype
-income,socioeconomic-variables.qmd#faik-income | register-reference.qmd#faik---family-income
-education,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
+income,socioeconomic-variables-income.qmd | register-reference.qmd#faik---family-income
+education,socioeconomic-variables-education.qmd | register-reference.qmd#udda---education-register
 export results,export.qmd
 small numbers,export.qmd#which-cell-size-applies-to-you
 
@@ -43,12 +43,12 @@ lpr,understand-lpr.qmd | extract-from-lpr.qmd
 lmdb,register-reference.qmd#lmdb | medication.qmd
 dod,register-reference.qmd#dod | dst-pitfalls.qmd#death-registers
 vnds,register-reference.qmd#vnds---migration-register
-faik,socioeconomic-variables.qmd#faik-income | register-reference.qmd#faik---family-income
-udda,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
-akm,socioeconomic-variables.qmd#employment | register-reference.qmd#akm---labour-classification-module
+faik,socioeconomic-variables-income.qmd | register-reference.qmd#faik---family-income
+udda,socioeconomic-variables-education.qmd | register-reference.qmd#udda---education-register
+akm,socioeconomic-variables-employment.qmd | register-reference.qmd#akm---labour-classification-module
 mfr,register-reference.qmd#mfr---medical-birth-register
 c_diag,extract-from-lpr.qmd | register-reference.qmd
-hfaudd,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
+hfaudd,socioeconomic-variables-education.qmd | register-reference.qmd#udda---education-register
 pnr,find-your-registers.qmd#join-keys
 
 # Error messages, typed or pasted
@@ -74,7 +74,7 @@ hvem er udvandret,register-reference.qmd#vnds---migration-register | build-study
 hvordan finder jeg dødsfald,register-reference.qmd#dod | dst-pitfalls.qmd#death-registers
 hvordan logger jeg ind,log-in-dst.qmd
 hvordan kobler jeg registre,joins.qmd
-hvor finder jeg indkomst,socioeconomic-variables.qmd#faik-income | register-reference.qmd#faik---family-income | find-your-registers.qmd
+hvor finder jeg indkomst,socioeconomic-variables-income.qmd | register-reference.qmd#faik---family-income | find-your-registers.qmd
 hvilke registre skal jeg bruge,find-your-registers.qmd
 hjemtagelse af resultater,export.qmd
 små tal i tabeller,export.qmd
@@ -99,7 +99,7 @@ operationskoder,register-reference.qmd#lpr---sks-procedure-codes | build-study-p
 manglende værdier,missing-data.qmd | inspect-data.qmd#check-missing-values
 dubletter,joins.qmd | delivery-check.qmd#is-there-one-row-per-key-as-documented | function-guide.qmd#distinctcol1-col2
 syntetiske data,first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data | packages-overview.qmd#fiktive---synthetic-danish-register-data
-uddannelsesniveau,socioeconomic-variables.qmd#education | formatting-tables.qmd#education-level
+uddannelsesniveau,socioeconomic-variables-education.qmd | formatting-tables.qmd#education-level
 civilstand,first-extraction.qmd | register-reference.qmd#bef---population-register
 landspatientregisteret,understand-lpr.qmd | extract-from-lpr.qmd | register-reference.qmd
 cancerregisteret,register-reference.qmd#the-cancer-register
@@ -150,8 +150,8 @@ lpr3,understand-lpr.qmd | register-reference.qmd#lpr3-march-2019-and-onwards
 pdc,medication.qmd
 
 # Variable and function names
-socio13,socioeconomic-variables.qmd#employment | formatting-tables.qmd#socio13-labels
-famaekvivadisp_13,socioeconomic-variables.qmd#faik-income
+socio13,socioeconomic-variables-employment.qmd | formatting-tables.qmd#socio13-labels
+famaekvivadisp_13,socioeconomic-variables-income.qmd
 c_pattype,understand-lpr.qmd#patienttype
 senere_afkraeftet,understand-lpr.qmd#retracted-diagnoses-in-lpr3-senere_afkraeftet
 haend_dato,build-study-population.qmd#use-bef-and-vnds-together | register-reference.qmd#vnds---migration-register
@@ -168,7 +168,7 @@ kaplan meyer,time-to-event.qmd#kaplan-meier-curves
 perscription,medication.qmd | register-reference.qmd#lmdb
 comorbidty,comorbidity.qmd
 propensty score,weighting-iptw.qmd
-udannelse,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
+udannelse,socioeconomic-variables-education.qmd | register-reference.qmd#udda---education-register
 time varying,time-varying.qmd
 follow up time,joins.qmd#follow-up-time
 case control study,case-control.qmd
