@@ -19,7 +19,7 @@ Use this page when you need to know what a join or a pivot in the guide does.
 
 {{< include /includes/_code-status.qmd >}}
 
-## Join - assemble tables {#join-assemble-tables}
+## Join: assemble tables {#join-assemble-tables}
 
 This is one of the things that takes the longest to understand, but is essential
 for all register work. A join puts two tables together based on a shared key -
@@ -29,7 +29,7 @@ The three joins below (`inner_join`, `semi_join`, `left_join`) are the ones
 this guide actually uses, and are explained here because each has a DST- or
 DuckDB-specific catch worth knowing before you rely on it. `right_join`,
 `full_join` and `anti_join` are real too, just rarely needed here - see
-[Joins - link two tables](joins.qmd#joins-link-two-tables) for the full
+[Joins: link two tables](joins.qmd#joins-link-two-tables) for the full
 comparison table across all five, multi-key joins, and how to validate a join
 after running it.
 

@@ -36,6 +36,8 @@ project:
     # Larger favicons, linked from the page header (see format: html: below).
     - "assets/favicon-192.png"
     - "assets/apple-touch-icon.png"
+    # The heading font, loaded by @font-face in assets/custom.scss.
+    - "assets/fonts/*.woff2"
 
 # Lines under a page's opening paragraph: when its code last ran on synthetic
 # data, and who reviewed it (tools/page-status.lua).
@@ -72,15 +74,19 @@ website:
   page-navigation: true
   back-to-top-navigation: true
   bread-crumbs: true
-  repo-actions: ["edit", "source", "issue"]
+  # Only "Edit this page". The feedback link under the table of contents
+  # covers reporting a problem, and the source is one click from there.
+  repo-actions: ["edit"]
   # Adds og: tags, so a link shared in Teams, Slack or email shows the page
   # title and its description instead of a bare URL.
   open-graph:
     image: assets/og-image.png
+    image-alt: "Register Guide: register-based research at Statistics Denmark"
   # Cards for links shared on X and similar. The image is the default for
   # every page; made from tools/og-image.html.
   twitter-card:
     image: assets/og-image.png
+    image-alt: "Register Guide: register-based research at Statistics Denmark"
   # Browser-tab icon, also the icon Google shows next to the site in search
   # results (without one it shows a grey globe). Kept in the repo root because
   # browsers and crawlers ask for /favicon.ico even when no page links to it.
@@ -89,9 +95,14 @@ website:
   favicon: favicon.ico
 
   navbar:
-    # The full name on wide screens, the short site name on narrow ones, where
-    # the long one is cut off. Both are in the markup; custom.scss shows one.
-    title: '<span class="brand-long">Register-based research at Statistics Denmark</span><span class="brand-short">Register Guide</span>'
+    # The mark, the wordmark and, on wide screens, the descriptor. custom.scss
+    # sets the wordmark in the serif and hides the descriptor on narrow
+    # screens. The logo is a second link to the front page and needs a name.
+    # DRAFT for Sara: the name "Register Guide", the mark (assets/mark.svg),
+    # the brand navy and the serif are placeholders to approve.
+    logo: assets/mark.svg
+    logo-alt: "Register Guide home"
+    title: '<span class="brand-name">Register Guide</span><span class="brand-desc">Register-based research at Statistics Denmark</span>'
     # The brand title already links to the front page, so a separate Home entry
     # would be redundant.
     right:
@@ -149,33 +160,33 @@ website:
         # Everything here can be done before the project has a login.
         - section: "Before the server · 1-3"
           contents:
-            - section: "1 - Plan your study"
+            - section: "1. Plan your study"
               href: plan-your-study.qmd
               contents:
                 - plan-your-study-target-trial.qmd
                 - run-the-example.qmd
-            - text: "2 - Find your registers"
+            - text: "2. Find your registers"
               href: find-your-registers.qmd
             - text: "Where your data come from"
               href: data-sources.qmd
-            - text: "3 - R: the bare essentials"
+            - text: "3. R: the bare essentials"
               href: r-intro.qmd
 
         - section: "On the server · 4-9"
           contents:
-            - text: "4 - Log in to DST"
+            - text: "4. Log in to DST"
               href: log-in-dst.qmd
-            - text: "5 - File types and how to open them"
+            - text: "5. File types and how to open them"
               href: file-formats.qmd
             # Once per project, before any read_register() call works.
-            - text: "6 - Parquet and fastreg"
+            - text: "6. Parquet and fastreg"
               href: parquet-and-fastreg.qmd
-            - text: "7 - Extracting data step by step"
+            - text: "7. Extracting data step by step"
               href: extraction-step-by-step.qmd
-            - text: "8 - First extraction"
+            - text: "8. First extraction"
               href: first-extraction.qmd
             # Step 9 has two pages: check the delivery once, then inspect each extract.
-            - section: "9 - Check and inspect your data"
+            - section: "9. Check and inspect your data"
               contents:
                 - delivery-check.qmd
                 - inspect-data.qmd
@@ -184,7 +195,7 @@ website:
           contents:
             # The LPR pages sit under step 10: finding the exposed and the
             # prevalent cases is where a study first needs LPR.
-            - section: "10 - Build your study population"
+            - section: "10. Build your study population"
               href: build-study-population.qmd
               contents:
                 - section: "Understand LPR"
@@ -211,7 +222,7 @@ website:
                 - special-designs.qmd
                 - family-links.qmd
 
-            - section: "11 - Extract variables"
+            - section: "11. Extract variables"
               href: extract-variables.qmd
               contents:
                 - outcomes.qmd
@@ -231,7 +242,7 @@ website:
                 - laboratory-results.qmd
                 - pregnancy-and-birth.qmd
 
-            - section: "12 - Assemble and prepare the dataset"
+            - section: "12. Assemble and prepare the dataset"
               href: data-manipulation.qmd
               contents:
                 - long-wide.qmd
@@ -241,7 +252,7 @@ website:
           contents:
             # Missing data and time-varying variables are modelling choices,
             # made with the analysis.
-            - section: "13 - Analysis"
+            - section: "13. Analysis"
               href: analysis.qmd
               contents:
                 - choosing-analysis.qmd
@@ -256,7 +267,7 @@ website:
                 - analysing-costs.qmd
                 - sensitivity-analyses.qmd
 
-            - text: "14 - Export and repatriation"
+            - text: "14. Export and repatriation"
               href: export.qmd
 
         # Registers and codes: search first, then the register pages, which
@@ -313,14 +324,17 @@ website:
 
         # DRAFT for Sara: does the DARTER section belong in the main sidebar at
         # all? It serves one project, so it sits last and starts folded.
-        - section: "DARTER - Project 708421"
+        - section: "DARTER: Project 708421"
           href: darter-index.qmd
           contents:
             - darter-register-paths-datastores.qmd
             - darter-pitfalls.qmd
 
+  # One quiet row: the guide and its licence, the visit counting, then the
+  # links. The offline profile replaces the centre text.
+  # DRAFT for Sara: the wording of the footer.
   page-footer:
-    left: "Sara Schwartz · [saras@clin.au.dk](mailto:saras@clin.au.dk) · [About this guide](/about.qmd)"
+    left: "Register Guide · Text and code under [CC BY 4.0](/LICENSE.md) · [About](/about.qmd)"
     # Says openly that visits are counted. GoatCounter sets no cookies, so no
     # consent banner is needed, but readers should still be able to see it.
     center: "Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies."
@@ -336,6 +350,8 @@ format:
       # square 180 px icon for iPhone/iPad home screens (iOS rounds the corners
       # itself, so this one has none). Both files are listed under resources.
       - text: |
+          <meta name="theme-color" content="#ffffff">
+          <link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
           <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     include-after-body:
@@ -343,6 +359,8 @@ format:
     theme:
       - flatly
       - assets/custom.scss
+    # "D MMMM YYYY": the day first, as the page-status line prints it.
+    date-format: "D MMMM YYYY"
     smooth-scroll: true
     # citation_title, citation_publication_date and citation_public_url in the
     # head, which Zotero and Google Scholar read. The visible "Citation" box
@@ -356,7 +374,7 @@ format:
     toc: true
     toc-depth: 3
     toc-title: "On this page"
-    highlight-style: github
+    highlight-style: assets/registerguide.theme
     code-fold: false
     callout-appearance: simple
 

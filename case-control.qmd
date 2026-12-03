@@ -51,7 +51,7 @@ cohort](comparison-cohort.qmd) - only the "event" has changed: here it is
 the outcome (case), not an exposure. So this page also reuses the person table
 from there.
 
-## Part 1 - Build the dataset for matching {.step-heading}
+## Part 1: Build the dataset for matching {#part-1---build-the-dataset-for-matching .step-heading}
 
 Identifying cases and excluding prevalent cases are done on [Build your study
 population](build-study-population.qmd). Here you need one row per person and residence spell, with matching variables and the dates eligibility
@@ -126,7 +126,7 @@ all_persons <- pool %>%
   filter(entry < end_fu)
 ```
 
-## Part 2 - Sample controls {.step-heading}
+## Part 2: Sample controls {#part-2---sample-controls .step-heading}
 
 Two routes. Both do incidence-density sampling; pick one.
 

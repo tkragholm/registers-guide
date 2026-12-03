@@ -16,7 +16,7 @@ Use this page to find material that teaches what this guide assumes or only touc
 **Next:** [R: the bare essentials](r-intro.qmd), or the step of the guide you have reached.
 :::
 
-## Getting started - learn R
+## Getting started: learn R {#getting-started---learn-r}
 
   | Resource                                                         | What it is                                                                                                                                                                                                                                                                   |
   | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -61,7 +61,7 @@ filter(date_contact >= surgery_date)
 filter(grepl("^DS72[012]", c_diag))
 ```
 
-### `%in%` - "is in the list"
+### `%in%`: "is in the list" {#in---is-in-the-list}
 
 **What it does:** checks whether each element on the left side appears in the
 vector on the right side. Returns `TRUE` or `FALSE` for each element.

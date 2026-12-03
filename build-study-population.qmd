@@ -37,7 +37,7 @@ Everything that follows - outcome date, covariates at baseline, follow-up time -
 
 </details>
 
-## Part 1 - Define the source population {#part-1 .step-heading}
+## Part 1: Define the source population {#part-1 .step-heading}
 
 For the example study you need [Extract from LPR](extract-from-lpr.qmd) for
 `get_lpr_diagnoses()`, this page with [Example A](#example-a), and then
@@ -256,7 +256,7 @@ registration, and the history alone cannot tell you which. Count how many
 people in your own cohort have a gap before you decide how to treat them.
 :::
 
-## Part 2 - Identify the exposed (or cases) {.step-heading}
+## Part 2: Identify the exposed (or cases) {#part-2---identify-the-exposed-or-cases .step-heading}
 
 You scan the register that defines your exposure. You do not have a
 `cohort_pnrs` list yet, so you query the entire register and filter on the
@@ -402,7 +402,7 @@ This example pulls from LPR2 only. Decide which registers your exposure needs (L
 
 </details>
 
-## Part 3 - Exclude prevalent cases {.step-heading}
+## Part 3: Exclude prevalent cases {#part-3---exclude-prevalent-cases .step-heading}
 
 People who already had your outcome before the index date must be excluded,
 otherwise they count as new cases even though they are not. The convention used
@@ -487,7 +487,7 @@ restricted to the exposed as above, and later for the comparison pool (see
 returns everyone with the diagnosis anyway, so it saves a second query against
 the registers.
 
-## Part 4 - Apply the eligibility criteria at index {#part-4 .step-heading}
+## Part 4: Apply the eligibility criteria at index {#part-4 .step-heading}
 
 Now apply the criteria from Part 1 to the exposed, each on that person's own
 index date. Apply them one at a time and count, so every exclusion has a number

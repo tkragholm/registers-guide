@@ -104,7 +104,7 @@ Persons born before 1967 have too few registered parents and siblings, and for
 those born before 1935 the undercount may be very large (DST, *Relatives*,
 accuracy and reliability).
 
-## Part 1 - Take the link from BEF {#part-1}
+## Part 1: Take the link from BEF {#part-1}
 
 BEF is a snapshot register (see [DST pitfalls, 5](dst-pitfalls.qmd#bef-snapshot)), so
 the same child has one row per snapshot, and `mor_id` and `far_id` can differ
@@ -273,7 +273,7 @@ parents %>%
 ```
 :::
 
-## Part 2 - Check for adoption with FTBARN {#adoption}
+## Part 2: Check for adoption with FTBARN {#adoption}
 
 Do this before you build siblings. BEF holds the legal parents, so once BEF
 holds the adoptive parents, an adopted child shares `mor_id` and `far_id` with
@@ -366,7 +366,7 @@ children were "unknown". If your cohort has children born before 1991, their
 fathers are "unknown" because of DST's rule, not because of an adoption, so say
 how you treat them.
 
-## Part 3 - Siblings {#siblings}
+## Part 3: Siblings {#siblings}
 
 Siblings are children with the same parent id, and the type depends on how many
 parents they share:
@@ -447,7 +447,7 @@ For a sibling analysis you also need a family id for the strata. For full siblin
 mother and father ids together identify the family. With half-siblings in the data, a person can belong to
 more than one family, so decide how the strata are formed and state it.
 
-## Part 4 - A parent's characteristic at the child's birth {#parent-characteristics}
+## Part 4: A parent's characteristic at the child's birth {#parent-characteristics}
 
 Use `mor_id` or `far_id` as the `pnr` of the parent, and look the parent up in
 the register that holds the characteristic, in the year that matters. That

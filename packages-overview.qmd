@@ -40,7 +40,7 @@ diagnoses - both are on DST.
 
 ## 2. Existing functions for data management and extraction
 
-### `heaven` - Danish register data toolkit
+### `heaven`: Danish register data toolkit {#heaven---danish-register-data-toolkit}
 
 *(pre-installed on DST; not on the Comprehensive R Archive Network, where R packages are published, CRAN -
 [github.com/tagteam/heaven](https://github.com/tagteam/heaven))*
@@ -217,7 +217,7 @@ income <- averageIncome(...) %>% as_tibble()
 
 </details>
 
-### `EpiForsk` - register data helper functions from SSI
+### `EpiForsk`: register data helper functions from SSI {#epiforsk---register-data-helper-functions-from-ssi}
 
 *(CRAN; on DST -
 [github.com/Laksafoss/EpiForsk](https://github.com/Laksafoss/EpiForsk))*
@@ -268,7 +268,7 @@ page.
 
 </details>
 
-### `dataReporter` - automatic data quality report {#datareporter-automatic-data-quality-report}
+### `dataReporter`: automatic data quality report {#datareporter-automatic-data-quality-report}
 
 *(CRAN; confirmed on DST -
 [github.com/ekstroem/dataReporter](https://github.com/ekstroem/dataReporter))*
@@ -286,7 +286,7 @@ makeDataReport(my_extract) # opens report in browser
 See also [Inspect your data](inspect-data.qmd) for manual
 inspection commands.
 
-### `fiktive` - synthetic Danish register data
+### `fiktive`: synthetic Danish register data {#fiktive---synthetic-danish-register-data}
 
 *(GitHub only - local use only -
 [github.com/sara-schwartz/fiktive](https://github.com/sara-schwartz/fiktive))*
@@ -308,7 +308,7 @@ cohort tables `dch` and `dchng`. A child table has to be in the same
 `generate_registers()` call as its parent. See [First
 extraction](first-extraction.qmd).
 
-### `fastreg` - SAS → parquet (and reading registers back)
+### `fastreg`: SAS → parquet (and reading registers back) {#fastreg---sas-parquet-and-reading-registers-back}
 
 *(CRAN; `install.packages("fastreg")` -
 [dp-next.github.io/fastreg](https://dp-next.github.io/fastreg/))*
@@ -334,7 +334,7 @@ The packages in this section down to `tame` were confirmed on DST in June
 the analysis pages were not; check before you rely on them. See the package
 documentation for methodological choices.
 
-### `survival` - the foundation for survival analysis
+### `survival`: the foundation for survival analysis {#survival---the-foundation-for-survival-analysis}
 
 *(CRAN; always available -
 [cran.r-project.org/package=survival](https://cran.r-project.org/package=survival))*
@@ -351,7 +351,7 @@ cox <- coxph(Surv(time, event) ~ age + sex + nmi, data = cohort)
 summary(cox)
 ```
 
-### `gtsummary` - Table 1 and manuscript tables
+### `gtsummary`: Table 1 and manuscript tables {#gtsummary---table-1-and-manuscript-tables}
 
 *(CRAN -
 [cran.r-project.org/package=gtsummary](https://cran.r-project.org/package=gtsummary))*
@@ -388,7 +388,7 @@ least 3 people per cell, and this guide uses 5 to be safe), and a suppressed cel
 
 </details>
 
-### `carpenter` - pipe-based table structure
+### `carpenter`: pipe-based table structure {#carpenter---pipe-based-table-structure}
 
 *(CRAN -
 [github.com/lwjohnst86/carpenter](https://github.com/lwjohnst86/carpenter))*
@@ -412,7 +412,7 @@ outline_table(cohort, "group") %>%
   build_table()
 ```
 
-### `prodlim` - Kaplan--Meier and Aalen--Johansen cumulative incidence
+### `prodlim`: Kaplan--Meier and Aalen--Johansen cumulative incidence {#prodlim---kaplanmeier-and-aalenjohansen-cumulative-incidence}
 
 *(CRAN - [github.com/tagteam/prodlim](https://github.com/tagteam/prodlim))*
 
@@ -444,7 +444,7 @@ KM alone overestimates cumulative incidence in the presence of competing risks. 
 
 </details>
 
-### `riskRegression` - Cause-Specific Cox, Fine-Gray and absolute risk
+### `riskRegression`: Cause-Specific Cox, Fine-Gray and absolute risk {#riskregression---cause-specific-cox-fine-gray-and-absolute-risk}
 
 *(CRAN -
 [github.com/tagteam/riskRegression](https://github.com/tagteam/riskRegression))*
@@ -473,7 +473,7 @@ ar <- predictRisk(csc_model, newdata = cohort,
 
 </details>
 
-### `Publish` - regression results ready for manuscript
+### `Publish`: regression results ready for manuscript {#publish---regression-results-ready-for-manuscript}
 
 *(CRAN - [github.com/tagteam/Publish](https://github.com/tagteam/Publish))*
 
@@ -493,7 +493,7 @@ regressionTable(cox_model)
 plot(regressionTable(cox_model))
 ```
 
-### `MatchIt` - propensity score and exact matching
+### `MatchIt`: propensity score and exact matching {#matchit---propensity-score-and-exact-matching}
 
 *(CRAN -
 [cran.r-project.org/package=MatchIt](https://cran.r-project.org/package=MatchIt))*
@@ -523,7 +523,7 @@ matched <- match.data(m)
 
 </details>
 
-### `pec` - prediction error curves
+### `pec`: prediction error curves {#pec---prediction-error-curves}
 
 *(CRAN -
 [cran.r-project.org/package=pec](https://cran.r-project.org/package=pec))*
@@ -532,7 +532,7 @@ Computes and plots Brier score over time for comparing and validating prediction
 models. Niche - only relevant for prediction models; `riskRegression::Score()`
 usually covers the need.
 
-### `BuyseTest` - Generalised Pairwise Comparisons
+### `BuyseTest`: Generalised Pairwise Comparisons {#buysetest---generalised-pairwise-comparisons}
 
 *(CRAN, confirmed on DST v3.3.3 -
 [github.com/bozenne/BuyseTest](https://github.com/bozenne/BuyseTest))*
@@ -558,7 +558,7 @@ summary(result)
 `powerBuyseTest()` calculates the required sample size given desired power and
 expected effect - useful before data collection or grant applications.
 
-### `kinship2` - pedigrees and kinship matrices
+### `kinship2`: pedigrees and kinship matrices {#kinship2---pedigrees-and-kinship-matrices}
 
 *(CRAN -
 [cran.r-project.org/web/packages/kinship2](https://cran.r-project.org/web/packages/kinship2/index.html))*
@@ -592,7 +592,7 @@ plot(ped)
 
 </details>
 
-### `tame` - cluster medication exposure from LMDB
+### `tame`: cluster medication exposure from LMDB {#tame---cluster-medication-exposure-from-lmdb}
 
 *(CRAN - [github.com/Laksafoss/tame](https://github.com/Laksafoss/tame))*
 
@@ -626,7 +626,7 @@ summary(clust)   # summarise clusters
 
 </details>
 
-### Possible inspiration - not confirmed on DST
+### Possible inspiration, not confirmed on DST {#possible-inspiration---not-confirmed-on-dst}
 
 **[`famnet`](https://github.com/lwjohnst86/famnet)** *(GitHub, experimental)* -
 identifies family relationships from person IDs: given a dataset with PersonID,

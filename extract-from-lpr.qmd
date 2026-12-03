@@ -697,7 +697,7 @@ saveRDS(all_cvd, "path/to/extract_cvd.rds")
 
 </details>
 
-## `get_lpr_diagnoses()` - the whole pattern as one function {#reusable-function}
+## `get_lpr_diagnoses()`: the whole pattern as one function {#reusable-function}
 
 Everything above is the same four steps with the code list swapped. Rather than
 copy them per outcome, wrap them once: `get_lpr_diagnoses()` takes the code list

@@ -73,7 +73,7 @@ In register-based research `group_by() + slice()` is usually the one you need:
 you want "the newest" or "the first" value per person. You
 use `pivot_wider()` when you explicitly want to compare several time points.
 
-## `group_by()` + `slice()` - one representative row
+## `group_by()` + `slice()`: one representative row {#group_by-slice---one-representative-row}
 
 The pattern is always the same: group by `pnr`, sort so the desired row is on
 top, take the first row per group.
@@ -156,7 +156,7 @@ first_emigration <- cohort %>%
 # -> ready for join: cohort %>% left_join(first_emigration, by = "row_id")
 ```
 
-## Pivots - switch between long and wide
+## Pivots: switch between long and wide {#pivots---switch-between-long-and-wide}
 
 ### Long → wide with `pivot_wider()`
 

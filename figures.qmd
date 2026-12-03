@@ -1,6 +1,6 @@
 ---
 title: "Figures for publication"
-subtitle: "Build and save figures with ggplot2 - aggregated, so they can leave Statistics Denmark (DST)"
+subtitle: "Build and save figures with ggplot2, aggregated, so they can leave Statistics Denmark (DST)"
 date: last-modified
 pagetitle: "Figures for publication with ggplot2"
 description: "Publication figures with ggplot2 from register data: bar charts, proportions with 95% CI, forest plots, and aggregating so they pass DST output control."

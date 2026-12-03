@@ -19,7 +19,7 @@ path_parquet_ext <- "E:/workdata/708421/cleaned-data/parquet-external/"
 path_output <- "E:/workdata/708421/workspaces/[yourName]/[yourProject]/datasets/"
 ```
 
-## Overview - all registers on project 708421
+## Overview: all registers on project 708421 {#overview---all-registers-on-project-708421}
 
 This overview is written from the project's own documentation and from what the
 DARTER team has passed on, last reviewed 2026-05-15. Most registers are updated

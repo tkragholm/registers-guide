@@ -140,7 +140,7 @@ documented separately by Sundhedsdatastyrelsen on
 And whichever you use: what DST holds is not what **your project** was
 delivered. Confirm against your own files with `colnames()`.
 
-## Overview - all registers
+## Overview: all registers {#overview---all-registers}
 
 ::: {.register-overview .ref-table .nowrap-first-col}
 {{< include _generated/register-overview.md >}}

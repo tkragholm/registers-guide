@@ -108,7 +108,7 @@ save elsewhere, use a full path: `"C:/Users/yourname/projects/synth_data/bef/"`.
 
 You can now practise `open_dataset()` exactly as on the DST server.
 
-## Part 1 - Define your study population
+## Part 1: Define your study population {#part-1---define-your-study-population}
 
 Every extraction starts with a list of `pnr` values: the people you want data for. In
 practice this comes from your cohort script. Here we build a small practice
@@ -192,7 +192,7 @@ vignette covers more variables and patterns.
 
 </details>
 
-## Part 2 - Extract data from a register
+## Part 2: Extract data from a register {#part-2---extract-data-from-a-register}
 
 Now extract hospital contacts from `lpr_adm` for the cohort, with the pattern
 from [Extracting data step by step](extraction-step-by-step.qmd): open, filter,
@@ -235,7 +235,7 @@ without waiting. For example
 `collect()`: the other way round fetches everything first.
 :::
 
-## Part 3 - Build analysis variables
+## Part 3: Build analysis variables {#part-3---build-analysis-variables}
 
 Add variables with `mutate()` *after* `collect()` - now you are in R and can use
 all functions.
@@ -248,7 +248,7 @@ contacts <- contacts %>%
   )
 ```
 
-## Part 4 - Save and reload
+## Part 4: Save and reload {#part-4---save-and-reload}
 
 Save with `saveRDS()` so the next script can reload it without re-running all
 the extractions.

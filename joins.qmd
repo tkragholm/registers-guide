@@ -29,7 +29,7 @@ per person (long format). Reduce them with `group_by() + slice()` or
 assumes your extracts are already in that shape.
 :::
 
-## Joins - link two tables {#joins-link-two-tables}
+## Joins: link two tables {#joins-link-two-tables}
 
 In register-based research you almost always work with data from **two or more
 tables** that need to be linked. All joins in `dplyr` take two tables and one
@@ -113,7 +113,7 @@ result <- lpr_adm %>%
 # full_join: keep all rows from both (rarely used)
 ```
 
-### Filter joins - change rows only, not columns
+### Filter joins: change rows only, not columns {#filter-joins---change-rows-only-not-columns}
 
 ```r
 # bef is a lazy register and cohort is a table in R: tibble(pnr = ...) with
@@ -232,7 +232,7 @@ returns the cohort rows that are *not* found in the outcome table. Use it for
 missing from register X?" (unexpected - investigate).
 :::
 
-## Stack tables vertically - `bind_rows()`
+## Stack tables vertically: `bind_rows()` {#stack-tables-vertically---bind_rows}
 
 `bind_rows()` and `left_join()` solve **two fundamentally different problems**:
 

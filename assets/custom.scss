@@ -1,14 +1,77 @@
 /*-- scss:defaults --*/
-$font-size-base: 0.95rem;
+// The guide's tokens as Sass literals. The same values are the CSS custom
+// properties on :root below; Sass needs literals for its colour functions.
+$rg-navy: #00204d;
+$rg-ink: #16212e;
+$rg-text: #1e2935;
+$rg-muted: #4f5d6b;
+$rg-link: #1558b0;
+$rg-link-hover: #0d3d7a;
+$rg-wash: #f4f6f9;
+$rg-rule: #dde3ea;
 
-// No web font: Flatly's default imports Lato from fonts.googleapis.com on
-// every page. The system font stack needs no third-party request.
+$primary: $rg-navy;
+$body-color: $rg-text;
+$body-bg: #fff;
+$link-color: $rg-link;
+$link-hover-color: $rg-link-hover;
+$link-decoration: underline;
+
+// Three greys: ink, muted and the hairline, plus the wash for fills.
+$gray-100: $rg-wash;
+$gray-200: $rg-wash;
+$gray-300: $rg-rule;
+$gray-400: $rg-rule;
+$gray-500: $rg-muted;
+$gray-600: $rg-muted;
+$gray-700: $rg-muted;
+$gray-800: $rg-ink;
+$gray-900: $rg-ink;
+$text-muted: $rg-muted;
+$border-color: $rg-rule;
+
+// One radius.
+$border-radius: 6px;
+$border-radius-sm: 6px;
+$border-radius-lg: 6px;
+$border-radius-xl: 6px;
+$border-radius-xxl: 6px;
+
+// Light navbar with a hairline (the hairline is a rule below).
+$navbar-bg: #fff;
+$navbar-fg: $rg-ink;
+$navbar-hl: $rg-link;
+
+// Inline code in ink on the wash, not Bootstrap's pink or Flatly's purple.
+$code-color: $rg-ink;
+$code-bg: $rg-wash;
+$code-block-bg: $rg-wash;
+$code-block-border-color: $rg-wash;
+
+// Type: 17 px body. The serif is for h1, h2 and the wordmark and is loaded
+// from assets/fonts/ (see @font-face in the rules). h3 and below use the
+// system sans, set in the rules.
+$font-size-base: 1.0625rem;
+$line-height-base: 1.6;
+$headings-color: $rg-ink;
+$headings-font-weight: 600;
+$headings-font-family: "Source Serif 4", Charter, "Iowan Old Style", Georgia,
+  Cambria, serif;
+$h1-font-size: 2.25rem;
+$h2-font-size: 1.625rem;
+$h3-font-size: 1.25rem;
+$h4-font-size: 1.0625rem;
+$toc-font-size: 0.875rem;
+$toc-color: $rg-muted;
+$toc-active-border: $rg-link;
+
+// No web font from a third-party host: Flatly's default imports Lato from
+// fonts.googleapis.com on every page. The body uses the system font stack.
 $web-font-path: false;
 $font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
   "Helvetica Neue", Arial, sans-serif;
-
-$link-color: #1558b0;
-$link-hover-color: #0d3d7a;
+$font-family-monospace: ui-monospace, "SF Mono", "Cascadia Mono", Consolas,
+  Menlo, "Liberation Mono", monospace;
 
 // Wider left sidebar so the phase headings fit on one line (default 250px)
 $grid-sidebar-width: 340px;
@@ -28,37 +91,129 @@ $grid-body-width: 1080px;
 // the 180 KB full font is never fetched.
 @import "icons";
 
-/* Colour tokens. Figures, the front page and Mermaid diagrams use the same
+/* Tokens. The first block is the shared set; the second keeps the names the
+   figures, generated register pages and this file already use, pointing at
+   the shared values. Figures, the front page and Mermaid diagrams use one
    palette: teal is data kept or the old format, amber is new or needs care,
    blue is a marker or a break, grey is context. */
 :root {
-  --ink: #1d2b3a;
-  --blue: #1558b0;
-  --blue-dark: #0d3d7a;
-  --blue-soft: #2869a4;
-  --blue-soft-dark: #1a4d7a;
-  --navy: #2c3e50;
-  --mut: #4a5a6a;
-  --teal: #0b6e5f;
-  --teal-bg: #e3f3ef;
-  --amber: #8a5a00;
-  --amber-bg: #fdf3dc;
-  --line: #b8cfe0;
-  --bg-soft: #f8fafc;
-  --grey-text: #595959;
-  --grey-comment: #57606a;
-  --grey-note: #666;
-  --grey-body: #444;
-  --grey-strong: #333;
-  --grey-rule: #e3e3e3;
+  --rg-navy: #00204d;
+  --rg-ink: #16212e;
+  --rg-text: #1e2935;
+  --rg-muted: #4f5d6b;
+  --rg-link: #1558b0;
+  --rg-link-hover: #0d3d7a;
+  --rg-teal: #0b6e5f;
+  --rg-amber: #8a5a00;
+  --rg-wash: #f4f6f9;
+  --rg-rule: #dde3ea;
+  --rg-rule-strong: #b9c4d0;
+  --rg-radius: 6px;
+  --rg-serif: "Source Serif 4", Charter, "Iowan Old Style", Georgia, Cambria,
+    serif;
+  --rg-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --rg-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo,
+    "Liberation Mono", monospace;
+
+  --ink: var(--rg-ink);
+  --blue: var(--rg-link);
+  --blue-dark: var(--rg-link-hover);
+  --blue-soft: var(--rg-link);
+  --blue-soft-dark: var(--rg-link-hover);
+  --mut: var(--rg-muted);
+  --teal: var(--rg-teal);
+  --teal-bg: #e6f2ef;
+  --amber: var(--rg-amber);
+  --amber-bg: #fbf3e2;
+  --line: var(--rg-rule-strong);
+  --bg-soft: var(--rg-wash);
+  --grey-text: var(--rg-muted);
+  --grey-comment: var(--rg-muted);
+  --grey-note: var(--rg-muted);
+  --grey-body: var(--rg-text);
+  --grey-strong: var(--rg-ink);
+  --grey-rule: var(--rg-rule);
   --ok: #1a7a3d;
   --error: #b02a2a;
 }
 
+/* Source Serif 4 Semibold, Latin subset from Fontsource (SIL OFL, licence
+   in assets/fonts/). Only the 600 weight is loaded and only h1, h2 and the
+   wordmark use it, so no bold is ever synthesised. The path is relative to
+   the compiled stylesheet in site_libs/bootstrap/, so the font also loads in
+   a copy opened from disk. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../assets/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+}
 
-/* Striped tables */
-.table > tbody > tr:nth-of-type(odd) > * {
-  --bs-table-bg-type: rgba(0, 0, 0, 0.025);
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Type scale: 13 / 14 / 17 / 19 / 20 / 26 / 36 px. h1 and h2 in the serif,
+   h3 and below in the sans. */
+h1,
+h2 {
+  font-family: var(--rg-serif);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+h1 {
+  line-height: 1.15;
+}
+h2 {
+  line-height: 1.25;
+}
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--rg-sans);
+  font-weight: 650;
+  line-height: 1.3;
+}
+h4 {
+  font-size: 1.0625rem;
+}
+strong {
+  font-weight: 650;
+  color: var(--rg-ink);
+}
+
+/* Links: a light underline that thickens on hover. */
+#quarto-document-content a:not(.btn):not(.front-btn),
+.nav-footer a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(21, 88, 176, 0.38);
+}
+#quarto-document-content a:not(.btn):not(.front-btn):hover,
+.nav-footer a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+/* Tables: no stripes, a heavy rule under the header, light rules between
+   rows. */
+.table {
+  --bs-table-striped-bg: transparent;
+  --bs-table-border-color: var(--rg-rule);
+  font-size: 0.9375rem;
+}
+.table > :not(caption) > * > * {
+  background-color: transparent;
+  border-bottom-color: var(--rg-rule);
+}
+.table > thead > tr > th {
+  color: var(--rg-ink);
+  font-weight: 650;
+  border-bottom: 2px solid var(--rg-ink);
 }
 
 /* Tables where the first column (e.g. page names) must not wrap */
@@ -124,12 +279,38 @@ pre.sourceCode, code {
   font-size: 0.875em;
 }
 
-/* Light border on code blocks (no shadow - less visual noise) */
+/* Inline code: ink on the wash with a hairline, so a name in a sentence is
+   recognisable without a second accent colour. */
+p code:not(.sourceCode),
+li code:not(.sourceCode),
+td code:not(.sourceCode),
+th code:not(.sourceCode),
+summary code:not(.sourceCode),
+h2 code:not(.sourceCode),
+h3 code:not(.sourceCode) {
+  color: var(--rg-ink);
+  background: var(--rg-wash);
+  border: 1px solid var(--rg-rule);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+}
+h2 code:not(.sourceCode),
+h3 code:not(.sourceCode) {
+  font-size: 0.78em;
+  padding: 0.05em 0.25em;
+}
+
+/* Code blocks: the wash, no border and no shadow. The colours inside come
+   from assets/registerguide.theme. */
 div.sourceCode {
-  border-radius: 6px;
-  border: 1.5px solid var(--line);
+  border-radius: var(--rg-radius);
+  border: 0;
+  background: var(--rg-wash);
   margin-top: 0.5rem;
   margin-bottom: 0.75rem;
+}
+div.sourceCode pre {
+  background: transparent;
 }
 
 /* Disclosure link styled as clickable */
@@ -141,7 +322,7 @@ details > summary {
 }
 
 details > summary:hover {
-  color: var(--blue-soft-dark);
+  color: var(--blue-dark);
   text-decoration: underline;
 }
 
@@ -152,25 +333,12 @@ details > summary:hover {
   outline-offset: 2px;
 }
 
-/* On the dark navbar the blue ring above is nearly invisible (about 1.6:1
-   against #2c3e50), so keyboard users lose track of where they are. White
-   instead. */
-.navbar :focus-visible {
-  outline-color: #fff;
-}
-
-/* Code comments carry much of the teaching here. The github highlight theme
-   draws them in #6a737d, which is about 4.4:1 on the grey code background,
-   under the 4.5:1 that WCAG AA asks for normal text. #57606a is a darker grey
-   in the same hue, about 5.8:1. */
-div.sourceCode code span.co {
-  color: var(--grey-comment);
-}
-
-/* More space above H2 headings (plain typographic separation, no callout-like border) */
+/* More space above H2 headings (plain typographic separation, no rule) */
 #quarto-document-content h2 {
   margin-top: 2.5rem;
   padding-top: 0.5rem;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 
@@ -185,19 +353,18 @@ div.sourceCode code span.co {
 #quarto-document-content li,
 #quarto-document-content .callout-body p,
 #quarto-document-content .callout-body li {
-  max-width: 60ch;
+  max-width: 58ch;
 }
 
 .page-status {
-  max-width: 65ch;
+  max-width: 62ch;
 }
 
 /* Heading steps: h2 and h3 differ clearly in size on every screen. */
 #quarto-document-content h2 {
-  margin-top: 2.5rem;
+  margin-top: 3rem;
 }
 #quarto-document-content h3 {
-  font-size: 1.25rem;
   margin-top: 2rem;
 }
 
@@ -264,26 +431,39 @@ div.sourceCode code span.co {
   }
 }
 
-/* Back-to-top button */
+/* Back-to-top: a small round icon button at the right edge. Quarto's own rule
+   centres the button with left: 50% and translate(-50%), so both are undone
+   here or it stretches across the page at the end. Quarto sets the display
+   from script, so the flex layout is applied only while it is shown. */
 #quarto-back-to-top {
-  display: none;
   position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
+  left: auto;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  transform: none;
   z-index: 999;
-  background-color: var(--blue);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 0.4rem 0.75rem;
-  font-size: 0.85rem;
-  cursor: pointer;
-  opacity: 0.85;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  font-size: 0; /* the words stay for screen readers, the arrow is the icon */
+  color: var(--rg-ink);
+  background: #fff;
+  border: 1px solid var(--rg-rule-strong);
+  border-radius: 50%;
+  box-shadow: none;
+  align-items: center;
+  justify-content: center;
 }
-
+#quarto-back-to-top[style*="block"] {
+  display: flex !important;
+}
+#quarto-back-to-top i {
+  font-size: 1rem;
+}
 #quarto-back-to-top:hover {
-  opacity: 1;
-  background-color: var(--blue-dark);
+  color: var(--rg-link);
+  border-color: var(--rg-link);
+  background: #fff;
 }
 
 /* ===== Feedback-widget, → Cloudflare Worker + D1 ===== */
@@ -299,7 +479,7 @@ div.sourceCode code span.co {
   background-color: var(--blue);
   color: #fff;
   border: none;
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 var(--rg-radius) var(--rg-radius) 0;
   padding: 0.9rem 0.4rem;
   font-size: 0.85rem;
   font-weight: 600;
@@ -322,7 +502,7 @@ div.sourceCode code span.co {
   overflow-y: auto;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--rg-radius);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
   padding: 1.1rem 1.2rem 1.2rem;
 }
@@ -351,7 +531,7 @@ div.sourceCode code span.co {
   width: 100%;
   box-sizing: border-box;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--rg-radius);
   padding: 0.45rem 0.55rem;
   font: inherit;
   font-size: 0.875rem;
@@ -361,7 +541,7 @@ div.sourceCode code span.co {
   background-color: var(--blue);
   color: #fff;
   border: none;
-  border-radius: 5px;
+  border-radius: var(--rg-radius);
   padding: 0.45rem 1.1rem;
   font-size: 0.9rem;
   font-weight: 600;
@@ -395,10 +575,10 @@ div.sourceCode code span.co {
 #dsthelp-fb-panel .dsthelp-fb-note kbd {
   font-size: 0.78em;
   padding: 0.05em 0.35em;
-  border: 1px solid #c5c5c5;
+  border: 1px solid var(--rg-rule-strong);
   border-bottom-width: 2px;
   border-radius: 4px;
-  background: #f5f5f5;
+  background: var(--rg-wash);
   color: var(--grey-strong);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: nowrap;
@@ -452,7 +632,7 @@ div.sourceCode code span.co {
     margin: 2rem 0 1rem;
     writing-mode: horizontal-tb;
     transform: none;
-    border-radius: 4px;
+    border-radius: var(--rg-radius);
     padding: 0.4rem 0.9rem;
     box-shadow: none;
   }
@@ -487,7 +667,7 @@ div.sourceCode code span.co {
    opening paragraph. */
 .page-status {
   margin: 0 0 1rem;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   color: var(--grey-text);
 }
@@ -538,16 +718,71 @@ div.sourceCode code span.co {
   }
 }
 
-/* Navbar: long brand name and the Search by meaning link in the menu bar on
-   wide screens; short brand name and the lightbulb button next to the menu
-   button on narrow ones. 992px is where Bootstrap collapses the menu. */
-.navbar .brand-short { display: none; }
+/* Navbar: light, with a hairline. The mark and the wordmark in the serif and
+   navy, then the descriptor in muted grey on wide screens. The Search by
+   meaning link is in the menu bar on wide screens and a lightbulb button next
+   to the menu button on narrow ones. 992px is where Bootstrap collapses the
+   menu. Selectors from Quarto's markup: #quarto-header, .navbar-brand,
+   .navbar-logo, .navbar-title, .quarto-navbar-tools. */
+#quarto-header .navbar {
+  background: #fff;
+  border-bottom: 1px solid var(--rg-rule);
+  --bs-navbar-color: var(--rg-ink);
+  --bs-navbar-hover-color: var(--rg-link);
+  --bs-navbar-active-color: var(--rg-link);
+  --bs-navbar-toggler-border-color: var(--rg-rule);
+}
+.navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.navbar .navbar-logo {
+  width: 30px;
+  height: 30px;
+  max-height: none;
+  border-radius: 7px;
+}
+.navbar .navbar-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  color: var(--rg-navy);
+}
+.navbar .brand-name {
+  font-family: var(--rg-serif);
+  font-weight: 600;
+  font-size: 1.3125rem;
+  letter-spacing: -0.01em;
+  color: var(--rg-navy);
+}
+.navbar .brand-desc {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--rg-muted);
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--rg-rule);
+}
+#quarto-header .navbar .nav-link,
+#quarto-header .navbar .nav-link i,
+#quarto-header .quarto-navbar-tools a {
+  color: var(--rg-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+#quarto-header .navbar .nav-link:hover,
+#quarto-header .navbar .nav-link:focus,
+#quarto-header .quarto-navbar-tools a:hover {
+  color: var(--rg-link);
+}
 .quarto-navbar-tools a[href$="search.html"] { display: none; }
 @media (max-width: 991.98px) {
-  .navbar .brand-long { display: none; }
-  .navbar .brand-short { display: inline; }
+  .navbar .brand-desc { display: none; }
   .quarto-navbar-tools a[href$="search.html"] { display: inline-block; }
   .navbar-nav a.nav-link[href$="search.html"] { display: none; }
+}
+@media (max-width: 1199.98px) {
+  .navbar .brand-desc { display: none; }
 }
 
 /* Mermaid diagrams in the site palette. The diagram theme is set in
@@ -611,7 +846,7 @@ div.sourceCode code span.co {
   display: inline-block;
   padding: 0.5rem 1.1rem;
   border: 1.5px solid var(--blue);
-  border-radius: 4px;
+  border-radius: var(--rg-radius);
   background: var(--blue);
   color: #fff;
   font-weight: 600;
@@ -640,7 +875,7 @@ div.sourceCode code span.co {
 .stage-card {
   border: 1px solid var(--line);
   border-top: 4px solid var(--blue);
-  border-radius: 6px;
+  border-radius: var(--rg-radius);
   background: var(--bg-soft);
   padding: 0.8rem 1rem 0.4rem;
 }
@@ -752,10 +987,6 @@ div.sourceCode code span.co {
     overflow-x: visible;
   }
 }
-/* The GitHub code theme draws argument names and keywords in #d73a49, which is
-   under 4.5:1 on the code block background. */
-code span.at, code span.cf { color: #b3202f; }
-
 /* On Find a variable the meta lines and source lines are faded with opacity,
    which also fades the links inside them below 4.5:1. A solid grey gives the
    same look and passes. */
@@ -779,12 +1010,11 @@ code span.at, code span.cf { color: #b3202f; }
    footer are at least 24 px tall. */
 @media (max-width: 576px) {
   #quarto-document-content h2 {
-    font-size: 1.6rem;
+    font-size: 1.4375rem;
     margin-top: 2.25rem;
   }
   #quarto-document-content h3 {
-    font-size: 1.2rem;
-    font-weight: 600;
+    font-size: 1.1875rem;
   }
   .callout .callout-icon-container {
     display: none;
@@ -798,11 +1028,11 @@ code span.at, code span.cf { color: #b3202f; }
   }
   div.sourceCode pre {
     background:
-      linear-gradient(to right, #f8f8f8 30%, rgba(248, 248, 248, 0)) 0 0,
-      linear-gradient(to right, rgba(248, 248, 248, 0), #f8f8f8 70%) 100% 0,
+      linear-gradient(to right, var(--rg-wash) 30%, rgba(244, 246, 249, 0)) 0 0,
+      linear-gradient(to right, rgba(244, 246, 249, 0), var(--rg-wash) 70%) 100% 0,
       radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) 0 0,
       radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) 100% 0;
-    background-color: #f8f8f8;
+    background-color: var(--rg-wash);
     background-repeat: no-repeat;
     background-size: 30px 100%, 30px 100%, 10px 100%, 10px 100%;
     background-attachment: local, local, scroll, scroll;
@@ -818,4 +1048,142 @@ code span.at, code span.cf { color: #b3202f; }
     display: inline-block;
     padding-block: 0.35rem;
   }
+}
+
+/* Title block: the title, the subtitle in muted text, and the date on one
+   line ("Last modified 3 December 2026"). Selectors from Quarto's markup:
+   #title-block-header, .quarto-title-meta. */
+#title-block-header h1.title {
+  font-size: clamp(1.875rem, 1.45rem + 1.4vw, 2.25rem);
+  margin-bottom: 0.3rem;
+}
+#title-block-header .subtitle.lead {
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--rg-muted);
+  margin: 0.2rem 0 0.8rem;
+}
+.quarto-title-meta {
+  margin: 0.6rem 0 1.4rem;
+}
+.quarto-title-meta > div {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.4em;
+  align-items: baseline;
+}
+#title-block-header.quarto-title-block.default .quarto-title-meta-heading {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 1;
+  color: var(--rg-muted);
+  white-space: nowrap;
+}
+#title-block-header.quarto-title-block.default .quarto-title-meta-contents,
+#title-block-header.quarto-title-block.default .quarto-title-meta-contents p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--rg-muted);
+  white-space: nowrap;
+}
+
+/* The breadcrumb is navigation, not running text: no underline. */
+.quarto-page-breadcrumbs a,
+#quarto-document-content .quarto-title-breadcrumbs a {
+  color: var(--rg-muted);
+  text-decoration: none;
+}
+.quarto-title-breadcrumbs .breadcrumb {
+  padding-left: 0;
+  font-size: 0.875rem;
+}
+.quarto-page-breadcrumbs a:hover,
+#quarto-document-content .quarto-title-breadcrumbs a:hover {
+  color: var(--rg-link);
+  text-decoration: underline;
+}
+
+/* Right margin: the table of contents and the feedback link in one quiet
+   style. Selectors from Quarto's markup: #TOC, .toc-actions. */
+#TOC a {
+  font-size: 0.875rem;
+}
+.toc-actions a,
+#dsthelp-fb-tab.docked-tab {
+  font-size: 0.875rem;
+  color: var(--rg-muted);
+}
+.toc-actions a:hover,
+#dsthelp-fb-tab.docked-tab:hover {
+  color: var(--rg-link);
+}
+
+/* Sidebar and breadcrumb sizes follow the scale. */
+#quarto-sidebar .sidebar-link,
+#quarto-sidebar .sidebar-item-text {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+/* Footer: one quiet row on the wash, with a hairline above. The three slots
+   Quarto writes (.nav-footer-left, -center, -right) sit in a single wrapping
+   row; the right padding keeps the text clear of the back-to-top button.
+   Selector from Quarto's markup: .nav-footer. */
+footer.footer .nav-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.35rem 1.75rem;
+  padding: 1.1rem 4.5rem 1.1rem 1.5rem;
+  background: var(--rg-wash);
+  border-top: 1px solid var(--rg-rule);
+  font-size: 0.8125rem;
+  color: var(--rg-muted);
+}
+.nav-footer .nav-footer-left,
+.nav-footer .nav-footer-center,
+.nav-footer .nav-footer-right {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+.nav-footer .nav-footer-right {
+  margin-left: auto;
+}
+/* Quarto adds "Edit this page" to the footer on narrow screens. */
+.nav-footer .toc-actions ul {
+  margin: 0;
+  padding: 0;
+}
+.nav-footer .toc-actions ul :first-child {
+  margin-left: 0;
+}
+.nav-footer .toc-actions ul :last-child {
+  margin-right: 0;
+}
+.nav-footer a {
+  color: var(--rg-muted);
+  text-decoration-color: var(--rg-rule-strong);
+}
+.nav-footer a:hover {
+  color: var(--rg-link);
+}
+@media (max-width: 768px) {
+  .nav-footer .nav-footer-right {
+    margin-left: 0;
+  }
+}
+
+/* Next and previous page: one hairline above. */
+.page-navigation {
+  border-top: 1px solid var(--rg-rule);
+  margin-top: 2.5rem;
+  padding-top: 1rem;
 }

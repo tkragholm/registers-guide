@@ -136,11 +136,11 @@ reaches 31 March 2019, part 2's `LPR2` branch stops matching anything and
 both tables quietly become equivalent to `lprindberetningssystem == "LPR3"`
 again - no need to remember to remove this code later.
 
-`get_lpr_diagnoses()` in [DARTER - overview and pipeline](darter-index.qmd)
+`get_lpr_diagnoses()` in [DARTER: overview and pipeline](darter-index.qmd)
 already uses this cutover. If you have copies of LPR3 code in your own
 scripts, you must add it manually.
 
-## 4. Laboratory results - use `laboratorieproevesvar_` {#laboratory}
+## 4. Laboratory results: use `laboratorieproevesvar_` {#laboratory}
 
 On DARTER the laboratory data is `laboratorieproevesvar_`.
 The old `lab_forsker` / `lab_dm_forsker` are also in the delivery and cover the

@@ -98,7 +98,7 @@ An indication-based pool, and the code that builds it, is under [An
 indication-based pool for the
 example](comparison-cohort-alternatives.qmd#example-comparison-group).
 
-## Part 1 - Prepare the exposed for matching {.step-heading}
+## Part 1: Prepare the exposed for matching {#part-1---prepare-the-exposed-for-matching .step-heading}
 
 The exposed come from [Build your study
 population](build-study-population.qmd#part-4): identified, prevalent cases
@@ -127,7 +127,7 @@ RATIO <- 5L
 stopifnot(n_distinct(exposed$pnr) == nrow(exposed))
 ```
 
-## Part 2 - Build the comparison pool {.step-heading}
+## Part 2: Build the comparison pool {#part-2---build-the-comparison-pool .step-heading}
 
 Now you build the pool that the comparison cohort will be drawn from. A member
 must satisfy two things: (1) be in BEF in the relevant years (i.e. resident in
@@ -264,7 +264,7 @@ selection bias. See [Heide-Jørgensen et al.
 sampling.
 :::
 
-## Part 3 - Match the comparison cohort {.step-heading}
+## Part 3: Match the comparison cohort {#part-3---match-the-comparison-cohort .step-heading}
 
 Always set a seed before sampling, so the matching is reproducible.
 
@@ -432,7 +432,7 @@ call](comparison-cohort-details.qmd#exposurematch-call), and why the table has
 one row per residence spell under [Why one row per residence
 spell](comparison-cohort-details.qmd#residence-spells).
 
-## Part 4 - Assemble, validate and save {.step-heading}
+## Part 4: Assemble, validate and save {#part-4---assemble-validate-and-save .step-heading}
 
 With the manual loop (Route B), first put the exposed and the comparison cohort
 together as shown under [Assemble the
