@@ -38,7 +38,7 @@
   var FEEDBACK_ENDPOINT = "https://dsthelp-feedback.sarasschwartz.workers.dev";
 
   var t = {
-    tab: "Feedback", heading: "Feedback on this page",
+    tab: "Feedback on this page", heading: "Feedback on this page",
     intro: "All input, big or small, is appreciated. It is anonymous unless you give your email, which is used only to reply.",
     message: "Your feedback", email: "Email",
     opt: "(optional - for a reply, or to hear when this page is updated)",
@@ -65,7 +65,8 @@
       status = $("dsthelp-fb-status"), submit = $("dsthelp-fb-submit");
 
   // --- Placement ---
-  // Wide screens: docked and always open under the right-hand TOC.
+  // Wide screens: a "Feedback on this page" button under the right-hand TOC;
+  // it opens the box in place, below the button.
   // Narrow screens (Quarto hides the TOC): a button at the end of the page
   // text, which opens the box over the bottom of the screen. A button fixed
   // to the screen covered body text while scrolling.
@@ -74,15 +75,18 @@
   var wide = window.matchMedia("(min-width: 992px)");
 
   function dock() {
-    tocSidebar.appendChild(panel);        // place after the TOC in the right margin
+    tocSidebar.appendChild(tab);          // place after the TOC in the right margin
+    tocSidebar.appendChild(panel);
     panel.classList.add("docked");
-    panel.hidden = false;                 // always open
-    tab.style.display = "none";
+    tab.classList.add("docked-tab");
+    tab.style.display = "";
+    panel.hidden = root.getAttribute("data-state") !== "open";
   }
   function floatMode() {
     if (pageText) pageText.appendChild(tab);
     root.appendChild(panel);
     panel.classList.remove("docked");
+    tab.classList.remove("docked-tab");
     tab.style.display = "";
     panel.hidden = root.getAttribute("data-state") !== "open";
   }
@@ -93,7 +97,7 @@
   if (wide.addEventListener) wide.addEventListener("change", place);
   else if (wide.addListener) wide.addListener(place); // older Safari
 
-  // The open/close tab only applies in the floating state
+  // The button toggles the box in both placements
   function open() {
     root.setAttribute("data-state", "open"); panel.hidden = false;
     tab.setAttribute("aria-expanded", "true"); $("dsthelp-fb-message").focus();
@@ -105,10 +109,11 @@
   tab.addEventListener("click", function () {
     root.getAttribute("data-state") === "open" ? close() : open();
   });
-  $("dsthelp-fb-close").addEventListener("click", close);
+  $("dsthelp-fb-close").addEventListener("click", function () { close(); tab.focus(); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !panel.classList.contains("docked") &&
-        root.getAttribute("data-state") === "open") close();
+    if (e.key === "Escape" && root.getAttribute("data-state") === "open") {
+      close(); tab.focus();
+    }
   });
 
   form.addEventListener("submit", function (e) {

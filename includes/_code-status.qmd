@@ -1,10 +1,10 @@
 <!-- Code-status line for pages whose code runs on synthetic data. Keep the four
 _code-status*.qmd files in step. When a page has been run on a DST project,
 give it its own line saying so, with the year. -->
-*Code status: run on synthetic data from the fiktive package. Whether it has
-been run on a DST project is not recorded for this page, so check the column
-names and years against your own delivery. [How the code is
-tested](about.qmd#how-the-code-has-been-tested).*
+
+::: {.page-status}
+Code status: run on synthetic data from the fiktive package. Whether it has been run on a DST project is not recorded for this page, so check the column names and years against your own delivery. Paths and variable names in the examples are generic, so replace them with your own. [How the code is tested](about.qmd#how-the-code-has-been-tested).
 {{< code-tested >}}
+:::
 
 {{< review-line >}}

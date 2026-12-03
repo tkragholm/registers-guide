@@ -17,8 +17,6 @@ the two ways you reshape an extract: `group_by() + slice()` and `pivot_wider()`
 
 {{< include /includes/_code-status.qmd >}}
 
-*Paths and variable names in the examples are generic - replace them with your own.*
-
 ## Wide vs. long format
 
 Imagine three persons with weight measurements at two time points.

@@ -28,7 +28,7 @@ Two principles: **pre-specify** your sensitivity analyses in the analysis plan
 (otherwise they look like fishing for a nice number), and **report them
 alongside** the main estimate, not instead of it.
 
-*Variable names in the examples are generic - replace them with your own.* You
+You
 rarely need new packages here: a sensitivity analysis is usually your main
 model run again with one changed choice.
 

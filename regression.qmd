@@ -51,7 +51,6 @@ below, together with how to check them; if they do not hold, the estimates can
 be misleading. What this page does *not* do is teach the theory behind the
 models - for that, see [Learning resources](learning-resources.qmd).
 
-*Paths and variable names in the examples are generic - replace them with your own.*
 `gtsummary`, `survival`, `sandwich` and `lmtest` must be installed in your R
 environment on DST (Statistics Denmark).
 

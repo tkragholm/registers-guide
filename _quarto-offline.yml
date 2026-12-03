@@ -1,5 +1,5 @@
-# A copy of the site that opens from disk with no network: no visit counting,
-# announcement or feedback form, and no search box that reads search.json,
+# A copy of the site that opens from disk with no network: no visit counting
+# or feedback form, and no search box that reads search.json,
 # which a browser will not load from file://. Build it with `just build-offline`.
 project:
   output-dir: _site-offline
