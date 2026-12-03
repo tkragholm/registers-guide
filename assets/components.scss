@@ -148,6 +148,8 @@ main.content:has(> .rg-head) > #title-block-header {
   border-radius: $radius;
   background: $c-wash;
   color: $c-text;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 .rg-glance-title {
   @include label;

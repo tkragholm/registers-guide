@@ -1,6 +1,6 @@
 ---
 title: "T_PSYK_SKSOPR"
-subtitle: "PSYK_SKSOPR - Landspatientregistret psykiatri - oplysninger om operationer"
+subtitle: "PSYK_SKSOPR: Landspatientregistret psykiatri: oplysninger om operationer"
 pagetitle: "T_PSYK_SKSOPR register: columns, joins and years covered"
 description: "One row per psychiatric operation/procedure coded under the modern SKS system (1996 onwards)."
 sidebar-parent: register-reference.qmd

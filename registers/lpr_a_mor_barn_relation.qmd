@@ -1,6 +1,6 @@
 ---
 title: "LPR_A_MOR_BARN_RELATION"
-subtitle: "LPR_A_MOR_BARN_RELATION - Landspatientregistret (LPR3) - mor/barn-relation"
+subtitle: "Landspatientregistret (LPR3): mor/barn-relation"
 pagetitle: "LPR_A_MOR_BARN_RELATION register: columns, joins and years covered"
 description: "One row per linked mother-child pair of LPR3 course elements around a birth."
 sidebar-parent: register-reference.qmd

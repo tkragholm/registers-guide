@@ -1,6 +1,6 @@
 ---
 title: "DRG_KONTAKTER"
-subtitle: "DRG_KONTAKTER - Landspatientregistret (LPR3) takster – DRG kontakter"
+subtitle: "Landspatientregistret (LPR3) takster – DRG kontakter"
 pagetitle: "DRG_KONTAKTER register: columns, joins and years covered"
 description: "One row per DRG contact: an LPR3 contact, or a contact constructed from a procedure that has a course element but no contact, grouped into a DRG on its own."
 sidebar-parent: register-reference.qmd

@@ -1,6 +1,6 @@
 ---
 title: "LPR_DIAG"
-subtitle: "Landspatientregistret - diagnoser"
+subtitle: "Landspatientregistret: diagnoser"
 pagetitle: "LPR_DIAG register: columns, joins and years covered"
 description: "One row per diagnosis on a contact, so a contact can have several."
 sidebar-parent: register-reference.qmd

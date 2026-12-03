@@ -1,6 +1,6 @@
 ---
 title: "DRG_SGHFORLOB"
-subtitle: "DRG_SGHFORLOB - Landspatientregistret (LPR3) takster – DRG sygehusforløb"
+subtitle: "Landspatientregistret (LPR3) takster – DRG sygehusforløb"
 pagetitle: "DRG_SGHFORLOB register: columns, joins and years covered"
 description: "One row per DRG hospital course ('DRG-sygehusforløb'): contacts for the same person, at the same hospital and in the same disease course, each starting at most four ho..."
 sidebar-parent: register-reference.qmd

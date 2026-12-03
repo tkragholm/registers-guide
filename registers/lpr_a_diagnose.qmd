@@ -1,6 +1,6 @@
 ---
 title: "LPR_A_DIAGNOSE"
-subtitle: "Landspatientregistret (LPR3) - diagnoseoplysning"
+subtitle: "Landspatientregistret (LPR3): diagnoseoplysning"
 pagetitle: "LPR_A_DIAGNOSE register: columns, joins and years covered"
 description: "One row per diagnosis on a contact."
 sidebar-parent: register-reference.qmd

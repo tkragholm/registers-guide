@@ -1,6 +1,6 @@
 ---
 title: "MFR"
-subtitle: "MFR - Levendefoedte fra det medicinske foedselsregister"
+subtitle: "Levendefoedte fra det medicinske foedselsregister"
 pagetitle: "MFR register: columns, joins and years covered"
 description: "One row per birth, carrying both the mother and the child."
 sidebar-parent: register-reference.qmd

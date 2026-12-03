@@ -1,6 +1,6 @@
 ---
 title: "LPR_A_BETALINGSOPLYSNINGER"
-subtitle: "LPR_A_BETALINGSOPLYSNINGER - Landspatientregistret (LPR3) - Betalingsoplysninger"
+subtitle: "Landspatientregistret (LPR3): Betalingsoplysninger"
 pagetitle: "LPR_A_BETALINGSOPLYSNINGER register: columns, joins and years covered"
 description: "One row per set of payment/billing information for a contact, or for a procedure that has its own separate payer."
 sidebar-parent: register-reference.qmd

@@ -1,6 +1,6 @@
 ---
 title: "LPR_A_KONTAKT"
-subtitle: "Landspatientregistret (LPR3) - kontaktoplysninger"
+subtitle: "Landspatientregistret (LPR3): kontaktoplysninger"
 pagetitle: "LPR_A_KONTAKT register: columns, joins and years covered"
 description: "One row per hospital contact."
 sidebar-parent: register-reference.qmd

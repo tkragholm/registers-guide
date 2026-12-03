@@ -187,14 +187,14 @@ strong {
 }
 
 /* Links: a light underline that thickens on hover. */
-#quarto-document-content a:not(.btn):not(.front-btn),
+#quarto-document-content a:not(.btn),
 .nav-footer a {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   text-decoration-color: rgba(21, 88, 176, 0.38);
 }
-#quarto-document-content a:not(.btn):not(.front-btn):hover,
+#quarto-document-content a:not(.btn):hover,
 .nav-footer a:hover {
   text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
@@ -357,10 +357,6 @@ details > summary:hover {
   max-width: 58ch;
 }
 
-.page-status {
-  max-width: 62ch;
-}
-
 /* Heading steps: h2 and h3 differ clearly in size on every screen. */
 #quarto-document-content h2 {
   margin-top: 3rem;
@@ -469,26 +465,25 @@ details > summary:hover {
 
 /* ===== Feedback-widget, → Cloudflare Worker + D1 ===== */
 
-/* Tab fixed to the right edge, vertically centred */
+/* Where the page has no right margin (phones, the front page), the script
+   puts the button at the end of the page text, as a small outlined button
+   that never covers text. */
 #dsthelp-fb-tab {
-  position: fixed;
-  right: 0;
-  top: 45%;
-  z-index: 1001;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);          // text reads bottom-to-top along the edge
-  background-color: var(--blue);
-  color: #fff;
-  border: none;
-  border-radius: 0 var(--rg-radius) var(--rg-radius) 0;
-  padding: 0.9rem 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  display: inline-block;
+  margin: 2rem 0 1rem;
+  padding: 0.35rem 0.85rem;
+  background: #fff;
+  color: var(--rg-link);
+  border: 1px solid var(--rg-rule-strong);
+  border-radius: var(--rg-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
-  box-shadow: -1px 1px 6px rgba(0, 0, 0, 0.18);
 }
-#dsthelp-fb-tab:hover { background-color: var(--blue-dark); }
+#dsthelp-fb-tab:hover {
+  border-color: var(--rg-link);
+  color: var(--rg-link-hover);
+}
 
 /* The feedback box itself - fixed in the right margin, expands on click */
 #dsthelp-fb-panel {
@@ -590,14 +585,11 @@ details > summary:hover {
 #dsthelp-fb-tab.docked-tab {
   position: static;
   display: block;
-  writing-mode: horizontal-tb;
-  transform: none;
   margin-top: 1.5rem;
   padding: 0;
   background: none;
   border: none;
   border-radius: 0;
-  box-shadow: none;
   color: var(--blue);
   font-size: 0.85rem;
   font-weight: 400;
@@ -623,22 +615,6 @@ details > summary:hover {
 #dsthelp-fb-panel.docked textarea,
 #dsthelp-fb-panel.docked input[type="email"] { margin-bottom: 0.6rem; }
 
-/* Narrow screens, below Quarto's 992px breakpoint where the TOC is hidden:
-   the tab is an ordinary button at the end of the page text (the script moves
-   it there), so it never covers text. */
-@media (max-width: 991.98px) {
-  #dsthelp-fb-tab {
-    position: static;
-    display: inline-block;
-    margin: 2rem 0 1rem;
-    writing-mode: horizontal-tb;
-    transform: none;
-    border-radius: var(--rg-radius);
-    padding: 0.4rem 0.9rem;
-    box-shadow: none;
-  }
-}
-
 /* Mobile: the open box fills most of the width at the bottom. */
 @media (max-width: 768px) {
   /* Room under the footer for back-to-top. */
@@ -663,32 +639,6 @@ details > summary:hover {
 #title-block-header .description {
   display: none;
 }
-
-/* Code status and the note about generic paths, one quiet line under the
-   opening paragraph. */
-.page-status {
-  margin: 0 0 1rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--grey-text);
-}
-.page-status p { margin: 0; }
-.page-status em { font-style: normal; }
-
-/* What a page gives and needs: three plain lines under the opening
-   sentence. A thin rule at the side, no fill, so it stays quieter than a
-   callout. */
-.page-aims {
-  margin: 0 0 1.25rem;
-  padding: 0 0 0 0.85rem;
-  border-left: 3px solid var(--grey-rule);
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--grey-body);
-}
-.page-aims p { margin: 0 0 0.4rem; }
-.page-aims p:last-child { margin-bottom: 0; }
-.page-aims strong { color: var(--grey-strong); }
 
 /* Print: the page content only. Navigation, the feedback
    box and the repository links mean nothing on paper. */
@@ -832,91 +782,6 @@ details > summary:hover {
 }
 .mermaid .sectionTitle, .mermaid .titleText {
   fill: var(--ink) !important;
-}
-
-/* Front page: three task buttons, the 14 steps as four stage cards and the
-   task list. The cards are plain HTML lists so they stack into one column on a
-   phone. */
-.front-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 1rem 0 1.5rem;
-}
-#quarto-document-content a.front-btn {
-  display: inline-block;
-  padding: 0.5rem 1.1rem;
-  border: 1.5px solid var(--blue);
-  border-radius: var(--rg-radius);
-  background: var(--blue);
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-}
-#quarto-document-content a.front-btn:hover {
-  background: var(--blue-dark);
-  border-color: var(--blue-dark);
-  color: #fff;
-}
-#quarto-document-content a.front-btn-outline {
-  background: transparent;
-  color: var(--blue);
-}
-#quarto-document-content a.front-btn-outline:hover {
-  background: var(--bg-soft);
-  color: var(--blue-dark);
-}
-
-.stage-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 1rem;
-  margin: 1rem 0 1.5rem;
-}
-.stage-card {
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--blue);
-  border-radius: var(--rg-radius);
-  background: var(--bg-soft);
-  padding: 0.8rem 1rem 0.4rem;
-}
-.stage-card .stage-name {
-  display: block;
-  font-weight: 700;
-  color: var(--ink);
-}
-.stage-card .stage-range {
-  display: block;
-  font-size: 0.85rem;
-  color: var(--grey-text);
-  margin-bottom: 0.4rem;
-}
-.stage-card ol {
-  padding-left: 1.7rem;
-  margin: 0;
-}
-.stage-card li::marker {
-  color: var(--grey-text);
-  font-weight: 600;
-}
-.stage-card li {
-  margin: 0;
-}
-.stage-card li > a {
-  display: block;
-  padding: 0.25rem 0;
-}
-
-.task-list ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 0.4rem 1.5rem;
-  padding-left: 0;
-  list-style: none;
-}
-.task-list li {
-  margin: 0;
-  max-width: none;
 }
 
 /* Bootstrap lets a link in a table break at any letter, which splits words
@@ -1113,13 +978,11 @@ details > summary:hover {
 #TOC a {
   font-size: 0.875rem;
 }
-.toc-actions a,
-#dsthelp-fb-tab.docked-tab {
+.toc-actions a {
   font-size: 0.875rem;
   color: var(--rg-muted);
 }
-.toc-actions a:hover,
-#dsthelp-fb-tab.docked-tab:hover {
+.toc-actions a:hover {
   color: var(--rg-link);
 }
 

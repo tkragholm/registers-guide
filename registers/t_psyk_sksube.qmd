@@ -1,6 +1,6 @@
 ---
 title: "T_PSYK_SKSUBE"
-subtitle: "PSYK_SKSUBE - Landspatientregistret psykiatri - oplysninger om undersoegelser"
+subtitle: "PSYK_SKSUBE: Landspatientregistret psykiatri: oplysninger om undersoegelser"
 pagetitle: "T_PSYK_SKSUBE register: columns, joins and years covered"
 description: "One row per psychiatric examination/investigation coded under the modern SKS system."
 sidebar-parent: register-reference.qmd

@@ -1,6 +1,6 @@
 ---
 title: "LPR_A_KONTAKTLOKATION"
-subtitle: "LPR_A_KONTAKTLOKATION - Landspatientregistret (LPR3) - Kontaktlokationer"
+subtitle: "Landspatientregistret (LPR3): Kontaktlokationer"
 pagetitle: "LPR_A_KONTAKTLOKATION register: columns, joins and years covered"
 description: "One row per contact location: where the citizen officially stayed at a given time during a physical-attendance contact (kontakttype ALCA00)."
 sidebar-parent: register-reference.qmd

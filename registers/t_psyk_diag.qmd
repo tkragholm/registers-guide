@@ -1,6 +1,6 @@
 ---
 title: "T_PSYK_DIAG"
-subtitle: "Landspatientregistret psykiatri - diagnoser"
+subtitle: "Landspatientregistret psykiatri: diagnoser"
 pagetitle: "T_PSYK_DIAG register: columns, joins and years covered"
 description: "One row per diagnosis on a psychiatric contact."
 sidebar-parent: register-reference.qmd

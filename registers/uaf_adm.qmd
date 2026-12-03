@@ -1,6 +1,6 @@
 ---
 title: "UAF_ADM"
-subtitle: "Landspatientregistret uafsluttede kontakter - administrative oplysninger"
+subtitle: "Landspatientregistret uafsluttede kontakter: administrative oplysninger"
 pagetitle: "UAF_ADM register: columns, joins and years covered"
 description: "One row per somatic LPR2 contact that was still open, in each yearly table."
 sidebar-parent: register-reference.qmd

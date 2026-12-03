@@ -1,6 +1,6 @@
 ---
 title: "MFR_NYFOEDTE"
-subtitle: "Nyfoedte - Medicinsk Foedselsregister 2019+"
+subtitle: "Nyfoedte: Medicinsk Foedselsregister 2019+"
 pagetitle: "MFR_NYFOEDTE register: columns, joins and years covered"
 description: "One row per newborn (live-born or stillborn) in Denmark from 1 January 2019 onwards."
 sidebar-parent: register-reference.qmd

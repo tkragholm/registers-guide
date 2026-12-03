@@ -1,6 +1,6 @@
 ---
 title: "MFRNVLAN"
-subtitle: "MFRNVLAN - MFR marker sub-cut, umbilical cord blood analysis"
+subtitle: "MFR marker sub-cut, umbilical cord blood analysis"
 pagetitle: "MFRNVLAN register: columns, joins and years covered"
 description: "One row per umbilical cord blood analysis result for a birth in mfr.yaml, joined via FK_MFR, with pH and base excess values alongside the SKS code."
 sidebar-parent: register-reference.qmd

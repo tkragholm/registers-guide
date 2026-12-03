@@ -1,6 +1,6 @@
 ---
 title: "MFRDFOED"
-subtitle: "MFRDFOED - Dødfødsler fra det medicinske fødselsregister"
+subtitle: "Dødfødsler fra det medicinske fødselsregister"
 pagetitle: "MFRDFOED register: columns, joins and years covered"
 description: "Clinical detail on stillbirths from the 1997-2018 Medical Birth Register, with the key FK_MFR."
 sidebar-parent: register-reference.qmd

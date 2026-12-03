@@ -1,6 +1,6 @@
 ---
 title: "T_PSYK_PERS"
-subtitle: "PSYK_PERS - Landspatientregistret psykiatri - oplysninger om ambulante besoeg"
+subtitle: "PSYK_PERS: Landspatientregistret psykiatri: oplysninger om ambulante besoeg"
 pagetitle: "T_PSYK_PERS register: columns, joins and years covered"
 description: "One row per psychiatric outpatient (ambulant) visit, or home visit from 2003 onward, with the staff category involved, the service provided, and where it took place."
 sidebar-parent: register-reference.qmd

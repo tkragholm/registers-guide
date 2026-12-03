@@ -1,6 +1,6 @@
 ---
 title: "FTNAEVN"
-subtitle: "FTNAEVN - Fertilitet: Nævner"
+subtitle: "Fertilitet: Nævner"
 pagetitle: "FTNAEVN register: columns, joins and years covered"
 description: "One row per person per year, 1973-2025, giving that person's exposure time and status within reproductive age for that year - the denominator used to compute fertility..."
 sidebar-parent: register-reference.qmd

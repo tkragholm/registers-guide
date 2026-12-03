@@ -1,6 +1,6 @@
 ---
 title: "FTBARN"
-subtitle: "FTBARN - Fertilitet: børn"
+subtitle: "Fertilitet: børn"
 pagetitle: "FTBARN register: columns, joins and years covered"
 description: "One row per child (live-born or stillborn), 1973-2025, including children born abroad (FOED_ADOP codes 31 and 32 mark them)."
 sidebar-parent: register-reference.qmd
