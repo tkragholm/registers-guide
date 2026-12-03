@@ -61,8 +61,8 @@ saveRDS(outcome, "path/to/extract_hip_fracture.rds")
 ```
 
 `group_by(row_id)`, `arrange()` and `slice(1)` keep only the first event after
-each row's own index date, which is what most outcome definitions need. Why
-the key is `row_id` and not `pnr` is explained on [Comparison
+each row's own [index date](glossary.qmd#index-date), which is what most outcome definitions need. Why
+the key is `row_id` and not [`pnr`](glossary.qmd#pnr) is explained on [Comparison
 cohort](comparison-cohort.qmd#row-id), and the pattern in [Long ↔ wide
 format](long-wide.qmd).
 
@@ -91,7 +91,7 @@ The example's outcome differs in three ways:
 
 - It counts an A or B diagnosis on any contact, with no procedure code.
 - It counts people of any age, not only those over 65.
-- It runs to 2024, and the study covered LPR2 years only.
+- It runs to 2024, and the study covered [LPR2](glossary.qmd#lpr2) years only.
 
 So the predictive values on [Case
 definitions](case-definitions.qmd#hip-fracture) show that the codes are

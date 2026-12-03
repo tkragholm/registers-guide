@@ -26,7 +26,7 @@ done. If your code stopped with an error, go to
   2001 looks alive. [Attach date of death](follow-up.qmd#death-emigration),
   [the four registers](outcomes.qmd#cause-of-death).
 - **5. BEF is a status snapshot.** A person in a year's file was alive and
-  resident on that file's reference date, not on your index date. [BEF is a
+  resident on that file's reference date, not on your [index date](glossary.qmd#index-date). [BEF is a
   status snapshot](#bef-snapshot).
 - **6. The "a" in `lpr_a_diagnose` does not mean A-diagnoses.** The table holds
   both A and B diagnoses. [The "a" in
@@ -46,7 +46,7 @@ done. If your code stopped with an error, go to
 - []{#lpr2-open-contacts}**14. LPR2 contacts that never closed are not in
   `lpr_adm`.** Read the last year of `uaf_adm` and `uaf_diag` as well. [Open
   contacts](understand-lpr-open-contacts.qmd#lpr2-open-contacts), [the
-  recipe](extract-from-lpr.qmd#step-1-open-contacts).
+  recipe](extract-from-lpr.qmd#part-1-open-contacts).
 
 **R code**
 

@@ -44,7 +44,7 @@ The analysis pages read `analysis.rds` from [Link your
 extracts](joins.qmd). In the guide's example study (bariatric surgery and hip
 fracture, see [Plan your study](plan-your-study.qmd#key-concepts)),
 `exposure` is 1 for the operated patients and 0 for their matched
-comparators, `outcome` is hip fracture, and `status_code` is 0 for censored,
+comparison persons, `outcome` is hip fracture, and `status_code` is 0 for censored,
 1 for hip fracture and 2 for death. Its analysis is three steps:
 
 - Table 1 of the two groups ([Descriptive tables](descriptive-tables.qmd)).
@@ -52,9 +52,9 @@ comparators, `outcome` is hip fracture, and `status_code` is 0 for censored,
   and the cause-specific Cox models ([Time-to-event](time-to-event.qmd#competing-risks)).
 - The adjusted 5-year risk of hip fracture in each group and the difference
   ([Time-to-event](time-to-event.qmd#adjusted-risk)), with persons
-  bootstrapped, since a comparator can appear more than once.
+  bootstrapped, since a comparison person can appear more than once.
 
-The comparators come from the general population, so the difference compares
+The comparison persons come from the general population, so the difference compares
 operated patients with people of the same age and sex. It is not the effect of
 surgery ([What the example compares](plan-your-study-target-trial.qmd#example-comparison)).
 To run these steps on synthetic data, see [Run the example](plan-your-study-target-trial.qmd#run-the-example).

@@ -4,6 +4,10 @@ subtitle: "Connect to the research server, set up your project folder and RStudi
 date: last-modified
 pagetitle: "Log in to Statistics Denmark (DST)"
 description: "Log in to the Statistics Denmark (DST) research server via remote.dst.dk and Remote Desktop, set up your project folder and RStudio, and log off correctly."
+moved:
+  step-1---install-windows-app-mac-only: log-in-dst.qmd#part-1---install-windows-app-mac-only
+  step-2---log-in: log-in-dst.qmd#part-2---log-in
+  step-3---find-or-create-your-own-folder: log-in-dst.qmd#part-3---find-or-create-your-own-folder
 ---
 
 Use this page the first time you log in to the research server at Statistics
@@ -22,7 +26,7 @@ The steps below follow them.
 
 ## Connect to the server
 
-### Step 1 - Install Windows App (Mac only)
+### Part 1 - Install Windows App (Mac only)
 
 On a Mac, open the App Store, search for "Windows App" (from Microsoft) and
 install it.
@@ -30,7 +34,7 @@ install it.
 On Windows you install nothing: the login page downloads an `.rdp` file, and you
 open it.
 
-### Step 2 - Log in
+### Part 2 - Log in
 
 1. Go to [remote.dst.dk](https://remote.dst.dk) in your browser.
 2. Enter your ident (4 letters) as username and your code for remote.dst.dk as
@@ -53,7 +57,7 @@ forgotten one, installing and setting up FortiToken, and connecting from abroad.
 If none of them covers your problem, contact DST's service desk; the email,
 phone number and opening hours are in the footer of the connection guides.
 
-### Step 3 - Find or create your own folder
+### Part 3 - Find or create your own folder
 
 Open File Explorer and go to your project's folder,
 `E:/workdata/[projectnumber]/`. A new project gets this folder empty, and the
@@ -76,7 +80,7 @@ Recommended structure within your folder:
     output/         ← tables and figures ready for repatriation
 ```
 
-### Step 4 - Mac keyboard: switch to Unicode mode at every connection {#mac-keyboard}
+### Part 4 - Mac keyboard: switch to Unicode mode at every connection {#mac-keyboard}
 
 On a Mac, special characters such as `` ` ``, `$`, `\`, `@`, `{` and `}` do not
 come out right in the remote session by default. Switch the keyboard to Unicode

@@ -4,6 +4,11 @@ subtitle: "Run one complete extraction yourself on synthetic data: population, c
 date: last-modified
 pagetitle: "Your first register extraction in R"
 description: "A first register extraction in R on synthetic DST data from the fiktive package: define a population from BEF, extract LPR contacts, build variables, save."
+moved:
+  step-1---define-your-study-population: first-extraction.qmd#part-1---define-your-study-population
+  step-2---extract-data-from-a-register: first-extraction.qmd#part-2---extract-data-from-a-register
+  step-3---build-analysis-variables: first-extraction.qmd#part-3---build-analysis-variables
+  step-4---save-and-reload: first-extraction.qmd#part-4---save-and-reload
 ---
 
 Use this page to run one complete extraction yourself, on synthetic register
@@ -95,7 +100,7 @@ save elsewhere, use a full path: `"C:/Users/yourname/projects/synth_data/bef/"`.
 
 You can now practise `open_dataset()` exactly as on the DST server.
 
-## Step 1 - Define your study population
+## Part 1 - Define your study population
 
 Every extraction starts with a list of `pnr` values: the people you want data for. In
 practice this comes from your cohort script. Here we build a small practice
@@ -136,7 +141,7 @@ The BEF register stores `koen`, `civst` and `reg` as codes - not as text.
 This recoding translates them into analysis-ready variables:
 
 ```r
-# Continuing from Step 1 - bef_data is already opened with open_dataset()
+# Continuing from Part 1 - bef_data is already opened with open_dataset()
 
 bef_clean <- bef_data %>%
   filter(year == 2015, alder >= 18) %>%
@@ -179,7 +184,7 @@ vignette covers more variables and patterns.
 
 </details>
 
-## Step 2 - Extract data from a register
+## Part 2 - Extract data from a register
 
 Now extract hospital contacts from `lpr_adm` for the cohort, with the pattern
 from [Extracting data step by step](extraction-step-by-step.qmd): open, filter,
@@ -222,7 +227,7 @@ without waiting. For example
 `collect()`: the other way round fetches everything first.
 :::
 
-## Step 3 - Build analysis variables
+## Part 3 - Build analysis variables
 
 Add variables with `mutate()` *after* `collect()` - now you are in R and can use
 all functions.
@@ -235,7 +240,7 @@ contacts <- contacts %>%
   )
 ```
 
-## Step 4 - Save and reload
+## Part 4 - Save and reload
 
 Save with `saveRDS()` so the next script can reload it without re-running all
 the extractions.
@@ -322,7 +327,7 @@ project's own registers on DST:
 
 ## Source and adaptation
 
-Step 1 (cohort construction from BEF) is adapted from Anders Aasted Isaksen's
+Part 1 (cohort construction from BEF) is adapted from Anders Aasted Isaksen's
 dplyr practice vignette (MIT licence, Steno Diabetes Center Aarhus). The
-synthetic tables come from `fiktive`. Steps 2-4 and the checklist are written
+synthetic tables come from `fiktive`. Parts 2-4 and the checklist are written
 for this guide.

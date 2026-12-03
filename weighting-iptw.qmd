@@ -5,6 +5,10 @@ subtitle: >-
   inverse-probability weights
 date: last-modified
 description: "IPTW vs IPCW in R: inverse probability weights against confounding (WeightIt, cobalt) and against censoring or missing outcomes, with robust standard errors."
+moved:
+  step-1-estimate-the-weights: weighting-iptw.qmd#part-1-estimate-the-weights
+  step-2-check-balance: weighting-iptw.qmd#part-2-check-balance
+  step-4-a-binary-outcome-without-censoring: weighting-iptw.qmd#part-4-a-binary-outcome-without-censoring
 ---
 
 Use this page when you want to control confounding by weighting instead of
@@ -57,7 +61,7 @@ for any causal estimate, see [Target trial and time zero](plan-your-study-target
    if everyone were / were not exposed" world makes sense.
 :::
 
-### Step 1: estimate the weights
+### Part 1: estimate the weights
 
 ```r
 # weightit(): computes the weights
@@ -86,7 +90,7 @@ W <- weightit(
 - `estimand = "ATE"` weights so both groups come to resemble the whole
   population.
 
-### Step 2: check balance
+### Part 2: check balance
 
 The weights are only good if they actually balance the confounders. Check that
 before looking at the outcome.
@@ -104,7 +108,7 @@ The goal is for all of them to sit close to 0 after weighting. If some are still
 skewed, or a few weights are very large, reconsider the model (more/other
 confounders) or consider stabilising/trimming the weights.
 
-### Step 3: weighted risk over follow-up {#weighted-risk}
+### Part 3: weighted risk over follow-up {#weighted-risk}
 
 Once balance is acceptable, estimate the outcome in the weighted data. The
 cohort has follow-up time and people are censored at different times, so the
@@ -190,7 +194,7 @@ rounds take a while. A different route to the same risks, standardising
 cause-specific Cox models, is in [Time-to-event](time-to-event.qmd#adjusted-risk).
 The two make a good cross-check on each other.
 
-### Step 4: a binary outcome without censoring
+### Part 4: a binary outcome without censoring
 
 When everyone is followed for the same fixed window and nobody is censored
 before its end (death within 30 days of surgery, say), the outcome is yes or

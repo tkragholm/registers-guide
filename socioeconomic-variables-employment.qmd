@@ -45,11 +45,11 @@ DST's own label for `410` is "Andre" (others), not unemployed: describe it as
 "other" in a methods section, and say that group B follows SEPLINE.
 
 ```r
-# 1. Open the register
+# Part 1. Open the register
 akm <- open_register("akm")
 
-# 2. Fetch the status for the baseline years the cohort needs. unique() only
-#    avoids asking for the same year twice; step 3 pairs each row with its
+# Part 2. Fetch the status for the baseline years the cohort needs. unique() only
+#    avoids asking for the same year twice; part 3 pairs each row with its
 #    own year.
 baseline_years <- unique(cohort$year_baseline)
 
@@ -60,14 +60,14 @@ akm_data <- akm %>%
   select(pnr, year, socio13) %>%
   collect()
 
-# 3. Attach: each cohort row gets the status for its own baseline year
+# Part 3. Attach: each cohort row gets the status for its own baseline year
 cohort_akm <- cohort %>%
   select(row_id, pnr, year_baseline) %>%
   left_join(akm_data, by = c("pnr", "year_baseline" = "year"))
 
 stopifnot(nrow(cohort_akm) == nrow(cohort))
 
-# 4. Categorise per SEPLINE Table 6: the main group, and the subgroup for
+# Part 4. Categorise per SEPLINE Table 6: the main group, and the subgroup for
 #    analyses that need it (SEPLINE notes the subgroups are not validated)
 cohort_akm <- cohort_akm %>%
   mutate(
@@ -93,7 +93,7 @@ cohort_akm <- cohort_akm %>%
     )
   )
 
-# 5. Check: 420 means a child under 15. In an adult cohort that points to a
+# Part 5. Check: 420 means a child under 15. In an adult cohort that points to a
 #    wrong index date or baseline year, not to incomplete data.
 cohort_akm %>% count(occupation_cat)
 
@@ -129,7 +129,7 @@ year's counts with a neighbouring year before you trust it:
 <details>
 <summary>Check your AKM: one row per person per year</summary>
 
-The recipe assumes one row per `pnr` per year. DST resolves several jobs into
+The recipe assumes one row per [`pnr`](glossary.qmd#pnr) per year. DST (Statistics Denmark) resolves several jobs into
 one main status before delivery, so that should hold. Check it:
 
 ```r

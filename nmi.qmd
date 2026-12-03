@@ -115,7 +115,7 @@ compare a sample against the Stata version before you publish.
   pull (e.g. `lpr_adm` alone) misses the psychiatric predictors (F00-03, F10,
   F17). The article used primary and secondary diagnoses, and the example below
   does the same (types A and B). If you add more types, report it.
-- **Prescriptions (ATC):** a 6-month lookback before index, from LMDB. Only
+- **Prescriptions (ATC):** a 6-month lookback before index, from LMDB (the prescription register). Only
   that window, not the whole register.
 :::
 
@@ -289,7 +289,7 @@ The deciding factor is rows per person in the raw extract, not
 (painkillers, antidepressants) can mean hundreds of fills per person across
 LMDB's full history, refilled roughly monthly for years. Hospital diagnoses
 are comparatively rare events per person, even for NMI's more serious
-conditions. That density difference is what turns the compute step's join in step 2
+conditions. That density difference is what turns the compute step's join in section 2
 below from harmless (diagnoses) into one that has pulled tens of GB into RAM
 and crashed the R session in practice (prescriptions) - it is not something
 inherent to either register. If your
@@ -594,11 +594,11 @@ your study population](build-study-population.qmd).
 :::
 
 The residence criterion on [Build your study
-population](build-study-population.qmd#step-4) does this: `years_resident >=
+population](build-study-population.qmd#part-4) does this: `years_resident >=
 MIN_YEARS_RESIDENT`, with `MIN_YEARS_RESIDENT <- 5`, applied to the exposed
 there and to the comparison pool on [Comparison cohort](comparison-cohort.qmd).
-Five years of residence only give five years of diagnoses if LPR covers those
-years too, so check your earliest index date against the start of your LPR
+Five years of residence only give five years of diagnoses if LPR (the National Patient Register) covers those
+years too, so check your earliest [index date](glossary.qmd#index-date) against the start of your LPR
 data.
 
 ## More information

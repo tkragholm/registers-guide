@@ -118,7 +118,7 @@ mutate(birth_year = lubridate::year(foed_dag))
 ### `transmute(new_column = expression)` {#transmutenew_column-expression}
 
 **What it does:** like `mutate()`, but keeps **only** the columns you name - the
-rest are dropped. Handy when you want a clean table with exactly the columns a
+rest are dropped. Useful when you want a clean table with exactly the columns a
 function needs.
 
 ```r

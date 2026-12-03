@@ -51,11 +51,11 @@ SEPLINE counts `40` as long education on purpose, to match the international
 classification (ISCED 5, short-cycle tertiary).
 
 ```r
-# 1. Open the register
+# Part 1. Open the register
 udda <- open_register("udda")
 
-# 2. Fetch every education record up to the latest baseline year in the
-#    cohort. All years, not just the baseline year: step 3 needs each row's
+# Part 2. Fetch every education record up to the latest baseline year in the
+#    cohort. All years, not just the baseline year: part 3 needs each row's
 #    history to fall back on when its baseline year has no record.
 udda_data <- udda %>%
   # only the cohort; copy = TRUE sends the pnr list into DuckDB
@@ -64,7 +64,7 @@ udda_data <- udda %>%
   select(pnr, year, hfaudd) %>%
   collect()
 
-# 3. Attach: for each cohort row, its own most recent record in or before its
+# Part 3. Attach: for each cohort row, its own most recent record in or before its
 #    baseline year. A completed education does not go away, so an older
 #    record is the right fallback when the baseline year is missing (Table 2).
 cohort_udda <- cohort %>%
@@ -79,14 +79,14 @@ cohort_udda <- cohort %>%
   ungroup() %>%
   select(-pnr, -year_baseline) %>%
   # back onto the full cohort: a row whose records ALL fall after its baseline
-  # was dropped by the filter above; it returns here with NA -> "Missing" in step 5
+  # was dropped by the filter above; it returns here with NA -> "Missing" in part 5
   right_join(cohort %>% select(row_id, pnr, year_baseline), by = "row_id")
 
 stopifnot(nrow(cohort_udda) == nrow(cohort))
 ```
 
-Step 4 builds the lookup from code to main area. Use DST's format on the
-server, which is what SEPLINE names. The `heaven` tab gives the same kind of table outside DST, for testing
+Part 4 builds the lookup from code to main area. Use DST's format on the
+server, which is what SEPLINE names. The `heaven` tab gives the same kind of table outside DST (Statistics Denmark), for testing
 the code. Both make `edu_lookup` with the columns `hfaudd` and `main_area`.
 
 ::: {.panel-tabset}
@@ -94,7 +94,7 @@ the code. Both make `edu_lookup` with the columns `hfaudd` and `main_area`.
 ### DST's format (SEPLINE's source)
 
 ```r {.dst-only}
-# 4. The lookup, from DST's format
+# Part 4. The lookup, from DST's format
 library(haven) # read_sas()
 
 # The file names below have not been checked on the server: list the folder
@@ -117,7 +117,7 @@ edu_lookup <- edu_format %>%
 ### `heaven` (outside DST)
 
 ```r
-# 4. The lookup, from heaven (for testing outside DST)
+# Part 4. The lookup, from heaven (for testing outside DST)
 # pre-installed on DST; elsewhere pak::pak("tagteam/heaven")
 library(heaven)
 # one row per education code
@@ -138,7 +138,7 @@ the analysis.
 :::
 
 ```r
-# 5. Categorise per SEPLINE Table 3
+# Part 5. Categorise per SEPLINE Table 3
 cohort_udda <- cohort_udda %>%
   mutate(hfaudd = as.character(hfaudd)) %>% # the lookup is character
   left_join(edu_lookup, by = "hfaudd") %>%
@@ -151,7 +151,7 @@ cohort_udda <- cohort_udda %>%
     )
   )
 
-# 6. Check: how many had a code that the lookup did not know? A high number
+# Part 6. Check: how many had a code that the lookup did not know? A high number
 #    means a type mismatch on hfaudd or the wrong lookup file.
 cohort_udda %>%
   summarise(no_match = sum(!is.na(hfaudd) & is.na(main_area)), total = n())
@@ -195,15 +195,15 @@ yours:
 ### You have `hf_kilde`
 
 ```r
-# 7. Fetch the source of every record, the same way as in step 2
+# Part 7. Fetch the source of every record, the same way as in part 2
 udda_source <- udda %>%
   semi_join(tibble(pnr = unique(cohort$pnr)), by = "pnr", copy = TRUE) %>%
   filter(year <= !!max(cohort$year_baseline)) %>%
   select(pnr, year, hf_kilde) %>%
   collect()
 
-# 8. Set imputed records to Missing. Joining on pnr + year gives the source
-#    of exactly the record that step 3 picked for each row.
+# Part 8. Set imputed records to Missing. Joining on pnr + year gives the source
+#    of exactly the record that part 3 picked for each row.
 education_ses <- cohort_udda %>%
   left_join(udda_source, by = c("pnr", "year")) %>%
   mutate(
@@ -211,7 +211,7 @@ education_ses <- cohort_udda %>%
     imputed = as.numeric(hf_kilde) %in% c(9, 10, 18),
     education_cat = if_else(imputed, "Missing", education_cat)
   ) %>%
-  # replaces education_ses from step 6
+  # replaces education_ses from part 6
   select(row_id, education_cat)
 
 stopifnot(nrow(education_ses) == nrow(cohort))
@@ -245,7 +245,7 @@ sensitivity analysis to see whether the result moves, not as the main
 analysis.
 
 ```r
-# 7. Everyone in the cohort who is registered as an immigrant in BEF
+# Part 7. Everyone in the cohort who is registered as an immigrant in BEF
 bef <- open_register("bef")
 
 immigrants <- bef %>%
@@ -256,8 +256,8 @@ immigrants <- bef %>%
   distinct(pnr) %>%
   collect()
 
-# 8. Sensitivity version: immigrants' education set to Missing. Keep
-#    education_ses from step 6 for the main analysis.
+# Part 8. Sensitivity version: immigrants' education set to Missing. Keep
+#    education_ses from part 6 for the main analysis.
 education_ses_sensitivity <- cohort_udda %>%
   mutate(education_cat = if_else(pnr %in% immigrants$pnr, "Missing", education_cat)) %>%
   select(row_id, education_cat)
@@ -283,7 +283,7 @@ stopifnot(nrow(education_ses_sensitivity) == nrow(cohort))
   [Family links](family-links.qmd) shows how to find the parents.
 - **Index date on or after 1 October:** then the index year's UDDA status
   already exists at index, and you may use `year(index_date)` instead of
-  `year_baseline` in step 3 (and fetch one more year in step 2).
+  `year_baseline` in part 3 (and fetch one more year in part 2).
 - **Categories:** SEPLINE's three levels plus Missing are its recommendation,
   and it notes that the meaning of a given length of education differs
   between birth cohorts.

@@ -4,6 +4,12 @@ subtitle: "R code for diagnoses from LPR2 (the patient register up to 2019) and 
 date: last-modified
 pagetitle: "Extract diagnoses from LPR2 and LPR3 in R"
 description: "R code to extract diagnoses from the Danish National Patient Register (LPR2 and LPR3): one or several outcomes, a reusable function and one row per person."
+moved:
+  step-1-lpr2-somatic: extract-from-lpr.qmd#part-1-lpr2-somatic
+  step-1-open-contacts: extract-from-lpr.qmd#part-1-open-contacts
+  step-2-lpr3: extract-from-lpr.qmd#part-2-lpr3
+  step-3-lpr2-psychiatric: extract-from-lpr.qmd#part-3-lpr2-psychiatric
+  step-4-stack: extract-from-lpr.qmd#part-4-stack
 ---
 
 Use this page for the code that pulls diagnoses out of LPR (the National Patient Register): for one outcome, for
@@ -179,7 +185,7 @@ cohort_pnrs <- unique(cohort$pnr)
 CODES_REGEX <- "^DE1[0-4]"
 ```
 
-### Step 1: LPR2 somatic {#step-1-lpr2-somatic}
+### Part 1: LPR2 somatic {#part-1-lpr2-somatic}
 
 [`lpr_adm`](registers/lpr_adm.qmd) + [`lpr_diag`](registers/lpr_diag.qmd), up to March 2019. This is the shape all four steps
 follow: open both tables, keep your cohort, take
@@ -194,7 +200,7 @@ lpr2_dm <- lpr_adm %>%
   # ONLY your cohort. OMIT this line if you want the WHOLE population
   semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
   # d_inddto is RENAMED to date_contact (see below); c_pattype and d_uddto
-  # are kept for the sensitivity analyses in step 4
+  # are kept for the sensitivity analyses in part 4
   select(pnr, recnum, c_pattype, date_contact = d_inddto, date_end = d_uddto) %>%
   inner_join(
     # diagnosis register: has recnum + ICD code, but neither pnr nor date
@@ -214,7 +220,7 @@ lpr2_dm <- lpr_adm %>%
   mutate(icd3 = substr(c_diag, 2, 4))
 ```
 
-#### LPR2 contacts that never closed {#step-1-open-contacts}
+#### LPR2 contacts that never closed {#part-1-open-contacts}
 
 `uaf_adm` + `uaf_diag`. A contact that was never closed, for example one still open
 after the switch to LPR3, is not in `lpr_adm` at all, only in the open-contact
@@ -223,7 +229,7 @@ addition: read only the **last year** of the open tables, because a contact
 that is open for several years is in each of them.
 
 Their diagnoses get the date the contact started, and an open contact can have
-started years before the diagnosis was made. Step 4 marks these rows so you can
+started years before the diagnosis was made. Part 4 marks these rows so you can
 leave them out in a sensitivity analysis ([why](understand-lpr-open-contacts.qmd#lpr2-diagnosis-date)).
 
 ```r
@@ -294,7 +300,7 @@ given the open-contact tables, or they were not converted to parquet with the
 others. DST lists them as `UAF_ADM` and `UAF_DIAG`, and
 you can ask DST to add them to your delivery.
 
-### Step 2: LPR3 {#step-2-lpr3}
+### Part 2: LPR3 {#part-2-lpr3}
 
 `lpr_a_kontakt` + `lpr_a_diagnose`, from early 2019 onwards. Same shape,
 different table and column names, plus two things LPR2 does not have: the
@@ -331,7 +337,7 @@ lpr3_dm <- lpr3_k %>%
          icd3 = substr(c_diag, 2, 4))
 ```
 
-### Step 3: LPR2 psychiatric, only if you need F-codes {#step-3-lpr2-psychiatric}
+### Part 3: LPR2 psychiatric, only if you need F-codes {#part-3-lpr2-psychiatric}
 
 `t_psyk_adm` + `t_psyk_diag`. Skip this step if your outcome is not an F-code.
 
@@ -356,7 +362,7 @@ lpr2_psyk_dm <- psyk_adm %>%
   mutate(icd3 = substr(c_diag, 2, 4))
 ```
 
-### Step 4: stack the four extracts {#step-4-stack}
+### Part 4: stack the four extracts {#part-4-stack}
 
 This works only because the steps produced the same column names. The names
 in `bind_rows()` go into a column `source`, so you can always see where a row
@@ -366,7 +372,7 @@ came from:
 dm_dx <- bind_rows(
   lpr2      = lpr2_dm,
   lpr2_open = lpr2_open_dm,
-  # drop this line if you skipped step 3
+  # drop this line if you skipped part 3
   lpr2_psyk = lpr2_psyk_dm,
   lpr3      = lpr3_dm,
   # the names above become the column source
@@ -406,7 +412,7 @@ type](understand-lpr-patient-type.qmd#patienttype)).
 they are in the register. The names on the left of `=` inside `select()` are
 yours: `date_contact`, `date_end` and `icd3` are chosen here, not required. LPR2's date column is
 `d_inddto` and LPR3's is `kont_starttidspunkt`, so giving both the name
-`date_contact` is what lets `bind_rows()` stack them in step 4. Keep those
+`date_contact` is what lets `bind_rows()` stack them in part 4. Keep those
 harmonised names identical across the four extracts; the object names
 (`lpr2_dm`) can be whatever you like.
 
@@ -418,7 +424,7 @@ CODES_REGEX <- paste0("^D(", paste(codes, collapse = "|"), ")")
 ```
 
 **F-codes (dementia, depression)?** Extend `CODES_REGEX`, e.g.
-`"^DE1[0-4]|^DF0[0-3]|^DG30"`, and do not skip step 3: contacts at psychiatric
+`"^DE1[0-4]|^DF0[0-3]|^DG30"`, and do not skip part 3: contacts at psychiatric
 departments before 2019 are only in the psychiatric registers.
 
 <details>
@@ -774,10 +780,10 @@ get_lpr_diagnoses <- function(pnr_vector, icd_codes = NULL, diagtypes = c("A", "
     uaf_diag <- uaf_diag %>% rename_with(tolower)
     uaf_years <- uaf_adm %>% distinct(year) %>% collect() %>% pull(year)
     # One year value can mean the column labels the delivery, not the year, and
-    # then every yearly table would be stacked (step 1 above)
+    # then every yearly table would be stacked (part 1 above)
     if (length(uaf_years) == 1) {
       warning("uaf_adm has a single value of year. Check that it is split by year ",
-              "(Extract from LPR, step 1), or open contacts may be counted twice.")
+              "(Extract from LPR, part 1), or open contacts may be counted twice.")
     }
     # last year of the open tables
     uaf_last_year <- max(uaf_years, na.rm = TRUE)
@@ -866,7 +872,7 @@ get_lpr_diagnoses <- function(pnr_vector, icd_codes = NULL, diagtypes = c("A", "
            icd3 = substr(c_diag, 2, 4))
 
   # combine the four sources; source, c_pattype and date_end are for the
-  # sensitivity analyses on the LPR2 diagnosis date (step 4 above)
+  # sensitivity analyses on the LPR2 diagnosis date (part 4 above)
   bind_rows(lpr2 = lpr2_dx, lpr2_open = lpr2_open_dx,
             lpr2_psyk = lpr2_psyk_dx, lpr3 = lpr3_dx, .id = "source") %>%
     # drop the join keys (recnum, dw_ek_kontakt)
@@ -987,7 +993,7 @@ OSF (Open Science Framework)](https://osf.io/zhfyp/overview); verify against you
 ## Next steps
 
 If you came here from [Build your study
-population](build-study-population.qmd), go back to its Step 2 with
+population](build-study-population.qmd), go back to its Part 2 with
 `get_lpr_diagnoses()` defined. Then choose your design: [Comparison
 cohort](comparison-cohort.qmd), [Case-control](case-control.qmd) or
 [Self-controlled and sibling designs](special-designs.qmd).

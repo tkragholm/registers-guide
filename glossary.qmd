@@ -1,0 +1,211 @@
+---
+title: "Glossary"
+subtitle: "The terms and abbreviations the guide uses, in alphabetical order"
+date: last-modified
+pagetitle: "Glossary of terms for Danish register research"
+description: "Short definitions of the terms and abbreviations used in the guide: DST, SDS, LPR, pnr, index date, follow-up, censoring, comparison cohort, parquet, fastreg and more, each with a link to the page that explains it."
+---
+
+Use this page when you meet a term or an abbreviation in the guide and do not
+know what it means. Each entry is one or two sentences and links to the page
+that explains it in full. When you are done you can go back to the page you came
+from.
+
+[Active comparator]{#active-comparator}
+:   A drug-study design that compares people who start a drug with people who
+    start another drug for the same condition, instead of with non-users. Both
+    groups have the indication. See [Active comparator, new
+    user](comparison-cohort-alternatives.qmd#active-comparator).
+
+[ATC]{#atc}
+:   The Anatomical Therapeutic Chemical code for a drug. Prescriptions in LMDB
+    are coded with ATC. See [Medication (ATC)](medication.qmd).
+
+[BEF]{#bef}
+:   The population register. Each file is the status on one reference date, so
+    a person appears once per snapshot, not once in total. See the
+    [BEF page](registers/bef.qmd).
+
+[Case-control]{#case-control}
+:   A design that starts from people who already have the outcome (the cases)
+    and samples controls: people without the outcome who were at risk when the
+    case had it. It is efficient for rare outcomes but cannot give absolute
+    risk. See [Case-control](case-control.qmd).
+
+[Censoring]{#censoring}
+:   A person who is not seen to have the outcome during follow-up is censored,
+    for example at the end of the data. See [When follow-up starts and
+    ends](follow-up.qmd#start-and-end).
+
+[Cohort]{#cohort}
+:   A group of people followed over time because they share a characteristic at
+    a certain point in time. See [Key concepts](plan-your-study.qmd#key-concepts).
+
+[Comparison cohort]{#comparison-cohort}
+:   The group you compare the exposed with: people who are not exposed, who
+    resemble the exposed on the variables you match on, and who were at risk on
+    the index date they are assigned. In a case-control study the same role is
+    played by controls. See [Comparison cohort](comparison-cohort.qmd).
+
+[Comparison person]{#comparison-person}
+:   One member of the comparison cohort. A comparison person is assigned the
+    exposed person's index date and must be at risk on that date. See [who can
+    be a comparison
+    person](comparison-cohort.qmd#a-little-theory-before-you-match).
+
+[Competing risk]{#competing-risk}
+:   An event that makes the outcome impossible afterwards, most often death.
+    See [Competing risks](time-to-event.qmd#competing-risks).
+
+[Covariate]{#covariate}
+:   A variable you include to account for confounding, that is, a factor that
+    affects both exposure and outcome, such as age, sex or comorbidity. See
+    [Key concepts](plan-your-study.qmd#key-concepts).
+
+[CPR number]{#cpr-number}
+:   The Civil Registration System number, which identifies a person. In the
+    registers the person identifier is `pnr`. Never write an actual CPR number
+    in your code. See [Extracting data step by
+    step](extraction-step-by-step.qmd).
+
+[Crossover]{#crossover}
+:   The day a comparison person becomes exposed. Follow-up for that person
+    ends on that day. See [When follow-up starts and
+    ends](follow-up.qmd#start-and-end).
+
+[DARTER]{#darter}
+:   A research project whose delivery the guide's DARTER pages describe. The
+    pages are only for people who work on that project. See [DARTER](darter-index.qmd).
+
+[Delivery]{#delivery}
+:   The copy of the registers that someone ordered, converted and placed on your
+    project's drive. It can differ from DST's variable lists. See [Check your
+    delivery](delivery-check.qmd).
+
+[DOD]{#dod}
+:   The register of deaths. See the [DOD page](registers/dod.qmd).
+
+[DST]{#dst}
+:   Statistics Denmark. It holds most of the registers the guide uses and runs
+    the research servers where you work with them. See [Data
+    sources](data-sources.qmd) and [Log in to DST](log-in-dst.qmd).
+
+[Exposure]{#exposure}
+:   The factor whose effect you are investigating, for example a surgery, a
+    medication or a diagnosis. See [Key concepts](plan-your-study.qmd#key-concepts).
+
+[fastreg]{#fastreg}
+:   An R package that converts SAS registers to parquet and reads a register
+    back by name with `read_register()`. See [Parquet and
+    fastreg](parquet-and-fastreg.qmd).
+
+[fiktive]{#fiktive}
+:   An R package that makes synthetic registers with the structure and column
+    names of DST registers. It is not available on the DST server. See [First
+    extraction](first-extraction.qmd).
+
+[Follow-up]{#follow-up}
+:   The time during which a person is observed. It starts at the index date and
+    ends at the outcome, death, emigration, crossover or the end of the data,
+    whichever comes first. See [Follow-up](follow-up.qmd).
+
+[ICD-10]{#icd-10}
+:   The International Classification of Diseases, which gives the diagnosis
+    codes in LPR. LPR puts a D in front of each code. See [ICD codes and the
+    D-prefix](understand-lpr-codes.qmd).
+
+[Immortal time bias]{#immortal-time-bias}
+:   A bias that arises when a person is given follow-up time during which they
+    could not, by construction, have had the outcome. See [Immortal time
+    bias](plan-your-study-target-trial.qmd#immortal-time-bias).
+
+[Index date]{#index-date}
+:   The start date of follow-up. For an exposed person it is the exposure date.
+    A comparison person gets the index date of the exposed person they are
+    matched to. See [Key concepts](plan-your-study.qmd#key-concepts).
+
+[LMDB]{#lmdb}
+:   The prescription register. See [Medication (ATC)](medication.qmd).
+
+[LPR]{#lpr}
+:   Landspatientregisteret, the National Patient Register. Hospital
+    diagnoses, contacts and procedures come from it. See [Understand
+    LPR](understand-lpr.qmd).
+
+[LPR2]{#lpr2}
+:   The format of LPR before early 2019. DST's LPR2 files end on 31 March
+    2019. See [LPR is split into two
+    periods](understand-lpr.qmd#lpr-is-split-into-two-periods).
+
+[LPR3]{#lpr3}
+:   The format of LPR from early 2019. See [LPR is split into two
+    periods](understand-lpr.qmd#lpr-is-split-into-two-periods).
+
+[Matched set]{#matched-set}
+:   An exposed person together with the comparison persons matched to them. A
+    matched-set id tells you which comparison persons belong to which exposed
+    person. See [Comparison cohort](comparison-cohort.qmd).
+
+[Outcome]{#outcome}
+:   What you are measuring, for example the onset of a disease, a
+    hospitalisation or death. See [Key concepts](plan-your-study.qmd#key-concepts).
+
+[Output control]{#output-control}
+:   DST's check of what leaves the server. Only aggregated results leave, and
+    cells below the threshold may not be repatriated. See [Export and
+    repatriation](export.qmd).
+
+[Parquet]{#parquet}
+:   A file format built for large tables that are read many times. You open a
+    connection and read only the columns and rows you ask for. See [What is
+    parquet](parquet-and-fastreg.qmd#what-is-parquet).
+
+[pnr]{#pnr}
+:   The person identifier (*personnummer*) that joins the registers. See [Find
+    your registers](find-your-registers.qmd).
+
+[Project folder]{#project-folder}
+:   The folders for your project on the DST server. The raw data DST delivers is
+    under `rawdata/`, and your project's working area is under `workdata/`. See [What a
+    project folder looks
+    like](file-formats.qmd#what-a-project-folder-looks-like).
+
+[Register]{#register}
+:   One of the data sources a study uses, for example BEF or LPR. See the
+    [Overview of registers](register-reference.qmd).
+
+[Repatriation]{#repatriation}
+:   Taking results home from DST (*hjemtagelse*). Results leave only through
+    DST's repatriation tool, after you have checked them against DST's rules.
+    See [Export and repatriation](export.qmd).
+
+[Risk set]{#risk-set}
+:   At each index date, everyone who is still at risk: alive, free of the
+    outcome and under observation. Comparison persons are sampled from it. See
+    [What "risk set" means](comparison-cohort-details.qmd#risk-set).
+
+[SDS]{#sds}
+:   Sundhedsdatastyrelsen, the Danish Health Data Authority. It holds data
+    such as LPR. Some SDS data reach your DST project through a separate
+    application. See [Data from the Danish Health Data
+    Authority](data-sources.qmd#sds).
+
+[SKS]{#sks}
+:   Sundhedsvæsenets Klassifikations System, the Danish Health Classification
+    System. It holds the diagnosis codes and the codes for operations and other
+    treatments in hospital. See [Find your
+    registers](find-your-registers.qmd).
+
+[Small-cell rule]{#small-cell-rule}
+:   DST's rule that a number below the threshold (3 or 5 observations,
+    depending on your project) may not be repatriated. See [Export and
+    repatriation](export.qmd).
+
+[Time zero]{#time-zero}
+:   The day a person meets the eligibility criteria and is assigned to the
+    exposed or the comparison cohort. It is the same as the index date. See
+    [Time zero](plan-your-study-target-trial.qmd#time-zero).
+
+[VNDS]{#vnds}
+:   The migration register. Emigration dates come from it. See the [VNDS
+    page](registers/vnds.qmd).

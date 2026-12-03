@@ -32,7 +32,7 @@ library(fastreg)
 library(dplyr)
 
 cohort <- readRDS("path/to/full_cohort.rds")
-# vector with ALL pnr (exposed + comparator cohort)
+# vector with ALL pnr (exposed + comparison cohort)
 cohort_pnrs <- unique(cohort$pnr)
 
 # without fastreg: arrow::open_dataset("path/to/register/")

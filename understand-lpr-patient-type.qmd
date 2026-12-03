@@ -13,11 +13,11 @@ Use this page when your study needs to tell inpatient contacts from outpatient a
 
 Some studies need to tell inpatient contacts apart from outpatient and
 emergency-room visits, for example to count only admissions as an outcome.
-LPR2 has a field for it, LPR3 does not, so you derive patient type differently
+[LPR2](glossary.qmd#lpr2) has a field for it, [LPR3](glossary.qmd#lpr3) does not, so you derive patient type differently
 in the two.
 
 ::: {.callout-important}
-**`c_pattype` and `c_indm` have to be in your extract.** DST documents both for
+**`c_pattype` and `c_indm` have to be in your extract.** DST (Statistics Denmark) documents both for
 every year of LPR_ADM, but a delivery only contains the variables the project
 ordered. In one delivery, for instance, `lpr_adm` has neither, while
 `t_psyk_adm` has both - the same register family, two different extract scopes.

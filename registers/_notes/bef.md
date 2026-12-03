@@ -13,7 +13,7 @@ descendants](../immigrants-and-descendants.qmd).
 BEF **cannot on its own** answer whether a person was resident in Denmark on a
 given date: between two snapshots people can both leave and come back. To decide
 residence on an index date, combine BEF with VNDS - see [Build your study
-population: the source population](../build-study-population.qmd#step-1).
+population: the source population](../build-study-population.qmd#part-1).
 
 BEF does **not** contain date of death. Use DOD (`doddato`) for censoring, not
 DODSAARS (the cause of death register, 1970-2001), which stops in 2001 (see [DOD](dod.qmd)). DST's own documentation:

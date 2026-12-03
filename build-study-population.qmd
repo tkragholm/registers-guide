@@ -4,6 +4,11 @@ subtitle: "Define who could enter the study, find the exposed or cases, give eac
 date: last-modified
 pagetitle: "Build a study population from DST registers"
 description: "Define the source population with BEF and VNDS, find exposed or cases via LPR diagnoses or SKS codes, exclude prevalent cases and draw a STROBE flow diagram."
+moved:
+  step-1: build-study-population.qmd#part-1
+  step-2---identify-the-exposed-or-cases: build-study-population.qmd#part-2---identify-the-exposed-or-cases
+  step-3---exclude-prevalent-cases: build-study-population.qmd#part-3---exclude-prevalent-cases
+  step-4: build-study-population.qmd#part-4
 ---
 
 Use this page to build your study population, once you know which registers
@@ -17,11 +22,11 @@ variables](extract-variables.qmd) to [Analysis](analysis.qmd).
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
 
-Steps 2 and 3 find exposed people, cases and prevalent cases in LPR (the
+Parts 2 and 3 find exposed people, cases and prevalent cases in LPR (the
 National Patient Register), with the function `get_lpr_diagnoses()` from
 [Extract from LPR](extract-from-lpr.qmd). If you have not worked with LPR
 before, read [Understand LPR](understand-lpr.qmd) and Extract from LPR, the
-two pages under this step, before Step 2. What you do after this page depends
+two pages under this step, before Part 2. What you do after this page depends
 on your study design, see [the end of this page](#what-now-choose-your-design).
 
 <details>
@@ -32,13 +37,13 @@ given person (the definition is under [Key
 concepts](plan-your-study.qmd#key-concepts)). On this page:
 
 - **Exposed:** the date the person received the exposure (e.g. surgery date, diagnosis date, first prescription dispensed)
-- **Comparator cohort:** the index date assigned from the matched exposed person
+- **Comparison cohort:** the index date assigned from the matched exposed person
 
 Everything that follows - outcome date, covariates at baseline, follow-up time - is calculated relative to index date. The definition of index date is crucial for study validity.
 
 </details>
 
-## Step 1 - Define the source population {#step-1 .step-heading}
+## Part 1 - Define the source population {#part-1 .step-heading}
 
 Before you look for the exposed, decide who could have entered the study at
 all. That is the source population, and two things decide it: your data
@@ -143,12 +148,12 @@ The code below reads what eligibility depends on, for the whole population,
 and writes the rule above as one function. The function does not exclude
 anyone. It adds the columns each criterion needs, so you can apply the criteria
 one at a time and count who drops out at each. [Step
-4](#step-4) applies it to the exposed, and [Comparison
+4](#part-4) applies it to the exposed, and [Comparison
 cohort](comparison-cohort.qmd) applies the same function to the comparison
 pool.
 
 ```r
-# Step 1: the registers eligibility depends on (BEF, VNDS, DOD) ----------------
+# Part 1: the registers eligibility depends on (BEF, VNDS, DOD) ----------------
 # read_register()
 library(fastreg)
 # the verbs are translated to SQL and run in DuckDB
@@ -227,7 +232,7 @@ eligibility_at_index <- function(persons, vnds_ev) {
 ```
 
 The objects `demographics`, `vnds_ev` and `death` cover the whole population
-in the study window, because a comparison person or a control can be anyone in
+in the study window, because a comparison person or a control in a case-control study can be anyone in
 it. If your study has neither, you can restrict them to the exposed once you
 have found them.
 
@@ -237,13 +242,13 @@ look.
 
 ::: {.callout-note}
 **Why a function of person and index date.** The index date is not a property
-of the person. The exposed get theirs in Step 2. A comparison person is only
+of the person. The exposed get theirs in Part 2. A comparison person is only
 assigned one at the match itself, and the same person can be a candidate on
 several index dates and be resident on one but not the other. So eligibility
 is decided per person and index date, never once and for all.
 :::
 
-## Step 2 - Identify the exposed (or cases) {.step-heading}
+## Part 2 - Identify the exposed (or cases) {.step-heading}
 
 You scan the register that defines your exposure. You do not have a
 `cohort_pnrs` list yet, so you query the entire register and filter on the
@@ -268,7 +273,7 @@ registers](parquet-and-fastreg.qmd#fastreg-paths).
 `lpr_sksopr` holds the procedure code (`c_opr`) and `recnum`, but not `pnr` or date; those are in `lpr_adm`. So you join the two on `recnum` to get person, date and procedure together, the same pattern as for diagnoses, see [Understand LPR](understand-lpr-structure.qmd#contact-and-diagnosis-tables).
 
 ```r
-# Step 2A: identify the exposed via SKS codes ----------------------------------
+# Part 2A: identify the exposed via SKS codes ----------------------------------
 # read_register - read a register by name
 library(fastreg)
 # filter, select, group_by, slice, ungroup, bind_rows, mutate
@@ -346,7 +351,7 @@ nrow(exposed)
 ```
 
 Note that `exposed` holds only the operated individuals. The full cohort
-(exposed + comparison group) is built on [Comparison
+(exposed + comparison cohort) is built on [Comparison
 cohort](comparison-cohort.qmd) and saved as `cohort` - and it is `cohort`, not
 `exposed`, that the later pages use as `cohort_pnrs`.
 
@@ -356,7 +361,7 @@ cohort](comparison-cohort.qmd) and saved as `cohort` - and it is `cohort`, not
 <summary>Example B: exposure defined by a hospital diagnosis (ICD-10 codes)</summary>
 
 ```r
-# Step 2B: identify the exposed via ICD diagnosis ------------------------------
+# Part 2B: identify the exposed via ICD diagnosis ------------------------------
 # Same LPR pattern as in Extract from LPR, but without semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE),
 # as the cohort does not yet exist. You query the full population to identify the exposed.
 lpr_diag <- read_register("lpr_diag") %>%
@@ -389,13 +394,13 @@ This example pulls from LPR2 only. Decide which registers your exposure needs (L
 
 </details>
 
-## Step 3 - Exclude prevalent cases {.step-heading}
+## Part 3 - Exclude prevalent cases {.step-heading}
 
 People who already had your outcome before the index date must be excluded,
 otherwise they count as new cases even though they are not. The convention used
 throughout this guide: a diagnosis on or before the index date is prevalent
 (`<=`), and only one after it is an outcome (`>`). This applies to all designs,
-including a prevalence study without a comparison group, so it
+including a prevalence study without a comparison cohort, so it
 belongs here where you build the exposed cohort.
 
 Count how many drop out at each exclusion step, so you can describe the
@@ -406,13 +411,13 @@ N-counting template is in [First extraction](first-extraction.qmd).
 
 ### Code: exclude prevalent cases with a function
 
-If the same check is needed more than once (e.g. also on a comparison group
+If the same check is needed more than once (e.g. also on a comparison cohort
 later, see [Comparison cohort](comparison-cohort.qmd)), wrap the logic in a
 function so the two checks do not drift apart. See [Good coding
 practice](good-coding-practice.qmd).
 
 ```r
-# Step 3: exclude prevalent cases ----------------------------------------------
+# Part 3: exclude prevalent cases ----------------------------------------------
 # hip fracture (example study): S72.0-S72.2, the codes of the case definition
 # "hip-fracture" (version 1) on the Case definitions page, which were
 # validated in a narrower group (see Outcomes). Adapt to your outcome.
@@ -422,7 +427,7 @@ OUTCOME_CODES <- c("S720", "S721", "S722")
 # the exposed), so the same table can be reused for the comparison pool later.
 # get_lpr_diagnoses() is the helper from Extract from LPR: define it first.
 diagnoses <- get_lpr_diagnoses(
-  # everyone in BEF from Step 1, not only the exposed
+  # everyone in BEF from Part 1, not only the exposed
   pnr_vector = demographics$pnr,
   # only the outcome codes are fetched
   icd_codes  = OUTCOME_CODES
@@ -474,14 +479,14 @@ restricted to the exposed as above, and later for the comparison pool (see
 returns everyone with the diagnosis anyway, so it saves a second query against
 the registers.
 
-## Step 4 - Apply the eligibility criteria at index {#step-4 .step-heading}
+## Part 4 - Apply the eligibility criteria at index {#part-4 .step-heading}
 
-Now apply the criteria from Step 1 to the exposed, each on that person's own
+Now apply the criteria from Part 1 to the exposed, each on that person's own
 index date. Apply them one at a time and count, so every exclusion has a number
 in the flow diagram below.
 
 ```r
-# Step 4: eligibility at index -------------------------------------------------
+# Part 4: eligibility at index -------------------------------------------------
 # we choose: adults only - adapt
 MIN_AGE            <- 18
 # we choose: continuous residence before index - adapt
@@ -492,7 +497,7 @@ exposed <- exposed %>%
   left_join(demographics, by = "pnr") %>%
   # death_date; NA = no registered death
   left_join(death, by = "pnr") %>%
-  # the function from Step 1
+  # the function from Part 1
   eligibility_at_index(vnds_ev)
 
 flow <- tibble(step = "Exposed without prevalent outcome", n = nrow(exposed))
@@ -518,7 +523,7 @@ stopifnot(n_distinct(exposed$pnr) == nrow(exposed))
 on the index date is excluded here, and a comparison person who dies on that
 date cannot be drawn either, so the two groups are treated the same.
 
-**Without a comparison group,** this is your study population. Give each row
+**Without a comparison cohort,** this is your study population. Give each row
 an id and save it:
 
 ```r
@@ -536,7 +541,7 @@ cohort](comparison-cohort.qmd#row-id)).
 
 ## Participant flow diagram (STROBE)
 
-The N counts you made in Steps 2 to 4 come together in a STROBE flow
+The N counts you made in Parts 2 to 4 come together in a STROBE flow
 diagram: a figure showing how many people were in from the start, how many
 were excluded at each step and why, and how many ended up in the study
 population. @fig-cohort-flow shows the shape. You put the counts from your
@@ -546,13 +551,13 @@ population. @fig-cohort-flow shows the shape. You put the counts from your
 
 How each step maps to the data:
 
-- **Source population:** `demographics`, `vnds_ev` and `death` from Step 1,
+- **Source population:** `demographics`, `vnds_ev` and `death` from Part 1,
   for everyone in BEF in the study window.
-- **Step 2:** you filter the whole population's LPR data on your exposure
+- **Part 2:** you filter the whole population's LPR data on your exposure
   codes and attach `pnr` + `index_date`. The result is `exposed`.
-- **Step 3:** prevalent cases (people with the outcome on or before their
+- **Part 3:** prevalent cases (people with the outcome on or before their
   index date) are found in the LPR diagnoses and removed.
-- **Step 4:** the eligibility criteria at index, one box per criterion. The
+- **Part 4:** the eligibility criteria at index, one box per criterion. The
   counts are the differences between the rows of `flow`.
 - **Eligible cohort:** `exposed`, ready for [Extract
   variables](extract-variables.qmd). If you build a comparison cohort,
@@ -567,13 +572,13 @@ work out](export.qmd#back-calculation).
 
 ## Next step depends on your design {#what-now-choose-your-design}
 
-- **Prevalence study / cohort without a comparison group:** after this page you
+- **Prevalence study / cohort without a comparison cohort:** after this page you
   are done: you have saved your eligible cohort with an index date. Continue to
   [Extract variables](extract-variables.qmd) and [Assemble and prepare the
   dataset](data-manipulation.qmd).
 - **Cohort study with a comparison cohort:** continue to [Comparison
   cohort](comparison-cohort.qmd), where you build a match pool
-  and risk-set match a comparison group.
+  and risk-set match a comparison cohort.
 - **(Nested) case-control:** continue to [Case-control](case-control.qmd),
   where your "exposed" group above is instead your cases, and you sample controls who were at risk when the case
   had the outcome.

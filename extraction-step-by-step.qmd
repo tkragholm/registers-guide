@@ -28,7 +28,7 @@ send a shopping list and only have what is on the list delivered. Lazy loading
 is the latter: you describe what you want, and only fetch the items at the end
 with `collect()`.
 
-**Step 1 - open the register** as a lazy connection. Pick the way that matches
+**Part 1 - open the register** as a lazy connection. Pick the way that matches
 your project (the rest of the pattern is identical whichever you choose):
 
 ::: {.panel-tabset}
@@ -58,7 +58,7 @@ bef <- open_dataset(
 ```
 :::
 
-**Steps 2-3 - filter, select, then fetch.** `bef` is now a lazy connection (no
+**Parts 2-3 - filter, select, then fetch.** `bef` is now a lazy connection (no
 data has moved). The rest is the same regardless of how you opened it:
 
 ```r
@@ -73,8 +73,8 @@ bef_filtered <- bef %>%
 bef_data <- bef_filtered %>% collect()
 ```
 
-Steps 1 and 2 are instructions only and cost almost no memory. `collect()` in
-step 3 is the only line that moves data.
+Parts 1 and 2 are instructions only and cost almost no memory. `collect()` in
+part 3 is the only line that moves data.
 
 ::: {.callout-note}
 **Why `rename_with(tolower)` as the first step?** Column names in DST (Statistics Denmark) registers
@@ -270,7 +270,7 @@ it.
 <details>
 <summary>Parquet, Arrow and DuckDB: what each one is and when each is used</summary>
 
-You do not need to know these names to use the pattern above, but here is what happens under the hood.
+You do not need to know these names to use the pattern above, but here is what happens inside.
 
 **Parquet** is a file format that stores data *column by column* rather than row by row. If you only want `pnr` and `year`, the computer reads only those two columns - not the rest. That is why it is fast. Getting your registers into parquet is covered on [Parquet and fastreg](parquet-and-fastreg.qmd#convert-sas-to-parquet).
 
@@ -288,7 +288,7 @@ To move an Arrow connection over to DuckDB, pipe through `to_duckdb()` (from the
 bef <- open_dataset("path/to/bef/") %>% to_duckdb()   # now queried by DuckDB
 ```
 
-`read_register()` hands you a DuckDB-backed table already, so this step is built in and you do not call `to_duckdb()` yourself.
+`read_register()` gives you a DuckDB-backed table already, so this step is built in and you do not call `to_duckdb()` yourself.
 
 If you hit an error about an *"unsupported function"* in Arrow, that is the coverage gap: switch to DuckDB with `to_duckdb()`, or `collect()` into R first and do the operation there.
 

@@ -92,7 +92,7 @@ define hypertension differently are not measuring the same variable.
 
 Filter LPR to your cohort and to the time before index, then reduce to one row
 per person per condition. The code below keeps everything on or before the
-index date; add a lower limit if your definition uses a fixed lookback. `read_register()` assumes [fastreg is pointed at your
+[index date](glossary.qmd#index-date); add a lower limit if your definition uses a fixed lookback. `read_register()` assumes [fastreg is pointed at your
 registers](parquet-and-fastreg.qmd#fastreg-paths).
 
 ```r

@@ -114,7 +114,7 @@ raw SAS (a statistics program) files cover the missing years.
 
 In one delivery, the LPR2 (the patient register up to 2019) contact register `lpr_adm` stopped on
 31 December 2018, a full quarter before DST's own LPR2 files end (31 March 2019;
-the regions switched to LPR3 on 2-3 February or 2-3 March 2019).
+the regions switched to [LPR3](glossary.qmd#lpr3) on 2-3 February or 2-3 March 2019).
 Contacts from those three months existed only in the LPR3 tables, so the
 standard LPR3 filter quietly removed them. See [Extract from
 LPR (the National Patient Register)](extract-from-lpr.qmd#lpr3-filter-caveat) for how to check where your LPR2
@@ -160,7 +160,7 @@ read_register("t_psyk_adm") %>%
 ```
 
 In one delivery, the psychiatric LPR2 tables used `v_cpr` instead
-of `pnr` and `k_recnum` / `v_recnum` instead of `recnum`. See [Overview of
+of [`pnr`](glossary.qmd#pnr) and `k_recnum` / `v_recnum` instead of `recnum`. See [Overview of
 registers](register-reference.qmd) for how to rename them only when your
 delivery needs it.
 

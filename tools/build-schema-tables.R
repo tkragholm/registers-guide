@@ -621,7 +621,7 @@ lpr3_pointer <- function(d) {
     ct <- unlist(v$contact_types)
     length(ct) > 0 && !all(c("inpatient", "outpatient", "emergency") %in% ct)
   }, logical(1)))
-  steps <- c("[how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3)",
+  steps <- c("[how to read the LPR3 tables](extract-from-lpr.qmd#part-2-lpr3)",
              "[which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype)",
              if (restricted) paste0("[how to tell an admission from other contacts, which LPR3 ",
                                     "has no field for](understand-lpr-patient-type.qmd#patienttype)"),

@@ -31,13 +31,13 @@ decisions the guide leaves open.
 
   | Protocol element | Target trial | Emulation in registers |
   | ---------------- | ------------ | ---------------------- |
-  | Eligibility | Adults living in Denmark, 2010–2024 | Adults in BEF at the index date; eligibility is applied at index ([Build your study population](build-study-population.qmd#step-4)) |
-  | Treatment strategies | Bariatric surgery, or no bariatric surgery | Surgery: SKS procedure codes in LPR (`lpr_sksopr` to early 2019, `lpr_a_procregistrering` from 2019). No surgery: matched comparators from BEF |
+  | Eligibility | Adults living in Denmark, 2010–2024 | Adults in BEF at the index date; eligibility is applied at index ([Build your study population](build-study-population.qmd#part-4)) |
+  | Treatment strategies | Bariatric surgery, or no bariatric surgery | Surgery: SKS procedure codes in LPR (`lpr_sksopr` to early 2019, `lpr_a_procregistrering` from 2019). No surgery: matched comparison persons from BEF |
   | Assignment | Random | Not random: confounding by age, sex, comorbidity and SES is handled by matching and adjustment, chosen with the [DAG](plan-your-study.qmd#covariates-dag). Obesity, the reason for surgery, is not measured ([below](#example-comparison)) |
-  | Time zero | The day of assignment | The date of surgery (index date). Each comparator gets the index date of the operated patient it is matched to |
+  | Time zero | The day of assignment | The date of surgery (index date). Each comparison person gets the index date of the operated patient it is matched to |
   | Outcome | Hip fracture | First contact with `DS720`, `DS721` or `DS722` in LPR after the index date |
   | End of follow-up | Hip fracture, death, emigration or end of the study | First of hip fracture (LPR), death (DOD), emigration (VNDS) and 31 December 2024 |
-  | Causal contrast | Fixed in the protocol, for example the effect of being assigned to surgery | Open: decide what happens to a comparator who has surgery later ([Comparison cohort](plan-your-study.qmd#comparator-cohort)) |
+  | Causal contrast | Fixed in the protocol, for example the effect of being assigned to surgery | Open: decide what happens to a comparison person who has surgery later ([Comparison cohort](plan-your-study.qmd#comparison-cohort)) |
   | Analysis | Fixed in the protocol | Open: chosen from the estimand in [Choosing an analysis](choosing-analysis.qmd#estimand) |
 
 The part that goes wrong most often is **time zero**, the start of follow-up.
@@ -45,7 +45,7 @@ In a trial, three things happen on the same day: the person is found eligible,
 is assigned to a treatment, and starts being followed. In a register study you
 choose that day yourself, so make it the same day for all three. In this guide
 that day is the index date. Eligibility at index is applied in [Build your
-study population](build-study-population.qmd#step-4).
+study population](build-study-population.qmd#part-4).
 
 ## The example's outcome: hip fracture codes {#hip-fracture-codes}
 
@@ -66,7 +66,7 @@ says how, and gives a sensitivity analysis closer to it.
 
 A trial of bariatric surgery would enrol people who could be offered the
 operation, that is, people with severe obesity. The example instead takes all
-adults in Denmark as eligible and draws the comparators from BEF, matched on
+adults in Denmark as eligible and draws the comparison persons from BEF, matched on
 age and sex. The two groups then differ in obesity, the reason for the
 surgery, and body mass index (BMI) is itself associated with hip fracture. In
 a meta-analysis of cohort studies, women with a BMI of 35 or more had a lower
@@ -90,7 +90,7 @@ obesity (ICD-10 E66, `DE66` in LPR). These rows of the protocol change:
   | Protocol element | Target trial | Emulation in registers |
   | ---------------- | ------------ | ---------------------- |
   | Eligibility | Adults with severe obesity, no earlier bariatric surgery and no earlier hip fracture, 2010–2024 | Adults in BEF at the index date with an obesity diagnosis (`DE66`) in LPR, by the same rule in both groups |
-  | Treatment strategies | Bariatric surgery, or no bariatric surgery | Surgery: SKS procedure codes in LPR, as above. No surgery: matched comparators with an obesity diagnosis and no surgery by the index date |
+  | Treatment strategies | Bariatric surgery, or no bariatric surgery | Surgery: SKS procedure codes in LPR, as above. No surgery: matched comparison persons with an obesity diagnosis and no surgery by the index date |
   | Assignment | Random | Not random: matching on age, sex and calendar time, and adjustment as above. How severe the obesity is remains unmeasured |
 
 This design has its own limits:
@@ -100,7 +100,7 @@ This design has its own limits:
   25 or more, but only 11% of patients with a recorded BMI of 25 or more had
   the diagnosis ([Gribsholt et al.
   2019](https://doi.org/10.2147/CLEP.S214909), *Clin Epidemiol*). The
-  comparators are people whose obesity reached a hospital and was coded, and
+  comparison persons are people whose obesity reached a hospital and was coded, and
   the estimate applies to people like them.
 - **The groups can still differ in BMI**, since it is not measured.
 - **Decide when the diagnosis must be recorded** relative to the index date,
@@ -108,7 +108,7 @@ This design has its own limits:
 
 In the code, the change is one more date per person: the first obesity
 diagnosis, found with `get_lpr_diagnoses()` as the outcome is in [Build your
-study population](build-study-population.qmd), Step 3. The exposed must meet
+study population](build-study-population.qmd), Part 3. The exposed must meet
 the rule at their index date, and the comparison pool keeps only people who
 meet it at the index date they are assigned ([Comparison
 cohort](comparison-cohort-alternatives.qmd#example-comparison-group)). The rest of the
@@ -121,10 +121,10 @@ If yes:
   drop the last sentence of the Assignment row.
 - Plan your study, six-question table, "Who is my population?": "Adults with a hospital
   diagnosis of obesity (ICD-10 E66), 2010–2024".
-- Plan your study, section 5 overview: "Matched comparators with an obesity diagnosis (LPR),
+- Plan your study, section 5 overview: "Matched comparison persons with an obesity diagnosis (LPR),
   drawn from BEF".
-- Build your study population: add the obesity date to Step 2 and the rule to
-  Step 4; Comparison cohort: use the fragment in
+- Build your study population: add the obesity date to Part 2 and the rule to
+  Part 4; Comparison cohort: use the fragment in
   comparison-cohort-alternatives.qmd#example-comparison-group in the main
   code, Route A and Route B.
 - DAG: add Obesity -> Surgery and Obesity -> HipFracture; the adjustment set
@@ -173,7 +173,7 @@ The fix is to align time zero: eligibility, exposure assignment and start of
 follow-up must coincide.
 
 - **Risk-set (incidence-density) matching:** start each person's follow-up at
-  the moment they become exposed, and assign each comparator the *same* index
+  the moment they become exposed, and assign each comparison person the *same* index
   date (the core rule in [Comparison cohort](comparison-cohort.qmd)).
 - **Treat exposure as time-varying:** the person contributes *unexposed*
   person-time until surgery, then *exposed* time after - never exposed time

@@ -120,7 +120,7 @@ library(dplyr)
 # which variables are missing TOGETHER? (patterns), not just how much
 md.pattern(df)
 
-# Step 1: fill in the gaps (impute) --------------------------------------------
+# Part 1: fill in the gaps (impute) --------------------------------------------
 # mice() builds the IMPUTATION model and makes m complete datasets. By default it uses
 # ALL columns in the data to predict each variable with gaps - so first keep only the
 # model variables plus a few auxiliary variables that predict the gaps. pnr, dates and
@@ -135,12 +135,12 @@ df_imp <- df %>% select(outcome, exposure, age, sex, education_cat, income_cat)
 # seed = fixed number => reproducible (same idea as in matching)
 imp <- mice(df_imp, m = 20, seed = 123)
 
-# Step 2: run YOUR analysis on each completed dataset --------------------------
+# Part 2: run YOUR analysis on each completed dataset --------------------------
 # Here YOU choose the ANALYSIS model (your research question): which variables go in is
 # set in glm() - not in mice(). with() runs the same glm() on EACH of the 20 datasets.
 fit <- with(imp, glm(outcome ~ exposure + age, family = binomial))
 
-# Step 3: combine the results into one -----------------------------------------
+# Part 3: combine the results into one -----------------------------------------
 # combine the 20 estimates into one result (Rubin's rules, see below)
 pool(fit) %>% summary()
 

@@ -19,9 +19,9 @@ Before you can analyse, you need to:
    format with many rows per person)
 2. Assemble them into **one analysis-ready dataset** with `left_join()`
 
-That is what this step is about. The technique for step 1 is either
+That is what this step is about. The technique for the first is either
 `group_by() + slice()` or `pivot_wider()` - the choice depends on what you want
-out of the register. Step 2 is a `left_join()` onto the cohort, so everyone in
+out of the register. The second is a `left_join()` onto the cohort, so everyone in
 the cohort is kept.
 
 ## What is an analysis-ready dataset?

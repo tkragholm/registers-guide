@@ -241,7 +241,7 @@ NAs"). `is.na(x)` returns `TRUE` for NA values and `FALSE` for everything else.
 
 **When is NA a problem?** It depends on *which* column is missing:
 
-- **NA in a key variable** (index date, pnr, outcome) is serious - these persons
+- **NA in a key variable** ([index date](glossary.qmd#index-date), [`pnr`](glossary.qmd#pnr), outcome) is serious - these persons
   cannot be correctly included in the analysis, and you must decide whether to
   exclude them.
 - **NA in a covariate** (e.g. income) can often be handled - e.g. with a
@@ -387,4 +387,4 @@ population](build-study-population.qmd).
   `left_join()` and more
 - [`dataReporter`](packages-overview.qmd#datareporter-automatic-data-quality-report):
   automatically generates an HTML report of all columns (distribution,
-  missingness, outliers). Confirmed on DST.
+  missingness, outliers). Confirmed on DST (Statistics Denmark).

@@ -7,10 +7,10 @@ description: "Match a comparison cohort in Danish registers with a manual risk-s
 ---
 
 Use this page when `heaven::exposureMatch()` cannot express the matching you
-need, or is not available on your project. The loop here is Route B of Step 3
+need, or is not available on your project. The loop here is Route B of Part 3
 on [Comparison cohort](comparison-cohort.qmd), where Route A uses
 `exposureMatch()`. It starts from `exposed` and
-`pool` from Steps 1 and 2 of that page, and you go back to its Step 4 when the
+`pool` from Parts 1 and 2 of that page, and you go back to its Part 4 when the
 loop has run.
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
@@ -20,14 +20,14 @@ loop has run.
 `exposureMatch()` handles a great deal itself: it matches exactly
 on `terms`, and via `case.index` + `end.followup` it handles the risk-set time
 dimension - who was still at risk at the case's index. `end.followup` is
-the date a person stops being eligible as a control (death, emigration,
+the date a person stops being eligible as a comparison person (death, emigration,
 own exposure, i.e. crossover, or outcome), so the function handles crossover and
 competing risks. Time-dependent comorbidities can be matched with `date.terms`.
 Only quite unusual criteria require the manual loop.
 
 ## Route B: manual risk-set loop {#route-b}
 
-The loop also shows what `exposureMatch()` does under the hood. The manual loop gives full control, but you handle every step yourself, so there are more places it can go wrong; Route A is the safer starting point. Route B is needed when Route A cannot express what you need, e.g.:
+The loop also shows what `exposureMatch()` does inside. The manual loop gives full control, but you handle every step yourself, so there are more places it can go wrong; Route A is the safer starting point. Route B is needed when Route A cannot express what you need, e.g.:
 
 - **Interval / caliper matching:** `exposureMatch()` only matches exactly on fixed factor variables (e.g. same birth year). If you want to match within an interval around the case's value - e.g. birth year ±1, age ±2 years or BMI (body mass index) ±5 - that cannot be written as exact matching, so you have to loop yourself. (You can put e.g. age into groups and match exactly on the group in Route A; only a rolling ± around each case's value needs the loop.)
 - **Matching criteria computed relative to the case:** criteria that `date.terms`/`duration.terms` cannot express.
@@ -39,7 +39,7 @@ For standard register matching (sex, birth year, calendar time, alive/resident/o
 **Chronological order.** We sort the exposed by index date (`arrange(index_date)`), so the earliest-exposed person gets comparison persons first. This mirrors the real time sequence: each exposed person is matched against those who were at risk on exactly its index date. With replacement (the default) the order does not change who can be drawn; it only matters with `WITHOUT_REPLACEMENT = TRUE`, where the earliest exposed use up candidates first - which is why chronological sampling without replacement can fail to fill the ratio ([Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456)).
 
 ```r
-# Step 3 (Route B): manual risk-set loop ---------------------------------------
+# Part 3 (Route B): manual risk-set loop ---------------------------------------
 # fixed seed => reproducible sampling
 set.seed(20260620)
 # earliest exposed first (chronological)
@@ -58,7 +58,7 @@ for (i in seq_len(nrow(exp_sorted))) {
   # integer age at index
   age <- floor(as.numeric(idx - exp_sorted$foed_dag[i]) / 365.25)
 
-  # find possible controls in the pool
+  # find possible comparison persons in the pool
   eligible <- pool %>%
     # same sex
     filter(sex == exp_sorted$sex[i]) %>%
@@ -70,7 +70,7 @@ for (i in seq_len(nrow(exp_sorted))) {
     filter(is.na(first_outcome_date) | first_outcome_date >  idx) %>%
     # not already used (only without replacement)
     filter(!WITHOUT_REPLACEMENT | !pnr %in% used) %>%
-    # controls are assigned the case's index date
+    # comparison persons are assigned the case's index date
     mutate(index_date = idx) %>%
     # the same function as for the exposed
     eligibility_at_index(vnds_ev) %>%
@@ -83,13 +83,13 @@ for (i in seq_len(nrow(exp_sorted))) {
   if (n == 0L) next
 
   chosen <- eligible %>%
-    # draw n random controls
+    # draw n random comparison persons
     slice_sample(n = n) %>%
     mutate(
-      # bind the controls to this case (matched set)
+      # bind the comparison persons to this case (matched set)
       match_id       = exp_sorted$pnr[i],
       crossover_date = if_else(!is.na(exposure_date) & exposure_date > idx,
-                               # censoring date if the control is later exposed
+                               # censoring date if the comparison person is later exposed
                                exposure_date, as.Date(NA))
     )
   # store this matched set
@@ -131,16 +131,16 @@ Only with `WITHOUT_REPLACEMENT = TRUE`: remove the chosen ones from their strata
 ## Assemble the cohort {#assemble}
 
 Route A assembles `cohort` at the end of its code. With the manual loop you
-put the exposed and the comparison group together yourself:
+put the exposed and the comparison cohort together yourself:
 
 ```r
 cohort <- bind_rows(
   # exposed = 1: the exposed; match_id = own pnr (their matched set)
   exposed %>% mutate(exposed = 1L, match_id = pnr),
-  # exposed = 0: the comparison group
+  # exposed = 0: the comparison cohort
   comparison_group %>% mutate(exposed = 0L)
 )
 ```
 
-Then go on with [Step 4](comparison-cohort.qmd#step-4---assemble-validate-and-save)
+Then go on with [Part 4](comparison-cohort.qmd#part-4---assemble-validate-and-save)
 on Comparison cohort: compute age, check the result and save it.

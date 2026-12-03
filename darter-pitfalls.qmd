@@ -21,7 +21,7 @@ file.info("E:/workdata/708421/cleaned-data/parquet-registers/bef/")$mtime
 
 Check each register you use against your study period with the general
 [coverage check](https://registerguide.org/delivery-check.html#check-coverage). If a register stops too
-early, exposed people and comparators whose events fall after its end date look
+early, exposed people and comparison persons whose events fall after its end date look
 like nothing happened to them, which affects censoring and matching with no
 error message.
 
@@ -81,7 +81,7 @@ library(fastreg)
 # summarise, filter, mutate, semi_join, pull
 library(dplyr)
 
-# 1. Where does DARTER's own LPR2 delivery actually stop? This decides which
+# Part 1. Where does DARTER's own LPR2 delivery actually stop? This decides which
 # LPR2-tagged rows in lpr_a_kontakt are genuine duplicates (already in
 # lpr_adm) versus genuinely missing from lpr_adm (the gap to recover).
 lpr_adm_last_date <- read_register("lpr_adm") %>%
@@ -95,7 +95,7 @@ lpr_adm_last_date <- read_register("lpr_adm") %>%
 # on DST (see DST pitfall 4). The cut-off is midnight after lpr_adm's last day.
 lpr2_cutoff <- as.POSIXct(lpr_adm_last_date + 1, tz = "UTC")
 
-# 2. Contacts: read_register() does not resolve lpr_a_kontakt on DARTER yet -
+# Part 2. Contacts: read_register() does not resolve lpr_a_kontakt on DARTER yet -
 # use read_parquet_dataset() with the full path as a temporary workaround
 # (see Parquet and fastreg). This is expected to be fixed soon; once
 # read_register("lpr_a_kontakt") resolves, switch back to it. Drop all of
@@ -109,11 +109,11 @@ lpr3_k <- read_parquet_dataset("E:/workdata/708421/cleaned-data/parquet-register
   # drop only the LPR2 rows lpr_adm already has
   filter(!(lprindberetningssystem == "LPR2" & kont_starttidspunkt < lpr2_cutoff))
 
-# 3. Diagnoses: same temporary read_parquet_dataset() workaround as step 2 -
+# Part 3. Diagnoses: same temporary read_parquet_dataset() workaround as part 2 -
 # switch back to read_register("lpr_a_diagnose") once it resolves on DARTER.
 # This table carries no date of its own (unlike kontakt), so it cannot
-# repeat step 2's date logic directly. Instead, keep only the diagnosis
-# rows that belong to a contact step 2 already decided to keep, matched on
+# repeat part 2's date logic directly. Instead, keep only the diagnosis
+# rows that belong to a contact part 2 already decided to keep, matched on
 # dw_ek_kontakt. Filtering this table to "LPR3" only would silently drop
 # the diagnosis codes for the recovered gap-window LPR2 contacts, making
 # them look like contacts with no diagnosis at all - that is the actual
@@ -128,11 +128,11 @@ lpr3_d <- read_parquet_dataset("E:/workdata/708421/cleaned-data/parquet-register
 ```
 
 The 2017-2018 LPR2-tagged rows stay excluded in both tables (their
-`kont_starttidspunkt` is before `lpr2_cutoff`, so step 2's `filter()` removes
-them, and step 3 only keeps what step 2 kept) - only the January-March 2019
+`kont_starttidspunkt` is before `lpr2_cutoff`, so part 2's `filter()` removes
+them, and part 3 only keeps what part 2 kept) - only the January-March 2019
 gap gets pulled back in, diagnosis codes included. This is also
 self-correcting: once an updated delivery lands and `lpr_adm_last_date`
-reaches 31 March 2019, step 2's `LPR2` branch stops matching anything and
+reaches 31 March 2019, part 2's `LPR2` branch stops matching anything and
 both tables quietly become equivalent to `lprindberetningssystem == "LPR3"`
 again - no need to remember to remove this code later.
 

@@ -62,7 +62,7 @@ Health Data Authority. What to know before using it is in [Hospital medication
 child.** Prescriptions for children were issued in the mother's name until
 1996, and in the child's own name after that ([Pottegård et al.
 2017](https://doi.org/10.1093/ije/dyw213)). If your cohort includes children
-with drug exposure in those years, filtering LMDB by the child's own `pnr`
+with drug exposure in those years, filtering LMDB by the child's own [`pnr`](glossary.qmd#pnr)
 misses those prescriptions without any error: they are in the register, but
 under another person's `pnr`. The source gives no exact date in 1996, so the
 cautious choice is to treat a child's dispensings as reliable from 1997.
@@ -82,7 +82,7 @@ dispensings, and the role is decided by where `eksd` falls relative to
   | **Outcome** (new treatment)            | `eksd > index_date`                           | First `eksd` after index                       | [Outcomes](outcomes.qmd)              |
   | **Time-varying** (on/off treatment)    | Changes during follow-up                      | Start/stop format                              | [Time-varying](time-varying.qmd)      |
 
-If the first dispensing defines the index date, require a period before it
+If the first dispensing defines the [index date](glossary.qmd#index-date), require a period before it
 with no dispensing of the drug (a washout). Otherwise people who have been on
 the drug for years enter as new users. LMDB starts in 1995, so nobody has a
 washout that reaches further back than that.
@@ -327,7 +327,7 @@ characters, `A10BA` is five.
 
 **All codes the same length.** Cut `atc` down to that length, then keep the rows
 whose result is on your list. `semi_join()` does the "is it on my list" part.
-`filter(substr(atc, 1, 3) %in% my_codes)` reads more naturally, but on
+`filter(substr(atc, 1, 3) %in% my_codes)` is easier to read, but on
 `read_register()` from fastreg 0.14.1, the version on CRAN, `%in%` on a text
 column stops with the error "filter pushdown ... not supported yet" (see
 [Extract from LPR](extract-from-lpr.qmd#before-you-run)):
@@ -368,7 +368,7 @@ version, so it is never wrong.
 ::: {.callout-note collapse="true" title="Does it save memory to filter on `atc2` first? (No)"}
 It is a reasonable thing to wonder, since `atc2` is the short column, but the
 filter runs before anything is loaded: nothing reaches your memory until `collect()`, and what
-lands there is the rows that survived, which are the same rows either way.
+is loaded is the rows that survived, which are the same rows either way.
 `substr(atc, 1, 3)` gives you exactly what `atc2` contains, so the two are the
 same query.
 

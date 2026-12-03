@@ -27,7 +27,7 @@ must be installed in your R environment on DST (Statistics Denmark).
 You need two things per person: **follow-up time** (how long the person was
 followed) and **event status** (whether the event/outcome occurred in that time:
 1 = yes, 0 = censored, i.e. not seen during follow-up). Follow-up time is **stop
-date minus index date**, where the stop date is the first of outcome, death,
+date minus [index date](glossary.qmd#index-date)**, where the stop date is the first of outcome, death,
 emigration or end of study; see [Follow-up and
 censoring](follow-up.qmd#follow-up-time) for the construction itself.
 
@@ -280,7 +280,7 @@ censoring does not matter - what matters is that the censored level is listed
 **Instead of Kaplan-Meier**, use the **cumulative incidence function** (CIF,
 also called Aalen-Johansen). It allocates people correctly across the competing
 outcomes, so death no longer "steals" risk from the outcome. (This is about the
-*curve*; the regression itself is still done with Cox, see step 3.)
+*curve*; the regression itself is still done with Cox, see section 3.)
 
 ```r
 # Surv(time, status) with the factor status -> cumulative incidence for EACH event type:
@@ -345,7 +345,7 @@ The usual way is standardisation, also called the g-formula: fit a model for
 the outcome, predict every person's risk once as if exposed and once as if
 unexposed, and average each over everyone ([Hernán & Robins, *What If*,
 chapter 13](https://miguelhernan.org/whatifbook)). With death as a competing
-event, the outcome model is the pair of cause-specific Cox models from step 3,
+event, the outcome model is the pair of cause-specific Cox models from section 3,
 one for the outcome and one for death, because the risk of the outcome depends
 on both. `CSC()` from `riskRegression` fits the pair, and `ate()` does the
 standardisation ([Ozenne et al. 2020](https://doi.org/10.1002/bimj.201800298),
@@ -388,7 +388,7 @@ summary(risk, short = TRUE, type = c("meanRisk", "diffRisk"))
 Read the output as: the 5-year risk of the outcome had everyone in the cohort
 been exposed, the same had nobody been exposed, and the difference between
 them. That is the effect in the population of the dataset. In a matched
-comparison cohort that is the exposed and their comparators, so it describes
+comparison cohort that is the exposed and their comparison persons, so it describes
 people like the exposed.
 
 - **Every covariate needs a value.** Rows with a missing covariate drop out of
@@ -396,7 +396,7 @@ people like the exposed.
   missing values first ([Missing data](missing-data.qmd)).
 - **The confidence intervals treat rows as independent people.** If the same
   person is in the data more than once (matching with replacement, or a
-  comparator who later becomes exposed), bootstrap persons, not rows, as in
+  comparison person who later becomes exposed), bootstrap persons, not rows, as in
   [IP weighting](weighting-iptw.qmd#weighted-risk).
 - **The estimate is only as good as the two Cox models.** Check proportional
   hazards as above, and model age flexibly if its effect is not linear.

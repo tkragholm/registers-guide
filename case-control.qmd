@@ -4,12 +4,15 @@ subtitle: "Sample risk-set controls for your cases with heaven::incidenceMatch()
 date: last-modified
 pagetitle: "Nested case-control in Danish registers"
 description: "Sample controls for a nested case-control study in Danish registers with incidence-density sampling, using heaven::incidenceMatch() or Epi::ccwc() in R."
+moved:
+  step-1---build-the-dataset-for-matching: case-control.qmd#part-1---build-the-dataset-for-matching
+  step-2---sample-controls: case-control.qmd#part-2---sample-controls
 ---
 
 Use this page when your study is a nested case-control study inside the
 register population. It comes after [Build your study
 population](build-study-population.qmd), and it reuses the person table built
-on [Comparison cohort](comparison-cohort.qmd), so you need Steps 1 and 2 there
+on [Comparison cohort](comparison-cohort.qmd), so you need Parts 1 and 2 there
 even though you will not match a comparison cohort. The group you identified is
 here your cases (those who developed the outcome), and their index date is the
 outcome date. For each case you sample controls: people without the outcome who
@@ -51,12 +54,12 @@ cohort](comparison-cohort.qmd) - only the "event" has changed: here it is
 the outcome (case), not an exposure. So this page also reuses the person table
 from there.
 
-## Step 1 - Build the dataset for matching {.step-heading}
+## Part 1 - Build the dataset for matching {.step-heading}
 
 Identifying cases and excluding prevalent cases are done on [Build your study
 population](build-study-population.qmd). Here you need one row per person and residence spell, with matching variables and the dates eligibility
 depends on. Reuse the `pool` from [Comparison cohort, Step
-2](comparison-cohort.qmd#step-2---build-the-comparison-pool) (demographics +
+2](comparison-cohort.qmd#part-2---build-the-comparison-pool) (demographics +
 death date + first outcome date), and `demographics` and the migration events
 `vnds_ev` from [Build your study
 population](build-study-population.qmd#eligibility-function), for the residence
@@ -71,8 +74,8 @@ spells. For case-control, though:
 - **Who is a case, and when:** the outcome date is the index date.
 
 ```r
-# Step 1: build the dataset for matching ---------------------------------------
-# 'pool' = one row per person from Comparison cohort, Step 2 (pnr, foed_dag, sex, birth_year,
+# Part 1: build the dataset for matching ---------------------------------------
+# 'pool' = one row per person from Comparison cohort, Part 2 (pnr, foed_dag, sex, birth_year,
 #          death_date, first_outcome_date); 'vnds_ev' = all migration events,
 #          'demographics' = one row per person, and MIN_AGE and MIN_YEARS_RESIDENT,
 #          all from Build your study population.
@@ -126,7 +129,7 @@ all_persons <- pool %>%
   filter(entry < end_fu)
 ```
 
-## Step 2 - Sample controls {.step-heading}
+## Part 2 - Sample controls {.step-heading}
 
 Two routes. Both do incidence-density sampling; pick one.
 
@@ -134,7 +137,7 @@ Two routes. Both do incidence-density sampling; pick one.
 [Comparison cohort](comparison-cohort.qmd), but the "event" is the outcome.
 
 ```r
-# Step 2 (Route A): sample with incidenceMatch() -------------------------------
+# Part 2 (Route A): sample with incidenceMatch() -------------------------------
 library(heaven)   # incidenceMatch
 
 # Argument (left of =) <- value we set (usually a column name in quotes)
@@ -145,7 +148,7 @@ matched <- incidenceMatch(
   event        = "case",
   # matching variables (exact match; factor/character)
   terms        = c("sex", "birth_year"),
-  # the dataset from Step 1
+  # the dataset from Part 1
   data         = all_persons,
   # controls per case
   n.controls   = 5,
@@ -169,15 +172,15 @@ exit times; not counter-matching). Confirm arguments with `?Epi::ccwc`.
 <summary>Route B code: sample with Epi::ccwc() instead of heaven</summary>
 
 ```r
-# Step 2 (Route B): sample with Epi::ccwc() ------------------------------------
+# Part 2 (Route B): sample with Epi::ccwc() ------------------------------------
 # ccwc - case-control within cohort
 library(Epi)
 
 cohort <- all_persons %>%
   mutate(
-    # each row's own entry date (from Step 1)
+    # each row's own entry date (from Part 1)
     entry = entry,
-    # exit time = end of risk time (from Step 1)
+    # exit time = end of risk time (from Part 1)
     exit  = end_fu,
     # 1 if the person is a case at exit (0 if outcome after STUDY_END)
     fail  = case
@@ -227,7 +230,7 @@ the case and its controls. The matched-set id is called `case.id` (Route A) or
 ## Next step: extract exposure and covariates {#what-now}
 
 You have a matched dataset (cases + controls) with a matched-set id (`case.id`
-or `Set`). Use `pnr` to extract exposure and covariates for everyone in the
+or `Set`). Use [`pnr`](glossary.qmd#pnr) to extract exposure and covariates for everyone in the
 dataset:
 
 ```r
