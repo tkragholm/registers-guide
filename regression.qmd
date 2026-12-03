@@ -46,7 +46,7 @@ continuous, for example age, or categorical, for example sex.
 several model types, chosen with the `family` argument. Here `binomial` means
 logistic. `clogit()` is a "conditional" version of logistic regression that
 accounts for the matching. `gtsummary::tbl_regression()` shows the result as a
-publication-ready table.
+table.
 
 Each model also rests on some **assumptions**. They are noted with each model
 below, together with how to check them. If they do not hold, the estimates can
@@ -79,13 +79,17 @@ model <- glm(
 
 # pass the model on to a table
 model %>%
-  # exponentiate = TRUE -> odds ratios (OR)
-  tbl_regression(exponentiate = TRUE)
+  # exponentiate = TRUE -> odds ratios (OR); include = exposure -> no covariate rows
+  tbl_regression(exponentiate = TRUE, include = exposure)
 ```
 
 - `family = binomial` makes it logistic regression.
 - `exponentiate = TRUE` shows **odds ratios** (OR) instead of log-odds
   coefficients.
+- `include = exposure` shows the exposure only. The covariates' odds ratios
+  are not effects of those variables, and printing them invites that reading
+  (the Table 2 fallacy, see [Figures](figures.qmd#forest-plot)). The tables on
+  this page and on [Time-to-event](time-to-event.qmd) do the same.
 
 **Assumptions:** the observations are independent, and continuous variables are
 linearly related to the **log-odds**. Independent means one row per person.
@@ -104,8 +108,8 @@ could have the outcome, use [Cox](time-to-event.qmd) or
 # bmi stands for any continuous outcome. The example analysis dataset has
 # none, so replace it with your own column.
 lm(bmi ~ exposure + age + sex, data = df) %>% # linear model for a continuous outcome
-  # coefficients (no exponentiation)
-  tbl_regression()
+  # coefficients (no exponentiation), exposure only
+  tbl_regression(include = exposure)
 ```
 
 **Assumptions:** a linear relationship, constant variance (homoscedasticity),
@@ -129,8 +133,8 @@ clogit(
   data = cc
 # cc = your case-control dataset (from the Case-control page)
 ) %>%
-  # -> odds ratios
-  tbl_regression(exponentiate = TRUE)
+  # -> odds ratios, exposure only
+  tbl_regression(exponentiate = TRUE, include = exposure)
 ```
 
 - `strata(match_id)` tells the model which rows belong to the same matched set
@@ -168,8 +172,8 @@ model <- glm(
 )
 
 model %>%
-  # OR for each term, including the interaction term
-  tbl_regression(exponentiate = TRUE)
+  # OR of the exposure and of the interaction term
+  tbl_regression(exponentiate = TRUE, include = c(exposure, "exposure:sex"))
 ```
 
 - `exposure * sex` means "both variables plus their interplay". You read off the

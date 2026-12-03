@@ -191,7 +191,7 @@ The key parts:
   (e.g. age at index), replace `prop` with `mean(variable)` and `se` with
   `sd(variable) / sqrt(n)`. The rest of the figure is the same.
 
-## Forest plot (estimates with 95% CI)
+## Forest plot (estimates with 95% CI) {#forest-plot}
 
 A **forest plot** shows several effect estimates (hazard ratios or odds ratios)
 side by side with their confidence intervals and a vertical reference line at 1
