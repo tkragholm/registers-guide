@@ -1,0 +1,174 @@
+---
+title: "Functions: dates, numbers and loops"
+subtitle: "Convert and compare dates, handle missing values and random draws, and loop over lists"
+date: last-modified
+pagetitle: "R functions: dates, as.Date, difftime, pmin, set.seed and lists"
+description: "Plain-language guide to as.Date, ymd, year, difftime, pmin, is.na, set.seed, split and seq_len for register data."
+toc-depth: 3
+---
+
+Use this page when you need to know what a date, number or loop function in the
+guide does. It covers `as.Date()`, `ymd()`, `year()`, `difftime()`, `pmin()`,
+`set.seed()`, `split()` and the other small functions the matching code uses.
+The other function pages are listed on [Functions:
+overview](function-guide.qmd).
+
+{{< include /includes/_code-status.qmd >}}
+
+## Numbers and dates {#numbers-and-dates}
+
+### `as.Date(x)`
+
+**What it does:** converts text or datetime to a simple date object.
+
+DST stores some date-times as `"2021-03-15 14:32:00"`. `as.Date()` removes the
+time parts and gives a clean calendar date. Use it **after** `collect()`, when
+the data are in R - see [DST pitfall
+4](dst-pitfalls.qmd#4-date-columns-are-not-always-in-date-format) for why.
+
+```r {.fragment}
+# "2021-03-15 14:32:00" -> 2021-03-15 (after collect())
+as.Date(kont_starttidspunkt)
+```
+
+### `ymd(x)` / `dmy(x)` (from `lubridate`)
+
+**What it does:** reads dates that are *not* in ISO form (`"2021-03-15"`).
+Without a `format`, `as.Date()` expects the year first, and it does not stop on
+a day-first date: `as.Date("15/03/2021")` silently gives `0015-03-20`. The
+lubridate parsers take the order from the name (`ymd` = year-month-day, `dmy` =
+day-month-year, `mdy` = month-day-year).
+
+```r
+# year-month-day -> 2021-03-15
+ymd("2021-03-15")
+# day-month-year -> 2021-03-15  (as.Date() gives 0015-03-20)
+dmy("15/03/2021")
+```
+
+### `year(date)` (from `lubridate`)
+
+**What it does:** extracts the year from a date.
+
+```r {.fragment}
+year(surgery_date) # 2021-03-15 -> 2021
+```
+
+Use it after `collect()`, on data that is in R. On a lazy table the database
+has to translate `year()`, and depending on your fastreg version and backend
+that can stop with an error. If you need years before `collect()`, count or
+filter on the date column itself, and take the year in R afterwards.
+
+### `difftime(date1, date2, units = "days")`
+
+**What it does:** calculates the difference between two dates.
+
+```r {.fragment}
+# age at surgery in years
+as.numeric(difftime(surgery_date, foed_dag, units = "days")) / 365.25
+```
+
+### `min(x, na.rm = TRUE)` / `max(x, na.rm = TRUE)`
+
+**What it does:** finds the smallest/largest element in a vector and ignores
+`NA`.
+
+```r {.fragment}
+# earliest contact date per person
+summarise(first_date = min(date_contact, na.rm = TRUE))
+```
+
+### `pmin(x, y)` / `pmax(x, y)`
+
+**What it does:** compares two vectors position by position and returns the
+smallest/largest for each element.
+
+**Analogy:** Imagine two lists of dates - date of death and study end date.
+`pmin(death_date, study_end)` selects for each person what came first.
+
+```r {.fragment}
+# censoring date: either death date or study end date (na.rm: NA death = alive)
+pmin(death_date, as.Date("2024-12-31"), na.rm = TRUE)
+```
+
+The functions on this page are the building blocks. The concrete date tasks are shown
+where they belong in the workflow:
+
+- **Age at index** (`/365.25`, leap years): [Comparison
+  cohort](comparison-cohort.qmd)
+- **Baseline year for annual registers** (`year(index_date) - 1`):
+  [Socioeconomic variables](socioeconomic-variables.qmd)
+- **SAS integer dates** (`origin = "1960-01-01"`): [Pitfalls on
+  DST](dst-pitfalls.qmd)
+- **Follow-up time and event variable** (`pmin()`):
+  [Follow-up and censoring](follow-up.qmd#follow-up-time)
+- **Start/stop format** (time-varying covariate): [Time-varying
+  variables](time-varying.qmd)
+
+### `as.integer(x)` / `1L` {#as.integer-x-1l}
+
+**What it does:** converts to integer.
+
+The `L` suffix (e.g. `1L`, `0L`) specifies that it is an integer rather than a
+decimal. Flag columns are stored as integers (`1L`/`0L`) to save memory.
+
+### `is.na(x)`
+
+**What it does:** returns `TRUE` for `NA` values (missing values).
+
+```r {.fragment}
+# remove rows without person ID
+filter(!is.na(pnr))
+# remove rows without hip fracture date
+filter(!is.na(date_hip_fracture))
+```
+
+### `set.seed(n)`
+
+**What it does:** fixes the starting point for random number generation.
+
+**Analogy:** Imagine shuffling a deck of cards. Without `set.seed()` you will
+shuffle differently every time. With `set.seed(42)` you always shuffle in the
+same way - and can thus reproduce your results exactly. Always call it before
+matching loops to ensure reproducibility.
+
+```r
+# fix random seed for reproducibility
+set.seed(42)
+# always selects the same 5 random pnr's
+sample(pool_pnrs, size = 5)
+```
+
+### `sample(x, size)`
+
+**What it does:** draws random elements from a vector.
+
+Used in matching logic to select random control persons from a pool.
+
+## Lists and loops
+
+### `split(df, group_vector)` {#splitdf-group_vector}
+
+**What it does:** splits a data frame into a list of sub-data-frames, one per
+unique group.
+
+**Analogy:** Imagine sorting patient records into piles by year and sex.
+`split(pool, paste(koen, birth_year, sep = "_"))` gives you one pile per
+combination, so the matching code can work quickly within one pile at a time.
+
+### `vector("list", n)`
+
+**What it does:** creates an empty list with space for `n` elements.
+
+Pre-allocation is faster than letting R expand the list one element at a time in
+a loop.
+
+### `seq_len(n)` {#seq_lenn}
+
+**What it does:** generates the sequence 1, 2, ..., n.
+
+Safer than `1:n` in loops, because it handles the case `n = 0` correctly.
+
+### `unlist(list, use.names = FALSE)`
+
+**What it does:** flattens a list of vectors into one long vector.

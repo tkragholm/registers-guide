@@ -19,6 +19,7 @@ extend-exclude = [
 # Danish words and technical terms, plus code tokens from the guide (variable
 # names, anchor ids, filenames, DST format tables, ATC codes, quoted example
 # values). None of these are misspellings.
+nax = "nax"   # anchor id of is.na(x) in function-guide-dates.qmd, the same id as before the page was split
 alle = "alle"
 januar = "januar"
 objekt = "objekt"

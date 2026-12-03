@@ -1,0 +1,311 @@
+---
+title: "Functions: columns and text"
+subtitle: "Select, add and recode columns, replace missing values, and work with text codes"
+date: last-modified
+pagetitle: "R functions: select, mutate, case_when and text functions"
+description: "Plain-language guide to select, mutate, case_when, coalesce, across, substr, paste and grepl for columns and diagnosis codes in register data."
+toc-depth: 3
+---
+
+Use this page when you need to know what a function that creates, recodes or
+fills a column does, or how the guide cuts and matches text codes such as ICD
+(International Classification of Diseases) codes. The other function pages are
+listed on [Functions: overview](function-guide.qmd).
+
+{{< include /includes/_code-status.qmd >}}
+
+## Columns: select, add, transform {#columns-select-add-transform}
+
+### `select(col1, col2, new = old, -remove)`
+
+**What it does:** keeps only the columns you name.
+
+**Analogy:** You have a large Excel file with 50 columns. You only need 3.
+`select()` is like saving a copy with only the three columns you need. It
+reduces the amount of data pulled from the server, and is one of the reasons the
+code is fast.
+
+```r {.fragment}
+# keeps three columns; d_inddto is renamed to date
+select(pnr, recnum, date = d_inddto)
+# removes the column year; keeps all others
+select(-year)
+```
+
+When renaming inside `select()`, the direction is `new_name = old_name` - the
+new name on the left, the existing column name on the right.
+
+### `pull(column)`
+
+**What it does:** takes one column out of a data frame as a plain vector,
+instead of a data frame with one column.
+
+**Analogy:** `select(col)` gives you a one-column spreadsheet; `pull(col)`
+gives you just the values, no spreadsheet around them. Use it when the next
+step needs a bare vector, not a table - e.g. before `%in%`, or after
+`summarise()` when you only want the single number out.
+
+```r
+last_contact_date <- lpr_adm %>%
+  summarise(max_date = max(d_inddto, na.rm = TRUE)) %>%
+  collect() %>%
+  # a single Date value, not a 1x1 tibble
+  pull(max_date)
+```
+
+### `mutate(new_column = expression)` {#mutatenew_column-expression}
+
+**What it does:** adds a new column (or modifies an existing one), computed from
+the columns you already have. The number of rows is the same - `mutate()` adds
+information, does not remove rows. (`df` is just the name of your data frame -
+call it whatever you like.)
+
+```r
+library(dplyr)
+
+df <- df %>%
+  mutate(
+    # new column computed from two existing ones
+    bmi = weight / (height^2),
+    # TRUE/FALSE - a newly created column is usable right away
+    obesity = bmi >= 30
+  )
+```
+
+You can create **several variables in one call**, and a variable you just made
+is immediately available further down (here `obesity_class` uses the
+just-computed `bmi`):
+
+```r
+df <- df %>%
+  mutate(
+    bmi = weight / (height^2),
+    obesity_class = case_when(
+      # case_when: several conditions; the FIRST true one wins
+      bmi < 25 ~ "Normal",
+      bmi < 30 ~ "Overweight",
+      bmi >= 30 ~ "Obesity" # a missing bmi matches none of the conditions and stays NA
+    )
+  )
+```
+
+Note that `TRUE ~ "Obesity"` as the last line would also catch every row where
+`bmi` is `NA` (a missing height or weight): `case_when()` treats a condition
+that is `NA` as not met, so the row falls through to `TRUE`. Use `TRUE ~` for a
+catch-all such as "Unknown", not for a real category.
+
+::: {.callout-important}
+**Check the units first.** BMI (body mass index) = weight (kg) / height (m)². If height is in
+**cm**, `weight / (height^2)` is wrong. Convert height to metres in a `mutate()`
+step *before* you compute BMI:
+
+```r
+df <- df %>%
+  mutate(height_m = height_cm / 100) %>% # cm -> m FIRST
+  mutate(bmi = weight / (height_m^2)) # ... then BMI is correct
+```
+:::
+
+`case_when()` has its own entry below. More examples of `mutate()`:
+
+```r {.fragment}
+# new column: ICD code without D-prefix, 3 characters
+mutate(icd3 = substr(c_diag, 2, 4))
+# birth year from date of birth (after collect(), see year())
+mutate(birth_year = lubridate::year(foed_dag))
+```
+
+### `transmute(new_column = expression)` {#transmutenew_column-expression}
+
+**What it does:** like `mutate()`, but keeps **only** the columns you name - the
+rest are dropped. Handy when you want a clean table with exactly the columns a
+function needs.
+
+```r
+# keeps ALL columns + the new 'event'
+df %>% mutate(event = 1L)
+# keeps ONLY 'pnr' and 'event'
+df %>% transmute(pnr, event = 1L)
+```
+
+### `case_when(condition1 ~ value1, condition2 ~ value2, TRUE ~ default)` {#case_whencondition1-value1-condition2-value2-true-default}
+
+**What it does:** an advanced if-else with many conditions.
+
+**Analogy:** Think of a traffic light: is it red → stop, is it yellow → be
+careful, is it green → go. `case_when()` works the same way: conditions are
+evaluated in order, and the first condition that is true determines the result.
+`TRUE ~ default` is the "in all other cases" arm.
+
+```r {.fragment}
+mutate(
+  education_cat = case_when(
+    edu_level == 1 ~ "Short",
+    edu_level == 2 ~ "Medium",
+    edu_level == 3 ~ "Long",
+    TRUE ~ "Unknown"
+  )
+)
+```
+
+### `if_else(condition, true_value, false_value)` {#if_elsecondition-true_value-false_value}
+
+**What it does:** a simple two-way condition.
+
+```r {.fragment}
+# 1 if the person has died, 0 if not
+if_else(is.na(death_date), 0L, 1L)
+```
+
+Stricter than base R's `ifelse()` - both values must have the same type.
+
+`0L` and `1L` are **integers** in R. The `L` suffix is R's way of specifying
+that a number is an integer rather than a decimal (`0` and `1` without `L` are
+double by default). `if_else()` requires both values to have exactly the same
+type - use either `0L`/`1L` (integer) or `0`/`1` (double), but not a mix.
+
+### `coalesce(x, replacement)`
+
+**What it does:** replaces `NA` values with another value.
+
+**Analogy:** After a left join, many persons will have `NA` in flag columns
+because they did not have that condition. `coalesce(mi_flag, 0L)` says: "if
+mi_flag is NA, set it to 0 instead". Used systematically after each left join
+that produces flag columns.
+
+```r {.fragment}
+# NA (= not found) -> 0 (= absent)
+coalesce(mi_flag, 0L)
+```
+
+### `replace_na(x, replacement)` <small>- `tidyr`</small> {#replace_nax-replacement---tidyr}
+
+**What it does:** the same job as `coalesce()` above - replaces `NA` with a
+value - but written for use inside `across()`, where you are naming a
+function rather than writing out one column at a time.
+
+```r {.fragment}
+mutate(across(starts_with("dx_"), ~ replace_na(., 0))) # every dx_ column: NA -> 0 (no match found)
+```
+
+### `across(columns, function)`
+
+**What it does:** applies the same function to many columns at once inside
+`mutate()`.
+
+```r {.fragment}
+mutate(across(all_of(nmi_variables), ~ coalesce(.x, 0L))) # replace NA with 0 in all nmi flag columns
+```
+
+`~ coalesce(.x, 0L)` is an anonymous function: `~` means "function of", and `.x`
+is the current column. It is equivalent to `function(x) coalesce(x, 0L)` - but
+shorter. `across()` calls this function once per column in `nmi_variables`.
+
+**`starts_with("prefix")`** picks columns by name pattern instead of naming
+them one by one - `across(starts_with("dx_"), ...)` applies to every column
+that starts with `dx_`, however many there are. Common inside `across()` when
+you built the columns yourself with a shared prefix (`dx_`, `rx_`).
+
+### `rowSums(matrix, na.rm = TRUE)`
+
+**What it does:** sums the values in each row across columns.
+
+Used in two places:
+
+1. **NMI (Nordic Multimorbidity Index) score**: sums the product of 0/1 flag
+   columns and their individual weights → one weighted score per person, built
+   to predict mortality.
+2. **Multimorbidity count**: sums all 0/1 flags → simple count of the number of
+   conditions per person.
+
+
+## Text operations {#text-operations}
+
+### `substr(string, start, end)`
+
+**What it does:** extracts part of a text string based on character positions.
+
+**Analogy:** You have the ICD (International Classification of Diseases) code `"DG30"`. DST has prepended a "D" - it does
+not belong in standard ICD-10. `substr("DG30", 2, 4)` says: "give me characters
+from position 2 to 4" and returns `"G30"`.
+
+```r {.fragment}
+# 3-digit code: "DG30" -> "G30"
+substr(c_diag, 2, 4)
+# 4-digit code: "DI110" -> "I110"
+substr(c_diag, 2, 5)
+```
+
+**Register codes carry no decimal point.** F00.1 is stored as `DF001`, so the
+subtype digit is just the fifth character.
+
+**Prefer `substr(x, 2, 5)` when you extract.** `substr()` returns whatever is
+there when the string is shorter than the window you ask for, so it never pads
+and never errors: `"DG30"` gives `"G30"` and `"DF001"` gives `"F001"`. The
+shorter window is the lossy one, because `substr(x, 2, 4)` always returns three
+characters and therefore turns `"DF001"` into `"F00"`, discarding the subtype.
+Use the three-character version when you deliberately want a three-character
+grouping, and keep the original column beside it either way, so you can still
+tell F00.1 from F00.0 later without going back to the register.
+
+### `paste0(x, y)`
+
+**What it does:** concatenates text strings without spaces.
+
+```r
+# creates "C10", "C11", "C12", ..., "C43"
+paste0("C", 10:43)
+```
+
+Used for compact construction of ICD code lists.
+
+### `paste(x, y, sep = "_")` {#pastex-y-sep-_}
+
+**What it does:** concatenates text strings with a chosen separator.
+
+```r {.fragment}
+# creates e.g. "1_1975" as a matching key
+paste(koen, birth_year, sep = "_")
+```
+
+### `toupper(x)` / `tolower(x)`
+
+**What it does:** converts text to upper or lower case respectively.
+
+```r {.fragment}
+# ensures procedure codes match regardless of capitalisation
+toupper(c_opr)
+```
+
+### `grepl(pattern, x)`
+
+**What it does:** returns `TRUE`/`FALSE` for each element in `x` that matches a
+search pattern (regular expression).
+
+**Analogy:** It is like "Ctrl+F" on a text document, but applied to entire
+columns at once. `grepl("^C34", icd4)` finds all 4-digit codes starting with
+`C34`.
+
+```r {.fragment}
+# TRUE for "C340", "C341", "C342", etc.
+grepl("^C34", icd4)
+```
+
+Used e.g. to match ICD codes against diagnosis patterns in indices such as NMI
+(Nordic Multimorbidity Index).
+
+### `str_detect(x, pattern)` <small>- `stringr`</small> {#str_detectx-pattern---stringr}
+
+**What it does:** the same job as `grepl()` above, just from the `stringr`
+package instead of base R, with the arguments in the opposite order
+(`str_detect(x, pattern)` vs. `grepl(pattern, x)`). Returns the same
+`TRUE`/`FALSE` per element.
+
+```r {.fragment}
+# TRUE for any diabetes code E10-E14 (with D-prefix)
+str_detect(c_diag, "^DE1[0-4]")
+```
+
+Used throughout the guide's diagnosis- and ATC-matching code (e.g.
+[NMI](nmi.qmd)) - functionally interchangeable with `grepl()`, pick whichever
+reads better in context.

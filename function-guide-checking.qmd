@@ -1,0 +1,99 @@
+---
+title: "Functions: checking and debugging"
+subtitle: "Inspect objects, stop on a broken assumption and free memory"
+date: last-modified
+pagetitle: "R functions: class, nrow, stopifnot and gc for checking code"
+description: "Plain-language guide to class, nrow, glimpse, stop, stopifnot and gc for checking register data code and finding what went wrong."
+toc-depth: 3
+---
+
+Use this page when your code behaves strangely and you want to check what an
+object is, how many rows it has, or make the code stop when an assumption fails.
+The other function pages are listed on [Functions:
+overview](function-guide.qmd).
+
+{{< include /includes/_code-status.qmd >}}
+
+## Diagnostics and debugging {#diagnostics-and-debugging}
+
+The functions below help you find out *what went wrong*. For the actual list
+of known error messages and what fixes them - "code stopped" or "code gave
+nothing back" - see [Troubleshooting](troubleshooting.qmd); for "the code ran
+fine but the answer is wrong," see [DST pitfalls](dst-pitfalls.qmd).
+
+### `class(x)`
+
+**What it does:** tells you what type of object `x` is.
+
+```r
+class(my_object)
+# "tbl_df" "data.frame"        -> data is in R's memory
+# "duckplyr_df" "tbl_df" ...   -> duckplyr frame (newer fastreg): looks like a tibble, but may still be lazy
+# "tbl_duckdb_connection"      -> lazy DuckDB query, not yet fetched
+# "arrow_dplyr_query"          -> lazy Arrow query, not yet fetched
+# "FileSystemDataset" ...      -> Arrow dataset straight from open_dataset()
+```
+
+Always check `class()` first if you get a strange error.
+
+### `nrow(df)`
+
+**What it does:** returns the number of rows.
+
+Used to print cohort sizes and verify that exclusions have worked.
+
+**`glimpse(df)`** (from `dplyr`) gives a quick look at every column at once -
+name, type, and the first few values - transposed so it fits on screen even
+with many columns. A faster first check than `head()` when you just landed a
+new extract and want to see what you got.
+
+### `cat("text\n")`
+
+**What it does:** prints text to the console without quotation marks. `\n` is a
+newline.
+
+Used for progress messages: `cat("Extracting NMI score...\n")`.
+
+### `stop("message")`
+
+**What it does:** stops the code with an error message.
+
+Used to give an understandable error if a required file is missing.
+
+### `stopifnot(condition)`
+
+**What it does:** a **sanity check**. If the condition is `TRUE`, nothing
+happens and the code continues. If it is `FALSE`, the code **stops** with an
+error. Use it for assumptions that MUST hold, e.g. "one row per person":
+
+```r
+# errors if there are duplicates
+stopifnot(n_distinct(df$pnr) == nrow(df))
+```
+
+**What do you do if it stops?** Then the assumption does not hold - e.g. there
+is more than one row per person. Find the duplicates and fix the cause:
+
+```r
+# see which pnr's recur
+df %>% count(pnr) %>% filter(n > 1)
+# keep one row per person (if that is correct)
+df <- df %>% distinct(pnr, .keep_all = TRUE)
+```
+
+Duplicates often come from a join that multiplied rows, or from duplicate
+person-year rows in the source data.
+
+### `gc()`
+
+**What it does:** runs R's garbage collection, which frees the memory of objects
+you have removed. R's help (`?gc`) says this "may prompt R to return memory to
+the operating system", so the memory use you see does not always drop.
+
+```r
+rm(large_register) # remove the object from R
+gc() # free its memory
+```
+
+Use it after you are done with large registers - you share RAM with everyone
+else on the DST server.

@@ -1,0 +1,134 @@
+---
+title: "Functions: joining and reshaping"
+subtitle: "Join tables, stack tables and change between long and wide format"
+date: last-modified
+pagetitle: "R functions: inner_join, semi_join, left_join, bind_rows and pivots"
+description: "Plain-language guide to inner_join, semi_join, left_join, bind_rows, pivot_wider and pivot_longer for combining register tables."
+toc-depth: 3
+---
+
+Use this page when you need to know what a join or a pivot in the guide does. It
+covers `inner_join()`, `semi_join()`, `left_join()`, `bind_rows()`,
+`pivot_wider()` and `pivot_longer()`. The other function pages are listed on
+[Functions: overview](function-guide.qmd).
+
+{{< include /includes/_code-status.qmd >}}
+
+## Join - assemble tables {#join-assemble-tables}
+
+This is one of the things that takes the longest to understand, but is essential
+for all register work. A join puts two tables together based on a shared key -
+typically `pnr`.
+
+The three joins below (`inner_join`, `semi_join`, `left_join`) are the ones
+this guide actually uses, and are explained here because each has a DST- or
+DuckDB-specific catch worth knowing before you rely on it. `right_join`,
+`full_join` and `anti_join` are real too, just rarely needed here - see
+[Joins - link two tables](joins.qmd#joins-link-two-tables) for the full
+comparison table across all five, multi-key joins, and how to validate a join
+after running it.
+
+### `inner_join(y, by = "key")` {#inner_joiny-by-key}
+
+**What it does:** keeps **only** rows that exist in BOTH tables.
+
+**Analogy:** It is like a VIP list at the entrance. You must be on BOTH lists to
+get in. Used when a match is meaningful - e.g. `inner_join(cohort)` keeps
+only hospital contacts for persons who are actually in the study.
+
+```r {.fragment}
+# only contacts from cohort members
+inner_join(cohort %>% select(pnr, surgery_date), by = "pnr")
+```
+
+### `semi_join(y, by = "key")` {#semi-join}
+
+**What it does:** keeps the rows from the left table that have a match in `y` -
+but adds **no** columns from `y`. So it is a *filter* where the list of allowed
+values lives in another table.
+
+**Analogy:** You have all of LPR (the National Patient Register) and a list of your cohort. `semi_join` keeps
+only the LPR rows whose `pnr` is on the cohort list - the same result as
+`filter(pnr %in% ...)`, but faster and more reliable on lazy (Arrow/DuckDB)
+tables.
+
+```r
+lpr_adm %>%
+  # keep only the cohort's rows
+  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE)
+```
+
+**Where is the local list?** The list itself is the `tibble` you pass as the
+second argument (`y`); `by = "pnr"` only says *which column* to match on - not
+where the list is. Because `y` is an ordinary table, you do **not** need `!!`.
+That is the difference from `filter(pnr %in% !!cohort_pnrs)`, where the vector
+sits directly in the condition and `!!` is what injects it. Use `semi_join` to
+filter a register down to the cohort.
+
+**Add `copy = TRUE`.** Your local tibble lives in R, and the register lives in
+DuckDB (from `read_register()`) or Arrow (from `open_dataset()`). dplyr will not
+join across two different sources on its own: `copy = TRUE` gives it permission
+to copy the small local table into the register's source so the join can run
+there. Without it, the join stops with an error. It does no harm when both
+tables are already in R, which is why every `semi_join()` example in this guide
+includes it.
+
+### `left_join(y, by = "key")` {#left_joiny-by-key}
+
+**What it does:** keeps **all** rows from the left table. Rows without a match
+in the right table get `NA` for the columns that came from the right.
+
+**Analogy:** It is like checking whether your patients have a particular
+finding, without discarding any of them. All patients are still there - those
+with the finding have a date, those without have `NA`. Used everywhere when
+adding flags and covariates to the cohort.
+
+```r
+# start with all cohort rows
+full_cohort %>%
+  # all retained; only those with a hip fracture get a date
+  left_join(hip_fracture, by = "row_id")
+```
+
+### `bind_rows(df1, df2, ...)` {#bind_rowsdf1-df2-...}
+
+**What it does:** stacks data frames on top of each other (same columns, more
+rows).
+
+**Analogy:** Like taking three piles of paper and putting them in one pile. Used
+e.g. to combine LPR2 (the patient register up to 2019) + psychiatric LPR2 + LPR3 (from 2019) into one combined diagnosis
+table.
+
+```r {.fragment}
+# combine all three source tables
+bind_rows(lpr2_results, lpr2_psyk_results, lpr3_results)
+```
+
+## Reshaping {#reshaping}
+
+`pivot_wider()` and `pivot_longer()` are explained briefly here as
+functions; for when to reshape at all, and the `group_by() + slice()`
+alternative that avoids it for most cohort work, see [Long ↔ wide
+format](long-wide.qmd).
+
+### `pivot_wider(names_from = col, values_from = col)` {#pivot_widernames_from-col-values_from-col}
+
+**What it does:** transforms a long format (one row per visit) to a wide format
+(one row per person with one column per time point).
+
+**Analogy:** Imagine a patient with five weigh-in visits - all in the same
+column with five rows. `pivot_wider()` transforms it into one single row with
+five columns: `weight_3mo`, `weight_6mo`, `weight_12mo`, etc.
+
+### `pivot_longer(cols, names_to, values_to)` {#pivot_longercols-names_to-values_to}
+
+**What it does:** the reverse of `pivot_wider()` - takes several columns and
+stacks them into two: one naming which column each value came from, one
+holding the value itself.
+
+```r {.fragment}
+library(tidyr) # pivot_longer()
+
+df %>%
+  pivot_longer(cols = starts_with("weight_"), names_to = "timepoint", values_to = "weight")
+```

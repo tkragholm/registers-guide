@@ -254,8 +254,21 @@ website:
 
         - section: "R and code"
           contents:
-            - text: "Functions: overview"
+            - section: "Functions: overview"
               href: function-guide.qmd
+              contents:
+                - text: "Loading data and column names"
+                  href: function-guide-reading.qmd
+                - text: "Columns and text"
+                  href: function-guide-columns.qmd
+                - text: "Rows and groups"
+                  href: function-guide-rows.qmd
+                - text: "Joining and reshaping"
+                  href: function-guide-joining.qmd
+                - text: "Dates, numbers and loops"
+                  href: function-guide-dates.qmd
+                - text: "Checking and debugging"
+                  href: function-guide-checking.qmd
             - text: "Good coding practice"
               href: good-coding-practice.qmd
             - section: "Algorithms & special packages"
