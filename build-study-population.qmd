@@ -40,18 +40,22 @@ Everything that follows - outcome date, covariates at baseline, follow-up time -
 
 ## Step 1 - Define the source population {#step-1 .step-heading}
 
+For the example study you need [Extract from LPR](extract-from-lpr.qmd) for
+`get_lpr_diagnoses()`, this page with [Example A](#example-a), and then
+[Comparison cohort](comparison-cohort.qmd). [Run the example
+study](run-the-example.qmd) runs its code on synthetic data.
+
 Before you look for the exposed, decide who could have entered the study at
 all. That is the source population, and two things decide it: your data
 delivery and a residence criterion.
 
-::: {.callout-important}
-**Your data delivery sets the outer limit.** DST (Statistics Denmark) only delivers data on the
-population your project is approved for. If your delivery is "persons in BEF
-(the population register) 2005-2024", then a person who only lived in Denmark in 2003 does not exist in
-your extract at all - and no code can pull them in. Check your project guide
-first. The registers below can make the timing of residence precise within
-your delivery, but they cannot add people to it.
-:::
+**Your data delivery sets the outer limit.** DST (Statistics Denmark) only
+delivers data on the population your project is approved for. If your
+delivery is "persons in BEF (the population register) 2005-2024", a person who
+only lived in Denmark in 2003 is not in your extract, and no code can pull
+them in. Check your project guide first. The registers below can make the
+timing of residence precise within your delivery, but they cannot add people
+to it.
 
 ### BEF alone cannot decide residence
 
@@ -97,45 +101,6 @@ That start date is what you measure a continuous residence requirement from
 earliest year the person appears in BEF: someone seen in BEF in 2005, but living
 abroad 2006-2012 and moving home in 2013, has only two years of continuous
 residence at an index date in 2015.
-
-::: {.callout-warning}
-**Check these six things before you trust the rule.**
-
-- **The event codes:** run `count(indud_kode)` on your own VNDS. The guide uses
-  `"I"` and `"U"`, but confirm the values in your delivery.
-- **Immigration before 1971:** CPR (the Civil Registration System) only has complete immigration and emigration
-  data from 1971 (see [Further information](#further-information)). A person
-  born abroad who immigrated before that has no events, and the rule above
-  wrongly counts them as resident since birth.
-- **Greenland:** a status of its own in CPR, not the same as emigration. Find
-  out how moves there appear in your delivery.
-- **Disappeared people:** people whose address is unknown to the authorities
-  leave the population without an emigration event in VNDS, because DST counts them
-  separately from emigrations ([DST's documentation of the population
-  figures](https://www.dst.dk/da/Statistik/dokumentation/statistikdokumentation/befolkningen)),
-  so the rule above counts them as resident; they drop out of BEF, which is
-  one more reason to require presence in BEF as well.
-- **Short stays abroad:** decide whether a short gap breaks "continuous"
-  residence, and write the choice down in your methods.
-- **Register coverage is not residence:** five years of residence only gives you
-  five years of lookback if the registers cover those five years too.
-:::
-
-::: {.callout-note collapse="true" title="Another way: residence from the CPR address history"}
-Municipality codes can also be used to assess residence in Denmark. CPR
-keeps a running residence history: one period per address, with municipality
-code and dates. With it you can look residence up directly (was there a period
-spanning the index date?) instead of deriving it from BEF snapshots and VNDS
-events. CPR has complete information on municipality of residence in Denmark
-from 1971 and full address from 1977; Greenland is a separate series
-from May 1972. The residence history says nothing about whether the person is
-alive, so the date of death still has to be fetched separately. See [Further
-information](#further-information) for the source.
-
-Do not read the gaps uncritically. A gap in the residence history can be either a genuine stay abroad or a missing
-registration, and the history alone cannot tell you which. Count how many
-people in your own cohort have a gap before you decide how to treat them.
-:::
 
 ### Code: the registers and one eligibility function {#eligibility-function}
 
@@ -243,6 +208,55 @@ several index dates and be resident on one but not the other. So eligibility
 is decided per person and index date, never once and for all.
 :::
 
+### Before you trust the rule {#residence-checks}
+
+Six cases can change who the rule counts as resident, or what residence tells
+you. Check each in your own data:
+
+- **Event codes.** Confirm with `count(indud_kode)` that your VNDS uses `"I"`
+  and `"U"`, as the guide does.
+- **Immigration before 1971.** A person born abroad who immigrated before
+  1971 has no events, and the rule wrongly counts them as resident since
+  birth.
+- **Greenland.** A move there is a status of its own in CPR (the Civil
+  Registration System), not an emigration.
+- **Disappeared people.** They leave the population without an emigration
+  event, so the rule counts them as resident. They drop out of BEF, which is
+  one more reason to require presence in BEF as well.
+- **Short stays abroad.** Decide whether a short gap breaks "continuous"
+  residence, and write the choice down in your methods.
+- **Register coverage is not residence.** Five years of residence only gives
+  you five years of lookback if the registers cover those five years too.
+
+<details>
+<summary>Why these cases arise, with sources</summary>
+
+- CPR only has complete immigration and emigration data from 1971 ([Further
+  information](#further-information)).
+- People whose address is unknown to the authorities leave the population
+  without an emigration event in VNDS, because DST counts them separately from
+  emigrations ([DST's documentation of the population
+  figures](https://www.dst.dk/da/Statistik/dokumentation/statistikdokumentation/befolkningen)).
+- Find out how moves to Greenland appear in your delivery.
+
+</details>
+
+::: {.callout-note collapse="true" title="Another way: residence from the CPR address history"}
+Municipality codes can also be used to assess residence in Denmark. CPR
+keeps a running residence history: one period per address, with municipality
+code and dates. With it you can look residence up directly (was there a period
+spanning the index date?) instead of deriving it from BEF snapshots and VNDS
+events. CPR has complete information on municipality of residence in Denmark
+from 1971 and full address from 1977; Greenland is a separate series
+from May 1972. The residence history says nothing about whether the person is
+alive, so the date of death still has to be fetched separately. See [Further
+information](#further-information) for the source.
+
+Do not read the gaps uncritically. A gap in the residence history can be either a genuine stay abroad or a missing
+registration, and the history alone cannot tell you which. Count how many
+people in your own cohort have a gap before you decide how to treat them.
+:::
+
 ## Step 2 - Identify the exposed (or cases) {.step-heading}
 
 You scan the register that defines your exposure. You do not have a
@@ -262,8 +276,10 @@ registers](register-reference.qmd).
 The examples use `read_register()`; it needs fastreg [pointed at your
 registers](parquet-and-fastreg.qmd#fastreg-paths).
 
-<details>
-<summary>Example A: exposure defined by a surgery or procedure (SKS codes, the Danish health care classification)</summary>
+### Example A: exposure defined by a surgery or procedure {#example-a}
+
+This is the example study's exposure, bariatric surgery, found by its SKS
+codes (the Danish health care classification).
 
 `lpr_sksopr` holds the procedure code (`c_opr`) and `recnum`, but not `pnr` or date; those are in `lpr_adm`. So you join the two on `recnum` to get person, date and procedure together, the same pattern as for diagnoses, see [Understand LPR](understand-lpr-structure.qmd#contact-and-diagnosis-tables).
 
@@ -349,8 +365,6 @@ Note that `exposed` holds only the operated individuals. The full cohort
 (exposed + comparison group) is built on [Comparison
 cohort](comparison-cohort.qmd) and saved as `cohort` - and it is `cohort`, not
 `exposed`, that the later pages use as `cohort_pnrs`.
-
-</details>
 
 <details>
 <summary>Example B: exposure defined by a hospital diagnosis (ICD-10 codes)</summary>
