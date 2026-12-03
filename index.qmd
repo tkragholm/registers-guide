@@ -63,6 +63,24 @@ stage you are at.
 
 :::
 
+## Three ways through the guide {#reading-paths}
+
+**Your first register study.** Read steps 1 to 3. Before you log in,
+practise on synthetic data with [First extraction](first-extraction.qmd) and
+[Run the example study](run-the-example.qmd). Then take steps 4 to 14 in
+order, with the example study as your model.
+
+**You know R and epidemiology, but not DST.** Read [Log in to
+DST](log-in-dst.qmd), [Parquet and fastreg](parquet-and-fastreg.qmd), [Check
+your delivery](delivery-check.qmd), [Understand LPR](understand-lpr.qmd) and
+[DST pitfalls](dst-pitfalls.qmd). For a single task, use the list below.
+
+**You check a student's design.** Read [Plan your study](plan-your-study.qmd),
+[Target trial and time zero](plan-your-study-target-trial.qmd), and the
+checklists for [matching](comparison-cohort-details.qmd#checklist), [DST
+pitfalls](dst-pitfalls.qmd#checklist) and
+[export](export.qmd#checklist-before-uploading).
+
 ## I want to... {#i-want-to}
 
 ::: {.task-list}
@@ -93,9 +111,6 @@ have been delivered. It does not cover how to apply for data. It shows the
 statistical methods as they apply to register data, and points to courses and
 books for the theory. Who made the guide, how AI was used and how the code was
 tested is on [About this guide](about.qmd).
-
-If you already know R and only need the DST side, start at [Log in to
-DST](log-in-dst.qmd). The look-up pages further down are for use as you go.
 
 To find something, use the search box in the top bar for exact words, or
 [Search by meaning](search.qmd) when you do not know what the guide calls it or
