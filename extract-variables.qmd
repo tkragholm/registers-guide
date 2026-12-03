@@ -20,6 +20,12 @@ columns in one, all the LPR (the National Patient Register) diagnoses in one, an
 
 ## Filter to your cohort before `collect()` {#filter-before-collect}
 
+For the example study you need [Outcomes](outcomes.qmd), [Follow-up and
+censoring](follow-up.qmd), [Socioeconomic
+variables](socioeconomic-variables.qmd) and comorbidity as the
+[NMI](nmi.qmd). The other pages are for when your study needs them. [Run the
+example study](run-the-example.qmd) runs them on synthetic data.
+
 You only need data on the people in your cohort. Filter each extraction to the
 cohort while it is still lazy (in Arrow or DuckDB), so the whole population is
 never pulled into R. Why this matters for speed and memory is explained in

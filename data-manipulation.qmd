@@ -26,6 +26,10 @@ the cohort is kept.
 
 ## What is an analysis-ready dataset?
 
+For the example study, [Link your extracts](joins.qmd) builds the analysis
+dataset that the analysis pages read. [Run the example
+study](run-the-example.qmd) runs it on synthetic data.
+
 An analysis-ready dataset has **one row per cohort row** (`row_id`) and **one
 column per variable** - what we call *wide format*:
 
