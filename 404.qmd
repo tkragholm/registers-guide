@@ -1,11 +1,16 @@
 ---
 title: "The page you are looking for does not exist"
+page-layout: full
+toc: false
+sidebar: false
+repo-actions: false
 ---
 
 This page does not exist. Check the address for typos, search for what you
 were looking for, or start from one of the links below.
 
 ```{=html}
+<div class="nf">
 <form action="/search.html" method="get" role="search" class="nf-search">
   <label for="nf-q">Search the guide by meaning, in English or Danish</label>
   <div class="nf-row">
@@ -14,21 +19,10 @@ were looking for, or start from one of the links below.
     <button type="submit">Search</button>
   </div>
 </form>
-<style>
-.nf-search { margin: 1.25rem 0 1.5rem; max-width: 32rem; }
-.nf-search label { display: block; font-weight: 600; margin-bottom: .35rem; }
-.nf-row { display: flex; gap: .5rem; }
-.nf-row input { flex: 1; min-width: 0; padding: .6rem .8rem; font-size: 1rem; border-radius: 6px;
-  border: 1px solid var(--bs-border-color, #6c757d); background: var(--bs-body-bg, #fff);
-  color: var(--bs-body-color, #111); }
-.nf-row button { padding: .6rem 1rem; border-radius: 6px; border: 1px solid #1558b0;
-  background: #1558b0; color: #fff; font-weight: 600; cursor: pointer; }
-/* The feedback box is for comments on a page, and there is no page here. */
-#dsthelp-fb, #dsthelp-fb-tab, #dsthelp-fb-panel { display: none !important; }
-</style>
+</div>
 ```
 
-- [Front page](/index.qmd): the steps of a register study, in order
+- [Front page](/index.qmd): the 14 steps of a register study, in order
 - [Search by meaning](/search.qmd): find a section by what you want to do
 - [Find a variable](/find-a-variable.qmd): look up a column in any register
 - [Overview of registers](/register-reference.qmd): registers and their columns
