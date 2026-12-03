@@ -325,7 +325,7 @@ build_overview <- function(schema = load_schema()) {
       `Join key` = paste0("`", paste(unlist(r$join_keys), collapse = "`, `"), "`"),
       Period = per,
       `Often used` = if (length(keys)) paste0("`", paste(head(keys, 3), collapse = "`, `"), "`") else "",
-      Page = if (id %in% pages) paste0("[", toupper(id), " page](registers/", id, ".qmd)") else "",
+      Page = if (id %in% pages) paste0("[page](registers/", id, ".qmd){aria-label=\"", toupper(id), " page\"}") else "",
       check.names = FALSE, stringsAsFactors = FALSE
     )
   })
