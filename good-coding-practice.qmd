@@ -20,11 +20,9 @@ slows down or is closed.
 Your results must be **reproducible**: a reviewer, a colleague or you in six
 months should get the same numbers by running your scripts again.
 
-::: {.callout-tip}
 **In short:** one script per step, run each script top to bottom (never
 across), give objects meaningful names, and comment the *why* rather than the
 *what*.
-:::
 
 ## 1. Structure your scripts logically {#script-structure}
 
@@ -91,18 +89,14 @@ name, and it is the step people most often discover by getting an error. See
 seconds what the script does, who wrote it and what it needs. More on good
 section headings and comments in section 5.
 
-::: {.callout-warning}
 **Avoid jumping back and forth** between cleaning, modelling and plotting. A
 script should read and run from top to bottom. If your code jumps around, it
 becomes impossible to follow - even for yourself.
-:::
 
-::: {.callout-tip}
 **Larger projects?** For a pipeline of several scripts, the
 [`targets`](https://books.ropensci.org/targets/) package orchestrates the whole
 workflow and reruns only the steps whose inputs changed - reproducible, and fast
 to re-run.
-:::
 
 ## 2. Run scripts top to bottom - never across {#run-top-to-bottom}
 
@@ -266,7 +260,6 @@ consequence worth knowing, and it is the subject of the warning below.
   in a code review and on paper.
 
 
-::: {.callout-tip}
 **Check that it works.** Press `Ctrl+Shift+O` in a file you have just marked up.
 If a heading is missing from the panel, its marker is missing or too short
 (three dashes instead of four).
@@ -281,7 +274,6 @@ The outline is also a check on the script itself. For a simple script it should
 read as the four steps from [section 1](#script-structure):
 header, packages, data, save. If it does not, the script does not follow the
 structure.
-:::
 
 ## 6. Avoid hard-coded "magic numbers"
 
@@ -662,15 +654,12 @@ culprit is usually obvious immediately. Then `rm(lpr_raw); gc()`.
 format(object.size(my_data), units = "auto") # e.g. "812.4 Mb"
 ```
 
-::: {.callout-tip}
 **RStudio shows it too.** The **Environment** pane lists every object with its
 size, and the dropdown at the top of that pane has a **Memory Usage...** report
 with the session total. It is the same numbers as above, without typing
 anything - handy while you work, though the code is what you want when you need
 to compare two approaches.
-:::
 
-::: {.callout-note}
 **`object.size()` measures the object, not the query.** A lazy parquet
 connection from `open_dataset()` or `read_register()` is a few KB no matter how
 large the register behind it is - that is the whole point of lazy loading (see
@@ -678,7 +667,6 @@ large the register behind it is - that is the whole point of lazy loading (see
 real after `collect()`.
 So a small `object.size()` on a lazy object is good news, not a measurement
 error.
-:::
 
 If the shared environment cannot handle your analyses, you can look into a
 [hosted server](https://www.dst.dk/da/TilSalg/data-til-forskning/analyseplatform/hosted-server)
@@ -689,11 +677,9 @@ and software
 overview](https://www.dst.dk/ext/14541147055/0/forskning/Hardware-og-software-paa-Danmarks-Statistiks-forskermaskiner-(pdf)--)
 (PDF, Danish).
 
-::: {.callout-tip}
 DST's official advice, with code examples in R, Python and STATA, is collected
 in [DST guide: Reducing RAM use in the shared environment (PDF,
 Danish)](https://www.dst.dk/Site/Dst/SingleFiles/GetArchiveFile.aspx?fi=4500415120635&fo=0&ext=forskning).
-:::
 
 ## See also
 
@@ -706,9 +692,9 @@ Danish)](https://www.dst.dk/Site/Dst/SingleFiles/GetArchiveFile.aspx?fi=45004151
 - Inspiration for formatting code: Stack Overflow's [formatting
   guide](https://stackoverflow.com/editing-help#code)
 
-::: {.callout-tip title="Further information"}
+**Further information**
+
 Further depth in *The Epidemiologist R Handbook*:
 
 - [R projects](https://www.epirhandbook.com/en/new_pages/r_projects.html)
 - [Data Table](https://www.epirhandbook.com/en/new_pages/data_table.html)
-:::

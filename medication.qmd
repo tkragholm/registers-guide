@@ -362,10 +362,8 @@ lmdb %>%
   collect()
 ```
 
-::: {.callout-tip}
 **In doubt? Use `grepl()`.** It works for every code length and every fastreg
 version, so it is never wrong.
-:::
 
 ::: {.callout-note collapse="true" title="Does it save memory to filter on `atc2` first? (No)"}
 It is a reasonable thing to wonder, since `atc2` is the short column, but the
@@ -396,7 +394,8 @@ lmdb %>%
   collect()
 ```
 
-::: {.callout-tip title="Check this on your own extract before you trust it"}
+**Check this on your own extract before you trust it**
+
 Two minutes, and it settles both whether the columns exist and how they are
 coded:
 
@@ -423,7 +422,6 @@ the columns are missing. `colnames()` works on the DuckDB object
 `read_register()` returns; if you opened LMDB with
 `open_dataset()` instead, use `names(collect(head(lmdb, 0)))` - see [Inspect your
 data](inspect-data.qmd#the-shape).
-:::
 
 `atc3` and `atc4` are not filled in for every product. Not all preparations
 are classified to that depth, so do not assume the columns are complete. Count
@@ -478,7 +476,6 @@ keeps the rows where `vnr` is found in your list, and `!!` sends your local list
 into the lazy query (explained in [Extract from LPR](extract-from-lpr.qmd)
 and [Functions: overview](function-guide.qmd#filter-conditions)).
 
-::: {.callout-note}
 Which `vnr` belongs to which product depends on package and strength (one
 product has several varenumbers). Look them up in the medicine taxonomy for your
 exact study period rather than assuming, and document the list in your code. For
@@ -495,15 +492,12 @@ LMDB](https://www.dst.dk/extranet/ForskningVariabellister/Bemaerkning/LMDB%20-%2
 A validly recorded code does not mean the
 prescriber chose the correct indication: drop-down menus make wrong choices
 easy, so the code is not necessarily the clinical truth.
-:::
 
 ## From dispensings to exposure time: DDD, PDC and MPR {#exposure-time}
 
-::: {.callout-warning}
 **A dispensing is not the same as intake.** `eksd` tells you the prescription
 was collected at the pharmacy, not that the patient took the drug, or for how
 long.
-:::
 
 For an exposure that lasts over time you need exposure windows built from the
 amount dispensed, not just a count of dispensings. That covers treatment
