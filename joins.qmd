@@ -42,8 +42,10 @@ score) lands on the row it was measured for ([why not
 `pnr`](comparison-cohort.qmd#row-id)). Inside a register it is other keys:
 you look a person up by `pnr`, and joining contact and diagnosis in LPR, for
 instance, happens on `recnum` or `dw_ek_kontakt` (see [the overview of LPR
-join keys](understand-lpr.qmd)). The ER (entity-relationship) diagram below
-shows extracts joined onto the cohort:
+join keys](understand-lpr.qmd)). `recnum` does not join LPR2 to the DRG cost
+registers, although both carry it ([Healthcare
+costs](healthcare-costs.qmd#drg-lpr2-dates)). The ER (entity-relationship)
+diagram below shows extracts joined onto the cohort:
 
 ```{mermaid}
 erDiagram
