@@ -55,13 +55,13 @@ survival_obj
 
 ## Curves of the risk over time {#curves}
 
-<!-- DRAFT for Sara: which curve leads is yours to decide. Cumulative incidence comes first here because the example study reports it and death competes; Kaplan-Meier follows as the recipe for outcomes nothing can precede. -->
+<!-- DRAFT for Sara: which curve leads is yours to decide. Cumulative incidence comes first here because the example study reports it and death competes. Kaplan-Meier follows as the recipe for outcomes nothing can precede. -->
 In most register cohorts death can come before the outcome. One minus the
 Kaplan-Meier curve then treats the dead as if they could still get the outcome
 later, and overestimates the risk ([Competing risks](#competing-risks)). Draw
 the **cumulative incidence** instead, with death as a competing event
 (Aalen-Johansen). Kaplan-Meier is the right tool when nothing can come before
-the outcome, for example when the outcome is death from any cause; it is drawn
+the outcome, for example when the outcome is death from any cause. It is drawn
 the same way [below](#kaplan-meier).
 
 Both curves here show the risk going up, in years, with the numbers at risk
@@ -157,7 +157,7 @@ ggsave("output/figure_cumulative_incidence.pdf", fig_cif, width = 17, height = 1
 
 The y-axis is not forced to run to 100%: for a rare outcome that would draw two
 flat lines at the bottom. Say in the figure legend of the paper that the axis is
-cut. There is no p-value in the figure; if you report Gray's test, it belongs
+cut. There is no p-value in the figure. If you report Gray's test, it belongs
 in the text or the legend.
 
 ### Kaplan-Meier, when nothing competes {#kaplan-meier}
@@ -190,7 +190,7 @@ The curve and its risk table are output like any table. The code above stops
 each curve where fewer than 5 people are at risk, so every number at risk is
 at least 5. Each step in the curve is still one or a few events, and its
 height and timing can be read off the figure.
-<!-- DRAFT for Sara: what to do about steps of single events is open; DST's guidance suggests averaging over about 5 observations. -->
+<!-- DRAFT for Sara: what to do about steps of single events is open. DST's guidance suggests averaging over about 5 observations. -->
 If your curves have few events, ask your data manager before you export
 them ([Export](export.qmd#figures-and-curves)).
 :::
@@ -638,7 +638,7 @@ results %>%
   set_caption("Table 2. The outcome by exposure group") %>%
   add_footer_lines(paste(
     "Cumulative incidence by the Aalen-Johansen estimator, with death as a competing event.",
-    "Hazard ratios from Cox models with robust standard errors by person;",
+    "Hazard ratios from Cox models with robust standard errors by person,",
     "adjusted for age, sex, education and income.",
     "Adjusted risks standardised to the whole cohort (g-formula).",
     ".. hidden: fewer than 5 events in a group, or a number that would give such a count back."

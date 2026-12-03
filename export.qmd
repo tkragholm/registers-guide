@@ -382,8 +382,8 @@ results go home, and each is checked as above:
       one person
 - [ ] Figures: every bar, point and bin has at least 5 people behind it; no
       marks for individuals; the file does not carry the underlying data
-- [ ] Curves stop where fewer than 5 are at risk; every number at risk is 5 or
-      more
+- [ ] Curves stop where fewer than 5 are at risk, so every number at risk is
+      5 or more
 - [ ] No count of 1-4 missing (NA): merge or hide it
 - [ ] Descriptive filenames; no microdata in scripts or logs (no `pnr` values,
       no printed rows)
