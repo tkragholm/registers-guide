@@ -55,8 +55,8 @@ language:
   # The date under each title is the page's last commit (set in
   # build-website.yml), so call it that instead of "Published".
   title-block-published: "Last modified"
-  search-text-placeholder: "Search exact words"
-  search-no-results-text: "No results. Try Search by meaning in the top bar: it also looks for synonyms and Danish words."
+  search-text-placeholder: "Search the guide"
+  search-no-results-text: "No results. Try Search by meaning under Look up in the top bar: it also looks for synonyms and Danish words."
 
 website:
   site-url: "https://registerguide.org"
@@ -70,6 +70,9 @@ website:
   # heading on different pages ("Next steps", "Step 1 - ..."), so each result
   # shows the sidebar section its page sits in, to tell them apart.
   search:
+    # A visible field in the top bar instead of an icon.
+    type: textbox
+    location: navbar
     show-item-context: parent
   page-navigation: true
   back-to-top-navigation: true
@@ -105,27 +108,82 @@ website:
     title: '<span class="brand-name">Register Guide</span><span class="brand-desc">Register-based research at Statistics Denmark</span>'
     # The brand title already links to the front page, so a separate Home entry
     # would be redundant.
-    right:
-      # Deliberately NOT icon: search. It sits next to Quarto's own search box,
-      # and two magnifying glasses side by side read as two ways to do the same
-      # thing. This one is the fallback for when you do not know the word.
-      # The aria-label starts with the visible text, so voice control users
-      # can still say what they see; the rest tells a screen reader user what
-      # the link does that the box beside it does not.
-      - icon: lightbulb
-        text: "Search by meaning"
-        href: search.qmd
-        aria-label: "Search by meaning: find a section by topic, in English or Danish"
-      - icon: table
-        text: "Find a variable"
-        href: find-a-variable.qmd
-        aria-label: "Find a variable: look up a column name across all registers"
+    left:
+      # Two entries called Steps. Wide screens show the first, a link to the
+      # list of steps on the front page. Phones show the second, a menu of all
+      # 14 steps grouped by stage (frontdoor.scss hides the other one).
+      - text: "Steps"
+        href: index.qmd#the-14-steps
+      - text: "Steps"
+        menu:
+          - text: "The 14 steps, overview"
+            href: index.qmd#the-14-steps
+          - text: "Before the server"
+          - text: "1. Plan your study"
+            href: plan-your-study.qmd
+          - text: "2. Find your registers"
+            href: find-your-registers.qmd
+          - text: "3. R: the bare essentials"
+            href: r-intro.qmd
+          - text: "On the server"
+          - text: "4. Log in to DST"
+            href: log-in-dst.qmd
+          - text: "5. File types and how to open them"
+            href: file-formats.qmd
+          - text: "6. Parquet and fastreg"
+            href: parquet-and-fastreg.qmd
+          - text: "7. Extracting data step by step"
+            href: extraction-step-by-step.qmd
+          - text: "8. First extraction"
+            href: first-extraction.qmd
+          - text: "9. Check and inspect your data"
+            href: delivery-check.qmd
+          - text: "Build the study"
+          - text: "10. Build your study population"
+            href: build-study-population.qmd
+          - text: "11. Extract variables"
+            href: extract-variables.qmd
+          - text: "12. Assemble and prepare the dataset"
+            href: data-manipulation.qmd
+          - text: "Analyse and finish"
+          - text: "13. Analysis"
+            href: analysis.qmd
+          - text: "14. Export and repatriation"
+            href: export.qmd
+      # Search by meaning is the second way to search. It lives here, not as a
+      # second icon beside the search field.
+      - text: "Look up"
+        menu:
+          - text: "Find a variable"
+            href: find-a-variable.qmd
+          - text: "Search by meaning"
+            href: search.qmd
+          - text: "Overview of registers"
+            href: register-reference.qmd
+          - text: "How the registers join"
+            href: registers-join.qmd
+          - text: "Case definitions"
+            href: case-definitions.qmd
+          - text: "Format tables"
+            href: formatting-tables.qmd
+          - text: "Glossary"
+            href: glossary.qmd
+      - text: "Troubleshooting"
+        href: troubleshooting.qmd
+      - text: "R and code"
+        menu:
+          - text: "Functions: overview"
+            href: function-guide.qmd
+          - text: "Good coding practice"
+            href: good-coding-practice.qmd
+          - text: "Algorithms & special packages"
+            href: packages-overview.qmd
+          - text: "Learning resources"
+            href: learning-resources.qmd
+      - text: "About"
+        href: about.qmd
     tools:
-      # Beside the menu button, so it stays visible on a phone. custom.scss
-      # hides it on wide screens, where the same link is in the menu bar above.
-      - icon: lightbulb
-        href: search.qmd
-        aria-label: "Search by meaning: find a section by topic, in English or Danish"
+      # Beside the menu button, so it stays visible on a phone.
       - icon: github
         href: "https://github.com/register-guide/registers-guide"
         aria-label: "GitHub: source code"
@@ -137,42 +195,30 @@ website:
       id: guide
       style: "floating"
       # 1 = every group starts folded except the one holding the current page.
-      # The reader can fold and unfold all of them.
+      # frontdoor.scss shows the four stage groups open at all times, as
+      # labels, so every step is visible. A step's sub-pages stay folded until
+      # the reader is on that step. Look up and R and code fold like before.
       collapse-level: 1
-      # The step numbers live here and in the table on index.qmd, nowhere
-      # else: pages link to each other by name, so the order can change here
+      # The step numbers live here, in the navbar's Steps menu and on
+      # index.qmd, nowhere else: pages link to each other by name, so the order can change here
       # without editing the pages. The order is the order a study is done in.
       contents:
-        - text: "Overview"
-          href: index.qmd
-
-        # Near the top, where a reader who is stuck looks first. Two different
-        # situations, deliberately two pages: pitfalls is "the code ran and the
-        # answer is wrong", troubleshooting is "the code stopped, or gave me
-        # nothing".
-        - section: "When something goes wrong"
-          contents:
-            - text: "Troubleshooting"
-              href: troubleshooting.qmd
-            - text: "DST pitfalls"
-              href: dst-pitfalls.qmd
-
         # Everything here can be done before the project has a login.
-        - section: "Before the server · 1-3"
+        - section: "Before the server"
           contents:
             - section: "1. Plan your study"
               href: plan-your-study.qmd
               contents:
                 - plan-your-study-target-trial.qmd
                 - run-the-example.qmd
-            - text: "2. Find your registers"
+            - section: "2. Find your registers"
               href: find-your-registers.qmd
-            - text: "Where your data come from"
-              href: data-sources.qmd
+              contents:
+                - data-sources.qmd
             - text: "3. R: the bare essentials"
               href: r-intro.qmd
 
-        - section: "On the server · 4-9"
+        - section: "On the server"
           contents:
             - text: "4. Log in to DST"
               href: log-in-dst.qmd
@@ -191,7 +237,7 @@ website:
                 - delivery-check.qmd
                 - inspect-data.qmd
 
-        - section: "Build the study · 10-12"
+        - section: "Build the study"
           contents:
             # The LPR pages sit under step 10: finding the exposed and the
             # prevalent cases is where a study first needs LPR.
@@ -248,7 +294,7 @@ website:
                 - long-wide.qmd
                 - joins.qmd
 
-        - section: "Analyse and finish · 13-14"
+        - section: "Analyse and finish"
           contents:
             # Missing data and time-varying variables are modelling choices,
             # made with the analysis.
@@ -273,8 +319,12 @@ website:
         # Registers and codes: search first, then the register pages, which
         # cross-link to each other and to the format tables (what a code means
         # is the question right after finding it).
-        - section: "Look up registers"
+        - section: "Look up"
           contents:
+            - text: "Troubleshooting"
+              href: troubleshooting.qmd
+            - text: "DST pitfalls"
+              href: dst-pitfalls.qmd
             - text: "Search by meaning"
               href: search.qmd
             - text: "Overview of registers"
@@ -359,6 +409,7 @@ format:
     theme:
       - flatly
       - assets/custom.scss
+      - assets/frontdoor.scss
     # "D MMMM YYYY": the day first, as the page-status line prints it.
     date-format: "D MMMM YYYY"
     smooth-scroll: true
