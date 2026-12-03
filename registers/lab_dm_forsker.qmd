@@ -3,29 +3,43 @@ title: "LAB_DM_FORSKER"
 subtitle: "Laboratoriedatabasens Forskertabel"
 pagetitle: "LAB_DM_FORSKER register: columns, joins and years covered"
 description: "One row per laboratory result attached to a request: a blood or other sample, its analyte code, the result and its unit."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/lab_dm_forsker.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/lab_dm_forsker.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of LAB_DM_FORSKER](../find-a-variable.html?register=lab_dm_forsker) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One row per laboratory result attached to a request: a blood or other sample, its analyte code, the result and its unit. Very large - well over a billion rows - so filter before collecting.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("lab_dm_forsker")` |
-| Held by | Sundhedsdatastyrelsen, not DST |
-| One row is | one row per event |
-| Join key | `patient_cpr` |
-| Documented years | 2008 to 2025 |
-| Refreshed | event |
-| Source | [variable list](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/laboratoriedatabasen) |
+Read as
+:   `read_register("lab_dm_forsker")`
+
+Held by
+:   Sundhedsdatastyrelsen, not DST
+
+One row is
+:   one row per event
+
+Join key
+:   `patient_cpr`
+
+Documented years
+:   2008 to 2025
+
+Refreshed
+:   event
+
+Source
+:   [variable list](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/laboratoriedatabasen)
 
 :::
+
+[Search the columns of LAB_DM_FORSKER](../find-a-variable.html?register=lab_dm_forsker) or see [how the registers join](../registers-join.qmd).
 
 ## Notes
 

@@ -111,6 +111,9 @@ register_page <- function(id, schema, pages) {
     paste0("subtitle: \"", gsub("\"", "'", reg$name), "\""),
     paste0("pagetitle: \"", toupper(id), " register: columns, joins and years covered\""),
     paste0("description: \"", desc, "\""),
+    # The eyebrow above the title names this page's place in the sidebar
+    # (tools/page-anatomy.lua); register pages are not listed there themselves.
+    "sidebar-parent: register-reference.qmd",
     "---",
     "",
     paste0("<!-- Generated from schema/registers/", id,
@@ -118,18 +121,18 @@ register_page <- function(id, schema, pages) {
            if (has_notes) paste0(" The notes are written by hand in registers/_notes/", id, ".md.") else "",
            " -->"),
     "",
-    paste0("Part of [Overview of registers](", up, "register-reference.qmd). [Search the columns of ", toupper(id), "](", up, "find-a-variable.html?register=", id,
-           ") or see [how the registers join](", up, "registers-join.qmd)."),
-    "",
+    # Shown in the line under the title (tools/page-anatomy.lua).
+    "::: {.page-status kind=\"schema\"}",
     paste0(if (has_notes) "The tables on this page are generated from the schema. They describe the register as "
            else "This page is generated from the schema and describes the register as ",
            "documented, not your delivery."),
+    ":::",
     "",
     gsub("\\s+", " ", reg$description),
     ""
   )
 
-  # At a glance
+  # Key facts
   per <- if (is.null(reg$coverage$from) && is.null(reg$coverage$to)) "not documented"
          else paste0(reg$coverage$from %||% "?", " to ", reg$coverage$to %||% "?")
   rows <- list(
@@ -143,8 +146,14 @@ register_page <- function(id, schema, pages) {
     c("Source", if (!is.null(reg$source_url)) paste0("[variable list](", reg$source_url, ")") else "not recorded")
   )
   rows <- Filter(function(r) nzchar(r[2]), rows)
-  out <- c(out, md_table(data.frame(Field = vapply(rows, `[`, "", 1),
-                                    Value = vapply(rows, `[`, "", 2), stringsAsFactors = FALSE)), "")
+  # A definition list in a .facts div, drawn as a grid of labelled cells
+  # (tools/components.lua).
+  out <- c(out, "::: {.facts}", "",
+           unlist(lapply(rows, function(r) c(r[1], paste0(":   ", r[2]), ""))),
+           ":::", "",
+           paste0("[Search the columns of ", toupper(id), "](", up, "find-a-variable.html?register=", id,
+                  ") or see [how the registers join](", up, "registers-join.qmd)."),
+           "")
   if (isTRUE(reg$deprecated)) {
     out <- c(out, paste0("::: {.callout-warning}\nThis register is closed",
       if (length(reg$superseded_by)) paste0(" and replaced by ",

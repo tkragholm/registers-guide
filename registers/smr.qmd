@@ -3,29 +3,43 @@ title: "SMR"
 subtitle: "Sygehusmedicinregisteret"
 pagetitle: "SMR register: columns, joins and years covered"
 description: "One row per medicine given or dispensed at a public hospital, reported by the five regions."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/smr.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of SMR](../find-a-variable.html?register=smr) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 This page is generated from the schema and describes the register as documented, not your delivery.
+:::
 
 One row per medicine given or dispensed at a public hospital, reported by the five regions. A mixture can have one row per component. Private hospitals, hospices and independent specialist hospitals are not reported.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("smr")` |
-| Held by | Sundhedsdatastyrelsen, not DST |
-| One row is | one row per event |
-| Join key | `v_cpr` |
-| Documented years | 2018-05 to 2026-06 |
-| Refreshed | event |
-| Source | [variable list](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/639178923683784980/datadeklaration-smr-v2-juni-2026.pdf) |
+Read as
+:   `read_register("smr")`
+
+Held by
+:   Sundhedsdatastyrelsen, not DST
+
+One row is
+:   one row per event
+
+Join key
+:   `v_cpr`
+
+Documented years
+:   2018-05 to 2026-06
+
+Refreshed
+:   event
+
+Source
+:   [variable list](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/639178923683784980/datadeklaration-smr-v2-juni-2026.pdf)
 
 :::
+
+[Search the columns of SMR](../find-a-variable.html?register=smr) or see [how the registers join](../registers-join.qmd).
 
 ## Joins
 

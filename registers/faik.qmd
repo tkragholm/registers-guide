@@ -3,29 +3,43 @@ title: "FAIK"
 subtitle: "Familieindkomster (family income)"
 pagetitle: "FAIK register: columns, joins and years covered"
 description: "Household income per year, keyed on the household rather than the person."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/faik.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/faik.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of FAIK](../find-a-variable.html?register=faik) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 Household income per year, keyed on the household rather than the person. Reaching it from a person means going through BEF for the familie_id.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("faik")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per family per year |
-| Join key | `familie_id` |
-| Documented years | 1987 to 2025 |
-| Refreshed | annual, status |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/FAIK%20-%20Familieindkomster.html) |
+Read as
+:   `read_register("faik")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per family per year
+
+Join key
+:   `familie_id`
+
+Documented years
+:   1987 to 2025
+
+Refreshed
+:   annual, status
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/FAIK%20-%20Familieindkomster.html)
 
 :::
+
+[Search the columns of FAIK](../find-a-variable.html?register=faik) or see [how the registers join](../registers-join.qmd).
 
 ## Notes
 

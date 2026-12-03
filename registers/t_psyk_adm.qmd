@@ -3,29 +3,43 @@ title: "T_PSYK_ADM"
 subtitle: "Landspatientregistret psykiatri - administrative oplysninger"
 pagetitle: "T_PSYK_ADM register: columns, joins and years covered"
 description: "One row per psychiatric hospital contact, up to March 2019."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/t_psyk_adm.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/t_psyk_adm.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of T_PSYK_ADM](../find-a-variable.html?register=t_psyk_adm) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One row per psychiatric hospital contact, up to March 2019. The psychiatric counterpart of lpr_adm, and separate from it: a study covering both somatic and psychiatric care has to read both registers and stack them.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("t_psyk_adm")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `recnum` |
-| Documented years | 1995 to 2019 |
-| Refreshed | none, course |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/PSYK_ADM%20-%20Landspatientregistret%20psykiatri%20-%20administrative%20oplysninger.html) |
+Read as
+:   `read_register("t_psyk_adm")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `recnum`
+
+Documented years
+:   1995 to 2019
+
+Refreshed
+:   none, course
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/PSYK_ADM%20-%20Landspatientregistret%20psykiatri%20-%20administrative%20oplysninger.html)
 
 :::
+
+[Search the columns of T_PSYK_ADM](../find-a-variable.html?register=t_psyk_adm) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd). Check that it still covers your period.

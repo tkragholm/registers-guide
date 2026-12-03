@@ -47,8 +47,8 @@ shortcodes:
 filters:
   - tools/moved-sections.lua
   # Page header, At a glance panel and step cards (tools/page-anatomy.lua);
-  # callouts and code block headers (tools/components.lua). Both are drawn by
-  # assets/components.scss.
+  # callouts, code block headers and the register facts grid
+  # (tools/components.lua). Both are drawn by assets/components.scss.
   - tools/page-anatomy.lua
   - tools/components.lua
 

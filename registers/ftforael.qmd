@@ -3,29 +3,43 @@ title: "FTFORAEL"
 subtitle: "FTFORAEL - Fertilitet: forælder"
 pagetitle: "FTFORAEL register: columns, joins and years covered"
 description: "One row per parent-child link in Denmark, 1973-2025: up to two rows per child in ftbarn (mother and father), distinguished by MOR_FAR."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/ftforael.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/ftforael.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of FTFORAEL](../find-a-variable.html?register=ftforael) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One row per parent-child link in Denmark, 1973-2025: up to two rows per child in ftbarn (mother and father), distinguished by MOR_FAR. Carries four different parity and birth-spacing measures per parent (DEMOGRAFISK_/ENKELT_/FAMILIE_/MEDICINSK_), a demography-specific distinction DST's own page does not further define - see the reader_note.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("ftforael")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `PNR` |
-| Documented years | 1973 to 2025 |
-| Refreshed | event |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/FTFORAEL%20-%20Fertilitet%20-%20for%C3%A6lder.html) |
+Read as
+:   `read_register("ftforael")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `PNR`
+
+Documented years
+:   1973 to 2025
+
+Refreshed
+:   event
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/FTFORAEL%20-%20Fertilitet%20-%20for%C3%A6lder.html)
 
 :::
+
+[Search the columns of FTFORAEL](../find-a-variable.html?register=ftforael) or see [how the registers join](../registers-join.qmd).
 
 ## Notes
 

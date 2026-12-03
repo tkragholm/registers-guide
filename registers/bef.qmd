@@ -3,29 +3,43 @@ title: "BEF"
 subtitle: "Befolkningen (population register)"
 pagetitle: "BEF register: columns, joins and years covered"
 description: "Status register with one snapshot per person per reference time point."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/bef.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/bef.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of BEF](../find-a-variable.html?register=bef) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 Status register with one snapshot per person per reference time point. Delivered quarterly since 2008 (March, June, September, December); December only before that, so the cadence is not constant across the coverage.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("bef")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per person per period |
-| Join key | `pnr` |
-| Documented years | 1985-12 to 2026-09 |
-| Refreshed | quarterly, status |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/BEF%20-%20Befolkningen.html) |
+Read as
+:   `read_register("bef")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per person per period
+
+Join key
+:   `pnr`
+
+Documented years
+:   1985-12 to 2026-09
+
+Refreshed
+:   quarterly, status
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/BEF%20-%20Befolkningen.html)
 
 :::
+
+[Search the columns of BEF](../find-a-variable.html?register=bef) or see [how the registers join](../registers-join.qmd).
 
 ## Notes
 

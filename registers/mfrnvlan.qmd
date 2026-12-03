@@ -3,29 +3,43 @@ title: "MFRNVLAN"
 subtitle: "MFRNVLAN - MFR marker sub-cut, umbilical cord blood analysis"
 pagetitle: "MFRNVLAN register: columns, joins and years covered"
 description: "One row per umbilical cord blood analysis result for a birth in mfr.yaml, joined via FK_MFR, with pH and base excess values alongside the SKS code."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/mfrnvlan.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/mfrnvlan.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of MFRNVLAN](../find-a-variable.html?register=mfrnvlan) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One row per umbilical cord blood analysis result for a birth in mfr.yaml, joined via FK_MFR, with pH and base excess values alongside the SKS code. Backs mfr.yaml's markoer_navlesnorsblod_analyse flag. Coverage starts 2003, several years later than most of the other marker sub-cuts.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("mfrnvlan")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `FK_MFR` |
-| Documented years | 2003 to 2018 |
-| Refreshed | none, status period |
-| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+Read as
+:   `read_register("mfrnvlan")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `FK_MFR`
+
+Documented years
+:   2003 to 2018
+
+Refreshed
+:   none, status period
+
+Source
+:   [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx)
 
 :::
+
+[Search the columns of MFRNVLAN](../find-a-variable.html?register=mfrnvlan) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed. Check that it still covers your period.

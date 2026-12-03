@@ -3,29 +3,43 @@ title: "LPR_A_MOR_BARN_RELATION"
 subtitle: "LPR_A_MOR_BARN_RELATION - Landspatientregistret (LPR3) - mor/barn-relation"
 pagetitle: "LPR_A_MOR_BARN_RELATION register: columns, joins and years covered"
 description: "One row per linked mother-child pair of LPR3 course elements around a birth."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/lpr_a_mor_barn_relation.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_A_MOR_BARN_RELATION](../find-a-variable.html?register=lpr_a_mor_barn_relation) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 This page is generated from the schema and describes the register as documented, not your delivery.
+:::
 
 One row per linked mother-child pair of LPR3 course elements around a birth. The DST-documented mechanism for finding the mother's course element that corresponds to a given child's, and vice versa.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("lpr_a_mor_barn_relation")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `PNR_BARN`, `PNR_MOR` |
-| Documented years | 2019 to 2025 |
-| Refreshed | annual, course |
-| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+Read as
+:   `read_register("lpr_a_mor_barn_relation")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `PNR_BARN`, `PNR_MOR`
+
+Documented years
+:   2019 to 2025
+
+Refreshed
+:   annual, course
+
+Source
+:   [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx)
 
 :::
+
+[Search the columns of LPR_A_MOR_BARN_RELATION](../find-a-variable.html?register=lpr_a_mor_barn_relation) or see [how the registers join](../registers-join.qmd).
 
 ## Joins
 

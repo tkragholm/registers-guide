@@ -3,29 +3,43 @@ title: "LPR_ADM"
 subtitle: "Landspatientregistret - administrative oplysninger"
 pagetitle: "LPR_ADM register: columns, joins and years covered"
 description: "One row per hospital contact."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/lpr_adm.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/lpr_adm.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_ADM](../find-a-variable.html?register=lpr_adm) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One row per hospital contact. This is the only LPR2 dataset that carries pnr, so every other one reaches the person through it.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("lpr_adm")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `recnum` |
-| Documented years | 1977 to 2019-03 |
-| Refreshed | none, event |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_ADM%20-%20Landspatientregistret%20-%20administrative%20oplysninger.html) |
+Read as
+:   `read_register("lpr_adm")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `recnum`
+
+Documented years
+:   1977 to 2019-03
+
+Refreshed
+:   none, event
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_ADM%20-%20Landspatientregistret%20-%20administrative%20oplysninger.html)
 
 :::
+
+[Search the columns of LPR_ADM](../find-a-variable.html?register=lpr_adm) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.

@@ -3,29 +3,43 @@ title: "MFR_BARN_DIAGNOSER"
 subtitle: "Barn_Diagnoser - MFR 2019+ satellite table"
 pagetitle: "MFR_BARN_DIAGNOSER register: columns, joins and years covered"
 description: "One row per diagnosis, contact reason, or diagnosis add-on code for the child, tied to a contact starting within 42 days of birth."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/mfr_barn_diagnoser.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of MFR_BARN_DIAGNOSER](../find-a-variable.html?register=mfr_barn_diagnoser) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 This page is generated from the schema and describes the register as documented, not your delivery.
+:::
 
 One row per diagnosis, contact reason, or diagnosis add-on code for the child, tied to a contact starting within 42 days of birth. Structurally the same idea as lpr_a_diagnose. `tobaksforbrug`'s DUT* codes and `mfr_fosterpraesentation`'s DUP* codes, before the LPR3 cutover, are add-on rows in this exact table (DiagnoseType = "+").
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("mfr_barn_diagnoser")` |
-| Held by | Sundhedsdatastyrelsen, not DST |
-| One row is | one row per event |
-| Join key | `DW_EK_Nyfoedt` |
-| Documented years | 2019 to 2026 |
-| Refreshed | continuous, event |
-| Source | [variable list](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/foedselsregisteret) |
+Read as
+:   `read_register("mfr_barn_diagnoser")`
+
+Held by
+:   Sundhedsdatastyrelsen, not DST
+
+One row is
+:   one row per event
+
+Join key
+:   `DW_EK_Nyfoedt`
+
+Documented years
+:   2019 to 2026
+
+Refreshed
+:   continuous, event
+
+Source
+:   [variable list](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/foedselsregisteret)
 
 :::
+
+[Search the columns of MFR_BARN_DIAGNOSER](../find-a-variable.html?register=mfr_barn_diagnoser) or see [how the registers join](../registers-join.qmd).
 
 ## Joins
 

@@ -3,29 +3,43 @@ title: "DRG_KONTAKTER"
 subtitle: "DRG_KONTAKTER - Landspatientregistret (LPR3) takster – DRG kontakter"
 pagetitle: "DRG_KONTAKTER register: columns, joins and years covered"
 description: "One row per DRG contact: an LPR3 contact, or a contact constructed from a procedure that has a course element but no contact, grouped into a DRG on its own."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/drg_kontakter.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/drg_kontakter.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of DRG_KONTAKTER](../find-a-variable.html?register=drg_kontakter) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One row per DRG contact: an LPR3 contact, or a contact constructed from a procedure that has a course element but no contact, grouped into a DRG on its own. Each contact belongs to exactly one hospital course in DRG_SGHFORLOB, which it points to with drgsghforlob_id. Carries pnr.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("drg_kontakter")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `id`, `drgsghforlob_id`, `pnr` |
-| Documented years | 2021 to 2025 |
-| Refreshed | annual, status period |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DRG_KONTAKTER%20-%20Landspatientregistret%20(LPR3)%20takster%20%E2%80%93%20DRG%20kontakter.html) |
+Read as
+:   `read_register("drg_kontakter")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `id`, `drgsghforlob_id`, `pnr`
+
+Documented years
+:   2021 to 2025
+
+Refreshed
+:   annual, status period
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DRG_KONTAKTER%20-%20Landspatientregistret%20(LPR3)%20takster%20%E2%80%93%20DRG%20kontakter.html)
 
 :::
+
+[Search the columns of DRG_KONTAKTER](../find-a-variable.html?register=drg_kontakter) or see [how the registers join](../registers-join.qmd).
 
 ## Notes
 

@@ -1,4 +1,4 @@
--- components.lua - callouts and code blocks, drawn by
+-- components.lua - callouts, code blocks and the facts grid, drawn by
 -- assets/components.scss.
 --
 -- Callouts. Two kinds on screen: Note, for an aside, and Caution, for
@@ -15,6 +15,10 @@
 -- a language or a file name get no header. data-lines holds the line count;
 -- assets/code-blocks.js folds blocks over 40 lines behind "Show all N lines".
 -- Without JavaScript, and on paper, every block shows in full.
+--
+-- Facts grid. A definition list in a .facts div (the key facts at the top of a
+-- register page, written by tools/schema-pages.R) becomes <dl class="facts">
+-- with each term and its value in one cell.
 
 local CALLOUT_KIND = {
   note = "note",
@@ -85,6 +89,24 @@ local function callout(el)
   return el
 end
 
+local function facts(div)
+  if #div.content ~= 1 or div.content[1].t ~= "DefinitionList" then return nil end
+  local out = pandoc.Blocks({ pandoc.RawBlock("html", '<dl class="facts">') })
+  for _, item in ipairs(div.content[1].content) do
+    out:insert(pandoc.RawBlock("html", "<div><dt>"))
+    out:insert(pandoc.Plain(item[1]))
+    out:insert(pandoc.RawBlock("html", "</dt><dd>"))
+    for _, def in ipairs(item[2]) do
+      for _, b in ipairs(def) do
+        if b.t == "Para" then out:insert(pandoc.Plain(b.content)) else out:insert(b) end
+      end
+    end
+    out:insert(pandoc.RawBlock("html", "</dd></div>"))
+  end
+  out:insert(pandoc.RawBlock("html", "</dl>"))
+  return out
+end
+
 return {
   -- Quarto holds a block with filename= as its own node, which would add a
   -- second file name bar. It goes back to a plain block here, and the name
@@ -106,6 +128,11 @@ return {
     CodeBlock = function(el)
       if not quarto.doc.is_format("html") then return nil end
       return code_block(el)
+    end,
+    Div = function(el)
+      if not quarto.doc.is_format("html") then return nil end
+      if el.classes:includes("facts") then return facts(el) end
+      return nil
     end,
   },
 }

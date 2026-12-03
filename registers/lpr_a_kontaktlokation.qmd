@@ -3,29 +3,43 @@ title: "LPR_A_KONTAKTLOKATION"
 subtitle: "LPR_A_KONTAKTLOKATION - Landspatientregistret (LPR3) - Kontaktlokationer"
 pagetitle: "LPR_A_KONTAKTLOKATION register: columns, joins and years covered"
 description: "One row per contact location: where the citizen officially stayed at a given time during a physical-attendance contact (kontakttype ALCA00)."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/lpr_a_kontaktlokation.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_A_KONTAKTLOKATION](../find-a-variable.html?register=lpr_a_kontaktlokation) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 This page is generated from the schema and describes the register as documented, not your delivery.
+:::
 
 One row per contact location: where the citizen officially stayed at a given time during a physical-attendance contact (kontakttype ALCA00). Reporting a contact location is mandatory for physical-attendance contacts. A contact can have several locations if the citizen is moved during it while responsibility stays with the same SOR unit, and a location can also carry an absence/leave code when the citizen holds a bed but is not physically present. No unique key: a row hangs on the contact it was registered on.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("lpr_a_kontaktlokation")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `DW_EK_KONTAKT` |
-| Documented years | 2019 to 2025 |
-| Refreshed | annual, course |
-| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+Read as
+:   `read_register("lpr_a_kontaktlokation")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `DW_EK_KONTAKT`
+
+Documented years
+:   2019 to 2025
+
+Refreshed
+:   annual, course
+
+Source
+:   [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx)
 
 :::
+
+[Search the columns of LPR_A_KONTAKTLOKATION](../find-a-variable.html?register=lpr_a_kontaktlokation) or see [how the registers join](../registers-join.qmd).
 
 ## Joins
 

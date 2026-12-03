@@ -3,29 +3,43 @@ title: "LPR_A_FORLOEBSMARKOER"
 subtitle: "LPR_A_FORLOEBSMARKOER - Landspatientregistret (LPR3) - Forloebsmarkoerer"
 pagetitle: "LPR_A_FORLOEBSMARKOER register: columns, joins and years covered"
 description: "One row per course marker: a timestamped event within a health course (helbredsforloeb), such as 'referred for diagnostic workup', 'informed consent given', or 'specia..."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/lpr_a_forloebsmarkoer.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_A_FORLOEBSMARKOER](../find-a-variable.html?register=lpr_a_forloebsmarkoer) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 This page is generated from the schema and describes the register as documented, not your delivery.
+:::
 
 One row per course marker: a timestamped event within a health course (helbredsforloeb), such as "referred for diagnostic workup", "informed consent given", or "specialised rehabilitation ended". Used for tracking wait times and deadlines under Denmark's "ret til hurtig udredning" (right to fast diagnostic workup) and cancer-pathway rules. No unique key: a marker "hangs" on the course it belongs to via dw_ek_forloeb.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("lpr_a_forloebsmarkoer")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `DW_EK_FORLOEB` |
-| Documented years | 2019 to 2025 |
-| Refreshed | annual, course |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_A_FORLOEBSMARKOER%20-%20Landspatientregistret%20(LPR3)%20-Forl%C3%B8bsmark%C3%B8rer.html) |
+Read as
+:   `read_register("lpr_a_forloebsmarkoer")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `DW_EK_FORLOEB`
+
+Documented years
+:   2019 to 2025
+
+Refreshed
+:   annual, course
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_A_FORLOEBSMARKOER%20-%20Landspatientregistret%20(LPR3)%20-Forl%C3%B8bsmark%C3%B8rer.html)
 
 :::
+
+[Search the columns of LPR_A_FORLOEBSMARKOER](../find-a-variable.html?register=lpr_a_forloebsmarkoer) or see [how the registers join](../registers-join.qmd).
 
 ## Joins
 

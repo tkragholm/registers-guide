@@ -3,29 +3,43 @@ title: "LPR_SKSOPR"
 subtitle: "Landspatientregistret - operationer"
 pagetitle: "LPR_SKSOPR register: columns, joins and years covered"
 description: "One row per surgical procedure."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/lpr_sksopr.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/lpr_sksopr.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_SKSOPR](../find-a-variable.html?register=lpr_sksopr) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One row per surgical procedure. Carries no pnr and no admission date: join to lpr_adm on recnum to reach the person.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("lpr_sksopr")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | several rows per record in the parent table |
-| Join key | `recnum` |
-| Documented years | 1996 to 2019 |
-| Refreshed | none, status period |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_SKSOPR%20-%20Landspatientregistret%20-%20operationer.html) |
+Read as
+:   `read_register("lpr_sksopr")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   several rows per record in the parent table
+
+Join key
+:   `recnum`
+
+Documented years
+:   1996 to 2019
+
+Refreshed
+:   none, status period
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_SKSOPR%20-%20Landspatientregistret%20-%20operationer.html)
 
 :::
+
+[Search the columns of LPR_SKSOPR](../find-a-variable.html?register=lpr_sksopr) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.
