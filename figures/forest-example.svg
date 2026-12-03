@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='480.00' height='249.60' viewBox='0 0 480.00 249.60'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: #FFFFFF;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0ODAuMDB8MC4wMHwyNDkuNjA='>
+    <rect x='0.00' y='0.00' width='480.00' height='249.60' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0ODAuMDB8MC4wMHwyNDkuNjA=)'>
+<rect x='0.00' y='0.00' width='480.00' height='249.60' style='stroke-width: 1.55; stroke: none; fill: #FFFFFF;' />
+</g>
+<defs>
+  <clipPath id='cpMTkyLjMwfDQ2Ni43Mnw3Ljk3fDIwMC40NQ=='>
+    <rect x='192.30' y='7.97' width='274.42' height='192.48' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTkyLjMwfDQ2Ni43Mnw3Ljk3fDIwMC40NQ==)'>
+<polyline points='216.13,200.45 216.13,7.97 ' style='stroke-width: 1.14; stroke: #DDE3EA; stroke-linecap: butt;' />
+<polyline points='280.75,200.45 280.75,7.97 ' style='stroke-width: 1.14; stroke: #DDE3EA; stroke-linecap: butt;' />
+<polyline points='406.33,200.45 406.33,7.97 ' style='stroke-width: 1.14; stroke: #DDE3EA; stroke-linecap: butt;' />
+<line x1='280.75' y1='200.45' x2='280.75' y2='7.97' style='stroke-width: 1.71; stroke: #1558B0; stroke-dasharray: 9.10,9.10; stroke-linecap: butt;' />
+<polyline points='453.68,44.06 453.68,44.06 ' style='stroke-width: 2.28; stroke: #0B6E5F; stroke-linecap: butt;' />
+<polyline points='453.68,44.06 224.86,44.06 ' style='stroke-width: 2.28; stroke: #0B6E5F; stroke-linecap: butt;' />
+<polyline points='224.86,44.06 224.86,44.06 ' style='stroke-width: 2.28; stroke: #0B6E5F; stroke-linecap: butt;' />
+<polyline points='454.24,104.21 454.24,104.21 ' style='stroke-width: 2.28; stroke: #0B6E5F; stroke-linecap: butt;' />
+<polyline points='454.24,104.21 225.47,104.21 ' style='stroke-width: 2.28; stroke: #0B6E5F; stroke-linecap: butt;' />
+<polyline points='225.47,104.21 225.47,104.21 ' style='stroke-width: 2.28; stroke: #0B6E5F; stroke-linecap: butt;' />
+<polyline points='413.86,164.36 413.86,164.36 ' style='stroke-width: 2.28; stroke: #0B6E5F; stroke-linecap: butt;' />
+<polyline points='413.86,164.36 204.77,164.36 ' style='stroke-width: 2.28; stroke: #0B6E5F; stroke-linecap: butt;' />
+<polyline points='204.77,164.36 204.77,164.36 ' style='stroke-width: 2.28; stroke: #0B6E5F; stroke-linecap: butt;' />
+<polygon points='334.49,48.84 344.06,48.84 344.06,39.28 334.49,39.28 ' style='stroke-width: 1.03; stroke: none; fill: #0B6E5F;' />
+<polygon points='335.08,108.99 344.64,108.99 344.64,99.43 335.08,99.43 ' style='stroke-width: 1.03; stroke: none; fill: #0B6E5F;' />
+<polygon points='304.53,169.14 314.10,169.14 314.10,159.57 304.53,159.57 ' style='stroke-width: 1.03; stroke: none; fill: #0B6E5F;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0ODAuMDB8MC4wMHwyNDkuNjA=)'>
+<text x='185.13' y='170.10' text-anchor='end' style='font-size: 16.00px;fill: #16212E; font-family: "Helvetica";' textLength='144.17px' lengthAdjust='spacingAndGlyphs'>Within matched sets</text>
+<text x='185.13' y='109.95' text-anchor='end' style='font-size: 16.00px;fill: #16212E; font-family: "Helvetica";' textLength='177.16px' lengthAdjust='spacingAndGlyphs'>Adjusted for age and sex</text>
+<text x='185.13' y='49.80' text-anchor='end' style='font-size: 16.00px;fill: #16212E; font-family: "Helvetica";' textLength='43.61px' lengthAdjust='spacingAndGlyphs'>Crude</text>
+<polyline points='192.30,200.45 466.72,200.45 ' style='stroke-width: 1.14; stroke: #4F5D6B; stroke-linecap: butt;' />
+<text x='216.13' y='219.10' text-anchor='middle' style='font-size: 16.00px;fill: #4F5D6B; font-family: "Helvetica";' textLength='22.27px' lengthAdjust='spacingAndGlyphs'>0.7</text>
+<text x='280.75' y='219.10' text-anchor='middle' style='font-size: 16.00px;fill: #4F5D6B; font-family: "Helvetica";' textLength='22.27px' lengthAdjust='spacingAndGlyphs'>1.0</text>
+<text x='406.33' y='219.10' text-anchor='middle' style='font-size: 16.00px;fill: #4F5D6B; font-family: "Helvetica";' textLength='22.27px' lengthAdjust='spacingAndGlyphs'>2.0</text>
+<text x='329.51' y='238.09' text-anchor='middle' style='font-size: 16.00px;fill: #4F5D6B; font-family: "Helvetica";' textLength='269.69px' lengthAdjust='spacingAndGlyphs'>Hazard ratio of the exposure (95% CI)</text>
+</g>
+</g>
+</svg>

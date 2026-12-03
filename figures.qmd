@@ -63,7 +63,9 @@ p
 
 With simulated numbers the figure looks like this:
 
-![Bar chart produced by the code above. The numbers are simulated.](images/figure_example_bar.png){#fig-bar fig-alt="Grouped bars of the number of people in the exposed and unexposed groups, split by outcome. In both groups most people have no outcome, about 320 of 500 exposed and about 410 of 500 unexposed. The outcome bars are about 180 for the exposed and 90 for the unexposed."}
+<!-- DRAFT for Sara: caption and alt text of this figure. -->
+
+![Number of people in the exposed and unexposed group, by sex (simulated data).](figures/bar-example.svg){#fig-bar fig-alt="Grouped bars with the number of men and women in each group. The exposed group has about 65 men and 85 women. The unexposed group has about 300 of each, so it is four times as large."}
 
 The key parts:
 
@@ -191,7 +193,9 @@ p2                                     # print the figure
 
 With simulated numbers the figure looks like this:
 
-![Bar chart with 95% confidence intervals as error bars, produced by the code above. The numbers are simulated.](images/figure_example_errorbar.png){#fig-errorbar fig-alt="Three bars for low, medium and high exposure showing the proportion with the outcome: about 13%, 19% and 28%. Each bar has an error bar for the 95% confidence interval, about two percentage points either side for low and medium and three for high. The intervals of low and high do not overlap."}
+<!-- DRAFT for Sara: caption and alt text of this figure. -->
+
+![Proportion of women in the exposed and unexposed group, with 95% confidence intervals (simulated data).](figures/errorbar-example.svg){#fig-errorbar fig-alt="Two bars. The exposed group is 56% women, with an interval from about 48% to 64%. The unexposed group is 50% women, with an interval from about 46% to 54%. The intervals overlap, and the exposed one is wider because the group is smaller."}
 
 The key parts:
 
@@ -269,7 +273,9 @@ ggplot(est, aes(x = estimate, y = model)) +
 
 With simulated numbers the figure looks like this:
 
-![Forest plot (simulated data): hazard ratios with 95% confidence intervals and a reference line at 1.](images/figure_example_forest.png){#fig-forest fig-alt="Five horizontal lines, one per variable, each with a dot for the hazard ratio and bars for the 95% confidence interval, and a dashed vertical line at 1. Age 65 or older has the highest hazard ratio, about 1.85, and low income the lowest, about 1.15, with an interval that crosses 1."}
+<!-- DRAFT for Sara: caption and alt text of this figure. -->
+
+![Hazard ratio of the exposure in three models (simulated data). The axis is logarithmic and the dashed line marks 1.](figures/forest-example.svg){#fig-forest fig-alt="Three horizontal lines, one per model, each with a square at the hazard ratio of the exposure and a line for the 95% confidence interval, against a dashed vertical line at 1. The crude and age and sex adjusted models both give about 1.4, with an interval from about 0.7 to 2.6. The model within matched sets gives about 1.2, from about 0.7 to 2.1. All three intervals include 1."}
 
 The key parts:
 
