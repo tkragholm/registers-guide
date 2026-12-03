@@ -50,7 +50,7 @@ diminishing returns. Each extra comparison person raises precision less than the
 one before, so at some point the gain is not worth the extra data. A large ratio
 and a narrow pool can also deplete the pool, so that some exposed people get
 fewer comparison persons than the ratio. Measure and report how many (see [Step
-4](comparison-cohort.qmd#step-4---assemble-validate-and-save)).
+4](comparison-cohort.qmd#part-4---assemble-validate-and-save)).
 
 **How many per exposed person or case?** Precision rises with the ratio, but the
 gain flattens after a few comparison persons per exposed. For matched
@@ -82,7 +82,7 @@ afterwards, so decide it before you match.
   recommended, even when the pool is large. If you have a specific reason to use
   it, the manual loop has a `WITHOUT_REPLACEMENT` switch. Then check the match
   rate in [Step
-  4](comparison-cohort.qmd#step-4---assemble-validate-and-save), and expect bias
+  4](comparison-cohort.qmd#part-4---assemble-validate-and-save), and expect bias
   in older or high-risk cohorts.
 
 ::: {.callout-important}
@@ -168,7 +168,7 @@ Route B applies on each index date.
 Each row also ends at death. Nobody can be drawn for an index date after they
 died or emigrated, including people who become exposed later. The limits of the
 residence rule are described in [Build your study population: the source
-population](build-study-population.qmd#step-1).
+population](build-study-population.qmd#part-1).
 
 ## Checklist before you trust the matched cohort {#checklist}
 
