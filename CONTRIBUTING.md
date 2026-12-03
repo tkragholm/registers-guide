@@ -15,6 +15,38 @@ Every page of the guide is a `.qmd` file in the root of this repository. The
 file name is the page address, so `understand-lpr.html` is `understand-lpr.qmd`.
 Edit the file and open a pull request.
 
+## Writing
+
+The guide is read by clinicians and researchers, many of whom read English as a
+second language. These rules keep the pages alike.
+
+- Use plain words and short sentences, about 20 words on average. Split a
+  sentence of more than 35 words. One idea per sentence, and no more than two
+  brackets in a sentence.
+- Avoid idioms and informal verbs such as "hands you", "lands in" and "under
+  the hood". Say what happens.
+- Open a page with a short paragraph that starts "Use this page when". It says
+  who needs the page, what you need before you start, what you have when you are
+  done, and which page comes next.
+- Spell out an abbreviation or a Danish term the first time it appears in the
+  body of a page, even if an earlier page did so. Write the Danish term in
+  italics with the English in brackets, for example *projektindstilling*
+  (approved project application). Or link the [glossary](glossary.qmd) once, as
+  `glossary.qmd#index-date`. Gloss a term once per page.
+- Use one name for one thing. The group you compare the exposed with is the
+  comparison cohort, and one member of it is a comparison person. Use
+  "controls" only for a case-control or self-controlled design, and
+  "active comparator" only for that design.
+- "Step" means one of the 14 numbered steps of the guide. Inside a page, number
+  the stages of a recipe as "Part 1", "Part 2", and refer to them in the same
+  way.
+- A callout holds one point that the reader must not miss. Do not use one for
+  background that fits in the text, and keep the number small.
+- Write no em dashes (U+2014). Use a comma, a colon, parentheses or a full stop.
+  `just check-guide` checks this.
+- A new term or abbreviation goes into the glossary with a link to the page that
+  explains it.
+
 ## Adding a figure
 
 Figures are hand-written SVG files in `figures/`, one idea per file. Copy the
