@@ -42,6 +42,11 @@ project:
 shortcodes:
   - tools/page-status.lua
 
+# Sends old links to sections that moved to another page on to their new
+# place (tools/moved-sections.lua; a page lists them under `moved:`).
+filters:
+  - tools/moved-sections.lua
+
 # The built-in search matches literal text. These two say so, and point at the
 # page that does not, exactly when a reader needs to hear it.
 language:
