@@ -22,30 +22,38 @@ Use this page when your analysis is done and you want figures for the paper: bar
 
 ## Bar chart of counts {#example}
 
-Build the figure from your dataset. Here we count the number of people per group
-and draw a bar chart.
+Build the figure from your dataset. Here we count the number of people by
+exposure group and sex and draw a bar chart.
 
 ```r
 library(ggplot2)                       # ggplot(), geom_*, ggsave()
 library(dplyr)                         # %>% and count()
+library(tidyr)                         # complete()
 
 df <- readRDS("path/to/analysis.rds")  # analysis-ready dataset
 
 # Aggregate FIRST - the figure must show numbers, not individuals
 counts <- df %>%
-  # number of people per combination; factor() so 0/1 become two colours
-  count(exposure, outcome = factor(outcome))
+  # words, not 0/1, on the axis
+  mutate(group = factor(exposure, levels = c(1, 0), labels = c("Exposed", "Unexposed"))) %>%
+  # number of people per combination
+  count(group, sex) %>%
+  # a combination no one has is a bar of 0: keep it in the check
+  complete(group, sex, fill = list(n = 0))
+
+# every bar is a cell: stop here if one has fewer than 5 people
+stopifnot(all(counts$n >= 5))
 
 # map columns to axes/colour
-p <- ggplot(counts, aes(x = exposure, y = n, fill = outcome)) +
+p <- ggplot(counts, aes(x = group, y = n, fill = sex)) +
   # bars from the counted numbers, side by side per group
   geom_col(position = "dodge") +
   # all text on the figure:
   labs(
     # title
-    title = "Number of outcomes by exposure",
+    title = "Number of people by exposure and sex",
     # x-axis, y-axis, legend
-    x = "Exposure", y = "Number of people", fill = "Outcome"
+    x = NULL, y = "Number of people", fill = "Sex"
   ) +
   theme_minimal()                      # clean, light look
 
@@ -85,7 +93,7 @@ p +
     #   new title
     title = "Number of people per group",
     #   x-axis, y-axis, legend
-    x = "Group", y = "Count", fill = "Outcome") +
+    x = "Group", y = "Count", fill = "Sex") +
   # pick the bar colours yourself
   scale_fill_manual(values = c("#4C72B0", "#DD8452")) +
   # clean theme, slightly larger text
@@ -99,9 +107,9 @@ a complete theme such as `theme_minimal()` resets every theme setting, so put
 your own `theme(...)` after it, or the legend goes back to the right. A few
 typical moves:
 
-- **Colour by a variable** goes inside `aes()` (e.g. `fill = outcome` as in the
-  example at the top of the page - made a factor there, since a numeric 0/1
-  would get a continuous colour scale); you then control the colours with
+- **Colour by a variable** goes inside `aes()` (e.g. `fill = sex` as in the
+  example at the top of the page). Make a numeric 0/1 column a factor first,
+  or it gets a continuous colour scale. You then control the colours with
   `scale_fill_manual(values = ...)` or a ready-made palette
   (`scale_fill_brewer()`). If you instead want **one fixed colour** for all
   bars, write `fill = "steelblue"` inside `geom_col()`, i.e. *outside* `aes()`.
@@ -116,13 +124,18 @@ Each function has many more arguments - look them up with e.g. `?labs` or
 
 ## Figure with error bars (proportion and 95% CI)
 
-The bar chart above shows raw counts. In register work you will often rather
-show a proportion or rate with a confidence interval, so the figure also
-shows the uncertainty. Error bars (`geom_errorbar()`) draw the interval on top
-of each bar or point.
+The bar chart above shows raw counts. You will often rather show a proportion
+with a confidence interval, so the figure also shows the uncertainty. Error
+bars (`geom_errorbar()`) draw the interval on top of each bar or point.
+
+<!-- DRAFT for Sara: the proportion recipe now shows a baseline characteristic, and outcomes go to rates or cumulative incidence. -->
+A proportion suits a characteristic at baseline, such as sex, or an outcome
+where everyone is followed for the same fixed time. For an outcome in a cohort
+where follow-up differs between people, and death can come first, show a rate
+per person-years or a [cumulative
+incidence](time-to-event.qmd#cumulative-incidence) instead.
 
 Aggregate first again: one row per group with count, proportion and interval.
-Here we assume `outcome` is coded 0/1.
 
 ```r
 # ggplot(), geom_col(), geom_errorbar()
@@ -130,19 +143,20 @@ library(ggplot2)
 # %>%, group_by(), summarise()
 library(dplyr)
 
-# analysis-ready dataset; outcome is 0/1
+# analysis-ready dataset
 df <- readRDS("path/to/analysis.rds")
 
-# Aggregate to one row per group: count, proportion with outcome and a 95% CI
+# Aggregate to one row per group: count, proportion of women and a 95% CI
 props <- df %>%
+  mutate(group = factor(exposure, levels = c(1, 0), labels = c("Exposed", "Unexposed"))) %>%
   # one group per exposure level
-  group_by(exposure) %>%
+  group_by(group) %>%
   summarise(
     # number of people in the group
     n    = n(),
-    # number with outcome (outcome coded 0/1)
-    x    = sum(outcome),
-    # proportion with outcome
+    # number of women
+    x    = sum(sex == "Female"),
+    # proportion of women
     prop = x / n,
     # standard error of the proportion
     se   = sqrt(prop * (1 - prop) / n),
@@ -153,8 +167,11 @@ props <- df %>%
     upper = prop + 1.96 * se                       # upper bound of the 95% CI
   )
 
+# both the women and the men in each group are cells: stop if one is below 5
+stopifnot(all(props$x >= 5), all(props$n - props$x >= 5))
+
 # proportion on the y-axis
-p2 <- ggplot(props, aes(x = exposure, y = prop)) +
+p2 <- ggplot(props, aes(x = group, y = prop)) +
   # bar for the proportion
   geom_col(fill = "steelblue") +
   # error bars = 95% CI
@@ -164,8 +181,8 @@ p2 <- ggplot(props, aes(x = exposure, y = prop)) +
   # show the y-axis as percentages
   scale_y_continuous(labels = scales::percent) +
   labs(
-    title = "Proportion with outcome by exposure",
-    x = "Exposure", y = "Proportion with outcome (95% CI)"
+    title = "Proportion of women by exposure",
+    x = NULL, y = "Women, % (95% CI)"
   ) +
   theme_minimal()
 
@@ -201,36 +218,52 @@ of the confounders in the same model are not effects of those variables, and
 showing them invites that reading (the "Table 2 fallacy", [Westreich & Greenland
 2013](https://doi.org/10.1093/aje/kws412)).
 
-The code below pulls the estimates out of a fitted model with `broom::tidy()`
-and plots them. To show only the exposure, filter on its term.
+The code below fits the exposure's hazard ratio three ways, pulls each out
+with `broom::tidy()`, keeps the exposure's row and plots them, one line per
+model. The same pattern works for subgroups or sensitivity analyses: one
+model per line.
 
 ```r
 # tidy() - model results as a tidy table
 library(broom)
+# coxph(), Surv()
+library(survival)
 # the figure
 library(ggplot2)
 # %>%
 library(dplyr)
 
-# `model` is a fitted regression model, e.g. coxph() (survival) or glm() (logistic)
-# exponentiate: log scale -> HR/OR
-est <- tidy(model, conf.int = TRUE, exponentiate = TRUE) %>%
-  # drop the intercept
-  filter(term != "(Intercept)") %>%
-  # keep the order, first on top
-  mutate(term = factor(term, levels = rev(term)))
+df <- readRDS("path/to/analysis.rds")  # analysis-ready dataset
 
-ggplot(est, aes(x = estimate, y = term)) +
+# the same exposure, estimated three ways; cluster = pnr because people
+# can repeat (matching with replacement, see Time-to-event)
+models <- list(
+  "Crude" = coxph(Surv(time_days, outcome) ~ exposure, data = df, cluster = pnr),
+  "Adjusted for age and sex" =
+    coxph(Surv(time_days, outcome) ~ exposure + age + sex, data = df, cluster = pnr),
+  "Within matched sets" =
+    coxph(Surv(time_days, outcome) ~ exposure + strata(match_id), data = df, cluster = pnr)
+)
+
+# one row per model: the exposure's hazard ratio and 95% CI
+est <- models %>%
+  lapply(tidy, conf.int = TRUE, exponentiate = TRUE) %>%
+  bind_rows(.id = "model") %>%
+  # the exposure only: the covariates' estimates are not effects
+  filter(term == "exposure") %>%
+  # keep the order of the list, first on top
+  mutate(model = factor(model, levels = rev(names(models))))
+
+ggplot(est, aes(x = estimate, y = model)) +
   # 1 = no effect
   geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
   # 95% CI (geom_errorbarh() is deprecated since ggplot2 4.0)
   geom_errorbar(aes(xmin = conf.low, xmax = conf.high), orientation = "y", width = 0.15) +
   # the estimate itself
   geom_point(size = 2.6, colour = "steelblue") +
-  # HR/OR read on a log scale
+  # HR read on a log scale
   scale_x_log10() +
-  labs(x = "Hazard ratio (95% CI)", y = NULL,
-       title = "Hazard ratio (95% CI)") +
+  labs(x = "Hazard ratio of the exposure (95% CI)", y = NULL) +
   theme_minimal()
 ```
 
@@ -243,10 +276,10 @@ The key parts:
 - `tidy(..., exponentiate = TRUE)` converts the coefficients from the log scale
   to **HR/OR**; `conf.int = TRUE` gives `conf.low`/`conf.high` (95% confidence interval, CI).
 - The **reference line at 1** is "no effect": if the interval crosses 1, the
-  estimate is not statistically clear (here e.g. *Low income*).
+  estimate is not statistically clear.
 - `scale_x_log10()` puts e.g. HR (hazard ratio) 0.5 and HR 2 equally far from 1 - which is how
   ratios should be read.
-- Control the **order** with `factor(term, levels = ...)`; without it ggplot
+- Control the **order** with `factor(model, levels = ...)`; without it ggplot
   sorts alphabetically.
 - Estimates and CIs (confidence intervals) are aggregated numbers. A model fitted in a small subgroup
   can still say something about a few people, so the subgroup's size and number
