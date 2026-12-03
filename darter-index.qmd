@@ -1,5 +1,5 @@
 ---
-title: "DARTER - Project 708421"
+title: "DARTER: Project 708421"
 subtitle: "Project-specific notes for project 708421"
 date: last-modified
 search: false

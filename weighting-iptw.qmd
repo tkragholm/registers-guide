@@ -38,7 +38,7 @@ Both are handled in the **analysis** rather than by design.
 `WeightIt`, `cobalt`, `sandwich` and `lmtest` must be installed in your R
 environment on DST (Statistics Denmark).
 
-## Part 1: IPTW - weighting against confounding
+## Part 1: IPTW, weighting against confounding {#part-1-iptw---weighting-against-confounding}
 
 Where matching ([Comparison cohort](comparison-cohort.qmd)) balances the groups
 by *selecting* people, IPTW weights them: each person gets a weight based on
@@ -242,7 +242,7 @@ IPTW has a twin for confounding control: *standardization* (also called g-comput
 
 </details>
 
-## Part 2: IPCW - weighting against censoring and missing outcomes
+## Part 2: IPCW, weighting against censoring and missing outcomes {#part-2-ipcw---weighting-against-censoring-and-missing-outcomes}
 
 The same machinery can fix a different skew: **selection bias** from censoring,
 dropout or missing outcomes. Think of censoring as a **"second treatment"**:

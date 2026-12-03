@@ -30,7 +30,7 @@ send a shopping list and only have what is on the list delivered. Lazy loading
 is the latter: you describe what you want, and only fetch the items at the end
 with `collect()`.
 
-**Part 1 - open the register** as a lazy connection. Pick the way that matches
+**Part 1: open the register** as a lazy connection. Pick the way that matches
 your project (the rest of the pattern is identical whichever you choose):
 
 ::: {.panel-tabset}

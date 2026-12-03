@@ -101,7 +101,7 @@ becomes impossible to follow - even for yourself.
 workflow and reruns only the steps whose inputs changed - reproducible, and fast
 to re-run.
 
-## 2. Run scripts top to bottom - never across {#run-top-to-bottom}
+## 2. Run scripts top to bottom, never across {#run-top-to-bottom}
 
 A script should run from line 1 to the end without interruption and give the
 same result every time. Avoid running two lines from one file, jumping to
@@ -474,7 +474,7 @@ looks in the folder R is currently standing in. Open your work through the
 always works - see [Log in to DST](log-in-dst.qmd). If `getwd()`
 shows something else, you opened R without the project.
 
-## 9. Fail early - check your data before the analysis
+## 9. Fail early: check your data before the analysis {#fail-early---check-your-data-before-the-analysis}
 
 It is cheaper to catch an error straight away than to discover it in a finished
 result. Insert explicit checks of your assumptions:
