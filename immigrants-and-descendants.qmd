@@ -141,7 +141,7 @@ grouping, define it in the methods.
 ## Migration type and arrival {#migration}
 
 Which register holds the migration events, and how to use them to decide residence
-on an index date, are covered in
+on an [index date](glossary.qmd#index-date), are covered in
 [Build your study population](build-study-population.qmd#part-1) and on the
 [VNDS page](registers/vnds.qmd).
 

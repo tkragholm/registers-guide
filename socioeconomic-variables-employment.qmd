@@ -129,7 +129,7 @@ year's counts with a neighbouring year before you trust it:
 <details>
 <summary>Check your AKM: one row per person per year</summary>
 
-The recipe assumes one row per `pnr` per year. DST resolves several jobs into
+The recipe assumes one row per [`pnr`](glossary.qmd#pnr) per year. DST (Statistics Denmark) resolves several jobs into
 one main status before delivery, so that should hold. Check it:
 
 ```r

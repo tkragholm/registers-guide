@@ -34,7 +34,7 @@ What SEPLINE recommends (Tables 7-9):
   = High (Table 9).
 
 FAIK holds income per family (`familie_id`) and year. A person's family comes
-from BEF, so the recipe goes person → BEF → family → FAIK. Use the `_13`
+from BEF (the population register), so the recipe goes person → BEF → family → FAIK. Use the `_13`
 version of the variable for the whole period: in DST's variable list for FAIK
 the older `famaekvivadisp` runs 1990-2012 and has a different definition, while
 `famaekvivadisp_13` runs from 1987 on one definition. Check that your own
@@ -69,7 +69,7 @@ connection](parquet-and-fastreg.qmd#duckdb-views).
 
 If you cannot use the connection, the fallback is to compute the
 cutpoints in R on a random, representative sample of the population. Sample
-people, not rows: draw a random set of `pnr` first and keep all of their
+people, not rows: draw a random set of [`pnr`](glossary.qmd#pnr) first and keep all of their
 years, because sampling rows leaves most people with only part of their
 3-year window and silently weakens the mean. Keep the sample large (for
 example 10% of the population), since every sex x age band only gets its

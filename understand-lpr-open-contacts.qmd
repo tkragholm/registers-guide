@@ -12,7 +12,7 @@ Use this page when your study uses LPR2 and you need to know where diagnoses are
 `lpr_adm` and `lpr_diag` hold **closed** contacts, filed by the year the contact
 ended: the 2016 file holds the contacts that ended in 2016, including ones that
 started years earlier. A contact that has not ended is kept in a separate set of
-tables with the same structure, the *uafsluttede* (open) contacts. DST delivers
+tables with the same structure, the *uafsluttede* (open) contacts. DST (Statistics Denmark) delivers
 them as `UAF_ADM`, `UAF_DIAG`, `UAF_SKSOPR`, `UAF_SKSUBE` and a `UAF_` table for
 most of the other LPR2 tables ([DST's register
 overview](https://www.dst.dk/extranet/forskningvariabellister/Oversigt%20over%20registre.html)).
@@ -53,7 +53,7 @@ check-ups, and some are only closed when the patient dies. An open contact has
 no discharge date, so `d_uddto` is empty ([Sundhedsdatastyrelsen's extraction
 guide](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/638675370025223404/Udtrek-Landspatientregisteret.pdf)).
 
-**What happened to open contacts when LPR2 stopped.** At the switch to LPR3 in
+**What happened to open contacts when LPR2 stopped.** At the switch to [LPR3](glossary.qmd#lpr3) in
 February and March 2019, the public hospitals had to close each open LPR2
 contact, either for good or by closing it in LPR2 and opening it again in LPR3.
 A contact closed this way ended in 2019, so it is in `lpr_adm`. Not every
@@ -82,7 +82,7 @@ extracts: Sundhedsdatastyrelsen states that the record number changes when a
 contact is corrected, so an older and a newer extract cannot be linked on it.
 Its key for a contact is hospital,
 department, patient type, person, and the date, hour and minute the contact
-started (`c_sgh`, `c_afd`, `c_pattype`, `pnr`, `d_inddto`, `v_indtime`,
+started (`c_sgh`, `c_afd`, `c_pattype`, [`pnr`](glossary.qmd#pnr), `d_inddto`, `v_indtime`,
 `v_indminut`). That is also the key it tells you to use to find the same
 contacts again in a later extract (LPR documentation, "Enhed"; extraction
 guide, "Et levende register").
@@ -121,7 +121,7 @@ The error only goes one way: the diagnosis is dated too early. What that does
 depends on the diagnosis's role in your study:
 
 - **Exclusion or baseline covariate:** a person can be counted as having the
-  disease before the index date when it was diagnosed after it, and be
+  disease before the [index date](glossary.qmd#index-date) when it was diagnosed after it, and be
   excluded as a prevalent case or get a covariate they did not yet have.
 - **Outcome:** an outcome can be dated before the index date and be lost.
 - **Exposure:** an exposure can start too early.

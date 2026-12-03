@@ -26,7 +26,7 @@ Use this page when you need to know which LPR tables hold what, how they join, a
 ¹ ³ These are DST's names. Check whether your variables have been changed during
 delivery or data preprocessing: in one delivery the join key arrives as `k_recnum` in
 `t_psyk_adm` and `v_recnum` in `t_psyk_diag`, and the person column as `v_cpr`.
-Check `colnames()` and rename to `recnum` and `pnr` before joining. ² datetime
+Check `colnames()` and rename to `recnum` and [`pnr`](glossary.qmd#pnr) before joining. ² datetime
 format - convert with `as.Date()`.
 
 ⁴ **LPR2 does not hold the same kinds of contact in all years.** From 1977
@@ -79,7 +79,7 @@ You access LPR3 through the LPR_A files (`lpr_a_kontakt`, `lpr_a_diagnose`).
 
 1. **LPR_A, not LPR_F.** LPR3 has been delivered as two sets of tables: the
    older LPR_F (`kontakter`, `diagnoser`, `forloeb`) and the current LPR_A
-   (`lpr_a_kontakt`, `lpr_a_diagnose`). DST released LPR_A in June 2025 and has
+   (`lpr_a_kontakt`, `lpr_a_diagnose`). DST (Statistics Denmark) released LPR_A in June 2025 and has
    closed LPR_F for ordering. DST writes that the LPR_A tables largely
    correspond to the LPR_F tables but hold considerably more variables (LPR_A
    has 12 tables, LPR_F had 14), and that LPR_A, unlike LPR_F, also holds LPR2

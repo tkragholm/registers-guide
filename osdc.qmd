@@ -132,7 +132,7 @@ vignette](https://steno-aarhus.github.io/osdc/articles/algorithm.html) and the
 
 ::: {.callout-warning}
 **Run on all years, the type classification uses information from after
-your index date.** Type 1 versus type 2 is decided from the person's whole
+your [index date](glossary.qmd#index-date).** Type 1 versus type 2 is decided from the person's whole
 record: the share of diagnoses that are type 1, and insulin purchase
 patterns. A person's type can therefore depend on events that had not
 happened on your index date. If you use the type as a baseline variable, you

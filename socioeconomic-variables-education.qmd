@@ -86,7 +86,7 @@ stopifnot(nrow(cohort_udda) == nrow(cohort))
 ```
 
 Part 4 builds the lookup from code to main area. Use DST's format on the
-server, which is what SEPLINE names. The `heaven` tab gives the same kind of table outside DST, for testing
+server, which is what SEPLINE names. The `heaven` tab gives the same kind of table outside DST (Statistics Denmark), for testing
 the code. Both make `edu_lookup` with the columns `hfaudd` and `main_area`.
 
 ::: {.panel-tabset}

@@ -117,8 +117,8 @@ lower case, as after `rename_with(tolower)`.
 ## LPR2 DRG costs: dates, and the link to LPR {#drg-lpr2-dates}
 
 To use a cost from `DRGSOMA_HEL` or `DRGSOMA_AMB` in a study you need to know
-when it happened: before or after the index date, inside or outside follow-up.
-A delivery often holds only a few of these registers' columns, such as `pnr`,
+when it happened: before or after the [index date](glossary.qmd#index-date), inside or outside follow-up.
+A delivery often holds only a few of these registers' columns, such as [`pnr`](glossary.qmd#pnr),
 `v_aar`, the prices, `recnum` and the DRG group. Those give a cost a year
 (for inpatients `v_aar` is the year of discharge, see above) but no date.
 

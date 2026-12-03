@@ -20,7 +20,7 @@ be joined onto the cohort in [Link your extracts](joins.qmd#follow-up-time).
 
 ## When follow-up starts and ends {#start-and-end}
 
-**Follow-up starts at the index date.** The index date is time zero: the day
+**Follow-up starts at the [index date](glossary.qmd#index-date).** The index date is time zero: the day
 the person meets the eligibility criteria and is assigned to the exposed or the
 comparison cohort. If follow-up starts at any other point, the groups get time
 they could not have had the outcome in ([Time zero](plan-your-study-target-trial.qmd#time-zero)).
@@ -246,7 +246,7 @@ The filter does not catch prevalent cases. A person who had the outcome before
 index has no event after index in the extract, so they stay in the cohort as at
 risk, with no warning. Remove prevalent cases in [Build your study
 population](build-study-population.qmd), and check by counting the people in
-the cohort with an outcome code on or before index in LPR.
+the cohort with an outcome code on or before index in LPR (the National Patient Register).
 
 ## Competing events {#competing-events}
 

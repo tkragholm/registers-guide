@@ -44,7 +44,7 @@ exposed <- exposed %>%
 #   eligible_from = pmax(eligible_from, first_obesity_date + 1)
 ```
 
-Whether the diagnosis must come before the index date or may fall on it is a
+Whether the diagnosis must come before the [index date](glossary.qmd#index-date) or may fall on it is a
 design choice. Use the same rule for both groups.
 
 ## Active comparator, new user {#active-comparator}

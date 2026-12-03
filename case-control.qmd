@@ -230,7 +230,7 @@ the case and its controls. The matched-set id is called `case.id` (Route A) or
 ## Next step: extract exposure and covariates {#what-now}
 
 You have a matched dataset (cases + controls) with a matched-set id (`case.id`
-or `Set`). Use `pnr` to extract exposure and covariates for everyone in the
+or `Set`). Use [`pnr`](glossary.qmd#pnr) to extract exposure and covariates for everyone in the
 dataset:
 
 ```r

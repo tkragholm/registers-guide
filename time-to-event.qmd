@@ -27,7 +27,7 @@ must be installed in your R environment on DST (Statistics Denmark).
 You need two things per person: **follow-up time** (how long the person was
 followed) and **event status** (whether the event/outcome occurred in that time:
 1 = yes, 0 = censored, i.e. not seen during follow-up). Follow-up time is **stop
-date minus index date**, where the stop date is the first of outcome, death,
+date minus [index date](glossary.qmd#index-date)**, where the stop date is the first of outcome, death,
 emigration or end of study; see [Follow-up and
 censoring](follow-up.qmd#follow-up-time) for the construction itself.
 
