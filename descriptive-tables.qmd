@@ -8,7 +8,7 @@ description: "Build a Table 1 of baseline characteristics with gtsummary in R, a
 Use this page to describe your study population with a Table 1: age, sex and other baseline variables, usually split by exposure. It is almost always the first table in a register-based paper.
 
 ::: {.page-aims}
-**You will be able to:** build a Table 1 from the analysis-ready dataset with the [`gtsummary`](https://www.danieldsjoberg.com/gtsummary/) package, add a crude incidence rate per group, and write the table to a file you can take through output control.
+**You will be able to:** build a Table 1 from the analysis-ready dataset with the [`gtsummary`](https://www.danieldsjoberg.com/gtsummary/) package, add a crude incidence rate per group, check every cell for small counts, and write the table to a file you can take through output control.
 
 **You need first:** the analysis-ready dataset from [Assemble and prepare the dataset](data-manipulation.qmd).
 
@@ -26,14 +26,78 @@ You start from your analysis-ready dataset with one row per cohort row
 ([Assemble and prepare the dataset](data-manipulation.qmd)).
 
 ```r
-# %>% (pipe)
+# %>% (pipe), mutate(), count()
 library(dplyr)
+# pivot_longer(), complete()
+library(tidyr)
 # tbl_summary() + export functions
 library(gtsummary)
 
 # analysis-ready dataset, one row per cohort row (row_id)
 df <- readRDS("path/to/analysis.rds")
 ```
+
+## Prepare the variables {#prepare}
+
+Give the groups and categories words instead of codes, put the categories in
+a meaningful order, and merge categories that hold only a few people. Merging
+is the first answer to a small cell, before you hide anything ([Export](export.qmd#back-calculation)).
+
+```r
+df <- df %>%
+  mutate(
+    # words, not 0/1, in the column headers
+    group = factor(exposure, levels = c(1, 0), labels = c("Exposed", "Unexposed")),
+    # Short holds only a few people: merged with Medium. Missing last.
+    education = factor(
+      if_else(education_cat %in% c("Short", "Medium"), "Short or medium", education_cat),
+      levels = c("Short or medium", "Long", "Missing")
+    ),
+    income = factor(income_cat, levels = c("Low", "Medium", "High"))
+  )
+```
+
+## Check for small cells first {#small-cells}
+
+Every count in the table is a cell, and so is every category that a group has
+no one in. Count them before you build the table, so you see a small cell
+while you can still merge it. `small_cells()` counts the people in each group
+and category, puts back the combinations that `count()` leaves out as 0, and
+returns the counts below the threshold.
+
+```r
+# counts below min_cell per group and category, 0 included
+small_cells <- function(data, by, vars, min_cell = 5) {
+  data %>%
+    # the group column and the categorical columns, all as text
+    select(group = all_of(by), all_of(vars)) %>%
+    mutate(across(everything(), as.character)) %>%
+    # one row per person and variable
+    pivot_longer(-group, names_to = "variable", values_to = "category") %>%
+    # people per group and category (NA counts as a category)
+    count(group, variable, category) %>%
+    # categories a group has no one in, as 0
+    complete(group, nesting(variable, category), fill = list(n = 0)) %>%
+    filter(n < min_cell)
+}
+
+# the categorical variables of Table 1, by exposure group
+small <- small_cells(df, by = "group", vars = c("sex", "education", "income"))
+# no rows: every cell has at least 5 people
+small
+```
+
+Set `min_cell = 3` if your project is on DST's baseline of 3. Pass only
+categorical columns: a continuous column such as age has a category per value.
+If a row comes back, merge that category with a neighbour in the step above
+and run the check again. [Export](export.qmd#check-in-code) shows a check that
+finds small cells and the merge that removes them.
+
+<!-- DRAFT for Sara: the rule for zero cells is the guide's, DST's text does not mention 0. -->
+A 0 comes back with the counts of 1 to 4. DST's rules set a minimum of 3 or 5
+and do not mention 0, but a 0 can still say something about people: if no
+exposed person is in a category, every exposed person is in one of the
+others. Decide with your data manager whether your table may show a 0.
 
 ## Build the table with `tbl_summary()` {#example}
 
@@ -44,15 +108,23 @@ the table into columns by a group (e.g. exposure).
 table1 <- df %>%
   tbl_summary(
     # one column per group (omit for an overall table)
-    by = exposure,
+    by = group,
     # variables to include
-    include = c(age, sex, nmi),
+    include = c(age, sex, nmi, education, income),
+    # NMI as median and quartiles, not one row per score
+    type = list(nmi ~ "continuous"),
     statistic = list(
       all_continuous() ~ "{median} ({p25}, {p75})",
       all_categorical() ~ "{n} ({p}%)"
     ),
     digits = all_continuous() ~ 1, # number of decimals for continuous numbers
-    label = list(age ~ "Age (years)", sex ~ "Sex", nmi ~ "NMI score"), # nice variable names
+    label = list(
+      age ~ "Age (years)",
+      sex ~ "Sex",
+      nmi ~ "NMI score",
+      education ~ "Education",
+      income ~ "Income"
+    ),
     # show an "unknown" row if values are missing
     missing = "ifany",
     # the text for that row
@@ -67,6 +139,13 @@ table1 <- df %>%
 # print the table (display it)
 table1
 ```
+
+The NMI score ([Comorbidity: NMI](nmi.qmd)) has few distinct values, so
+without `type =` the table would print one row per score, and the rare scores
+hold few people. Shown as a median and quartiles it has no small cells. If you
+would rather show groups of the score, such as 0 and 1 or more, make them in
+[Prepare the variables](#prepare) and add them to the `small_cells()` check:
+on a small cohort even two groups can leave a cell below 5.
 
 <details>
 <summary>How `tbl_summary()` picks the statistics, and what each argument does</summary>
@@ -139,7 +218,9 @@ Anything leaving DST must go through output control, and the rules are on
 check three things in the table:
 
 - **Small cells.** Every count, including the "Missing" row, must be at or
-  above your project's threshold (3 or 5).
+  above your project's threshold (3 or 5). The [`small_cells()`
+  check](#small-cells) above does this, and the first line below stops the
+  export if it found any.
 - **Hidden numbers.** If you hide a count, the Overall column and the N in the
   header can give it back. See [a hidden number must not be possible to work
   out](export.qmd#back-calculation).
@@ -149,6 +230,9 @@ check three things in the table:
   percentiles](export.qmd#min-max-median).
 
 ```r
+# stop here, before anything is written, if small_cells() found a cell below 5
+stopifnot(nrow(small) == 0)
+
 # To Excel: as_hux_xlsx() requires the huxtable package to be INSTALLED
 # (you don't need to call library(huxtable) yourself - gtsummary uses it behind the scenes).
 # write the table to a .xlsx file in output/
