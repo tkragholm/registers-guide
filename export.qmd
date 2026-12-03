@@ -94,6 +94,43 @@ This page uses 5 throughout, because it is the safe side of both rules. If your 
 is on the baseline of 3, nothing here breaks: you are reporting more
 conservatively than required.
 
+## Check every cell in code {#check-in-code}
+
+Look for small cells with code, not by eye: a table of a few hundred numbers
+is easy to misread, and a category with no one in it does not show up at all.
+`small_cells()` from [Descriptive tables](descriptive-tables.qmd#small-cells)
+counts the people in each group and category, includes the categories a
+group has no one in as 0, and returns the counts below 5. Copy it into your
+script and run it on every table before you write the file.
+
+```r
+# counts below 5 per exposure group and category
+small_cells(df, by = "exposure", vars = c("education_cat", "income_cat", "occupation_cat"))
+```
+
+On the example study's synthetic data it finds one category:
+
+```text
+# synthetic data (fiktive): the shape, not the numbers
+# A tibble: 2 × 4
+  group variable      category     n
+  <chr> <chr>         <chr>    <int>
+1 0     education_cat Short        3
+2 1     education_cat Short        1
+```
+
+Merge the category with its neighbour and run the check again. When it
+returns no rows, the table has no cell below 5:
+
+```r
+df %>%
+  mutate(education_cat = if_else(education_cat %in% c("Short", "Medium"), "Short or medium", education_cat)) %>%
+  small_cells(by = "exposure", vars = c("education_cat", "income_cat", "occupation_cat"))
+```
+
+The check covers counts. A number that can be worked out from the rest of the
+table is the next section, and percentiles the one after.
+
 ## A hidden number must not be possible to work out {#back-calculation}
 
 Hiding the small cells is not enough on its own. DST's rules also say that a
@@ -136,9 +173,16 @@ exposed people aged 90+, so the 1 cannot be found.
 
 The numbers you hide to protect a small one must not be small themselves. If you
 hid a 1 and a 3 in the same column, a reader could still see from N that they
-add up to 4, and 4 people is a small cell in its own right. Hide numbers so that
-the hidden ones in each row and each column add up to at least 5. Here they do:
-165 and 18 across, 36 and 147 down.
+add up to 4, and 4 people is a small cell in its own right.
+<!-- DRAFT for Sara: the "add up to at least 5" rule is the guide's own, not DST's. -->
+This guide's working rule is that the hidden numbers in each row and each
+column add up to at least 5. Here they do: 165 and 18 across, 36 and 147 down.
+DST's guidance (PDF above, page 5) does not give a number for this. It says
+that when you delete a number you must watch for the need for "sekundær
+diskretionering (også kaldet følgediskretionering)" (secondary suppression),
+so that the deleted number cannot be derived from totals or subtotals, and
+(page 10) that if only one cell is hidden and the total is shown, at least two
+cells must be hidden. Secondary suppression is the term to search for.
 
 Usually the better answer is the one DST's rule itself points to: merge
 categories ("aggregeres yderligere"). Here a single `70+` group would leave
@@ -217,6 +261,18 @@ DST's guidance (page 7) names three further things to watch:
 - **Data stored inside the figure file:** the file must not carry the
   observations the figure was drawn from. The guidance suggests PDF as one way
   to make sure.
+
+<!-- DRAFT for Sara: the at-risk floor and the open question on single-event steps are the guide's practice, not DST's rule. -->
+For curves of the risk over time, this guide's practice is to stop the curve
+where fewer than 5 people are left at risk in a group, so that every number at
+risk is 5 or more. The code on [Time-to-event](time-to-event.qmd#curves) does
+this. DST's guidance does not set a number for curves. It says that if you are
+in doubt, do not send the figure home, and suggests transforming the data, for
+example "ved at bruge gennemsnitsobservationer baseret på fx 5 observationer –
+hvis det giver mening" (by using averages based on, for example, 5
+observations, if that makes sense). A curve that stops at 5 at risk still
+shows the time of each event as a step. If your curve has few events, ask
+your data manager before you export it.
 
 How to build figures that meet this is on [Figures](figures.qmd).
 
@@ -302,17 +358,21 @@ results go home, and each is checked as above:
 - **Table 1.** Every cell, including a count of missing values, has at least
   the minimum number of people.
 - **The cumulative incidence curves of hip fracture.** Each step is one or a
-  few fractures, and the numbers at risk are table cells ([Figures and
-  curves](#figures-and-curves)).
-- **The adjusted risks and risk difference.** Each risk rests on the hip
-  fractures behind it, so check that count in each group. Label the difference as a
+  few fractures, and the numbers at risk are table cells. The code on
+  [Time-to-event](time-to-event.qmd#curves) stops the curves where fewer than
+  5 are at risk ([Figures and curves](#figures-and-curves)).
+- **The results table: events, rates, hazard ratios, adjusted risks and the
+  risk difference.** Each number rests on the hip fractures behind it, so the
+  code on [Time-to-event](time-to-event.qmd#results-table) hides them when a
+  group has fewer than 5. Label the difference as a
   comparison with the general population, not as the effect of surgery
   ([What the example compares](plan-your-study-target-trial.qmd#example-comparison)).
 
 ## Checklist before uploading
 
 - [ ] No individual-level data - only aggregated results
-- [ ] All cells ≥ 5 observations
+- [ ] All cells ≥ 5 observations, checked in code
+      ([`small_cells()`](#check-in-code)), zeros included
 - [ ] No hidden number can be worked out from a total, a percentage, another
       table or an earlier export - merge categories, or hide more numbers so
       the hidden ones in each row and column add up to at least 5
@@ -322,6 +382,8 @@ results go home, and each is checked as above:
       one person
 - [ ] Figures: every bar, point and bin has at least 5 people behind it; no
       marks for individuals; the file does not carry the underlying data
+- [ ] Curves stop where fewer than 5 are at risk, so every number at risk is
+      5 or more
 - [ ] No count of 1-4 missing (NA): merge or hide it
 - [ ] Descriptive filenames; no microdata in scripts or logs (no `pnr` values,
       no printed rows)
@@ -392,9 +454,10 @@ risk under it. What do you check before you export it?
 <summary>Answer</summary>
 
 Each number at risk is a table cell, so each needs at least the minimum
-number of people. Each step in the curve is one or a few events, and DST's
-guidance names Kaplan-Meier curves in small populations as something to watch
-([Figures and curves](#figures-and-curves)).
+number of people: stop the curve where fewer than 5 are at risk. Each step in
+the curve is one or a few events, and DST's guidance names Kaplan-Meier curves
+in small populations as something to watch ([Figures and
+curves](#figures-and-curves)).
 
 </details>
 
