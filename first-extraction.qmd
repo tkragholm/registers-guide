@@ -36,9 +36,12 @@ The data is synthetic, from
 Schwartz): fictitious persons with the structure and column names of DST
 registers. `load_registers_schema()`, `generate_background_population()`, and
 `generate_registers()` return tibbles. You save those with `write_parquet()`,
-and you practise `open_dataset()` on the files. (These local examples use
-`open_dataset()`; fastreg's `read_register()` is for a configured DST project,
-not ad-hoc local folders.)
+and you practise `open_dataset()` on the files. fastreg's `read_register()`
+can read a local folder too, but only registers stored in its own layout,
+`<register>/year=YYYY/part-XXX.parquet`, in a folder you point it at with
+`options()` ([Parquet and fastreg](parquet-and-fastreg.qmd#when-read-register-fails)).
+The single files this page writes are not in that layout, so the page uses
+`open_dataset()`.
 
 The example extracts from `lpr_adm` - hospital *contacts*, dates only, with no
 diagnosis join. Pulling actual **diagnoses** brings in rules this page does not
@@ -86,6 +89,9 @@ write_parquet(tables$lpr_adm, "synth_data/lpr_adm/lpr_adm.parquet")
 
 BEF is quarterly from 2008, and `year` is an integer, so 2015 holds several rows
 per person. With `n = 60` that year has 240 rows but 60 people, enough for the sample below.
+
+`generate_registers()` prints warnings about columns it leaves empty because
+it has no code list for them. The page does not use those columns.
 
 ::: {.callout-tip}
 **The path is relative to your working directory.** `"synth_data/bef/"` is
@@ -241,15 +247,15 @@ Save with `saveRDS()` so the next script can reload it without re-running all
 the extractions.
 
 ```r {filename="step4_save.R"}
-# save to disk - change path to your own folder
-saveRDS(contacts, "path/to/extract_contacts.rds")
+# save to disk, in the folder the preparation made
+saveRDS(contacts, "synth_data/extract_contacts.rds")
 
 # Reload in the next script:
-contacts <- readRDS("path/to/extract_contacts.rds")
+contacts <- readRDS("synth_data/extract_contacts.rds")
 ```
 
-If you do not write a full path, the file is saved in your working directory.
-Run `getwd()` to see which folder that is.
+The path is relative, so the file is saved under your working directory. Run
+`getwd()` to see which folder that is.
 
 For a large extract, save it as Parquet instead. `readRDS()` always reads the
 whole file into memory, while a Parquet file can be opened without reading it
@@ -257,10 +263,10 @@ and filtered first, the same way as the registers:
 
 ```r
 # save the extract as Parquet
-arrow::write_parquet(contacts, "path/to/extract_contacts.parquet")
+arrow::write_parquet(contacts, "synth_data/extract_contacts.parquet")
 
 # reload it lazily, then filter() and collect() as with a register
-contacts_lazy <- arrow::open_dataset("path/to/extract_contacts.parquet")
+contacts_lazy <- arrow::open_dataset("synth_data/extract_contacts.parquet")
 ```
 
 ::: {.callout-warning}
