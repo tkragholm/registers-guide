@@ -5,7 +5,7 @@ date: last-modified
 pagetitle: "Plan a Danish register-based study"
 description: "Plan a register-based study before coding: research question, which Danish registers cover exposure and outcome, covariates from a DAG, comparator cohort."
 moved:
-  run-the-example: plan-your-study-target-trial.qmd#run-the-example
+  run-the-example: run-the-example.qmd
   hip-fracture-codes: plan-your-study-target-trial.qmd#hip-fracture-codes
   time-zero: plan-your-study-target-trial.qmd#time-zero
   example-comparison: plan-your-study-target-trial.qmd#example-comparison
@@ -90,8 +90,8 @@ six questions below are the ones every later page assumes you have answered.
 code examples across the guide, use one made-up study: does bariatric surgery
 change the risk of hip fracture? It is not a real project. The choices in it are
 there to show the method, not as recommendations for your study. How to run
-its code on synthetic registers is under [Run the example's
-code](plan-your-study-target-trial.qmd#run-the-example).
+its code on synthetic registers is on [Run the example
+study](run-the-example.qmd).
 :::
 
   | Question                                  | Example                                              |

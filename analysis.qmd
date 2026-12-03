@@ -57,7 +57,7 @@ comparators, `outcome` is hip fracture, and `status_code` is 0 for censored,
 The comparators come from the general population, so the difference compares
 operated patients with people of the same age and sex. It is not the effect of
 surgery ([What the example compares](plan-your-study-target-trial.qmd#example-comparison)).
-To run these steps on synthetic data, see [Run the example](plan-your-study-target-trial.qmd#run-the-example).
+To run these steps on synthetic data, see [Run the example study](run-the-example.qmd).
 
 ::: {.callout-warning}
 **Output control decides what you can compute, not just what you can send.**

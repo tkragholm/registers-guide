@@ -153,6 +153,7 @@ website:
               href: plan-your-study.qmd
               contents:
                 - plan-your-study-target-trial.qmd
+                - run-the-example.qmd
             - text: "2 - Find your registers"
               href: find-your-registers.qmd
             - text: "Where your data come from"

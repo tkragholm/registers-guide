@@ -1,0 +1,88 @@
+---
+title: "Run the example study"
+subtitle: "The example study's code as numbered R scripts, run on synthetic registers on your own computer"
+date: last-modified
+pagetitle: "Run the example register study on synthetic data"
+description: "Write the guide's example study (bariatric surgery and hip fracture) out as numbered R scripts and run them on synthetic DST registers from the fiktive package."
+---
+
+Use this page when you want to run the guide's example study yourself, on
+your own computer, before you have a login to Statistics Denmark (DST) or
+alongside the steps. The example study asks whether bariatric surgery changes
+the risk of hip fracture ([Plan your study](plan-your-study.qmd)). It is made
+up, and its code runs on synthetic registers from the
+[`fiktive`](https://github.com/sara-schwartz/fiktive) package. When you are
+done you have a folder with the registers and one R script per page, from
+[Build your study population](build-study-population.qmd) to [Export and
+repatriation](export.qmd), and you have run them.
+
+## What you need {#what-you-need}
+
+- R, with the packages `fiktive`, `fastreg`, `arrow` and `callr`, and the
+  packages the pages themselves load.
+- A copy of the [guide's
+  repository](https://github.com/register-guide/registers-guide). Clone it
+  with git, or download it as a ZIP file from its GitHub page. The scripts
+  are written from the pages' source files in it.
+
+## Write the scripts {#write-the-scripts}
+
+Open a terminal in the repository folder and run:
+
+```sh
+Rscript tools/run-on-fiktive.R --export my-study
+```
+
+The first time, this generates the synthetic registers: 2,000 fictitious
+people from 1994 to 2023. It downloads two public code lists from dst.dk for
+that, so it needs an internet connection. The folder `my-study` then holds:
+
+- `registers/`: the synthetic registers, one folder per register, in the
+  layout `read_register()` reads.
+- `00_setup.R`: points fastreg at `registers/` and makes the folders the
+  scripts save into (`path/to/`, `output/` and `datasets/`).
+- One numbered script per page, in the order of the guide, starting with
+  `01_build-study-population.R`. Each holds the R code of that page. Where a
+  page starts from something you would already have in a real project, the
+  script first makes it from the synthetic registers.
+
+## Run the scripts {#run-the-scripts}
+
+Set the working directory to the `my-study` folder, with `setwd()` or from
+RStudio's Session menu. Then run the scripts in order, starting with `01`.
+Each script starts by running `00_setup.R`, so you can run one script at a
+time in a fresh R session or all of them in the same session. Keep the
+order: most scripts read files that an earlier script saved.
+
+Two scripts stop on the synthetic data: laboratory results (fiktive cannot
+make that register) and analysing costs (the cost model does not converge).
+The example does not use either. The numbers the scripts produce come from
+synthetic data and say nothing about real patients.
+
+## The example's own scripts {#example-scripts}
+
+The export writes every page from Build your study population to Export, so
+it also holds pages the example does not use, such as case-control, family
+links and medication. The example study uses these:
+
+1. [Build your study population](build-study-population.qmd): the operated
+   patients and their index dates. It uses `get_lpr_diagnoses()` from
+   [Extract from LPR](extract-from-lpr.qmd).
+2. [Comparison cohort](comparison-cohort.qmd): the matched comparators.
+3. [Outcomes](outcomes.qmd) and [Follow-up and censoring](follow-up.qmd):
+   hip fracture, death and emigration.
+4. [Socioeconomic variables](socioeconomic-variables.qmd): education,
+   employment and income.
+5. [Link your extracts](joins.qmd): one analysis dataset, with comorbidity as
+   the [NMI](nmi.qmd).
+6. [Descriptive tables](descriptive-tables.qmd) and
+   [Time-to-event](time-to-event.qmd): Table 1, the cumulative incidence of
+   hip fracture and the adjusted risks.
+7. [Export and repatriation](export.qmd): what of it may leave DST.
+
+## Next step {#next-step}
+
+Read the pages alongside the scripts, starting with [Build your study
+population](build-study-population.qmd). What the example's comparison can
+and cannot estimate is on [Target trial and time
+zero](plan-your-study-target-trial.qmd#example-comparison).
