@@ -1093,7 +1093,7 @@ details > summary:hover {
 
 /* The breadcrumb is navigation, not running text: no underline. */
 .quarto-page-breadcrumbs a,
-.quarto-title-breadcrumbs a {
+#quarto-document-content .quarto-title-breadcrumbs a {
   color: var(--rg-muted);
   text-decoration: none;
 }
@@ -1102,7 +1102,7 @@ details > summary:hover {
   font-size: 0.875rem;
 }
 .quarto-page-breadcrumbs a:hover,
-.quarto-title-breadcrumbs a:hover {
+#quarto-document-content .quarto-title-breadcrumbs a:hover {
   color: var(--rg-link);
   text-decoration: underline;
 }
