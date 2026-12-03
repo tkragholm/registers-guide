@@ -14,7 +14,7 @@ that is not matched at all.
 
 ## An indication-based pool for the example {#example-comparison-group}
 
-The example's comparators on Comparison cohort come from the general
+The example's comparison persons on Comparison cohort come from the general
 population. [What the example
 compares](plan-your-study-target-trial.qmd#example-comparison) says what that
 comparison can estimate and describes the indication-based design.
@@ -78,9 +78,9 @@ handled in the analysis, for example with [IP weighting](weighting-iptw.qmd).
 The design is also a way to probe unmeasured confounding, see [Active
 comparator (new user)](sensitivity-analyses.qmd#active-comparator-new-user).
 
-## Without matching: an unmatched comparison group {#without-matching-an-unmatched-comparison-group}
+## Without matching: an unmatched comparison cohort {#without-matching-an-unmatched-comparison-group}
 
-A comparison group does not have to be matched. Matching and adjustment are
+A comparison cohort does not have to be matched. Matching and adjustment are
 two ways to handle the same confounders:
 
 - **Matching (design):** you balance the groups on e.g. sex, age and calendar
@@ -90,7 +90,7 @@ two ways to handle the same confounders:
 - **Adjustment (analysis):** you take a broader unexposed group *without*
   matching and instead control for the same variables in the analysis.
 
-If you "just" want a comparison group that is not matched on anything:
+If you "just" want a comparison cohort that is not matched on anything:
 
 1. **Define the eligible unexposed group** with the same inclusion and exclusion
    criteria as the exposed (alive, resident, outcome-free and exposure-free at

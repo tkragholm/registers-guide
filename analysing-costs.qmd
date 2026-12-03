@@ -40,11 +40,11 @@ Decide what number you want before you choose a model.
 - **Total cost or excess cost.** The total cost is what the exposed group
   costs. The excess cost (also called attributable or incremental cost) is the
   difference between the mean cost of the exposed and the mean cost of
-  comparable unexposed people. Excess cost needs a comparison group.
+  comparable unexposed people. Excess cost needs a comparison cohort.
 
-The comparison group is built in the same way as for any other outcome:
+The comparison cohort is built in the same way as for any other outcome:
 
-- **Matched controls**: [Comparison cohort](comparison-cohort.qmd).
+- **Matched comparison cohort**: [Comparison cohort](comparison-cohort.qmd).
 - **Weighting**: [IP weighting (IPTW)](weighting-iptw.qmd).
 - **Regression standardisation** (the g-formula): fit a cost model, predict the
   cost for everyone as exposed and as unexposed, and average the two
@@ -454,7 +454,7 @@ Each choice on this page changes the number, so a reader needs all of them to
 interpret the estimate and compare it with other studies:
 
 - The estimand: per person or per person-year, horizon, total or excess, and
-  the comparison group.
+  the comparison cohort.
 - The cost domains included and the source of each unit cost (see [Healthcare
   costs](healthcare-costs.qmd)).
 - How zeros, very large values, death and censoring were handled.

@@ -22,7 +22,7 @@ be joined onto the cohort in [Link your extracts](joins.qmd#follow-up-time).
 
 **Follow-up starts at the index date.** The index date is time zero: the day
 the person meets the eligibility criteria and is assigned to the exposed or the
-comparison group. If follow-up starts at any other point, the groups get time
+comparison cohort. If follow-up starts at any other point, the groups get time
 they could not have had the outcome in ([Time zero](plan-your-study-target-trial.qmd#time-zero)).
 
 **Follow-up ends at the first of these dates:**
@@ -202,18 +202,18 @@ comparison person on that day, so follow-up is censored at `crossover_date`
 (made in [Comparison cohort](comparison-cohort.qmd), `NA` for the exposed and
 for comparison persons who never become exposed). Without that line, time after
 their own exposure is counted as unexposed time. If your cohort has no
-`crossover_date` column (no comparison group, or one that can never become
+`crossover_date` column (no comparison cohort, or one that can never become
 exposed), leave the line out. The alternative to censoring is to let the person
 **switch group** at crossover and contribute exposed time from then on. That
 needs a dataset with several rows per person, see [Time-varying
 exposure](time-varying.qmd).
 
-Censoring at crossover changes the question. The comparison group now stands
+Censoring at crossover changes the question. The comparison cohort now stands
 for people who stayed unexposed, so the estimate is close to a per-protocol
 effect (what if they had kept to no surgery), not the effect of being in the
 no-surgery group at index. The censoring is also informative if the comparison
 persons who later have surgery differ in their risk of the outcome from those
-who do not, and then the remaining comparison group is a selected one ([Hernán
+who do not, and then the remaining comparison cohort is a selected one ([Hernán
 & Robins 2017](https://doi.org/10.1056/NEJMsm1605385), *N Engl J Med*). Two
 checks: weight the comparison persons who stay uncensored by the inverse
 probability of staying unexposed (IPCW; the idea is in [IP

@@ -227,7 +227,7 @@ eligibility_at_index <- function(persons, vnds_ev) {
 ```
 
 The objects `demographics`, `vnds_ev` and `death` cover the whole population
-in the study window, because a comparison person or a control can be anyone in
+in the study window, because a comparison person or a control in a case-control study can be anyone in
 it. If your study has neither, you can restrict them to the exposed once you
 have found them.
 
@@ -346,7 +346,7 @@ nrow(exposed)
 ```
 
 Note that `exposed` holds only the operated individuals. The full cohort
-(exposed + comparison group) is built on [Comparison
+(exposed + comparison cohort) is built on [Comparison
 cohort](comparison-cohort.qmd) and saved as `cohort` - and it is `cohort`, not
 `exposed`, that the later pages use as `cohort_pnrs`.
 
@@ -395,7 +395,7 @@ People who already had your outcome before the index date must be excluded,
 otherwise they count as new cases even though they are not. The convention used
 throughout this guide: a diagnosis on or before the index date is prevalent
 (`<=`), and only one after it is an outcome (`>`). This applies to all designs,
-including a prevalence study without a comparison group, so it
+including a prevalence study without a comparison cohort, so it
 belongs here where you build the exposed cohort.
 
 Count how many drop out at each exclusion step, so you can describe the
@@ -406,7 +406,7 @@ N-counting template is in [First extraction](first-extraction.qmd).
 
 ### Code: exclude prevalent cases with a function
 
-If the same check is needed more than once (e.g. also on a comparison group
+If the same check is needed more than once (e.g. also on a comparison cohort
 later, see [Comparison cohort](comparison-cohort.qmd)), wrap the logic in a
 function so the two checks do not drift apart. See [Good coding
 practice](good-coding-practice.qmd).
@@ -518,7 +518,7 @@ stopifnot(n_distinct(exposed$pnr) == nrow(exposed))
 on the index date is excluded here, and a comparison person who dies on that
 date cannot be drawn either, so the two groups are treated the same.
 
-**Without a comparison group,** this is your study population. Give each row
+**Without a comparison cohort,** this is your study population. Give each row
 an id and save it:
 
 ```r
@@ -567,13 +567,13 @@ work out](export.qmd#back-calculation).
 
 ## Next step depends on your design {#what-now-choose-your-design}
 
-- **Prevalence study / cohort without a comparison group:** after this page you
+- **Prevalence study / cohort without a comparison cohort:** after this page you
   are done: you have saved your eligible cohort with an index date. Continue to
   [Extract variables](extract-variables.qmd) and [Assemble and prepare the
   dataset](data-manipulation.qmd).
 - **Cohort study with a comparison cohort:** continue to [Comparison
   cohort](comparison-cohort.qmd), where you build a match pool
-  and risk-set match a comparison group.
+  and risk-set match a comparison cohort.
 - **(Nested) case-control:** continue to [Case-control](case-control.qmd),
   where your "exposed" group above is instead your cases, and you sample controls who were at risk when the case
   had the outcome.

@@ -289,7 +289,7 @@ The deciding factor is rows per person in the raw extract, not
 (painkillers, antidepressants) can mean hundreds of fills per person across
 LMDB's full history, refilled roughly monthly for years. Hospital diagnoses
 are comparatively rare events per person, even for NMI's more serious
-conditions. That density difference is what turns the compute step's join in step 2
+conditions. That density difference is what turns the compute step's join in section 2
 below from harmless (diagnoses) into one that has pulled tens of GB into RAM
 and crashed the R session in practice (prescriptions) - it is not something
 inherent to either register. If your

@@ -20,7 +20,7 @@ loop has run.
 `exposureMatch()` handles a great deal itself: it matches exactly
 on `terms`, and via `case.index` + `end.followup` it handles the risk-set time
 dimension - who was still at risk at the case's index. `end.followup` is
-the date a person stops being eligible as a control (death, emigration,
+the date a person stops being eligible as a comparison person (death, emigration,
 own exposure, i.e. crossover, or outcome), so the function handles crossover and
 competing risks. Time-dependent comorbidities can be matched with `date.terms`.
 Only quite unusual criteria require the manual loop.
@@ -58,7 +58,7 @@ for (i in seq_len(nrow(exp_sorted))) {
   # integer age at index
   age <- floor(as.numeric(idx - exp_sorted$foed_dag[i]) / 365.25)
 
-  # find possible controls in the pool
+  # find possible comparison persons in the pool
   eligible <- pool %>%
     # same sex
     filter(sex == exp_sorted$sex[i]) %>%
@@ -70,7 +70,7 @@ for (i in seq_len(nrow(exp_sorted))) {
     filter(is.na(first_outcome_date) | first_outcome_date >  idx) %>%
     # not already used (only without replacement)
     filter(!WITHOUT_REPLACEMENT | !pnr %in% used) %>%
-    # controls are assigned the case's index date
+    # comparison persons are assigned the case's index date
     mutate(index_date = idx) %>%
     # the same function as for the exposed
     eligibility_at_index(vnds_ev) %>%
@@ -83,13 +83,13 @@ for (i in seq_len(nrow(exp_sorted))) {
   if (n == 0L) next
 
   chosen <- eligible %>%
-    # draw n random controls
+    # draw n random comparison persons
     slice_sample(n = n) %>%
     mutate(
-      # bind the controls to this case (matched set)
+      # bind the comparison persons to this case (matched set)
       match_id       = exp_sorted$pnr[i],
       crossover_date = if_else(!is.na(exposure_date) & exposure_date > idx,
-                               # censoring date if the control is later exposed
+                               # censoring date if the comparison person is later exposed
                                exposure_date, as.Date(NA))
     )
   # store this matched set
@@ -131,13 +131,13 @@ Only with `WITHOUT_REPLACEMENT = TRUE`: remove the chosen ones from their strata
 ## Assemble the cohort {#assemble}
 
 Route A assembles `cohort` at the end of its code. With the manual loop you
-put the exposed and the comparison group together yourself:
+put the exposed and the comparison cohort together yourself:
 
 ```r
 cohort <- bind_rows(
   # exposed = 1: the exposed; match_id = own pnr (their matched set)
   exposed %>% mutate(exposed = 1L, match_id = pnr),
-  # exposed = 0: the comparison group
+  # exposed = 0: the comparison cohort
   comparison_group %>% mutate(exposed = 0L)
 )
 ```

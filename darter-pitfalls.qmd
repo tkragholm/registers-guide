@@ -21,7 +21,7 @@ file.info("E:/workdata/708421/cleaned-data/parquet-registers/bef/")$mtime
 
 Check each register you use against your study period with the general
 [coverage check](https://registerguide.org/delivery-check.html#check-coverage). If a register stops too
-early, exposed people and comparators whose events fall after its end date look
+early, exposed people and comparison persons whose events fall after its end date look
 like nothing happened to them, which affects censoring and matching with no
 error message.
 

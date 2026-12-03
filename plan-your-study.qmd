@@ -12,6 +12,7 @@ moved:
   immortal-time-bias: plan-your-study-target-trial.qmd#immortal-time-bias
   identifiability: plan-your-study-target-trial.qmd#identifiability
   active-comparator: comparison-cohort-alternatives.qmd#active-comparator
+  comparator-cohort: plan-your-study.qmd#comparison-cohort
 ---
 
 Use this page before you write any code, ideally before you apply for data. It
@@ -41,7 +42,7 @@ The two designs differ in which end you start from:
 | **Direction** | Follows forward: exposed → outcome | Looks back: case → prior exposure |
 | **Best when** | Exposure is rare; multiple outcomes | Outcome is rare, or a covariate is costly to measure for everyone; single outcome |
 | **Effect measure** | Incidence, relative risk (RR), hazard ratio | Odds ratio (OR); with risk-set sampling it estimates the rate ratio ([Case-control](case-control.qmd)) |
-| **In registers** | Define exposed group + comparator cohort, follow forward | Find all cases, select controls, look back at exposure |
+| **In registers** | Define exposed group + comparison cohort, follow forward | Find all cases, select controls, look back at exposure |
 
 A **cohort** study follows people forward in time from the index date and measures how many develop the outcome, which is why you can compute incidence and risk. It is well suited when you have several outcomes (see the `all_dx` approach in [Extract from LPR](extract-from-lpr.qmd)).
 
@@ -63,7 +64,7 @@ Cohort
 Index date
 :   The start date of follow-up, the point from which you begin counting. For
     operated patients this is typically the date of surgery. For matched
-    comparators the same date as the matched operated patient is assigned.
+    comparison persons the same date as the matched operated patient is assigned.
     In a [case-control study](case-control.qmd) the index date is the case's
     outcome date, and its controls get the same date.
 
@@ -208,20 +209,19 @@ conditions hold: exchangeability, positivity and consistency. They are under
 [Three conditions behind a causal
 estimate](plan-your-study-target-trial.qmd#identifiability).
 
-## 4. Who do you compare with? The comparison cohort {#comparator-cohort}
+## 4. Who do you compare with? The comparison cohort {#comparison-cohort}
 
-Many studies compare an exposed group with a **comparison cohort** (also called
-a comparator cohort). How you build it is a design decision to make on paper. At
+Many studies compare an exposed group with a **comparison cohort**. How you build it is a design decision to make on paper. At
 this stage you only need to settle four things:
 
-- **Who is an appropriate comparator?** An active comparator (people with the
+- **Who is an appropriate comparison cohort?** An active comparator (people with the
   same indication starting an alternative treatment, which reduces confounding
   by indication), or a matched sample of the background population.
-- **What decides the comparator's index date**, since the exposure does not give
+- **What decides the comparison person's index date**, since the exposure does not give
   them one.
 - **Which variables you match on, and at what ratio** (e.g. age, sex and
   calendar year, 1:5).
-- **What happens if a comparator becomes exposed later.**
+- **What happens if a comparison person becomes exposed later.**
 
 Each of these, plus eligibility at index, the shared exclusions and the
 immortal-time trap, is worked through in [Build your study
@@ -248,7 +248,7 @@ Before opening R, answer these questions in writing:
 Population:   Adults who have undergone bariatric surgery, 2010–2024, identified by
               SKS procedure codes in LPR: lpr_sksopr (LPR2, to early 2019) and
               lpr_a_procregistrering (LPR3, from 2019)
-              Matched comparators from the Population Register (BEF)
+              Matched comparison persons from the Population Register (BEF)
 
 Outcome:      First hip fracture (LPR - ICD-10: S72.0-S72.2, i.e. DS720, DS721, DS722)
               Date: first contact with one of these diagnoses after the surgery date

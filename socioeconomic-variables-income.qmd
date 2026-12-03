@@ -291,7 +291,7 @@ error if BEF still has repeated rows; step 7 does not.
   continuous value across years.
 - **Continuous income:** SEPLINE warns that a linear term is biased and
   recommends splines or fractional polynomials.
-- **A different reference population** (for example a comparator arm with
+- **A different reference population** (for example a comparison cohort with
   your own eligibility criteria) is a legitimate choice but a deviation from
   SEPLINE's general population: report it. A random sample of the population
   is a fallback only if you cannot use the DuckDB connection; [the fold-out on the DuckDB

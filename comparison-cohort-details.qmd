@@ -53,7 +53,7 @@ afterwards, so decide it before you match.
 - **Default: sample with replacement (risk-set sampling).** A person can be
   matched to several exposed (and themselves become exposed/a case later). In
   [Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456),
-  sampling with replacement did not bias the comparators' outcome risk, whereas
+  sampling with replacement did not bias the comparison persons' outcome risk, whereas
   5:1 sampling without replacement biased it in older, high-risk cohorts,
   and chronological sampling without replacement failed to fill the matching
   ratio. `exposureMatch()` and the [manual loop](comparison-cohort-manual-loop.qmd) both sample with
@@ -83,13 +83,15 @@ errors](regression.qmd#clustered-standard-errors).
   | `Epi::ccwc()`              | nested case-control sampling                               | risk-set sampling, see [Case-control](case-control.qmd)   |
   | manual loop                | full control                                               | with replacement by default (`WITHOUT_REPLACEMENT` switch)    |
 
-That a control can be used for several cases is what replacement means (the
-control is "returned to the pool" and can be drawn again for another case).
+That a comparison person can be used for several exposed people is what
+replacement means (the person is "returned to the pool" and can be drawn again
+for another exposed person).
 `heaven::exposureMatch()` has no argument to turn it off; the function does
-risk-set matching, where a not-yet-exposed person can be chosen as a control,
-and a future case can be a control until their own exposure (governed by
+risk-set matching, where a not-yet-exposed person can be chosen as a comparison person,
+and a person who becomes exposed later can be a comparison person until their
+own exposure (governed by
 `end.followup`). Confirm the actual behaviour with `heaven::matchReport()`,
-which shows how often each control is used (and thus whether there really is
+which shows how often each comparison person is used (and thus whether there really is
 replacement). Also confirm package names and arguments on your own project.
 
 ## Reading the exposureMatch() call {#exposurematch-call}
@@ -105,7 +107,7 @@ it to our column `"event"`. Note the difference between `transmute(event = 1L)`
 (here we *point* the function's argument at that column). The arguments here:
 `ptid` = row id (here one per person and residence spell), `event` = 0/1 indicator, `terms` = matching variables (must
 be factor/character; categorize e.g. age), `data` = the dataset, `n.controls` =
-controls per case, `case.index` = the case's index date, `end.followup`,
+comparison persons per case, `case.index` = the case's index date, `end.followup`,
 `date.terms` (here the entry date) and `seed`. What an argument is, is explained in the [Function
 guide](function-guide.qmd).
 
@@ -118,7 +120,7 @@ with vignettes. `heaven` is on GitHub
 ([tagteam/heaven](https://github.com/tagteam/heaven)) - confirm availability and
 arguments on your own project (argument names have varied between versions). The
 design choice behind matching is in [Plan your
-study](plan-your-study.qmd#comparator-cohort).
+study](plan-your-study.qmd#comparison-cohort).
 
 ## Why one row per residence spell {#residence-spells}
 
