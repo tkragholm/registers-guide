@@ -134,7 +134,7 @@ analogues; GLP-1 is glucagon-like peptide-1). For several groups at once, use a
 regular expression as in LPR: `grepl("^A10BJ|^A10BA", atc)`. Code matching
 (regex, `%in%` with a code list, `!!`) is explained in [Extract from
 LPR](extract-from-lpr.qmd) and [Functions:
-overview](function-guide.qmd#filter-conditions). Reducing to one row per
+overview](function-guide-rows.qmd#filter-conditions). Reducing to one row per
 person is explained in [Long ↔ wide format](long-wide.qmd). Here it is
 `slice(1)` for the first dispensing, but it could also be ever/never or a count
 in a window (see the role table above).
@@ -474,7 +474,7 @@ looked up for Ozempic; you choose the name yourself (same pattern as the code
 list in [Extracting data step by step](extraction-step-by-step.qmd)). `%in%`
 keeps the rows where `vnr` is found in your list, and `!!` sends your local list
 into the lazy query (explained in [Extract from LPR](extract-from-lpr.qmd)
-and [Functions: overview](function-guide.qmd#filter-conditions)).
+and [Functions: overview](function-guide-rows.qmd#filter-conditions)).
 
 Which `vnr` belongs to which product depends on package and strength (one
 product has several varenumbers). Look them up in the medicine taxonomy for your

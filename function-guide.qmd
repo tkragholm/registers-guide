@@ -4,35 +4,101 @@ subtitle: "What each function does - explained for those who have never coded be
 date: last-modified
 pagetitle: "R functions: overview for register data"
 description: "Plain-language guide to the R functions used on register data: dplyr filter, mutate, joins and group_by, pivots, lazy queries with arrow, dates and text."
-# 15 sections with about 70 functions under them: the table of contents lists the
-# sections only, and a function is found with Ctrl+F or the search box.
+# The index below lists every function by name. The table of contents shows
+# the sections only.
 toc-depth: 2
+moved:
+  "acrosscolumns-function": function-guide-columns.qmd#acrosscolumns-function
+  "arrangecolumn-arrangedesccolumn": function-guide-rows.qmd#arrangecolumn-arrangedesccolumn
+  "arrow-schema": function-guide-reading.qmd#arrow-schema
+  "arrowwrite_parquetdf-pathfile.parquet": function-guide-reading.qmd#arrowwrite_parquetdf-pathfile.parquet
+  "as.datex": function-guide-dates.qmd#as.datex
+  "as.integer-x-1l": function-guide-dates.qmd#as.integer-x-1l
+  "bang-bang-two-exclamation-marks": function-guide-reading.qmd#bang-bang-two-exclamation-marks
+  "bind_rowsdf1-df2-...": function-guide-joining.qmd#bind_rowsdf1-df2-...
+  "case_whencondition1-value1-condition2-value2-true-default": function-guide-columns.qmd#case_whencondition1-value1-condition2-value2-true-default
+  "cattextn": function-guide-checking.qmd#cattextn
+  "classx": function-guide-checking.qmd#classx
+  "coalescex-replacement": function-guide-columns.qmd#coalescex-replacement
+  "column-names": function-guide-reading.qmd#column-names
+  "column_name-value-inside-mutate": function-guide-reading.qmd#column_name-value-inside-mutate
+  "columns-select-add-transform": function-guide-columns.qmd#columns-select-add-transform
+  "countcol1-col2": function-guide-rows.qmd#countcol1-col2
+  "data-loading": function-guide-reading.qmd#data-loading
+  "diagnostics-and-debugging": function-guide-checking.qmd#diagnostics-and-debugging
+  "difftimedate1-date2-units-days": function-guide-dates.qmd#difftimedate1-date2-units-days
+  "dir.createpath-showwarnings-false-recursive-true": function-guide-reading.qmd#dir.createpath-showwarnings-false-recursive-true
+  "distinctcol1-col2": function-guide-rows.qmd#distinctcol1-col2
+  "file.existspath": function-guide-reading.qmd#file.existspath
+  "file.pathfolder-filename.rds": function-guide-reading.qmd#file.pathfolder-filename.rds
+  "filter-conditions": function-guide-rows.qmd#filter-conditions
+  "gc": function-guide-checking.qmd#gc
+  "greplpattern-x": function-guide-columns.qmd#greplpattern-x
+  "group_bycol1-col2": function-guide-rows.qmd#group_bycol1-col2
+  "groups-and-aggregation": function-guide-rows.qmd#groups-and-aggregation
+  "havenread_sasfile.sas7bdat": function-guide-reading.qmd#havenread_sasfile.sas7bdat
+  "if_elsecondition-true_value-false_value": function-guide-columns.qmd#if_elsecondition-true_value-false_value
+  "in---is-in-the-list": function-guide-rows.qmd#in---is-in-the-list
+  "inner_joiny-by-key": function-guide-joining.qmd#inner_joiny-by-key
+  "is.nax": function-guide-dates.qmd#is.nax
+  "join-assemble-tables": function-guide-joining.qmd#join-assemble-tables
+  "lazy-query": function-guide-reading.qmd#lazy-query
+  "lazy-query-1": function-guide-reading.qmd#lazy-query-1
+  "left_joiny-by-key": function-guide-joining.qmd#left_joiny-by-key
+  "lists-and-loops": function-guide-dates.qmd#lists-and-loops
+  "minx-na.rm-true-maxx-na.rm-true": function-guide-dates.qmd#minx-na.rm-true-maxx-na.rm-true
+  "mutatenew_column-expression": function-guide-columns.qmd#mutatenew_column-expression
+  "n_distinctcolumn": function-guide-rows.qmd#n_distinctcolumn
+  "namesdf": function-guide-reading.qmd#namesdf
+  "nrowdf": function-guide-checking.qmd#nrowdf
+  "ntilex-n": function-guide-rows.qmd#ntilex-n
+  "numbers-and-dates": function-guide-dates.qmd#numbers-and-dates
+  "open_datasetpath---arrow": function-guide-reading.qmd#open_datasetpath---arrow
+  "paste0x-y": function-guide-columns.qmd#paste0x-y
+  "pastex-y-sep-_": function-guide-columns.qmd#pastex-y-sep-_
+  "pivot_longercols-names_to-values_to": function-guide-joining.qmd#pivot_longercols-names_to-values_to
+  "pivot_widernames_from-col-values_from-col": function-guide-joining.qmd#pivot_widernames_from-col-values_from-col
+  "pminx-y-pmaxx-y": function-guide-dates.qmd#pminx-y-pmaxx-y
+  "pullcolumn": function-guide-columns.qmd#pullcolumn
+  "readrdspathfile.rds": function-guide-reading.qmd#readrdspathfile.rds
+  "rename_withtolower": function-guide-reading.qmd#rename_withtolower
+  "renamenew_name-old_name": function-guide-reading.qmd#renamenew_name-old_name
+  "replace_nax-replacement---tidyr": function-guide-columns.qmd#replace_nax-replacement---tidyr
+  "reshaping": function-guide-joining.qmd#reshaping
+  "rows-filter-and-deduplicate": function-guide-rows.qmd#rows-filter-and-deduplicate
+  "rowsumsmatrix-na.rm-true": function-guide-columns.qmd#rowsumsmatrix-na.rm-true
+  "samplex-size": function-guide-dates.qmd#samplex-size
+  "saverdsobject-pathfile.rds": function-guide-reading.qmd#saverdsobject-pathfile.rds
+  "selectcol1-col2-new-old--remove": function-guide-columns.qmd#selectcol1-col2-new-old--remove
+  "semi-join": function-guide-joining.qmd#semi-join
+  "seq_lenn": function-guide-dates.qmd#seq_lenn
+  "set.seedn": function-guide-dates.qmd#set.seedn
+  "slicen": function-guide-rows.qmd#slicen
+  "splitdf-group_vector": function-guide-dates.qmd#splitdf-group_vector
+  "stopifnotcondition": function-guide-checking.qmd#stopifnotcondition
+  "stopmessage": function-guide-checking.qmd#stopmessage
+  "str_detectx-pattern---stringr": function-guide-columns.qmd#str_detectx-pattern---stringr
+  "substrstring-start-end": function-guide-columns.qmd#substrstring-start-end
+  "summarisenew_col-functioncol-.groups-drop": function-guide-rows.qmd#summarisenew_col-functioncol-.groups-drop
+  "text-operations": function-guide-columns.qmd#text-operations
+  "toupperx-tolowerx": function-guide-columns.qmd#toupperx-tolowerx
+  "transmutenew_column-expression": function-guide-columns.qmd#transmutenew_column-expression
+  "ungroup": function-guide-rows.qmd#ungroup
+  "unlistlist-use.names-false": function-guide-dates.qmd#unlistlist-use.names-false
+  "vectorlist-n": function-guide-dates.qmd#vectorlist-n
+  "yeardate-from-lubridate": function-guide-dates.qmd#yeardate-from-lubridate
+  "ymdx-dmyx-from-lubridate": function-guide-dates.qmd#ymdx-dmyx-from-lubridate
 ---
 
 Use this page to look up what a function in the guide's code does, when you meet
 it in an example and are not sure what it does or why it is there. It covers the
 functions for handling data (extract, clean, reshape, prepare), each with a
 plain explanation and a short example. Statistical models (`glm`, `coxph`, `lm`)
-are explained in [Analysis](analysis.qmd), where they are used. If you
-know the function name, search the page with Ctrl+F (Windows) or Cmd+F (Mac).
+are explained in [Analysis](analysis.qmd), where they are used. The functions
+are grouped on six pages. The index below lists each function and links to its
+place.
 
 {{< include /includes/_code-status.qmd >}}
-
-**Jump directly to**
-
-| Topic                             | Section                                                                       |
-| --------------------------------- | ----------------------------------------------------------------------------- |
-| The pipe `%>%`                    | [The pipe](#the-pipe)                                                         |
-| Load register / open parquet file | [Data loading](#data-loading)                                                 |
-| Filter rows                       | [Rows: filter and deduplicate](#rows-filter-and-deduplicate)                  |
-| Select or add columns             | [Columns: select, add, transform](#columns-select-add-transform)              |
-| Rename columns                    | [Column names](#column-names)                                                 |
-| Group, count and aggregate        | [Groups and aggregation](#groups-and-aggregation)                             |
-| Join two tables                   | [Join - assemble tables](#join-assemble-tables)                               |
-| Pivot (wide ↔ long format)        | [Reshaping](#reshaping)                                                       |
-| `collect()` and lazy evaluation   | [Lazy query](#lazy-query)                                                     |
-| Dates and text                    | [Text operations](#text-operations) · [Numbers and dates](#numbers-and-dates) |
-| Debugging                         | [Diagnostics and debugging](#diagnostics-and-debugging)                       |
 
 **The most important functions - start here**
 
@@ -51,6 +117,128 @@ data code.
 The order is intentional: `read_register`/`open_dataset` → `filter` → `select` →
 `collect` is the pattern that appears in almost every script.
 
+## Find a function {#find-a-function}
+
+If you know the function name, search this page with Ctrl+F (Windows) or Cmd+F (Mac). Each function links to its explanation.
+
+### [Loading data and column names](function-guide-reading.qmd)
+
+Open a register, read and save files, rename columns, pass a list into a query.
+
+| Function | What it does |
+| -------- | ------------ |
+| [`open_dataset()`](function-guide-reading.qmd#open_datasetpath---arrow) | Opens a lazy connection to a parquet file or folder |
+| [`read_register()`](function-guide-reading.qmd#open_datasetpath---arrow) | Opens a register by name (fastreg) |
+| [`collect()`](function-guide-reading.qmd#lazy-query) | Runs the lazy query and pulls the data into R |
+| [`readRDS()`](function-guide-reading.qmd#readrdspathfile.rds) | Reads a saved R file |
+| [`saveRDS()`](function-guide-reading.qmd#saverdsobject-pathfile.rds) | Saves an R object to a file |
+| [`read_sas()`](function-guide-reading.qmd#havenread_sasfile.sas7bdat) | Reads a SAS data file |
+| [`read_csv()`](function-guide-reading.qmd#havenread_sasfile.sas7bdat) | Reads a CSV file |
+| [`write_parquet()`](function-guide-reading.qmd#arrowwrite_parquetdf-pathfile.parquet) | Saves a data frame as a parquet file |
+| [`file.path()`](function-guide-reading.qmd#file.pathfolder-filename.rds) | Builds a file path |
+| [`file.exists()`](function-guide-reading.qmd#file.existspath) | Tests whether a file exists |
+| [`dir.create()`](function-guide-reading.qmd#dir.createpath-showwarnings-false-recursive-true) | Creates a folder |
+| [`rename_with(tolower)`](function-guide-reading.qmd#rename_withtolower) | Makes all column names lower case |
+| [`rename()`](function-guide-reading.qmd#renamenew_name-old_name) | Renames chosen columns |
+| [`names()`](function-guide-reading.qmd#namesdf) | Lists the column names |
+| [`arrow::schema()`](function-guide-reading.qmd#arrow-schema) | Lists column names and types without reading data |
+| [`!!`](function-guide-reading.qmd#bang-bang-two-exclamation-marks) | Puts a local R vector into a query |
+| [`!!name := value`](function-guide-reading.qmd#column_name-value-inside-mutate) | Creates a column whose name is held in a variable |
+
+### [Columns and text](function-guide-columns.qmd)
+
+Select, add and recode columns, fill in missing values, cut and match text codes.
+
+| Function | What it does |
+| -------- | ------------ |
+| [`select()`](function-guide-columns.qmd#selectcol1-col2-new-old--remove) | Keeps the columns you name |
+| [`pull()`](function-guide-columns.qmd#pullcolumn) | Takes one column out as a plain vector |
+| [`mutate()`](function-guide-columns.qmd#mutatenew_column-expression) | Adds or changes a column |
+| [`transmute()`](function-guide-columns.qmd#transmutenew_column-expression) | Like mutate(), but keeps only the named columns |
+| [`case_when()`](function-guide-columns.qmd#case_whencondition1-value1-condition2-value2-true-default) | Recodes with several conditions, first true one wins |
+| [`if_else()`](function-guide-columns.qmd#if_elsecondition-true_value-false_value) | A two-way condition |
+| [`coalesce()`](function-guide-columns.qmd#coalescex-replacement) | Replaces NA with another value |
+| [`replace_na()`](function-guide-columns.qmd#replace_nax-replacement---tidyr) | Replaces NA, for use inside across() |
+| [`across()`](function-guide-columns.qmd#acrosscolumns-function) | Applies one function to many columns |
+| [`starts_with()`](function-guide-columns.qmd#acrosscolumns-function) | Picks columns by name prefix |
+| [`rowSums()`](function-guide-columns.qmd#rowsumsmatrix-na.rm-true) | Sums across columns, row by row |
+| [`substr()`](function-guide-columns.qmd#substrstring-start-end) | Cuts out part of a text string |
+| [`paste0()`](function-guide-columns.qmd#paste0x-y) | Joins text without a separator |
+| [`paste()`](function-guide-columns.qmd#pastex-y-sep-_) | Joins text with a separator |
+| [`toupper()` / `tolower()`](function-guide-columns.qmd#toupperx-tolowerx) | Changes text to upper or lower case |
+| [`grepl()`](function-guide-columns.qmd#greplpattern-x) | Tests text against a pattern |
+| [`str_detect()`](function-guide-columns.qmd#str_detectx-pattern---stringr) | Same as grepl() with the arguments reversed |
+
+### [Rows and groups](function-guide-rows.qmd)
+
+Keep rows, remove duplicates, sort, group and summarise.
+
+| Function | What it does |
+| -------- | ------------ |
+| [`filter()`](function-guide-rows.qmd#filter-conditions) | Keeps the rows that meet the conditions |
+| [`%in%`](function-guide-rows.qmd#in---is-in-the-list) | Tests whether a value is in a list |
+| [`distinct()`](function-guide-rows.qmd#distinctcol1-col2) | Removes duplicate rows |
+| [`slice()`](function-guide-rows.qmd#slicen) | Keeps the nth row, per group if grouped |
+| [`slice_max()` / `slice_min()`](function-guide-rows.qmd#slicen) | Keeps the row with the largest or smallest value |
+| [`slice_sample()`](function-guide-rows.qmd#slicen) | Draws a random sample of rows |
+| [`group_by()`](function-guide-rows.qmd#group_bycol1-col2) | Does the next steps separately per group |
+| [`ungroup()`](function-guide-rows.qmd#ungroup) | Removes the grouping |
+| [`arrange()`](function-guide-rows.qmd#arrangecolumn-arrangedesccolumn) | Sorts rows |
+| [`summarise()`](function-guide-rows.qmd#summarisenew_col-functioncol-.groups-drop) | Reduces each group to one row |
+| [`count()`](function-guide-rows.qmd#countcol1-col2) | Counts the rows per combination of values |
+| [`n_distinct()`](function-guide-rows.qmd#n_distinctcolumn) | Counts the different values in a column |
+| [`ntile()`](function-guide-rows.qmd#ntilex-n) | Divides rows into n equal groups |
+| [`row_number()`](function-guide-rows.qmd#ntilex-n) | Numbers the rows within each group |
+
+### [Joining and reshaping](function-guide-joining.qmd)
+
+Combine tables, stack them, and change between long and wide format.
+
+| Function | What it does |
+| -------- | ------------ |
+| [`inner_join()`](function-guide-joining.qmd#inner_joiny-by-key) | Keeps rows that are in both tables |
+| [`semi_join()`](function-guide-joining.qmd#semi-join) | Keeps rows with a match in another table, adds no columns |
+| [`left_join()`](function-guide-joining.qmd#left_joiny-by-key) | Keeps all rows of the left table and adds columns |
+| [`bind_rows()`](function-guide-joining.qmd#bind_rowsdf1-df2-...) | Stacks tables with the same columns |
+| [`pivot_wider()`](function-guide-joining.qmd#pivot_widernames_from-col-values_from-col) | Long to wide: one row per person |
+| [`pivot_longer()`](function-guide-joining.qmd#pivot_longercols-names_to-values_to) | Wide to long: several columns into two |
+
+### [Dates, numbers and loops](function-guide-dates.qmd)
+
+Convert and compare dates, handle missing values and random draws, loop over lists.
+
+| Function | What it does |
+| -------- | ------------ |
+| [`as.Date()`](function-guide-dates.qmd#as.datex) | Converts text or date-time to a date |
+| [`ymd()` / `dmy()`](function-guide-dates.qmd#ymdx-dmyx-from-lubridate) | Reads dates that are not in year-first form |
+| [`year()`](function-guide-dates.qmd#yeardate-from-lubridate) | Extracts the year from a date |
+| [`difftime()`](function-guide-dates.qmd#difftimedate1-date2-units-days) | The difference between two dates |
+| [`min()` / `max()`](function-guide-dates.qmd#minx-na.rm-true-maxx-na.rm-true) | Smallest or largest value, ignoring NA |
+| [`pmin()` / `pmax()`](function-guide-dates.qmd#pminx-y-pmaxx-y) | Smaller or larger of two vectors, element by element |
+| [`as.integer()` / `1L`](function-guide-dates.qmd#as.integer-x-1l) | Converts to integer |
+| [`is.na()`](function-guide-dates.qmd#is.nax) | Tests for missing values |
+| [`set.seed()`](function-guide-dates.qmd#set.seedn) | Makes random draws reproducible |
+| [`sample()`](function-guide-dates.qmd#samplex-size) | Draws random elements from a vector |
+| [`split()`](function-guide-dates.qmd#splitdf-group_vector) | Splits a data frame into a list, one per group |
+| [`vector("list", n)`](function-guide-dates.qmd#vectorlist-n) | Makes an empty list of length n |
+| [`seq_len()`](function-guide-dates.qmd#seq_lenn) | The sequence 1 to n, safe when n is 0 |
+| [`unlist()`](function-guide-dates.qmd#unlistlist-use.names-false) | Flattens a list into one vector |
+
+### [Checking and debugging](function-guide-checking.qmd)
+
+Inspect an object, stop on a broken assumption, free memory.
+
+| Function | What it does |
+| -------- | ------------ |
+| [`class()`](function-guide-checking.qmd#classx) | Tells you what type an object is, and whether it is lazy |
+| [`nrow()`](function-guide-checking.qmd#nrowdf) | Counts the rows |
+| [`glimpse()`](function-guide-checking.qmd#nrowdf) | Shows every column with its type and first values |
+| [`cat()`](function-guide-checking.qmd#cattextn) | Prints a message |
+| [`stop()`](function-guide-checking.qmd#stopmessage) | Stops with an error message |
+| [`stopifnot()`](function-guide-checking.qmd#stopifnotcondition) | Stops if an assumption is false |
+| [`gc()`](function-guide-checking.qmd#gc) | Frees memory after you remove large objects |
+
+
 ## What is a function?
 
 Think of a function as a machine on an assembly line. You send something in one
@@ -68,7 +256,6 @@ the **right** is the value you supply, e.g. `ratio = 5` or `na.rm = TRUE`. You
 do not need to memorize them: `?functionname` shows which arguments a function
 takes and what they do.
 
-::: {.callout-tip}
 **Want to see what a function does?** Place your cursor inside the function name
 and press `F1` - the help page opens with description, arguments and examples
 directly in RStudio's Help panel. You can also type `?functionname` or
@@ -79,7 +266,6 @@ For packages on **CRAN** (the Comprehensive R Archive Network, where R packages 
 vignettes (e.g. `https://cran.r-project.org/package=MatchIt`). Some DST (Statistics Denmark) packages
 (e.g. `heaven`) live on GitHub instead - use `?functionname` for the arguments
 and confirm the package's availability on your own project.
-:::
 
 ## The pipe - `%>%` {#the-pipe}
 
@@ -116,7 +302,6 @@ Both versions give exactly the same result. The pipe version is easier to read
 because you can follow the steps in order - and easier to debug because you can
 add or remove one step at a time.
 
-::: {.callout-tip}
 **A line break after `%>%` is not required - it is only for readability.** You
 can write the whole chain on one line (`bef %>% filter(...) %>% collect()`) or
 split it with one step per line. The **only rule:** if you break the line, `%>%`
@@ -135,14 +320,12 @@ bef <- bef
 ```
 
 The same applies to `|>` and `+` in ggplot2.
-:::
 
 **Analogy:** Imagine cooking a meal. You chop the onions - and pass them on to
 the pot - which passes its contents on to the plate. The pipe does exactly that:
 it chains steps together so you can read the code from top to bottom like a
 recipe.
 
-::: {.callout-note}
 **`%>%` and `|>` do the same job: two ways of writing the pipe.**
 
 `%>%` comes from the `magrittr` package and is available via `library(dplyr)`.
@@ -150,1210 +333,6 @@ recipe.
 
 The two work identically in almost all situations. You will see both in R code
 online. The project uses `%>%`, but if you write `|>` that is perfectly fine.
-:::
-
-## Data loading {#data-loading}
-
-### `open_dataset("path")` <small>- `arrow`</small>
-
-**What it does:** opens a lazy connection to a parquet file or folder.
-
-**Analogy:** Imagine calling the library and asking them to find all books about
-cardiac surgery from 1990 to 2020. The librarian says "yes, I'll find those" -
-but they have not arrived yet. That is exactly what `open_dataset()` does: it
-tells the computer *what* you want, but the data has not been fetched into
-memory yet. The rest of your commands (`filter`, `select`) add further
-instructions, before you finally say "send them now" - that is `collect()`.
-
-::: {.panel-tabset}
-#### fastreg (recommended)
-
-```r
-library(fastreg)
-# by name - fastreg knows the path
-bef <- read_register("bef") %>% rename_with(tolower)
-```
-
-`read_register()` finds the path from your project config (set once) - see
-[Point fastreg at your registers](parquet-and-fastreg.qmd#fastreg-paths). It returns a DuckDB
-connection.
-
-It can only find registers in fastreg's own format
-(`<register>/year=YYYY/part-XXX.parquet`). If it does not know the name, list
-the available ones with `list_parquet_datasets()`, or point straight at the
-folder with `read_parquet_dataset("full/path/to/folder")` - see [When
-`read_register()` cannot find the
-register](parquet-and-fastreg.qmd#when-read-register-fails).
-
-#### DST server (arrow)
-
-```r {.dst-only}
-bef <- open_dataset(
-  "E:/workdata/[projectnumber]/[your-parquet-folder]/bef/"
-) %>%
-  # standardise column names to lowercase
-  rename_with(tolower)
-```
-
-Replace the path with your own project's parquet folder; ask your data manager
-if you do not know it.
-
-#### Local synthetic data (fiktive)
-
-```r
-# path to locally saved synthetic register
-bef <- open_dataset("synth_data/bef/") %>% rename_with(tolower)
-```
-
-Generate and save synthetic data locally before use - see [First
-extraction](first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data).
-:::
-
-Used for all registers stored as parquet files: `bef`, `lpr_adm`, `lpr_diag`,
-`lmdb`, `dod`, `dodsaars`, `vnds`, `udda`, `faik`, `akm`, `t_psyk_adm`, `t_psyk_diag`,
-`lpr_a_kontakt`, `lpr_a_diagnose` and more.
-
-::: {.callout-note}
-**Arrow or DuckDB?** `open_dataset()` returns an **Arrow** connection. Arrow is
-fast, but it does not support every dplyr function: if a step fails with an
-*"unsupported function"* error, switching to **DuckDB** usually fixes it,
-because DuckDB supports almost all dplyr verbs. Pipe through `to_duckdb()`:
-
-```r
-library(arrow) # open_dataset, to_duckdb
-bef <- open_dataset("path/to/bef/") %>%
-  # hand the data over to DuckDB
-  to_duckdb() %>%
-  rename_with(tolower)
-```
-
-You do not need this step with `read_register()` (fastreg) - they hand you a
-DuckDB connection already, so the `to_duckdb()` conversion is built in. For when
-to use which, see [Arrow vs.
-DuckDB](extraction-step-by-step.qmd#arrow-vs-duckdb).
-:::
-
-### `collect()` {#lazy-query}
-
-**What it does:** executes the lazy query and pulls data into R's memory.
-
-This is the point where the librarian actually brings the books to you. Call it
-late - after all `filter()` and `select()` steps - so only the necessary data is
-moved.
-
-```r
-result <- large_register %>%
-  # only the cohort's pnr's
-  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
-  # only the two columns we use
-  select(pnr, d_inddto) %>%
-  # data is pulled into R's memory
-  collect()
-```
-
-::: {.callout-note}
-The concept of lazy evaluation - why data is not in memory before `collect()` -
-is explained in detail on the page [Extracting data step by
-step](extraction-step-by-step.qmd).
-:::
-
-### `readRDS("path/file.rds")`
-
-**What it does:** reads a saved R file from disk into memory.
-
-**Analogy:** It is like opening a Word file you saved last time. The `.rds`
-format is R's own save format - faster and more compact than CSV. It is used to
-pass data from one script to the next in the pipeline.
-
-```r
-# fetch saved dataset from disk
-full_cohort <- readRDS("path/to/full_cohort.rds")
-```
-
-### `saveRDS(object, "path/file.rds")`
-
-**What it does:** saves an R object to disk.
-
-The opposite of `readRDS()`. Each pipeline script saves its result with
-`saveRDS()`, so the next script can fetch it.
-
-```r
-saveRDS(full_cohort, "path/to/full_cohort.rds") # save dataset to disk
-```
-
-### `haven::read_sas("file.sas7bdat")`
-
-**What it does:** reads a SAS (a statistics program) data file into R.
-
-Used to load SAS files - e.g. DST's format tables or registers not yet converted
-to parquet. See [File types](file-formats.qmd) and [Format
-tables](formatting-tables.qmd) for practical examples.
-
-**`read_csv("path/file.csv")`** (from `readr`) is the equivalent for a `.csv`
-file - a plain text table, not a register format, but common for a code list
-or a small file someone hands you outside DST.
-
-### `arrow::write_parquet(df, "path/file.parquet")`
-
-**What it does:** saves a data frame as a parquet file.
-
-Parquet is a particularly efficient file format for large datasets - it is far
-faster to read than CSV. Used when you want to save an R dataset as a parquet
-file, e.g. for use with `open_dataset()` or `read_register()` in another script.
-
-### `file.path(folder, "filename.rds")`
-
-**What it does:** correctly assembles a folder path and filename into a full
-path.
-
-**Analogy:** Think of it as writing an address:
-`file.path("C:/data", "results.rds")` gives `"C:/data/results.rds"`. It is safer
-than just pasting strings together with `paste0()`, because it handles slashes
-correctly on all operating systems.
-
-### `file.exists("path")`
-
-**What it does:** returns `TRUE` or `FALSE` - does the file exist?
-
-Used to give an understandable error message before the code tries to open a
-file that might not be there.
-
-### `dir.create(path, showWarnings = FALSE, recursive = TRUE)`
-
-**What it does:** creates a folder if it does not already exist.
-
-`recursive = TRUE` also creates any parent folders. `showWarnings = FALSE`
-suppresses the harmless warning you would otherwise get if the folder already
-exists.
-
-## Column names {#column-names}
-
-### `rename_with(tolower)`
-
-**What it does:** converts ALL column names to lower case at once.
-
-**Analogy:** Imagine receiving a patient list from five different departments.
-One writes "CPR", another "cpr", a third "Cpr". It is the same thing - but the
-computer treats them as three entirely different things. `rename_with(tolower)`
-fixes it in one second: all names become consistent.
-
-```r
-# all columns become lowercase: pnr, koen, foed_dag, ...
-bef <- open_dataset("path/to/bef") %>% rename_with(tolower)
-```
-
-**Important:** always call it right after `open_dataset()` or
-`read_register()`. If you forget it, `semi_join(..., by = "pnr")`
-will fail because the column might be called `PNR`.
-
-### `rename(new_name = old_name)`
-
-**What it does:** renames one or more specific columns.
-
-```r {.fragment}
-# index_date is renamed to surgery_date
-rename(surgery_date = index_date)
-```
-
-### `names(df)`
-
-**What it does:** shows all column names in a data frame.
-
-Useful when you are not sure what a table contains.
-
-```r
-names(full_cohort) # prints all column names
-```
-
-On a **lazy** connection `names()` is not always reliable - see
-`arrow::schema()` below.
-
-### `arrow::schema(lazy_table)` <small>- `arrow`</small> {#arrow-schema}
-
-**What it does:** lists the column names **and their types** of a lazy Arrow
-connection, without reading any data into RAM.
-
-Use it when you want to check what a register really contains before you write
-code against it - which you should, because a delivery only holds the columns
-your project ordered, and LPR_A renamed a number of them.
-
-```r
-library(arrow) # open_dataset, schema
-
-lpr <- open_dataset("path/to/lpr_adm/")
-# column names + types, nothing read into memory
-arrow::schema(lpr)
-```
-
-For the DuckDB-backed objects that `read_register()` (fastreg) returns, use
-`colnames()` instead.
-
-::: {.callout-important}
-**Do not trust `colnames()` on a lazy Arrow query after `rename_with()`.** It
-can return an empty vector silently, so a column that exists is reported as
-missing. The operations themselves are fine - it is only the name check that
-fails. (Seen on arrow 23.0.1 outside DST; not yet confirmed on the server.) Use `names(collect(head(tbl, 0)))`, which fetches the structure with zero
-rows.
-:::
-
-## Columns: select, add, transform {#columns-select-add-transform}
-
-### `select(col1, col2, new = old, -remove)`
-
-**What it does:** keeps only the columns you name.
-
-**Analogy:** You have a large Excel file with 50 columns. You only need 3.
-`select()` is like saving a copy with only the three columns you need. It
-reduces the amount of data pulled from the server, and is one of the reasons the
-code is fast.
-
-```r {.fragment}
-# keeps three columns; d_inddto is renamed to date
-select(pnr, recnum, date = d_inddto)
-# removes the column year; keeps all others
-select(-year)
-```
-
-When renaming inside `select()`, the direction is `new_name = old_name` - the
-new name on the left, the existing column name on the right.
-
-### `pull(column)`
-
-**What it does:** takes one column out of a data frame as a plain vector,
-instead of a data frame with one column.
-
-**Analogy:** `select(col)` gives you a one-column spreadsheet; `pull(col)`
-gives you just the values, no spreadsheet around them. Use it when the next
-step needs a bare vector, not a table - e.g. before `%in%`, or after
-`summarise()` when you only want the single number out.
-
-```r
-last_contact_date <- lpr_adm %>%
-  summarise(max_date = max(d_inddto, na.rm = TRUE)) %>%
-  collect() %>%
-  # a single Date value, not a 1x1 tibble
-  pull(max_date)
-```
-
-### `mutate(new_column = expression)`
-
-**What it does:** adds a new column (or modifies an existing one), computed from
-the columns you already have. The number of rows is the same - `mutate()` adds
-information, does not remove rows. (`df` is just the name of your data frame -
-call it whatever you like.)
-
-```r
-library(dplyr)
-
-df <- df %>%
-  mutate(
-    # new column computed from two existing ones
-    bmi = weight / (height^2),
-    # TRUE/FALSE - a newly created column is usable right away
-    obesity = bmi >= 30
-  )
-```
-
-You can create **several variables in one call**, and a variable you just made
-is immediately available further down (here `obesity_class` uses the
-just-computed `bmi`):
-
-```r
-df <- df %>%
-  mutate(
-    bmi = weight / (height^2),
-    obesity_class = case_when(
-      # case_when: several conditions; the FIRST true one wins
-      bmi < 25 ~ "Normal",
-      bmi < 30 ~ "Overweight",
-      bmi >= 30 ~ "Obesity" # a missing bmi matches none of the conditions and stays NA
-    )
-  )
-```
-
-Note that `TRUE ~ "Obesity"` as the last line would also catch every row where
-`bmi` is `NA` (a missing height or weight): `case_when()` treats a condition
-that is `NA` as not met, so the row falls through to `TRUE`. Use `TRUE ~` for a
-catch-all such as "Unknown", not for a real category.
-
-::: {.callout-important}
-**Check the units first.** BMI (body mass index) = weight (kg) / height (m)². If height is in
-**cm**, `weight / (height^2)` is wrong. Convert height to metres in a `mutate()`
-step *before* you compute BMI:
-
-```r
-df <- df %>%
-  mutate(height_m = height_cm / 100) %>% # cm -> m FIRST
-  mutate(bmi = weight / (height_m^2)) # ... then BMI is correct
-```
-:::
-
-`case_when()` has its own entry below. More examples of `mutate()`:
-
-```r {.fragment}
-# new column: ICD code without D-prefix, 3 characters
-mutate(icd3 = substr(c_diag, 2, 4))
-# birth year from date of birth (after collect(), see year() below)
-mutate(birth_year = lubridate::year(foed_dag))
-```
-
-### `transmute(new_column = expression)`
-
-**What it does:** like `mutate()`, but keeps **only** the columns you name - the
-rest are dropped. Handy when you want a clean table with exactly the columns a
-function needs.
-
-```r
-# keeps ALL columns + the new 'event'
-df %>% mutate(event = 1L)
-# keeps ONLY 'pnr' and 'event'
-df %>% transmute(pnr, event = 1L)
-```
-
-### `case_when(condition1 ~ value1, condition2 ~ value2, TRUE ~ default)`
-
-**What it does:** an advanced if-else with many conditions.
-
-**Analogy:** Think of a traffic light: is it red → stop, is it yellow → be
-careful, is it green → go. `case_when()` works the same way: conditions are
-evaluated in order, and the first condition that is true determines the result.
-`TRUE ~ default` is the "in all other cases" arm.
-
-```r {.fragment}
-mutate(
-  education_cat = case_when(
-    edu_level == 1 ~ "Short",
-    edu_level == 2 ~ "Medium",
-    edu_level == 3 ~ "Long",
-    TRUE ~ "Unknown"
-  )
-)
-```
-
-### `if_else(condition, true_value, false_value)`
-
-**What it does:** a simple two-way condition.
-
-```r {.fragment}
-# 1 if the person has died, 0 if not
-if_else(is.na(death_date), 0L, 1L)
-```
-
-Stricter than base R's `ifelse()` - both values must have the same type.
-
-`0L` and `1L` are **integers** in R. The `L` suffix is R's way of specifying
-that a number is an integer rather than a decimal (`0` and `1` without `L` are
-double by default). `if_else()` requires both values to have exactly the same
-type - use either `0L`/`1L` (integer) or `0`/`1` (double), but not a mix.
-
-### `coalesce(x, replacement)`
-
-**What it does:** replaces `NA` values with another value.
-
-**Analogy:** After a left join, many persons will have `NA` in flag columns
-because they did not have that condition. `coalesce(mi_flag, 0L)` says: "if
-mi_flag is NA, set it to 0 instead". Used systematically after each left join
-that produces flag columns.
-
-```r {.fragment}
-# NA (= not found) -> 0 (= absent)
-coalesce(mi_flag, 0L)
-```
-
-### `replace_na(x, replacement)` <small>- `tidyr`</small>
-
-**What it does:** the same job as `coalesce()` above - replaces `NA` with a
-value - but written for use inside `across()`, where you are naming a
-function rather than writing out one column at a time.
-
-```r {.fragment}
-mutate(across(starts_with("dx_"), ~ replace_na(., 0))) # every dx_ column: NA -> 0 (no match found)
-```
-
-### `across(columns, function)`
-
-**What it does:** applies the same function to many columns at once inside
-`mutate()`.
-
-```r {.fragment}
-mutate(across(all_of(nmi_variables), ~ coalesce(.x, 0L))) # replace NA with 0 in all nmi flag columns
-```
-
-`~ coalesce(.x, 0L)` is an anonymous function: `~` means "function of", and `.x`
-is the current column. It is equivalent to `function(x) coalesce(x, 0L)` - but
-shorter. `across()` calls this function once per column in `nmi_variables`.
-
-**`starts_with("prefix")`** picks columns by name pattern instead of naming
-them one by one - `across(starts_with("dx_"), ...)` applies to every column
-that starts with `dx_`, however many there are. Common inside `across()` when
-you built the columns yourself with a shared prefix (`dx_`, `rx_`).
-
-### `rowSums(matrix, na.rm = TRUE)`
-
-**What it does:** sums the values in each row across columns.
-
-Used in two places:
-
-1. **NMI (Nordic Multimorbidity Index) score**: sums the product of 0/1 flag
-   columns and their individual weights → one weighted score per person, built
-   to predict mortality.
-2. **Multimorbidity count**: sums all 0/1 flags → simple count of the number of
-   conditions per person.
-
-## Rows: filter and deduplicate {#rows-filter-and-deduplicate}
-
-### `filter(condition1, condition2, ...)` {#filter-conditions}
-
-**What it does:** keeps only the rows that satisfy the conditions.
-
-**Analogy:** You have a patient list and only want to see women over 50.
-`filter(koen == 2, alder > 50)` is your sieve - everything else is removed.
-
-**Signs for comparing a column with a value:**
-
-  | Sign       | Means                                                    | Example                            |
-  | ---------- | -------------------------------------------------------- | ---------------------------------- |
-  | `==`       | equal to (two equals signs - a single `=` is assignment) | `filter(year == 2015)`             |
-  | `!=`       | not equal to                                             | `filter(koen != 2)`                |
-  | `>` · `>=` | greater than · greater than or equal to                  | `filter(alder >= 18)`              |
-  | `<` · `<=` | less than · less than or equal to                        | `filter(alder < 65)`               |
-  | `%in%`     | is in the list (see below)                               | `filter(icd3 %in% c("F00","F03"))` |
-
-**Signs for combining several conditions:**
-
-  | Sign       | Means                          | Example                                                          |
-  | ---------- | ------------------------------ | ---------------------------------------------------------------- |
-  | `,` or `&` | **AND** - both must be true    | `filter(koen == 2, alder > 50)` → women *and* over 50            |
-  | `\|`       | **OR** - at least one true     | `filter(icd3 == "F00" \| icd3 == "F03")` → F00 *or* F03          |
-  | `!`        | **NOT** - invert the condition | `filter(!is.na(alder))` → keep rows where alder is *not* missing |
-
-**Pitfall - never mix AND and OR without parentheses.** `&` binds before `|`, so
-`filter(alder > 50 | alder < 18 & koen == 2)` reads as
-`alder > 50 | (alder < 18 & koen == 2)`. If you mean "(over 50 or under 18)
-*and* woman", add parentheses: `filter((alder > 50 | alder < 18) & koen == 2)`.
-
-```r {.fragment}
-# only main (A) and secondary (B) diagnoses
-filter(c_diagtype %in% c("A", "B"))
-# only post-operative contacts
-filter(date_contact >= surgery_date)
-# only hip fracture codes: DS720, DS721, DS722 and their subcodes (grepl() below),
-# the codes of the case definition "hip-fracture" on the Case definitions page
-filter(grepl("^DS72[012]", c_diag))
-```
-
-### `%in%` - "is in the list"
-
-**What it does:** checks whether each element on the left side appears in the
-vector on the right side. Returns `TRUE` or `FALSE` for each element.
-
-`%in%` is optional: it is just one of `filter()`'s comparison signs (alongside
-`==`, `>`, `<`, etc.). You use it only when you want to match against a *list*
-of values rather than a single value - e.g. a code list. To match pnr against
-the cohort, use `semi_join` (see above).
-
-**Analogy:** Imagine a guest list for a party.
-`icd3 %in% c("G30", "F00", "F03")` is like standing at the entrance and
-checking: "is this diagnosis code on the list?"
-
-```r {.fragment}
-# TRUE for these three codes, FALSE for everything else
-icd3 %in% c("G30", "F00", "F03")
-# TRUE for all ATC codes on your local list (!! - see below)
-atc %in% !!my_atc
-```
-
-You will see `%in%` in almost every `filter()` call in the project.
-
-On a register opened with `read_register()` from fastreg 0.14.1 (the version on
-CRAN), `%in%` on a text column stops with the error "filter pushdown ... not
-supported yet" before anything is collected. There, keep the rows with
-`semi_join(tibble(atc = my_atc), by = "atc", copy = TRUE)` instead, as the
-guide's extraction examples do; see [Extract from
-LPR](extract-from-lpr.qmd#before-you-run). After `collect()`, `%in%` works as
-usual.
-
-::: {.callout-note}
-**Sending a local list into a lazy query - two ways.** The register is not in R
-yet. `filter(c_diag %in% my_codes)` usually works anyway - dbplyr and arrow
-use the local vector when no column is called `my_codes` - but if a column has
-that name, the column wins and you quietly get the wrong rows.
-
-- **`!!`** forces the vector's contents into the query:
-  `filter(c_diag %in% !!my_codes)`. Explicit, guards against that name clash,
-  and what this guide uses throughout.
-- **`semi_join()`** sends the list over as a temporary table:
-  `semi_join(tibble(c_diag = my_codes), by = "c_diag", copy = TRUE)`. Needs no
-  `!!`, and holds up better for very long lists, where `!!` writes the whole
-  vector into the SQL as one enormous `IN (...)`.
-
-For **pnr** against the whole cohort, prefer the `semi_join()` form - it is the
-same idea, and cohort lists are long:
-`semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE)`.
-:::
-
-### `distinct(col1, col2)`
-
-**What it does:** removes duplicates - keeps only unique combinations.
-
-**Analogy:** A person may have received the diagnosis F00 ten times. You only
-need to know whether they ever had it. `distinct(pnr, icd3)` reduces it to one
-row per person per code. `distinct(pnr)` gives you just the list of unique
-person IDs.
-
-### `slice(n)`
-
-**What it does:** keeps only the nth row, within each group if the data are
-grouped with `group_by()`.
-
-```r {.fragment}
-# group per person
-group_by(pnr) %>%
-  # newest year first
-  arrange(desc(year)) %>%
-  # keeps the newest record per person
-  slice(1)
-```
-
-Use `slice()` on data that are already in R. On a lazy table (before
-`collect()`) what happens depends on how the table was opened:
-
-- A DuckDB table through dbplyr stops with "`slice()` is not supported on
-  database backends".
-- An arrow table (`open_dataset()`) stops too.
-- A duckplyr table can run it without an error, by pulling the table into R
-  first. On a whole register that is the RAM problem in [Extracting data step
-  by step](extraction-step-by-step.qmd).
-
-Before `collect()` on a DuckDB or duckplyr table, use `slice_min()` or
-`slice_max()` with `with_ties = FALSE` instead (see below). On an arrow table
-even a grouped `slice_max()` stops ("Slicing grouped data not supported in
-Arrow"), so filter first, `collect()`, and slice in R.
-
-**`slice_max(column, n = 1)`** and **`slice_sample(n = 1)`** do a similar job
-without a separate `arrange()` step: `slice_max(date_contact, n = 1)` keeps the
-row with the latest date per group; `slice_sample(n = 200)` picks a random
-sample of rows instead (used for a practice cohort, not for choosing a real
-one).
-
-`slice_max()` and `slice_min()` keep **ties** by default, so a person with two
-contacts on the same latest date gets two rows. Add `with_ties = FALSE` to get
-exactly one row per group:
-
-```r {.fragment}
-group_by(pnr) %>%
-  # one row per person, also if dates tie
-  slice_max(date_contact, n = 1, with_ties = FALSE)
-```
-
-When dates tie, the row that is kept is arbitrary. If the result must be
-reproducible, break the tie on a second column after `collect()`, for example
-`arrange(desc(date_contact), recnum) %>% slice(1)` within `group_by(pnr)`.
-
-## Groups and aggregation {#groups-and-aggregation}
-
-### `group_by(col1, col2)`
-
-**What it does:** divides data into groups so subsequent operations happen
-separately within each group.
-
-**Analogy:** Imagine you have a stack of patient records and sort them into
-piles by ID number. `group_by(pnr)` does exactly that - but only in memory. All
-subsequent steps (`arrange`, `slice`, `summarise`) now happen one pile at a
-time.
-
-```r {.fragment}
-# group per person
-group_by(pnr) %>%
-  # oldest date first
-  arrange(date_contact) %>%
-  # earliest contact per person (after collect(), see slice())
-  slice(1) %>%
-  # remove the grouping afterwards
-  ungroup()
-```
-
-### `ungroup()`
-
-**What it does:** removes the grouping.
-
-**Important:** always call `ungroup()` after you are done with `group_by()`. If
-you forget it, data remains grouped, and later operations can behave
-unexpectedly.
-
-### `arrange(column)` / `arrange(desc(column))`
-
-**What it does:** sorts rows ascending (default) or descending (`desc()`).
-
-Typically used with `group_by() %>% slice(1)` to find the first or newest record
-per person.
-
-### `summarise(new_col = function(col), .groups = "drop")`
-
-**What it does:** reduces each group to one summary row.
-
-```r {.fragment}
-# group per person
-group_by(pnr) %>%
-  # earliest E66 date per person
-  summarise(first_e66 = min(date_contact, na.rm = TRUE))
-```
-
-`.groups = "drop"` removes the grouping automatically afterwards.
-
-### `count(col1, col2)`
-
-**What it does:** shorthand for `group_by(col1, col2) %>% summarise(n = n())`:
-how many rows share each combination of values.
-
-**Analogy:** You want to know how many contacts fall in each calendar year.
-`count(year)` gives you that table directly, without writing `group_by()` and
-`summarise()` yourself.
-
-```r
-# already collected into R, so year() is safe here (see year() below)
-all_dx %>%
-  mutate(contact_year = year(date_contact)) %>%
-  # one row per year, with n = number of contacts
-  count(contact_year) %>%
-  arrange(contact_year)
-```
-
-### `n_distinct(column)`
-
-**What it does:** counts how many *different* values a column has - not how
-many rows.
-
-**Analogy:** `count(pnr)` tells you how many rows each `pnr` has (useful for
-finding duplicates); `n_distinct(pnr)` tells you how many *different* people
-there are in total, in one number. Often used inside `summarise()` alongside
-other counts, or on its own: `n_distinct(cohort$pnr)`.
-
-### `ntile(x, n)`
-
-**What it does:** divides rows into `n` equal groups (quantiles).
-
-::: {.callout-warning}
-**Not** used for income quintiles in register-based studies following SEPLINE (the national guideline on socioeconomic position in register research)
-guidelines. SEPLINE recommends comparing against population-specific cut-points
-(Q20/Q40/Q60/Q80) stratified by sex × 5-year age group × reference year - not
-`ntile()` on your cohort alone. See [SEPLINE](socioeconomic-variables.qmd).
-:::
-
-**`row_number()`** numbers the rows 1, 2, 3... within each group (after
-`group_by()`), instead of dividing them into buckets like `ntile()` does -
-useful for keeping, say, only the first 3 contacts per person:
-`filter(row_number() <= 3)`.
-
-## Join - assemble tables {#join-assemble-tables}
-
-This is one of the things that takes the longest to understand, but is essential
-for all register work. A join puts two tables together based on a shared key -
-typically `pnr`.
-
-The three joins below (`inner_join`, `semi_join`, `left_join`) are the ones
-this guide actually uses, and are explained here because each has a DST- or
-DuckDB-specific catch worth knowing before you rely on it. `right_join`,
-`full_join` and `anti_join` are real too, just rarely needed here - see
-[Joins - link two tables](joins.qmd#joins-link-two-tables) for the full
-comparison table across all five, multi-key joins, and how to validate a join
-after running it.
-
-### `inner_join(y, by = "key")`
-
-**What it does:** keeps **only** rows that exist in BOTH tables.
-
-**Analogy:** It is like a VIP list at the entrance. You must be on BOTH lists to
-get in. Used when a match is meaningful - e.g. `inner_join(cohort)` keeps
-only hospital contacts for persons who are actually in the study.
-
-```r {.fragment}
-# only contacts from cohort members
-inner_join(cohort %>% select(pnr, surgery_date), by = "pnr")
-```
-
-### `semi_join(y, by = "key")` {#semi-join}
-
-**What it does:** keeps the rows from the left table that have a match in `y` -
-but adds **no** columns from `y`. So it is a *filter* where the list of allowed
-values lives in another table.
-
-**Analogy:** You have all of LPR (the National Patient Register) and a list of your cohort. `semi_join` keeps
-only the LPR rows whose `pnr` is on the cohort list - the same result as
-`filter(pnr %in% ...)`, but faster and more reliable on lazy (Arrow/DuckDB)
-tables.
-
-```r
-lpr_adm %>%
-  # keep only the cohort's rows
-  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE)
-```
-
-**Where is the local list?** The list itself is the `tibble` you pass as the
-second argument (`y`); `by = "pnr"` only says *which column* to match on - not
-where the list is. Because `y` is an ordinary table, you do **not** need `!!`.
-That is the difference from `filter(pnr %in% !!cohort_pnrs)`, where the vector
-sits directly in the condition and `!!` is what injects it. Use `semi_join` to
-filter a register down to the cohort.
-
-**Add `copy = TRUE`.** Your local tibble lives in R, and the register lives in
-DuckDB (from `read_register()`) or Arrow (from `open_dataset()`). dplyr will not
-join across two different sources on its own: `copy = TRUE` gives it permission
-to copy the small local table into the register's source so the join can run
-there. Without it, the join stops with an error. It does no harm when both
-tables are already in R, which is why every `semi_join()` example in this guide
-includes it.
-
-### `left_join(y, by = "key")`
-
-**What it does:** keeps **all** rows from the left table. Rows without a match
-in the right table get `NA` for the columns that came from the right.
-
-**Analogy:** It is like checking whether your patients have a particular
-finding, without discarding any of them. All patients are still there - those
-with the finding have a date, those without have `NA`. Used everywhere when
-adding flags and covariates to the cohort.
-
-```r
-# start with all cohort rows
-full_cohort %>%
-  # all retained; only those with a hip fracture get a date
-  left_join(hip_fracture, by = "row_id")
-```
-
-### `bind_rows(df1, df2, ...)`
-
-**What it does:** stacks data frames on top of each other (same columns, more
-rows).
-
-**Analogy:** Like taking three piles of paper and putting them in one pile. Used
-e.g. to combine LPR2 (the patient register up to 2019) + psychiatric LPR2 + LPR3 (from 2019) into one combined diagnosis
-table.
-
-```r {.fragment}
-# combine all three source tables
-bind_rows(lpr2_results, lpr2_psyk_results, lpr3_results)
-```
-
-## Reshaping {#reshaping}
-
-`pivot_wider()` and `pivot_longer()` (below) are explained briefly here as
-functions; for when to reshape at all, and the `group_by() + slice()`
-alternative that avoids it for most cohort work, see [Long ↔ wide
-format](long-wide.qmd).
-
-### `pivot_wider(names_from = col, values_from = col)`
-
-**What it does:** transforms a long format (one row per visit) to a wide format
-(one row per person with one column per time point).
-
-**Analogy:** Imagine a patient with five weigh-in visits - all in the same
-column with five rows. `pivot_wider()` transforms it into one single row with
-five columns: `weight_3mo`, `weight_6mo`, `weight_12mo`, etc.
-
-### `pivot_longer(cols, names_to, values_to)`
-
-**What it does:** the reverse of `pivot_wider()` - takes several columns and
-stacks them into two: one naming which column each value came from, one
-holding the value itself.
-
-```r {.fragment}
-library(tidyr) # pivot_longer()
-
-df %>%
-  pivot_longer(cols = starts_with("weight_"), names_to = "timepoint", values_to = "weight")
-```
-
-## Lazy query
-
-### `!!` (bang-bang, two exclamation marks) {#bang-bang-two-exclamation-marks}
-
-**What it does:** injects a local R variable into a DuckDB/dplyr query.
-
-**Analogy:** Imagine asking an assistant to find all rows with a code from a
-list. If you say "find all with a code from the list `my_atc`", the assistant
-first looks for a column in the database with that name, and only uses your list
-if there is none. You can say: "find all with a code from *this* list" and hold
-the list up. `!!` is the equivalent of holding the list up.
-
-```r {.fragment}
-# !! says: "my_atc is an R vector, not a column name"
-filter(atc %in% !!my_atc)
-```
-
-You will see `!!` in front of local R variables (typically code and year lists)
-inside `filter()` calls.
-
-### `!!column_name := value` (inside `mutate`)
-
-**What it does:** creates a column whose NAME is determined by an R variable -
-not written directly in the code.
-
-Normally you write a fixed column name to the left of `=` in `mutate()`:
-
-```r {.fragment}
-# always creates a column called "mi"
-mutate(mi = 1L)
-```
-
-But in the NMI calculation (Nordic Multimorbidity Index) we loop over a list of
-chronic conditions (`"mi"`, `"stroke"`, `"diabetes"`, ...) and want to create
-one column per condition. The column name is therefore stored in a variable:
-
-```r {.fragment}
-# the variable contains the name as a string
-condition_name <- "mi"
-
-# !! injects the variable's content: equivalent to mutate(mi = 1L)
-mutate(!!condition_name := 1L)
-# Next iteration: condition_name <- "stroke" → mutate(stroke = 1L)
-```
-
-Two things differ from normal:
-
-- **`!!`:** as in `filter()`: injects the R variable's *contents* instead of
-  interpreting it as a column name
-- **`:=`:** used instead of `=`, because R requires it when the left side of an
-  assignment is dynamic. It is not possible to write `mutate(!!name = 1L)` -
-  only `mutate(!!name := 1L)` works.
-
-`1L` is an integer (see [`as.integer()` / `1L`](#as.integer-x-1l)) - flag
-columns are stored as integers to save memory.
-
-## Text operations {#text-operations}
-
-### `substr(string, start, end)`
-
-**What it does:** extracts part of a text string based on character positions.
-
-**Analogy:** You have the ICD (International Classification of Diseases) code `"DG30"`. DST has prepended a "D" - it does
-not belong in standard ICD-10. `substr("DG30", 2, 4)` says: "give me characters
-from position 2 to 4" and returns `"G30"`.
-
-```r {.fragment}
-# 3-digit code: "DG30" -> "G30"
-substr(c_diag, 2, 4)
-# 4-digit code: "DI110" -> "I110"
-substr(c_diag, 2, 5)
-```
-
-**Register codes carry no decimal point.** F00.1 is stored as `DF001`, so the
-subtype digit is just the fifth character.
-
-**Prefer `substr(x, 2, 5)` when you extract.** `substr()` returns whatever is
-there when the string is shorter than the window you ask for, so it never pads
-and never errors: `"DG30"` gives `"G30"` and `"DF001"` gives `"F001"`. The
-shorter window is the lossy one, because `substr(x, 2, 4)` always returns three
-characters and therefore turns `"DF001"` into `"F00"`, discarding the subtype.
-Use the three-character version when you deliberately want a three-character
-grouping, and keep the original column beside it either way, so you can still
-tell F00.1 from F00.0 later without going back to the register.
-
-### `paste0(x, y)`
-
-**What it does:** concatenates text strings without spaces.
-
-```r
-# creates "C10", "C11", "C12", ..., "C43"
-paste0("C", 10:43)
-```
-
-Used for compact construction of ICD code lists.
-
-### `paste(x, y, sep = "_")`
-
-**What it does:** concatenates text strings with a chosen separator.
-
-```r {.fragment}
-# creates e.g. "1_1975" as a matching key
-paste(koen, birth_year, sep = "_")
-```
-
-### `toupper(x)` / `tolower(x)`
-
-**What it does:** converts text to upper or lower case respectively.
-
-```r {.fragment}
-# ensures procedure codes match regardless of capitalisation
-toupper(c_opr)
-```
-
-### `grepl(pattern, x)`
-
-**What it does:** returns `TRUE`/`FALSE` for each element in `x` that matches a
-search pattern (regular expression).
-
-**Analogy:** It is like "Ctrl+F" on a text document, but applied to entire
-columns at once. `grepl("^C34", icd4)` finds all 4-digit codes starting with
-`C34`.
-
-```r {.fragment}
-# TRUE for "C340", "C341", "C342", etc.
-grepl("^C34", icd4)
-```
-
-Used e.g. to match ICD codes against diagnosis patterns in indices such as NMI
-(Nordic Multimorbidity Index).
-
-### `str_detect(x, pattern)` <small>- `stringr`</small>
-
-**What it does:** the same job as `grepl()` above, just from the `stringr`
-package instead of base R, with the arguments in the opposite order
-(`str_detect(x, pattern)` vs. `grepl(pattern, x)`). Returns the same
-`TRUE`/`FALSE` per element.
-
-```r {.fragment}
-# TRUE for any diabetes code E10-E14 (with D-prefix)
-str_detect(c_diag, "^DE1[0-4]")
-```
-
-Used throughout the guide's diagnosis- and ATC-matching code (e.g.
-[NMI](nmi.qmd)) - functionally interchangeable with `grepl()`, pick whichever
-reads better in context.
-
-## Numbers and dates {#numbers-and-dates}
-
-### `as.Date(x)`
-
-**What it does:** converts text or datetime to a simple date object.
-
-DST stores some date-times as `"2021-03-15 14:32:00"`. `as.Date()` removes the
-time parts and gives a clean calendar date. Use it **after** `collect()`, when
-the data are in R - see [DST pitfall
-4](dst-pitfalls.qmd#4-date-columns-are-not-always-in-date-format) for why.
-
-```r {.fragment}
-# "2021-03-15 14:32:00" -> 2021-03-15 (after collect())
-as.Date(kont_starttidspunkt)
-```
-
-### `ymd(x)` / `dmy(x)` (from `lubridate`)
-
-**What it does:** reads dates that are *not* in ISO form (`"2021-03-15"`).
-Without a `format`, `as.Date()` expects the year first, and it does not stop on
-a day-first date: `as.Date("15/03/2021")` silently gives `0015-03-20`. The
-lubridate parsers take the order from the name (`ymd` = year-month-day, `dmy` =
-day-month-year, `mdy` = month-day-year).
-
-```r
-# year-month-day -> 2021-03-15
-ymd("2021-03-15")
-# day-month-year -> 2021-03-15  (as.Date() gives 0015-03-20)
-dmy("15/03/2021")
-```
-
-### `year(date)` (from `lubridate`)
-
-**What it does:** extracts the year from a date.
-
-```r {.fragment}
-year(surgery_date) # 2021-03-15 -> 2021
-```
-
-Use it after `collect()`, on data that is in R. On a lazy table the database
-has to translate `year()`, and depending on your fastreg version and backend
-that can stop with an error. If you need years before `collect()`, count or
-filter on the date column itself, and take the year in R afterwards.
-
-### `difftime(date1, date2, units = "days")`
-
-**What it does:** calculates the difference between two dates.
-
-```r {.fragment}
-# age at surgery in years
-as.numeric(difftime(surgery_date, foed_dag, units = "days")) / 365.25
-```
-
-### `min(x, na.rm = TRUE)` / `max(x, na.rm = TRUE)`
-
-**What it does:** finds the smallest/largest element in a vector and ignores
-`NA`.
-
-```r {.fragment}
-# earliest contact date per person
-summarise(first_date = min(date_contact, na.rm = TRUE))
-```
-
-### `pmin(x, y)` / `pmax(x, y)`
-
-**What it does:** compares two vectors position by position and returns the
-smallest/largest for each element.
-
-**Analogy:** Imagine two lists of dates - date of death and study end date.
-`pmin(death_date, study_end)` selects for each person what came first.
-
-```r {.fragment}
-# censoring date: either death date or study end date (na.rm: NA death = alive)
-pmin(death_date, as.Date("2024-12-31"), na.rm = TRUE)
-```
-
-::: {.callout-tip title="Dates across the guide"}
-The functions above are the building blocks. The concrete date tasks are shown
-where they belong in the workflow:
-
-- **Age at index** (`/365.25`, leap years): [Comparison
-  cohort](comparison-cohort.qmd)
-- **Baseline year for annual registers** (`year(index_date) - 1`):
-  [Socioeconomic variables](socioeconomic-variables.qmd)
-- **SAS integer dates** (`origin = "1960-01-01"`): [Pitfalls on
-  DST](dst-pitfalls.qmd)
-- **Follow-up time and event variable** (`pmin()`):
-  [Follow-up and censoring](follow-up.qmd#follow-up-time)
-- **Start/stop format** (time-varying covariate): [Time-varying
-  variables](time-varying.qmd)
-:::
-
-### `as.integer(x)` / `1L` {#as.integer-x-1l}
-
-**What it does:** converts to integer.
-
-The `L` suffix (e.g. `1L`, `0L`) specifies that it is an integer rather than a
-decimal. Flag columns are stored as integers (`1L`/`0L`) to save memory.
-
-### `is.na(x)`
-
-**What it does:** returns `TRUE` for `NA` values (missing values).
-
-```r {.fragment}
-# remove rows without person ID
-filter(!is.na(pnr))
-# remove rows without hip fracture date
-filter(!is.na(date_hip_fracture))
-```
-
-### `set.seed(n)`
-
-**What it does:** fixes the starting point for random number generation.
-
-**Analogy:** Imagine shuffling a deck of cards. Without `set.seed()` you will
-shuffle differently every time. With `set.seed(42)` you always shuffle in the
-same way - and can thus reproduce your results exactly. Always call it before
-matching loops to ensure reproducibility.
-
-```r
-# fix random seed for reproducibility
-set.seed(42)
-# always selects the same 5 random pnr's
-sample(pool_pnrs, size = 5)
-```
-
-### `sample(x, size)`
-
-**What it does:** draws random elements from a vector.
-
-Used in matching logic to select random control persons from a pool.
-
-## Lists and loops
-
-### `split(df, group_vector)`
-
-**What it does:** splits a data frame into a list of sub-data-frames, one per
-unique group.
-
-**Analogy:** Imagine sorting patient records into piles by year and sex.
-`split(pool, paste(koen, birth_year, sep = "_"))` gives you one pile per
-combination, so the matching code can work quickly within one pile at a time.
-
-### `vector("list", n)`
-
-**What it does:** creates an empty list with space for `n` elements.
-
-Pre-allocation is faster than letting R expand the list one element at a time in
-a loop.
-
-### `seq_len(n)`
-
-**What it does:** generates the sequence 1, 2, ..., n.
-
-Safer than `1:n` in loops, because it handles the case `n = 0` correctly.
-
-### `unlist(list, use.names = FALSE)`
-
-**What it does:** flattens a list of vectors into one long vector.
-
-## Diagnostics and debugging {#diagnostics-and-debugging}
-
-The functions below help you find out *what went wrong*. For the actual list
-of known error messages and what fixes them - "code stopped" or "code gave
-nothing back" - see [Troubleshooting](troubleshooting.qmd); for "the code ran
-fine but the answer is wrong," see [DST pitfalls](dst-pitfalls.qmd).
-
-### `class(x)`
-
-**What it does:** tells you what type of object `x` is.
-
-```r
-class(my_object)
-# "tbl_df" "data.frame"        -> data is in R's memory
-# "duckplyr_df" "tbl_df" ...   -> duckplyr frame (newer fastreg): looks like a tibble, but may still be lazy
-# "tbl_duckdb_connection"      -> lazy DuckDB query, not yet fetched
-# "arrow_dplyr_query"          -> lazy Arrow query, not yet fetched
-# "FileSystemDataset" ...      -> Arrow dataset straight from open_dataset()
-```
-
-Always check `class()` first if you get a strange error.
-
-### `nrow(df)`
-
-**What it does:** returns the number of rows.
-
-Used to print cohort sizes and verify that exclusions have worked.
-
-**`glimpse(df)`** (from `dplyr`) gives a quick look at every column at once -
-name, type, and the first few values - transposed so it fits on screen even
-with many columns. A faster first check than `head()` when you just landed a
-new extract and want to see what you got.
-
-### `cat("text\n")`
-
-**What it does:** prints text to the console without quotation marks. `\n` is a
-newline.
-
-Used for progress messages: `cat("Extracting NMI score...\n")`.
-
-### `stop("message")`
-
-**What it does:** stops the code with an error message.
-
-Used to give an understandable error if a required file is missing.
-
-### `stopifnot(condition)`
-
-**What it does:** a **sanity check**. If the condition is `TRUE`, nothing
-happens and the code continues. If it is `FALSE`, the code **stops** with an
-error. Use it for assumptions that MUST hold, e.g. "one row per person":
-
-```r
-# errors if there are duplicates
-stopifnot(n_distinct(df$pnr) == nrow(df))
-```
-
-**What do you do if it stops?** Then the assumption does not hold - e.g. there
-is more than one row per person. Find the duplicates and fix the cause:
-
-```r
-# see which pnr's recur
-df %>% count(pnr) %>% filter(n > 1)
-# keep one row per person (if that is correct)
-df <- df %>% distinct(pnr, .keep_all = TRUE)
-```
-
-Duplicates often come from a join that multiplied rows, or from duplicate
-person-year rows in the source data.
-
-### `gc()`
-
-**What it does:** runs R's garbage collection, which frees the memory of objects
-you have removed. R's help (`?gc`) says this "may prompt R to return memory to
-the operating system", so the memory use you see does not always drop.
-
-```r
-rm(large_register) # remove the object from R
-gc() # free its memory
-```
-
-Use it after you are done with large registers - you share RAM with everyone
-else on the DST server.
 
 ## Package overview
 
@@ -1369,11 +348,10 @@ on all registers these packages work against.
   | `arrow`     | `open_dataset()`, `read_parquet()`, `write_parquet()` - parquet file handling                                                                                                                       |
   | `haven`     | `read_sas()` - reading SAS data files                                                                                                                                                               |
 
-::: {.callout-tip title="Further information"}
 Further depth in *The Epidemiologist R Handbook*:
 
 - [Writing
   functions](https://www.epirhandbook.com/en/new_pages/writing_functions.html)
 - [Iteration, loops and
   lists](https://www.epirhandbook.com/en/new_pages/iteration.html)
-:::
+

@@ -1,0 +1,258 @@
+---
+title: "Functions: rows and groups"
+subtitle: "Filter, deduplicate, sort, group and summarise rows"
+date: last-modified
+pagetitle: "R functions: filter, distinct, slice, group_by and summarise"
+description: "Plain-language guide to filter, %in%, distinct, slice, group_by, summarise and count for selecting and summarising rows of register data."
+toc-depth: 3
+---
+
+Use this page when you need to know what a function that keeps rows, removes
+duplicates or summarises per person does. It covers `filter()`, `%in%`,
+`distinct()`, `slice()`, `group_by()`, `summarise()` and `count()`. The other
+function pages are listed on [Functions: overview](function-guide.qmd).
+
+{{< include /includes/_code-status.qmd >}}
+
+## Rows: filter and deduplicate {#rows-filter-and-deduplicate}
+
+### `filter(condition1, condition2, ...)` {#filter-conditions}
+
+**What it does:** keeps only the rows that satisfy the conditions.
+
+**Analogy:** You have a patient list and only want to see women over 50.
+`filter(koen == 2, alder > 50)` is your sieve - everything else is removed.
+
+**Signs for comparing a column with a value:**
+
+  | Sign       | Means                                                    | Example                            |
+  | ---------- | -------------------------------------------------------- | ---------------------------------- |
+  | `==`       | equal to (two equals signs - a single `=` is assignment) | `filter(year == 2015)`             |
+  | `!=`       | not equal to                                             | `filter(koen != 2)`                |
+  | `>` · `>=` | greater than · greater than or equal to                  | `filter(alder >= 18)`              |
+  | `<` · `<=` | less than · less than or equal to                        | `filter(alder < 65)`               |
+  | `%in%`     | is in the list (see below)                               | `filter(icd3 %in% c("F00","F03"))` |
+
+**Signs for combining several conditions:**
+
+  | Sign       | Means                          | Example                                                          |
+  | ---------- | ------------------------------ | ---------------------------------------------------------------- |
+  | `,` or `&` | **AND** - both must be true    | `filter(koen == 2, alder > 50)` → women *and* over 50            |
+  | `\|`       | **OR** - at least one true     | `filter(icd3 == "F00" \| icd3 == "F03")` → F00 *or* F03          |
+  | `!`        | **NOT** - invert the condition | `filter(!is.na(alder))` → keep rows where alder is *not* missing |
+
+**Pitfall - never mix AND and OR without parentheses.** `&` binds before `|`, so
+`filter(alder > 50 | alder < 18 & koen == 2)` reads as
+`alder > 50 | (alder < 18 & koen == 2)`. If you mean "(over 50 or under 18)
+*and* woman", add parentheses: `filter((alder > 50 | alder < 18) & koen == 2)`.
+
+```r {.fragment}
+# only main (A) and secondary (B) diagnoses
+filter(c_diagtype %in% c("A", "B"))
+# only post-operative contacts
+filter(date_contact >= surgery_date)
+# only hip fracture codes: DS720, DS721, DS722 and their subcodes (grepl()),
+# the codes of the case definition "hip-fracture" on the Case definitions page
+filter(grepl("^DS72[012]", c_diag))
+```
+
+### `%in%` - "is in the list"
+
+**What it does:** checks whether each element on the left side appears in the
+vector on the right side. Returns `TRUE` or `FALSE` for each element.
+
+`%in%` is optional: it is just one of `filter()`'s comparison signs (alongside
+`==`, `>`, `<`, etc.). You use it only when you want to match against a *list*
+of values rather than a single value - e.g. a code list. To match pnr against
+the cohort, use `semi_join` (see [Joining and reshaping](function-guide-joining.qmd#semi-join)).
+
+**Analogy:** Imagine a guest list for a party.
+`icd3 %in% c("G30", "F00", "F03")` is like standing at the entrance and
+checking: "is this diagnosis code on the list?"
+
+```r {.fragment}
+# TRUE for these three codes, FALSE for everything else
+icd3 %in% c("G30", "F00", "F03")
+# TRUE for all ATC codes on your local list (!!, see the Lazy query section on the loading page)
+atc %in% !!my_atc
+```
+
+You will see `%in%` in almost every `filter()` call in the project.
+
+On a register opened with `read_register()` from fastreg 0.14.1 (the version on
+CRAN), `%in%` on a text column stops with the error "filter pushdown ... not
+supported yet" before anything is collected. There, keep the rows with
+`semi_join(tibble(atc = my_atc), by = "atc", copy = TRUE)` instead, as the
+guide's extraction examples do; see [Extract from
+LPR](extract-from-lpr.qmd#before-you-run). After `collect()`, `%in%` works as
+usual.
+
+**Sending a local list into a lazy query - two ways.** The register is not in R
+yet. `filter(c_diag %in% my_codes)` usually works anyway - dbplyr and arrow
+use the local vector when no column is called `my_codes` - but if a column has
+that name, the column wins and you quietly get the wrong rows.
+
+- **`!!`** forces the vector's contents into the query:
+  `filter(c_diag %in% !!my_codes)`. Explicit, guards against that name clash,
+  and what this guide uses throughout.
+- **`semi_join()`** sends the list over as a temporary table:
+  `semi_join(tibble(c_diag = my_codes), by = "c_diag", copy = TRUE)`. Needs no
+  `!!`, and holds up better for very long lists, where `!!` writes the whole
+  vector into the SQL as one enormous `IN (...)`.
+
+For **pnr** against the whole cohort, prefer the `semi_join()` form - it is the
+same idea, and cohort lists are long:
+`semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE)`.
+
+### `distinct(col1, col2)`
+
+**What it does:** removes duplicates - keeps only unique combinations.
+
+**Analogy:** A person may have received the diagnosis F00 ten times. You only
+need to know whether they ever had it. `distinct(pnr, icd3)` reduces it to one
+row per person per code. `distinct(pnr)` gives you just the list of unique
+person IDs.
+
+### `slice(n)`
+
+**What it does:** keeps only the nth row, within each group if the data are
+grouped with `group_by()`.
+
+```r {.fragment}
+# group per person
+group_by(pnr) %>%
+  # newest year first
+  arrange(desc(year)) %>%
+  # keeps the newest record per person
+  slice(1)
+```
+
+Use `slice()` on data that are already in R. On a lazy table (before
+`collect()`) what happens depends on how the table was opened:
+
+- A DuckDB table through dbplyr stops with "`slice()` is not supported on
+  database backends".
+- An arrow table (`open_dataset()`) stops too.
+- A duckplyr table can run it without an error, by pulling the table into R
+  first. On a whole register that is the RAM problem in [Extracting data step
+  by step](extraction-step-by-step.qmd).
+
+Before `collect()` on a DuckDB or duckplyr table, use `slice_min()` or
+`slice_max()` with `with_ties = FALSE` instead (see below). On an arrow table
+even a grouped `slice_max()` stops ("Slicing grouped data not supported in
+Arrow"), so filter first, `collect()`, and slice in R.
+
+**`slice_max(column, n = 1)`** and **`slice_sample(n = 1)`** do a similar job
+without a separate `arrange()` step: `slice_max(date_contact, n = 1)` keeps the
+row with the latest date per group; `slice_sample(n = 200)` picks a random
+sample of rows instead (used for a practice cohort, not for choosing a real
+one).
+
+`slice_max()` and `slice_min()` keep **ties** by default, so a person with two
+contacts on the same latest date gets two rows. Add `with_ties = FALSE` to get
+exactly one row per group:
+
+```r {.fragment}
+group_by(pnr) %>%
+  # one row per person, also if dates tie
+  slice_max(date_contact, n = 1, with_ties = FALSE)
+```
+
+When dates tie, the row that is kept is arbitrary. If the result must be
+reproducible, break the tie on a second column after `collect()`, for example
+`arrange(desc(date_contact), recnum) %>% slice(1)` within `group_by(pnr)`.
+
+## Groups and aggregation {#groups-and-aggregation}
+
+### `group_by(col1, col2)` {#group_bycol1-col2}
+
+**What it does:** divides data into groups so subsequent operations happen
+separately within each group.
+
+**Analogy:** Imagine you have a stack of patient records and sort them into
+piles by ID number. `group_by(pnr)` does exactly that - but only in memory. All
+subsequent steps (`arrange`, `slice`, `summarise`) now happen one pile at a
+time.
+
+```r {.fragment}
+# group per person
+group_by(pnr) %>%
+  # oldest date first
+  arrange(date_contact) %>%
+  # earliest contact per person (after collect(), see slice())
+  slice(1) %>%
+  # remove the grouping afterwards
+  ungroup()
+```
+
+### `ungroup()`
+
+**What it does:** removes the grouping.
+
+**Important:** always call `ungroup()` after you are done with `group_by()`. If
+you forget it, data remains grouped, and later operations can behave
+unexpectedly.
+
+### `arrange(column)` / `arrange(desc(column))`
+
+**What it does:** sorts rows ascending (default) or descending (`desc()`).
+
+Typically used with `group_by() %>% slice(1)` to find the first or newest record
+per person.
+
+### `summarise(new_col = function(col), .groups = "drop")` {#summarisenew_col-functioncol-.groups-drop}
+
+**What it does:** reduces each group to one summary row.
+
+```r {.fragment}
+# group per person
+group_by(pnr) %>%
+  # earliest E66 date per person
+  summarise(first_e66 = min(date_contact, na.rm = TRUE))
+```
+
+`.groups = "drop"` removes the grouping automatically afterwards.
+
+### `count(col1, col2)`
+
+**What it does:** shorthand for `group_by(col1, col2) %>% summarise(n = n())`:
+how many rows share each combination of values.
+
+**Analogy:** You want to know how many contacts fall in each calendar year.
+`count(year)` gives you that table directly, without writing `group_by()` and
+`summarise()` yourself.
+
+```r
+# already collected into R, so year() is safe here (see year())
+all_dx %>%
+  mutate(contact_year = year(date_contact)) %>%
+  # one row per year, with n = number of contacts
+  count(contact_year) %>%
+  arrange(contact_year)
+```
+
+### `n_distinct(column)` {#n_distinctcolumn}
+
+**What it does:** counts how many *different* values a column has - not how
+many rows.
+
+**Analogy:** `count(pnr)` tells you how many rows each `pnr` has (useful for
+finding duplicates); `n_distinct(pnr)` tells you how many *different* people
+there are in total, in one number. Often used inside `summarise()` alongside
+other counts, or on its own: `n_distinct(cohort$pnr)`.
+
+### `ntile(x, n)`
+
+**What it does:** divides rows into `n` equal groups (quantiles).
+
+::: {.callout-warning}
+**Not** used for income quintiles in register-based studies following SEPLINE (the national guideline on socioeconomic position in register research)
+guidelines. SEPLINE recommends comparing against population-specific cut-points
+(Q20/Q40/Q60/Q80) stratified by sex × 5-year age group × reference year - not
+`ntile()` on your cohort alone. See [SEPLINE](socioeconomic-variables.qmd).
+:::
+
+**`row_number()`** numbers the rows 1, 2, 3... within each group (after
+`group_by()`), instead of dividing them into buckets like `ntile()` does -
+useful for keeping, say, only the first 3 contacts per person:
+`filter(row_number() <= 3)`.

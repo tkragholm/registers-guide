@@ -70,7 +70,7 @@ names(collect(head(bef, 0)))
 ```
 
 `arrow::schema(bef)` also works on an Arrow connection and gives you the types
-as well - see [`arrow::schema()`](function-guide.qmd#arrow-schema).
+as well - see [`arrow::schema()`](function-guide-reading.qmd#arrow-schema).
 
 <details>
 <summary>Example with simple data</summary>

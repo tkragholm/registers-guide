@@ -1,0 +1,314 @@
+---
+title: "Functions: loading data and column names"
+subtitle: "Open registers, read and save files, check and rename columns, and pass values into a lazy query"
+date: last-modified
+pagetitle: "R functions: loading data, column names and lazy queries"
+description: "Plain-language guide to open_dataset, read_register, collect, readRDS, read_sas, rename_with, arrow schema and the !! operator on register data."
+toc-depth: 3
+---
+
+Use this page when you need to know what an opening or saving function in the
+guide does, or why column names are lower-cased straight after loading. It
+covers `open_dataset()`, `read_register()`, `collect()`, reading and writing
+files, the column-name functions, and `!!`. The other function pages are listed
+on [Functions: overview](function-guide.qmd).
+
+{{< include /includes/_code-status.qmd >}}
+
+## Data loading {#data-loading}
+
+### `open_dataset("path")` <small>- `arrow`</small> {#open_datasetpath---arrow}
+
+**What it does:** opens a lazy connection to a parquet file or folder.
+
+**Analogy:** Imagine calling the library and asking them to find all books about
+cardiac surgery from 1990 to 2020. The librarian says "yes, I'll find those" -
+but they have not arrived yet. That is exactly what `open_dataset()` does: it
+tells the computer *what* you want, but the data has not been fetched into
+memory yet. The rest of your commands (`filter`, `select`) add further
+instructions, before you finally say "send them now" - that is `collect()`.
+
+::: {.panel-tabset}
+#### fastreg (recommended)
+
+```r
+library(fastreg)
+# by name - fastreg knows the path
+bef <- read_register("bef") %>% rename_with(tolower)
+```
+
+`read_register()` finds the path from your project config (set once) - see
+[Point fastreg at your registers](parquet-and-fastreg.qmd#fastreg-paths). It returns a DuckDB
+connection.
+
+It can only find registers in fastreg's own format
+(`<register>/year=YYYY/part-XXX.parquet`). If it does not know the name, list
+the available ones with `list_parquet_datasets()`, or point straight at the
+folder with `read_parquet_dataset("full/path/to/folder")` - see [When
+`read_register()` cannot find the
+register](parquet-and-fastreg.qmd#when-read-register-fails).
+
+#### DST server (arrow)
+
+```r {.dst-only}
+bef <- open_dataset(
+  "E:/workdata/[projectnumber]/[your-parquet-folder]/bef/"
+) %>%
+  # standardise column names to lowercase
+  rename_with(tolower)
+```
+
+Replace the path with your own project's parquet folder; ask your data manager
+if you do not know it.
+
+#### Local synthetic data (fiktive)
+
+```r
+# path to locally saved synthetic register
+bef <- open_dataset("synth_data/bef/") %>% rename_with(tolower)
+```
+
+Generate and save synthetic data locally before use - see [First
+extraction](first-extraction.qmd#preparation-install-fiktive-and-generate-synthetic-data).
+:::
+
+Used for all registers stored as parquet files: `bef`, `lpr_adm`, `lpr_diag`,
+`lmdb`, `dod`, `dodsaars`, `vnds`, `udda`, `faik`, `akm`, `t_psyk_adm`, `t_psyk_diag`,
+`lpr_a_kontakt`, `lpr_a_diagnose` and more.
+
+**Arrow or DuckDB?** `open_dataset()` returns an **Arrow** connection. Arrow is
+fast, but it does not support every dplyr function: if a step fails with an
+*"unsupported function"* error, switching to **DuckDB** usually fixes it,
+because DuckDB supports almost all dplyr verbs. Pipe through `to_duckdb()`:
+
+```r
+library(arrow) # open_dataset, to_duckdb
+bef <- open_dataset("path/to/bef/") %>%
+  # hand the data over to DuckDB
+  to_duckdb() %>%
+  rename_with(tolower)
+```
+
+You do not need this step with `read_register()` (fastreg) - they hand you a
+DuckDB connection already, so the `to_duckdb()` conversion is built in. For when
+to use which, see [Arrow vs.
+DuckDB](extraction-step-by-step.qmd#arrow-vs-duckdb).
+
+### `collect()` {#lazy-query}
+
+**What it does:** executes the lazy query and pulls data into R's memory.
+
+This is the point where the librarian actually brings the books to you. Call it
+late - after all `filter()` and `select()` steps - so only the necessary data is
+moved.
+
+```r
+result <- large_register %>%
+  # only the cohort's pnr's
+  semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
+  # only the two columns we use
+  select(pnr, d_inddto) %>%
+  # data is pulled into R's memory
+  collect()
+```
+
+The concept of lazy evaluation - why data is not in memory before `collect()` -
+is explained in detail on the page [Extracting data step by
+step](extraction-step-by-step.qmd).
+
+### `readRDS("path/file.rds")`
+
+**What it does:** reads a saved R file from disk into memory.
+
+**Analogy:** It is like opening a Word file you saved last time. The `.rds`
+format is R's own save format - faster and more compact than CSV. It is used to
+pass data from one script to the next in the pipeline.
+
+```r
+# fetch saved dataset from disk
+full_cohort <- readRDS("path/to/full_cohort.rds")
+```
+
+### `saveRDS(object, "path/file.rds")`
+
+**What it does:** saves an R object to disk.
+
+The opposite of `readRDS()`. Each pipeline script saves its result with
+`saveRDS()`, so the next script can fetch it.
+
+```r
+saveRDS(full_cohort, "path/to/full_cohort.rds") # save dataset to disk
+```
+
+### `haven::read_sas("file.sas7bdat")` {#havenread_sasfile.sas7bdat}
+
+**What it does:** reads a SAS (a statistics program) data file into R.
+
+Used to load SAS files - e.g. DST's format tables or registers not yet converted
+to parquet. See [File types](file-formats.qmd) and [Format
+tables](formatting-tables.qmd) for practical examples.
+
+**`read_csv("path/file.csv")`** (from `readr`) is the equivalent for a `.csv`
+file - a plain text table, not a register format, but common for a code list
+or a small file someone hands you outside DST.
+
+### `arrow::write_parquet(df, "path/file.parquet")` {#arrowwrite_parquetdf-pathfile.parquet}
+
+**What it does:** saves a data frame as a parquet file.
+
+Parquet is a particularly efficient file format for large datasets - it is far
+faster to read than CSV. Used when you want to save an R dataset as a parquet
+file, e.g. for use with `open_dataset()` or `read_register()` in another script.
+
+### `file.path(folder, "filename.rds")`
+
+**What it does:** correctly assembles a folder path and filename into a full
+path.
+
+**Analogy:** Think of it as writing an address:
+`file.path("C:/data", "results.rds")` gives `"C:/data/results.rds"`. It is safer
+than just pasting strings together with `paste0()`, because it handles slashes
+correctly on all operating systems.
+
+### `file.exists("path")`
+
+**What it does:** returns `TRUE` or `FALSE` - does the file exist?
+
+Used to give an understandable error message before the code tries to open a
+file that might not be there.
+
+### `dir.create(path, showWarnings = FALSE, recursive = TRUE)`
+
+**What it does:** creates a folder if it does not already exist.
+
+`recursive = TRUE` also creates any parent folders. `showWarnings = FALSE`
+suppresses the harmless warning you would otherwise get if the folder already
+exists.
+
+
+## Column names {#column-names}
+
+### `rename_with(tolower)` {#rename_withtolower}
+
+**What it does:** converts ALL column names to lower case at once.
+
+**Analogy:** Imagine receiving a patient list from five different departments.
+One writes "CPR", another "cpr", a third "Cpr". It is the same thing - but the
+computer treats them as three entirely different things. `rename_with(tolower)`
+fixes it in one second: all names become consistent.
+
+```r
+# all columns become lowercase: pnr, koen, foed_dag, ...
+bef <- open_dataset("path/to/bef") %>% rename_with(tolower)
+```
+
+**Important:** always call it right after `open_dataset()` or
+`read_register()`. If you forget it, `semi_join(..., by = "pnr")`
+will fail because the column might be called `PNR`.
+
+### `rename(new_name = old_name)` {#renamenew_name-old_name}
+
+**What it does:** renames one or more specific columns.
+
+```r {.fragment}
+# index_date is renamed to surgery_date
+rename(surgery_date = index_date)
+```
+
+### `names(df)`
+
+**What it does:** shows all column names in a data frame.
+
+Useful when you are not sure what a table contains.
+
+```r
+names(full_cohort) # prints all column names
+```
+
+On a **lazy** connection `names()` is not always reliable - see
+`arrow::schema()` below.
+
+### `arrow::schema(lazy_table)` <small>- `arrow`</small> {#arrow-schema}
+
+**What it does:** lists the column names **and their types** of a lazy Arrow
+connection, without reading any data into RAM.
+
+Use it when you want to check what a register really contains before you write
+code against it - which you should, because a delivery only holds the columns
+your project ordered, and LPR_A renamed a number of them.
+
+```r
+library(arrow) # open_dataset, schema
+
+lpr <- open_dataset("path/to/lpr_adm/")
+# column names + types, nothing read into memory
+arrow::schema(lpr)
+```
+
+For the DuckDB-backed objects that `read_register()` (fastreg) returns, use
+`colnames()` instead.
+
+::: {.callout-important}
+**Do not trust `colnames()` on a lazy Arrow query after `rename_with()`.** It
+can return an empty vector silently, so a column that exists is reported as
+missing. The operations themselves are fine - it is only the name check that
+fails. (Seen on arrow 23.0.1 outside DST; not yet confirmed on the server.) Use `names(collect(head(tbl, 0)))`, which fetches the structure with zero
+rows.
+:::
+
+
+## Lazy query
+
+### `!!` (bang-bang, two exclamation marks) {#bang-bang-two-exclamation-marks}
+
+**What it does:** injects a local R variable into a DuckDB/dplyr query.
+
+**Analogy:** Imagine asking an assistant to find all rows with a code from a
+list. If you say "find all with a code from the list `my_atc`", the assistant
+first looks for a column in the database with that name, and only uses your list
+if there is none. You can say: "find all with a code from *this* list" and hold
+the list up. `!!` is the equivalent of holding the list up.
+
+```r {.fragment}
+# !! says: "my_atc is an R vector, not a column name"
+filter(atc %in% !!my_atc)
+```
+
+You will see `!!` in front of local R variables (typically code and year lists)
+inside `filter()` calls.
+
+### `!!column_name := value` (inside `mutate`) {#column_name-value-inside-mutate}
+
+**What it does:** creates a column whose NAME is determined by an R variable -
+not written directly in the code.
+
+Normally you write a fixed column name to the left of `=` in `mutate()`:
+
+```r {.fragment}
+# always creates a column called "mi"
+mutate(mi = 1L)
+```
+
+But in the NMI calculation (Nordic Multimorbidity Index) we loop over a list of
+chronic conditions (`"mi"`, `"stroke"`, `"diabetes"`, ...) and want to create
+one column per condition. The column name is therefore stored in a variable:
+
+```r {.fragment}
+# the variable contains the name as a string
+condition_name <- "mi"
+
+# !! injects the variable's content: equivalent to mutate(mi = 1L)
+mutate(!!condition_name := 1L)
+# Next iteration: condition_name <- "stroke" → mutate(stroke = 1L)
+```
+
+Two things differ from normal:
+
+- **`!!`:** as in `filter()`: injects the R variable's *contents* instead of
+  interpreting it as a column name
+- **`:=`:** used instead of `=`, because R requires it when the left side of an
+  assignment is dynamic. It is not possible to write `mutate(!!name = 1L)` -
+  only `mutate(!!name := 1L)` works.
+
+`1L` is an integer (see [`as.integer()` / `1L`](function-guide-dates.qmd#as.integer-x-1l)) - flag
+columns are stored as integers to save memory.
