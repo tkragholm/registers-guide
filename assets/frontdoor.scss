@@ -1,0 +1,429 @@
+/*-- scss:rules --*/
+
+/* Front page, top bar and sidebar structure. Colours and type come from the
+   shared tokens (--rg-*) with the value as fallback. */
+
+/* ---------- Front page ---------- */
+
+.fd {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+  font-family: var(--rg-sans, system-ui, sans-serif);
+}
+.fd h1,
+.fd h2,
+.fd h3 {
+  border: 0;
+  padding: 0;
+}
+.fd-hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  padding: 3rem 0 2rem;
+}
+h1.fd-title {
+  font-family: var(--rg-serif, "Source Serif 4", Georgia, serif);
+  color: var(--rg-ink, #16212e);
+  font-size: 2.4rem;
+  line-height: 1.15;
+  margin: 0 0 0.9rem;
+}
+.fd-lead p {
+  font-size: 1.2rem;
+  color: var(--rg-ink, #16212e);
+  max-width: 34em;
+  margin: 0 0 0.5rem;
+}
+.fd-for p {
+  color: var(--rg-muted, #4f5d6b);
+  max-width: 34em;
+  margin: 0 0 1.5rem;
+}
+.fd-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.fd .fd-btn {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--rg-navy, #00204d);
+  border-radius: var(--rg-radius, 6px);
+  background: #fff;
+  color: var(--rg-navy, #00204d);
+  font-weight: 600;
+  text-decoration: none;
+}
+.fd .fd-btn:hover {
+  background: var(--rg-wash, #f4f6f9);
+}
+.fd .fd-btn-primary,
+.fd .fd-btn-primary:hover {
+  background: var(--rg-navy, #00204d);
+  color: #fff;
+}
+.fd .fd-btn-primary:hover {
+  filter: brightness(1.25);
+}
+
+.fd-stuck {
+  border: 1px solid var(--rg-rule, #dde3ea);
+  border-radius: calc(var(--rg-radius, 6px) + 2px);
+  background: var(--rg-wash, #f4f6f9);
+  padding: 1.1rem 1.3rem;
+}
+.fd-stuck-title {
+  font-family: var(--rg-sans, system-ui, sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rg-muted, #4f5d6b);
+  margin: 0 0 0.6rem;
+}
+.fd .fd-stuck p {
+  margin: 0;
+}
+.fd .fd-stuck-item {
+  display: block;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rg-rule, #dde3ea);
+  text-decoration: none;
+  color: var(--rg-muted, #4f5d6b);
+}
+.fd .fd-stuck p:first-of-type .fd-stuck-item {
+  border-top: 0;
+}
+.fd-link-title {
+  display: block;
+  color: var(--rg-link, #1558b0);
+  font-weight: 600;
+}
+.fd .fd-stuck-item:hover .fd-link-title {
+  text-decoration: underline;
+}
+.fd-link-note {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.fd-h2 {
+  font-family: var(--rg-serif, "Source Serif 4", Georgia, serif);
+  color: var(--rg-ink, #16212e);
+  font-size: 1.45rem;
+  margin: 2.6rem 0 0.4rem;
+}
+
+.fd-stages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--rg-rule, #dde3ea);
+  border-radius: calc(var(--rg-radius, 6px) + 2px);
+  overflow: hidden;
+  margin-top: 1rem;
+}
+.fd-stage {
+  padding: 1.1rem 1.1rem 0.9rem;
+  border-left: 1px solid var(--rg-rule, #dde3ea);
+}
+.fd-stage:first-child {
+  border-left: 0;
+}
+.fd-stage-name {
+  font-family: var(--rg-sans, system-ui, sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--rg-ink, #16212e);
+  margin: 0;
+}
+.fd-stage-range {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--rg-muted, #4f5d6b);
+  margin-bottom: 0.6rem;
+}
+.fd-stage ol {
+  margin: 0;
+  padding-left: 1.7rem;
+  font-size: 0.95rem;
+}
+.fd-stage li {
+  margin: 0;
+  padding: 0.15rem 0;
+  line-height: 1.35;
+}
+.fd-stage li::marker {
+  color: var(--rg-teal, #0b6e5f);
+  font-weight: 700;
+}
+.fd-stage a {
+  text-decoration: none;
+}
+.fd-stage a:hover {
+  text-decoration: underline;
+}
+.fd-stage .fd-sub {
+  font-size: 0.85rem;
+  color: var(--rg-muted, #4f5d6b);
+}
+
+.fd-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+.fd-tasks ul {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+.fd-tasks li {
+  border-top: 1px solid var(--rg-rule, #dde3ea);
+  margin: 0;
+  max-width: none;
+}
+.fd-tasks li a {
+  display: block;
+  padding: 0.5rem 0;
+  text-decoration: none;
+}
+.fd-tasks li a:hover {
+  text-decoration: underline;
+}
+.fd-path {
+  border-top: 1px solid var(--rg-rule, #dde3ea);
+  padding: 0.6rem 0;
+  font-size: 0.95rem;
+}
+.fd-path:first-of-type {
+  margin-top: 0.8rem;
+}
+.fd-path p {
+  margin: 0;
+}
+.fd-path strong {
+  color: var(--rg-ink, #16212e);
+}
+
+.fd-assume {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 2.6rem;
+  font-size: 0.95rem;
+}
+.fd-assume h3 {
+  font-family: var(--rg-sans, system-ui, sans-serif);
+  font-size: 0.95rem;
+  margin: 0 0 0.2rem;
+}
+.fd-assume p {
+  margin: 0;
+}
+
+.fd-trust {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
+  margin: 2.6rem 0 1.5rem;
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--rg-rule, #dde3ea);
+  font-size: 0.88rem;
+  color: var(--rg-muted, #4f5d6b);
+}
+.fd-trust p {
+  margin: 0;
+}
+.fd-trust strong {
+  display: block;
+  color: var(--rg-ink, #16212e);
+  margin-bottom: 0.15rem;
+}
+
+@media (max-width: 767.98px) {
+  .fd-hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0 0.5rem;
+  }
+  h1.fd-title {
+    font-size: 1.9rem;
+  }
+  .fd-lead p {
+    font-size: 1.05rem;
+  }
+  .fd-stages {
+    grid-template-columns: 1fr;
+  }
+  .fd-stage {
+    border-left: 0;
+    border-top: 1px solid var(--rg-rule, #dde3ea);
+  }
+  .fd-stage:first-child {
+    border-top: 0;
+  }
+  .fd-two,
+  .fd-assume {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .fd-trust {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .fd-stages {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fd-stage:nth-child(3) {
+    border-left: 0;
+  }
+  .fd-stage:nth-child(n + 3) {
+    border-top: 1px solid var(--rg-rule, #dde3ea);
+  }
+}
+
+/* The page's own title block repeats the hero heading. */
+body:has(.fd) #title-block-header {
+  display: none;
+}
+
+/* ---------- Top bar ---------- */
+
+/* Two entries are called Steps: a plain link for wide screens and a menu for
+   the phone (see navbar: in _quarto.yml). */
+#nav-menu-steps {
+  display: none;
+}
+.navbar .brand-name {
+  font-family: var(--rg-serif, "Source Serif 4", Georgia, serif);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.navbar .brand-tag {
+  margin-left: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.navbar .navbar-nav .nav-link,
+.navbar .navbar-brand {
+  white-space: nowrap;
+}
+.navbar .dropdown-header {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (max-width: 1199.98px) {
+  .navbar .brand-tag {
+    display: none;
+  }
+}
+@media (max-width: 991.98px) {
+  #nav-menu-steps {
+    display: block;
+  }
+  .navbar-nav a.nav-link[href$="#the-14-steps"]:not(.dropdown-toggle) {
+    display: none;
+  }
+  /* A long menu scrolls inside the bar instead of running under the
+     breadcrumb bar. */
+  .navbar-collapse {
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+  /* Menus open inline in the collapsed bar, in the bar's own colours, so
+     nothing floats over the items below. */
+  .navbar-collapse .dropdown-menu {
+    position: static;
+    float: none;
+    background: transparent;
+    border: 0;
+    padding: 0 0 0.4rem 0.8rem;
+  }
+  .navbar-collapse .dropdown-menu .dropdown-item,
+  .navbar-collapse .dropdown-menu .dropdown-header {
+    color: var(--bs-navbar-color, #dde3ea);
+    padding: 0.4rem 0.5rem;
+    white-space: normal;
+  }
+  .navbar-collapse .dropdown-menu .dropdown-item:hover,
+  .navbar-collapse .dropdown-menu .dropdown-item:focus {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .navbar-collapse .dropdown-menu .dropdown-header {
+    opacity: 0.8;
+    padding-top: 0.8rem;
+  }
+}
+
+/* ---------- Sidebar ---------- */
+
+/* The first four groups are the stages. They are always open and their names
+   are labels, not buttons, so all 14 steps are visible. Collapse state of
+   the steps below them is left to Quarto: a step's sub-pages open only when the
+   reader is on that step (collapse-level: 1). */
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section:nth-child(-n + 4) > ul.collapse {
+  display: block !important;
+  height: auto !important;
+}
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section:nth-child(-n + 4) > .sidebar-item-container {
+  pointer-events: none;
+  margin-top: 0.9rem;
+}
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section:nth-child(-n + 4) > .sidebar-item-container > .sidebar-item-toggle > .bi {
+  display: none;
+}
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section:nth-child(-n + 4) > .sidebar-item-container .menu-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rg-muted, #4f5d6b);
+}
+
+/* ---------- 404 page ---------- */
+
+.nf {
+  max-width: 34rem;
+  margin: 1.25rem 0 1.5rem;
+}
+.nf label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.nf-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.nf-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  border-radius: var(--rg-radius, 6px);
+  border: 1px solid var(--rg-rule-strong, #b9c4d0);
+  background: var(--bs-body-bg, #fff);
+  color: var(--bs-body-color, #1e2935);
+}
+.nf-row button {
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--rg-radius, 6px);
+  border: 1px solid var(--rg-navy, #00204d);
+  background: var(--rg-navy, #00204d);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* The feedback box is for comments on a page, and there is no page here. */
+body:has(.nf) #dsthelp-fb,
+body:has(.nf) #dsthelp-fb-tab,
+body:has(.nf) #dsthelp-fb-panel {
+  display: none !important;
+}
