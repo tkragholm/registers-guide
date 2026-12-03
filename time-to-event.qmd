@@ -1,17 +1,17 @@
 ---
 title: "Time-to-event"
 subtitle: >-
-  Survival analysis: Kaplan-Meier, Cox regression, assumptions, competing
-  risks and adjusted absolute risk
+  Survival analysis: cumulative incidence and Kaplan-Meier curves, Cox
+  regression, competing risks and adjusted absolute risk
 date: last-modified
 pagetitle: "Time-to-event: survival analysis in R"
-description: "Survival analysis in R: Kaplan-Meier curves, Cox regression, checking proportional hazards, competing risks with cause-specific Cox and Fine-Gray, and adjusted risk differences with riskRegression::ate()."
+description: "Survival analysis in R: cumulative incidence and Kaplan-Meier curves with numbers at risk, Cox regression, checking proportional hazards, competing risks with cause-specific Cox and Fine-Gray, and adjusted risk differences with riskRegression::ate()."
 ---
 
 Use this page when your cohort is built and you want to analyse the time until the outcome.
 
 ::: {.page-aims}
-**You will be able to:** draw Kaplan-Meier curves, fit a Cox model for the hazard ratio, check proportional hazards, handle death (or another event) that can come first, and report an adjusted risk and risk difference. Time-to-event analysis (survival analysis) handles the fact that not everyone reaches the event during follow-up (censoring). You finish with curves and estimates to take through [output control](export.qmd).
+**You will be able to:** draw cumulative incidence and Kaplan-Meier curves, fit a Cox model for the hazard ratio, check proportional hazards, handle death (or another event) that can come first, and report an adjusted risk and risk difference. Time-to-event analysis (survival analysis) handles the fact that not everyone reaches the event during follow-up (censoring). You finish with curves and estimates to take through [output control](export.qmd).
 
 **You need first:** the analysis-ready dataset with follow-up time and event status, from [Follow-up and censoring](follow-up.qmd#follow-up-time).
 
@@ -20,7 +20,7 @@ Use this page when your cohort is built and you want to analyse the time until t
 
 {{< include /includes/_code-status.qmd >}}
 
-`survival`, `survminer`, `tidycmprsk`, `riskRegression`, `prodlim` and `WeightIt`
+`survival`, `ggsurvfit`, `tidycmprsk`, `riskRegression`, `prodlim` and `WeightIt`
 must be installed in your R environment on DST (Statistics Denmark).
 
 ## Starting point
@@ -33,6 +33,8 @@ emigration or end of study; see [Follow-up and
 censoring](follow-up.qmd#follow-up-time) for the construction itself.
 
 ```r
+# %>% (pipe), mutate()
+library(dplyr)
 # Surv(), survfit(), coxph(), cox.zph()
 library(survival)
 
@@ -51,58 +53,155 @@ survival_obj
 # Surv(...) directly in the formula. It is shown here only for understanding.
 ```
 
-## Kaplan-Meier curves
+## Curves of the risk over time {#curves}
 
-`survfit()` computes the Kaplan-Meier estimate (the event-free proportion over
-time), and `ggsurvplot()` draws it nicely.
+<!-- DRAFT for Sara: which curve leads is yours to decide. Cumulative incidence comes first here because the example study reports it and death competes; Kaplan-Meier follows as the recipe for outcomes nothing can precede. -->
+In most register cohorts death can come before the outcome. One minus the
+Kaplan-Meier curve then treats the dead as if they could still get the outcome
+later, and overestimates the risk ([Competing risks](#competing-risks)). Draw
+the **cumulative incidence** instead, with death as a competing event
+(Aalen-Johansen). Kaplan-Meier is the right tool when nothing can come before
+the outcome, for example when the outcome is death from any cause; it is drawn
+the same way [below](#kaplan-meier).
+
+Both curves here show the risk going up, in years, with the numbers at risk
+under the x-axis, and without a p-value. `ggsurvfit` draws them as `ggplot2`
+figures, so everything on [Figures](figures.qmd) works on them too.
+
+### Set up time and status
+
+The cumulative incidence needs a status with three values: censored, the
+outcome, or death, whichever came first. `status_code` (0/1/2) is built from
+the dates in [Competing events](follow-up.qmd#competing-events). As a factor,
+`tidycmprsk` requires "censored" to be the first level.
 
 ```r
-library(survminer) # ggsurvplot()
+library(tidycmprsk) # cuminc()
+library(ggsurvfit) # ggcuminc(), ggsurvfit(), add_risktable()
 
-fit <- survfit(
-  Surv(time_days, outcome) ~ exposure, # one curve per exposure group
-  data = df
-)
-
-ggsurvplot(
-  fit,
-  data = df,
-  # show the log-rank test p-value
-  pval = TRUE,
-  # show confidence bands around the curves
-  conf.int = TRUE,
-  # table below the figure: number at risk over time
-  risk.table = TRUE,
-  # axis labels
-  xlab = "Days since index",
-  ylab = "Event-free proportion"
-)
+df <- df %>%
+  mutate(
+    # years read more easily than days on an axis
+    years = time_days / 365.25,
+    # what happened first; "censored" MUST be the first level
+    status = factor(status_code, levels = c(0, 1, 2), labels = c("censored", "outcome", "death")),
+    # words, not 0/1, in the legend
+    group = factor(exposure, levels = c(1, 0), labels = c("Exposed", "Unexposed"))
+  )
 ```
 
-With simulated numbers the curves look like this (here the exposed drop faster,
-i.e. they get the outcome more often):
+### Stop the curves where few are left {#at-risk-floor}
+
+<!-- DRAFT for Sara: the floor of 5 at risk is the guide's practice, see export.qmd#figures-and-curves. -->
+Each number at risk is a table cell, so it must be 5 or more before the
+figure can leave DST ([Export](export.qmd#figures-and-curves)). The tail of a
+curve, where few people are left, is also where it says least. So end
+follow-up for the figure at the last whole year at which every group still
+has at least 5 people at risk.
+
+```r
+MIN_AT_RISK <- 5
+
+# per group, the follow-up time of the 5th-longest followed; the curves stop
+# at the last whole year before the first group drops below 5 at risk
+x_max <- df %>%
+  group_by(group) %>%
+  summarise(last = sort(years, decreasing = TRUE)[MIN_AT_RISK]) %>%
+  pull(last) %>%
+  min() %>%
+  floor()
+
+# follow-up for the figure ends at x_max: later events count as censored
+df_fig <- df %>%
+  mutate(
+    status = replace(status, years > x_max, "censored"),
+    outcome = replace(outcome, years > x_max, 0L),
+    years = pmin(years, x_max)
+  )
+
+# ticks on the x-axis, which are also where the numbers at risk are shown
+ticks <- pretty(c(0, x_max))
+ticks <- ticks[ticks <= x_max]
+```
+
+Cutting the data, not only the axis, keeps the tail out of the figure file
+too: a plot zoomed with `coord_cartesian()` still carries the hidden steps
+inside a PDF.
+
+### Cumulative incidence (Aalen-Johansen) {#cumulative-incidence}
+
+`cuminc()` estimates the cumulative incidence of each event type, and
+`ggcuminc()` draws the one you name.
+
+```r
+cif <- cuminc(Surv(years, status) ~ group, data = df_fig)
+# the estimates at a few time points, for each event type, and Gray's test
+cif
+
+fig_cif <- cif %>%
+  # the outcome's curve; death is the competing event
+  ggcuminc(outcome = "outcome") +
+  # 95% confidence bands
+  add_confidence_interval() +
+  # numbers at risk under the axis, at the same ticks
+  add_risktable(risktable_stats = "n.risk", times = ticks, stats_label = "Number at risk") +
+  scale_x_continuous(breaks = ticks) +
+  # the y-axis follows the data and is labelled in %
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(x = "Years since index date", y = "Cumulative incidence of the outcome")
+fig_cif
+
+# PDF keeps the data out of the file (DST's guidance); 17 cm is a full page width
+ggsave("output/figure_cumulative_incidence.pdf", fig_cif, width = 17, height = 12, units = "cm")
+```
+
+The y-axis is not forced to run to 100%: for a rare outcome that would draw two
+flat lines at the bottom. Say in the figure legend of the paper that the axis is
+cut. There is no p-value in the figure; if you report Gray's test, it belongs
+in the text or the legend.
+
+### Kaplan-Meier, when nothing competes {#kaplan-meier}
+
+When no other event can come before the outcome, one minus Kaplan-Meier is
+the cumulative risk. `survfit2()` is `survival::survfit()` with what
+`ggsurvfit()` needs to draw it, and `type = "risk"` turns the curve upwards.
+
+```r
+# outcome: 1 = event, 0 = censored. Use this only when nothing competes.
+km <- survfit2(Surv(years, outcome) ~ group, data = df_fig)
+
+km %>%
+  ggsurvfit(type = "risk") +
+  add_confidence_interval() +
+  add_risktable(risktable_stats = "n.risk", times = ticks, stats_label = "Number at risk") +
+  scale_x_continuous(breaks = ticks) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(x = "Years since index date", y = "Cumulative risk of the outcome")
+```
+
+With simulated numbers the figure looks like this:
 
 ![Kaplan-Meier curves with simulated data. `ggsurvplot()` typically also adds a risk table below the figure.](images/km_example.png)
 
 ::: {.callout-warning}
-## Before you export a Kaplan-Meier curve
+## Before you export a curve
 
-The curve and its risk table are output like any table. Each step in the curve
-is one or a few events, and each number at risk is a table cell, so check them
-against the small-cell rule (3 or 5, see [Export](export.qmd#figures-and-curves)).
-In the tail of the curve, where few people are left, this usually fails: one way
-out is to cut the x-axis (`xlim =` in `ggsurvplot()`) where the number at risk
-falls below your threshold.
-
-One minus the Kaplan-Meier curve also overestimates the risk when a competing
-event (typically death) can preclude your outcome: see [Competing
-risks](#competing-risks) below.
+The curve and its risk table are output like any table. The code above stops
+each curve where fewer than 5 people are at risk, so every number at risk is
+at least 5. Each step in the curve is still one or a few events, and its
+height and timing can be read off the figure.
+<!-- DRAFT for Sara: what to do about steps of single events is open; DST's guidance suggests averaging over about 5 observations. -->
+If your curves have few events, ask your data manager before you export
+them ([Export](export.qmd#figures-and-curves)).
 :::
 
 ## Cox regression (hazard ratio)
 
 `coxph()` gives hazard ratios (HR) adjusted for covariates.
-`tbl_regression(exponentiate = TRUE)` shows them as HRs instead of log-hazards.
+`tbl_regression(exponentiate = TRUE)` shows them as HRs instead of log-hazards,
+and `include = exposure` keeps the table to the exposure. The covariates'
+hazard ratios are not effects of those variables, and a table that prints them
+invites that reading (the Table 2 fallacy, see [Figures](figures.qmd#forest-plot)).
 
 ```r
 library(gtsummary) # tbl_regression()
@@ -112,8 +211,8 @@ cox <- coxph(Surv(time_days, outcome) ~ exposure + age + sex, data = df)
 
 # pass the model on to a clean table
 cox %>%
-  # exponentiate = TRUE -> hazard ratios
-  tbl_regression(exponentiate = TRUE)
+  # exponentiate = TRUE -> hazard ratios; include = exposure -> no covariate rows
+  tbl_regression(exponentiate = TRUE, include = exposure)
 ```
 
 A hazard ratio is a ratio of rates (hazards) over follow-up: 1 = no difference,
@@ -138,7 +237,7 @@ coxph(
 # <- the only change: cluster on person id
 ) %>%
   # HR unchanged; only the CIs become correct (usually wider)
-  tbl_regression(exponentiate = TRUE)
+  tbl_regression(exponentiate = TRUE, include = exposure)
 ```
 
 Note the syntax: `coxph()` takes the cluster variable as an **argument** without
@@ -233,66 +332,11 @@ they get your outcome, or (3) they have the competing event (e.g. death).
 Someone who dies first can never reach the outcome, and the analysis must
 reflect that.
 
-### 1. Set up the data
+The status factor (censored, outcome, death) and the cumulative incidence
+curves are set up under [Curves of the risk over time](#curves). The
+regression models below use the same `status`.
 
-You need the same two variables as for an ordinary Cox model - but the status
-variable now takes **three values** instead of two (so we call it `status`
-instead of `outcome`):
-
-- `time_days`: the time from index to the **first** thing that happens
-  (outcome, death or end of follow-up).
-- `status`: **what** happened: censored, outcome or death.
-
-`status` must be a **factor**, and `tidycmprsk` requires **"censored" to be the
-first level**. The order of the levels is also where you tell R which level is
-your outcome and which is the competing risk:
-
-```r
-library(tidycmprsk) # cuminc(), crr()
-
-df <- df %>%
-  mutate(
-    status = factor(
-      # your raw code, one value per person (e.g. 0/1/2)
-      status_code,
-      # the order sets the meaning:
-      levels = c(0, 1, 2),
-      labels = c(
-        #   1st level = censored (MUST be first)
-        "censored",
-        #   2nd level = your outcome (the one crr models)
-        "outcome",
-        "death"
-      #   3rd level = the competing risk
-      )
-    )
-  )
-```
-
-You build `status_code` (0/1/2) from the dates - what happened *first*: 0 =
-censored (e.g. end of follow-up, emigrated or otherwise lost), 1 = outcome, 2 =
-death. The construction lives in [Competing
-events](follow-up.qmd#competing-events). The *number* you give
-censoring does not matter - what matters is that the censored level is listed
-**first** in `levels =` (which is why it is 0 here).
-
-### 2. Describe the risk over time (CIF)
-
-**Instead of Kaplan-Meier**, use the **cumulative incidence function** (CIF,
-also called Aalen-Johansen). It allocates people correctly across the competing
-outcomes, so death no longer "steals" risk from the outcome. (This is about the
-*curve*; the regression itself is still done with Cox, see section 3.)
-
-```r
-# Surv(time, status) with the factor status -> cumulative incidence for EACH event type:
-cuminc(
-  Surv(time_days, status) ~ exposure, # one curve per exposure group
-  data = df
-# also gives Gray's test for a group difference
-)
-```
-
-### 3. Regression: pick the model to match your question
+### Regression: pick the model to match your question {#competing-regression}
 
 There are two regression models, and they answer different questions:
 
@@ -314,12 +358,12 @@ coxph(
   data = df
 ) %>%
   # -> cause-specific hazard ratio
-  tbl_regression(exponentiate = TRUE)
+  tbl_regression(exponentiate = TRUE, include = exposure)
 
 # Absolute risk - Fine-Gray: uses the factor status directly (outcome vs. competing)
 crr(Surv(time_days, status) ~ exposure + age + sex, data = df) %>%
   # -> subdistribution hazard ratio
-  tbl_regression(exponentiate = TRUE)
+  tbl_regression(exponentiate = TRUE, include = exposure)
 ```
 
 Neither hazard ratio is a risk ratio. The subdistribution hazard ratio tells
@@ -346,7 +390,8 @@ The usual way is standardisation, also called the g-formula: fit a model for
 the outcome, predict every person's risk once as if exposed and once as if
 unexposed, and average each over everyone ([Hernán & Robins, *What If*,
 chapter 13](https://miguelhernan.org/whatifbook)). With death as a competing
-event, the outcome model is the pair of cause-specific Cox models from section 3,
+event, the outcome model is the pair of cause-specific Cox models from
+[Regression: pick the model](#competing-regression),
 one for the outcome and one for death, because the risk of the outcome depends
 on both. `CSC()` from `riskRegression` fits the pair, and `ate()` does the
 standardisation ([Ozenne et al. 2020](https://doi.org/10.1002/bimj.201800298),
