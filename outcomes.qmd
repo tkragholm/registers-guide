@@ -6,13 +6,15 @@ pagetitle: "Outcomes from Danish registers"
 description: "Extract the first outcome event after index from LPR diagnoses or from the cause-of-death registers, filtered to your cohort, for time-to-event register studies."
 ---
 
-Use this page to extract the date of the first outcome event after index, from
-a hospital diagnosis or from the cause of death. It builds on [Extract from
-LPR](extract-from-lpr.qmd), which explains the diagnosis extraction and defines
-the helper used below. You finish with one small `.rds` file per outcome
-(`row_id` plus the event date). The dates of death and emigration that end
-follow-up without the outcome are on [Follow-up and
-censoring](follow-up.qmd).
+Use this page to extract the date of the first outcome event after index, from a hospital diagnosis or from the cause of death.
+
+::: {.page-aims}
+**You will be able to:** make one small `.rds` file per outcome, with `row_id` plus the event date.
+
+**You need first:** your cohort, and [Extract from LPR](extract-from-lpr.qmd), which explains the diagnosis extraction and defines the helper used below.
+
+**Next:** [Follow-up and censoring](follow-up.qmd), which covers the dates of death and emigration that end follow-up without the outcome. A first study needs both pages.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

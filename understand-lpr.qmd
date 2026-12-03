@@ -21,12 +21,15 @@ moved:
   check-your-own-diagnoses-across-the-transition: understand-lpr-transition.qmd#check-your-own-diagnoses-across-the-transition
 ---
 
-Use this page before you write code against LPR, the National Patient
-Register. It explains how the register is laid out: the two periods (LPR2 up to
-2019 and LPR3 from 2019) and the breaks in 1994, 1995 and 2019 that change what
-a count means. The detail is on the subpages listed below. When you are done
-you know which tables your study period needs and which filters to apply. The
-code is on the next page, [Extract from LPR](extract-from-lpr.qmd).
+Use this page before you write code against [LPR](glossary.qmd#lpr), the National Patient Register. It explains how the register is laid out, and the detail is on the subpages listed at the end.
+
+::: {.page-aims}
+**You will be able to:** say which tables your study period needs and which filters to apply. You will know the two periods (LPR2 up to 2019 and LPR3 from 2019) and the breaks in 1994, 1995 and 2019 that change what a count means.
+
+**You need first:** nothing for the hub. It is part of step 10, [Build your study population](build-study-population.qmd).
+
+**Next:** [Extract from LPR](extract-from-lpr.qmd), which has the code. For a first study, read this page and then the subpage [Diagnosis codes and types](understand-lpr-codes.qmd). Read [Tables and the LPR_A files](understand-lpr-structure.qmd) when your data include 2017 or later. The other three subpages are for when your study meets open contacts, patient type or 2019.
+:::
 
 The National Patient Register (Landspatientregisteret, LPR) is where hospital
 diagnoses, contacts and procedures come from. It holds inpatient contacts from

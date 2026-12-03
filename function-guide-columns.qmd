@@ -7,10 +7,15 @@ description: "Plain-language guide to select, mutate, case_when, coalesce, acros
 toc-depth: 3
 ---
 
-Use this page when you need to know what a function that creates, recodes or
-fills a column does, or how the guide cuts and matches text codes such as ICD
-(International Classification of Diseases) codes. The other function pages are
-listed on [Functions: overview](function-guide.qmd).
+Use this page when you need to know what a function that creates, recodes or fills a column does, or how the guide cuts and matches text codes such as ICD (International Classification of Diseases) codes.
+
+::: {.page-aims}
+**You will be able to:** read the column and text functions in the guide's code.
+
+**You need first:** nothing. The other function pages are listed on [Functions: overview](function-guide.qmd).
+
+**Next:** [Functions: rows and groups](function-guide-rows.qmd).
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

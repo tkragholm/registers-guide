@@ -6,12 +6,15 @@ pagetitle: "Risk-set matching in detail: ratio, replacement, exposureMatch()"
 description: "Risk-set matching for a comparison cohort in Danish registers in detail: the risk set, matching variables and ratio, with or without replacement, heaven::exposureMatch() arguments."
 ---
 
-Use this page when you want the reasoning behind the choices in [Comparison
-cohort](comparison-cohort.qmd): what the risk set is, which variables to match
-on and at what ratio, whether a comparison person may be used more than once,
-what each argument of the `exposureMatch()` call does, and why its table has
-one row per residence spell. It ends with a checklist to go through before you
-trust the matched cohort.
+Use this page when you want the reasoning behind the choices in [Comparison cohort](comparison-cohort.qmd).
+
+::: {.page-aims}
+**You will be able to:** explain what the risk set is, which variables to match on and at what ratio, whether a comparison person may be used more than once, what each argument of the `exposureMatch()` call does, and why its table has one row per residence spell. You also get a checklist to go through before you trust the matched cohort.
+
+**You need first:** the main path on [Comparison cohort](comparison-cohort.qmd).
+
+**Next:** back to [Comparison cohort](comparison-cohort.qmd), or on to [Extract variables](extract-variables.qmd), step 11.
+:::
 
 ## What "risk set" means, and why the index date decides everything {#risk-set}
 

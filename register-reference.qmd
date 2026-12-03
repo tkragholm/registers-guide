@@ -57,14 +57,15 @@ moved:
   drg-lpr3: registers/drg_kontakter.qmd#drg-lpr3
 ---
 
-Use this page to look up which register holds what, what its columns are called
-after `rename_with(tolower)`, and which of them most studies use. You need it
-when you plan your study and order data, and again when you write the
-extraction code. Every register in the table below links to its own page, with its columns,
-joins, years covered and notes. To search every column in every register at once, use [Find a
-variable](find-a-variable.qmd); to see which registers join and on which key,
-see [How the registers join](registers-join.qmd); for quirks that give a silently wrong result,
-see [Pitfalls](dst-pitfalls.qmd).
+Use this page to look up which register holds what, what its columns are called after `rename_with(tolower)`, and which of them most studies use.
+
+::: {.page-aims}
+**You will be able to:** find a register and open its own page, with its columns, joins, years covered and notes. You need it when you plan your study and order data, and again when you write the extraction code.
+
+**You need first:** nothing. To search every column in every register at once, use [Find a variable](find-a-variable.qmd). To see which registers join and on which key, use [How the registers join](registers-join.qmd). For quirks that give a silently wrong result, see [Pitfalls](dst-pitfalls.qmd).
+
+**Next:** the page of the register you need. For a first study, the registers behind your cohort and outcome are enough, and the rest of the table is for when your plan needs them.
+:::
 
 ::: {.callout-important}
 **A starting point, not an authority.** This page can be out of date or simply

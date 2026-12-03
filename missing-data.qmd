@@ -6,13 +6,15 @@ pagetitle: "Missing data in register studies (R)"
 description: "Inspect missing values in register data with naniar, then handle them in R with complete-case analysis, a missing category or multiple imputation using the mice package."
 ---
 
-Use this page when your analysis-ready dataset ([Assemble and prepare the
-dataset](data-manipulation.qmd)) has missing values in covariates, exposure or
-outcome, before you fit the analysis model. It shows how to see where values
-are missing and how to run the two common approaches: complete-case analysis
-and multiple imputation with `mice`. It also says when the third, a "Missing"
-category, is biased. When you are done you have either a
-complete-case dataset or a pooled estimate from imputed data.
+Use this page when your analysis-ready dataset has missing values in covariates, exposure or outcome, before you fit the analysis model.
+
+::: {.page-aims}
+**You will be able to:** see where values are missing and run the two common approaches: complete-case analysis and multiple imputation with `mice`. It also says when the third, a "Missing" category, is biased. You finish with either a complete-case dataset or a pooled estimate from imputed data.
+
+**You need first:** the analysis-ready dataset from [Assemble and prepare the dataset](data-manipulation.qmd).
+
+**Next:** the model page that fits your outcome, see [Analysis](analysis.qmd).
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

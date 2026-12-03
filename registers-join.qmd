@@ -6,12 +6,15 @@ pagetitle: "How the Danish registers join: keys and years covered"
 description: "Which Danish registers join to which, on which key, with what cardinality and over which years both exist. Built from the register schema; joins nobody has documented are not shown."
 ---
 
-Use this page when you plan which registers to order together and need to know
-whether two of them can be linked, on which column, and over which years both
-exist. For how to write the join in R and what a many-to-many join does to your
-row counts, see [Joins](joins.qmd). For one register's columns, use
-[Overview of registers](register-reference.qmd) or [Find a
-variable](find-a-variable.qmd).
+Use this page when you plan which registers to order together and need to know whether two of them can be linked, on which column, and over which years both exist.
+
+::: {.page-aims}
+**You will be able to:** say whether two registers join, on which column and over which years. For how to write the join in R and what a many-to-many join does to your row counts, see [Joins](joins.qmd).
+
+**You need first:** the registers you plan to use, from [Find your registers](find-your-registers.qmd). For one register's columns, use [Overview of registers](register-reference.qmd) or [Find a variable](find-a-variable.qmd).
+
+**Next:** [Link your extracts](joins.qmd), where the join is written in R.
+:::
 
 ::: {.callout-important}
 **Documented joins, not all joins.** The picture and the table are built from the

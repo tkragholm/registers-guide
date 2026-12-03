@@ -5,11 +5,15 @@ date: last-modified
 description: "State your estimand (effect, scale, population, time horizon), then pick a statistical model or test by outcome type, from t-test to Cox, with the R command."
 ---
 
-Use this page before you start the analysis. First write down the number your
-study should produce, the estimand. Then pick the model that estimates it, and
-the R command for it. The page is a quick pointer, not the final word: always
-check the method's assumptions and your analysis plan, and look things up if in
-doubt.
+Use this page before you start the analysis. It is a quick pointer, not the final word: always check the method's assumptions and your analysis plan, and look things up if in doubt.
+
+::: {.page-aims}
+**You will be able to:** write down the number your study should produce (the estimand), pick the model that estimates it, and find the R command for it.
+
+**You need first:** your research question and analysis plan, from [Plan your study](plan-your-study.qmd).
+
+**Next:** [Descriptive tables](descriptive-tables.qmd), then the model page that fits your outcome: [Regression](regression.qmd), [Time-to-event](time-to-event.qmd) or [Rates and rate ratios](rates-poisson.qmd).
+:::
 
 ## Start with the estimand {#estimand}
 

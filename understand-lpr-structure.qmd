@@ -5,7 +5,15 @@ pagetitle: "Understand LPR: tables and the LPR_A files"
 description: "The LPR2, LPR2 psychiatric and LPR3 tables side by side, how the contact and diagnosis tables join, and why LPR3 is delivered in the LPR_A files."
 ---
 
-Use this page when you need to know which LPR tables hold what, how they join, and which columns to expect in LPR2, LPR2 psychiatric and LPR3. It is part of [Understand LPR](understand-lpr.qmd).
+Use this page when you need to know which [LPR](glossary.qmd#lpr) tables hold what, how they join, and which columns to expect in LPR2, LPR2 psychiatric and LPR3.
+
+::: {.page-aims}
+**You will be able to:** choose the right tables for your study period and join contacts to diagnoses.
+
+**You need first:** the overview in [Understand LPR](understand-lpr.qmd), which this page is part of.
+
+**Next:** [Open contacts and diagnosis dates](understand-lpr-open-contacts.qmd) if your study uses LPR2, or back to [Understand LPR](understand-lpr.qmd). For a first study, read this page when your data reach 2017 or later.
+:::
 
 ## Tables and columns in LPR2 and LPR3 {#tables-and-columns}
 

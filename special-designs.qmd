@@ -7,15 +7,15 @@ pagetitle: "Self-controlled and sibling designs in Danish registers"
 description: "When to use a self-controlled case series (SCCS), case-crossover or sibling design in register studies, what each assumes, and which R packages do the work."
 ---
 
-Use this page when you are deciding whether a self-controlled or sibling
-design fits your question, instead of a [comparison
-cohort](comparison-cohort.qmd) or matched [controls](case-control.qmd). Those
-designs find a group to compare against and then adjust for confounding. The
-designs here let the person themselves, or the family, be the control, so
-confounding by what does not change over time (genes, fixed socioeconomic status
-(SES), unmeasured lifestyle) is removed without you having to measure it. The
-page tells you when each design applies and what it assumes; it has no worked
-code, and the packages that do the work are linked in each section.
+Use this page when you are deciding whether a self-controlled or sibling design fits your question, instead of a [comparison cohort](comparison-cohort.qmd) or matched [controls](case-control.qmd).
+
+::: {.page-aims}
+**You will be able to:** say when each design applies and what it assumes. Those other designs find a group to compare against and then adjust for confounding. Here the person themselves, or the family, is the control, so confounding by what does not change over time (genes, fixed socioeconomic status (SES), unmeasured lifestyle) is removed without you having to measure it. The page has no worked code, and the packages that do the work are linked in each section.
+
+**You need first:** the design question from [Plan your study](plan-your-study.qmd#study-type). For a sibling design, [Family links](family-links.qmd) is the first step.
+
+**Next:** [Build your study population](build-study-population.qmd), step 10, or [Family links](family-links.qmd).
+:::
 
 ## Self-controlled designs (SCCS and case-crossover)
 

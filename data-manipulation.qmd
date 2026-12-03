@@ -6,12 +6,15 @@ pagetitle: "Assemble an analysis-ready dataset in R"
 description: "Turn register extracts (LPR, LMDB, BEF) into one analysis-ready dataset in R: reduce each to one row per person, reshape where needed, then join them."
 ---
 
-You arrive at this step with separate RDS (R's own file format, .rds) files:
-your cohort from [Build your study population](build-study-population.qmd) and
-the variables you extracted in [Extract variables](extract-variables.qmd) -
-outcomes, socioeconomics and comorbidity (plus demographics from [First
-extraction](first-extraction.qmd) if relevant). You leave with one
-analysis-ready dataset ready for [Analysis](analysis.qmd).
+Use this page when you have separate extracts and need one analysis-ready dataset. This is step 12.
+
+::: {.page-aims}
+**You will be able to:** shape each extract into one row per person and assemble them into one analysis-ready dataset, ready for [Analysis](analysis.qmd).
+
+**You need first:** separate RDS (R's own file format, .rds) files: your cohort from [Build your study population](build-study-population.qmd) and the variables from [Extract variables](extract-variables.qmd), such as outcomes, socioeconomics and comorbidity. Add demographics from [First extraction](first-extraction.qmd) if relevant.
+
+**Next:** [Analysis](analysis.qmd), step 13. The two subpages are [Long ↔ wide format](long-wide.qmd) for the reshaping and [Link your extracts](joins.qmd) for the joins, and a first study needs both.
+:::
 
 Before you can analyse, you need to:
 

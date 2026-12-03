@@ -6,23 +6,17 @@ pagetitle: "Build a study population from DST registers"
 description: "Define the source population with BEF and VNDS, find exposed or cases via LPR diagnoses or SKS codes, exclude prevalent cases and draw a STROBE flow diagram."
 ---
 
-Use this page to build your study population, once you know which registers
-your study needs and before you extract any covariates. You decide who could
-have entered the study at all (the source population), find the exposed people
-or cases, give each of them an index date, and exclude those who already had the
-outcome or did not meet the eligibility criteria on that date. When you are
-done you have the eligible cohort: a table with `pnr` and `index_date` per
-person, which everything after it builds on, from [Extract
-variables](extract-variables.qmd) to [Analysis](analysis.qmd).
+Use this page to build your study population, once you know which registers your study needs and before you extract any covariates.
+
+::: {.page-aims}
+**You will be able to:** decide who could have entered the study at all (the source population), find the exposed people or cases, give each an [index date](glossary.qmd#index-date), and exclude those who already had the outcome or did not meet the eligibility criteria on that date. You finish with the eligible cohort: a table with [`pnr`](glossary.qmd#pnr) and `index_date` per person, which everything after it builds on.
+
+**You need first:** the six answers from [Plan your study](plan-your-study.qmd). If LPR is new to you, read [Understand LPR](understand-lpr.qmd) and [Extract from LPR](extract-from-lpr.qmd) before Step 2, because Steps 2 and 3 below use `get_lpr_diagnoses()` to find exposed people, cases and prevalent cases in [LPR](glossary.qmd#lpr) (the National Patient Register). A first study needs those two pages, and the five Understand LPR subpages are for when a problem comes up.
+
+**Next:** depends on your design, see [the end of this page](#what-now-choose-your-design). For a matched cohort study it is [Comparison cohort](comparison-cohort.qmd), then [Extract variables](extract-variables.qmd), step 11. [Case-control](case-control.qmd), [Special designs](special-designs.qmd) and [Family links](family-links.qmd) are for studies of those types.
+:::
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
-
-Steps 2 and 3 find exposed people, cases and prevalent cases in LPR (the
-National Patient Register), with the function `get_lpr_diagnoses()` from
-[Extract from LPR](extract-from-lpr.qmd). If you have not worked with LPR
-before, read [Understand LPR](understand-lpr.qmd) and Extract from LPR, the
-two pages under this step, before Step 2. What you do after this page depends
-on your study design, see [the end of this page](#what-now-choose-your-design).
 
 <details>
 <summary>What is an index date?</summary>

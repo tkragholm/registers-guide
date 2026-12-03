@@ -7,15 +7,15 @@ pagetitle: "Link your extracts: joins in R"
 description: "Join register extracts in R with left_join() and filter joins, validate the join, use bind_rows(), and assemble the analysis dataset."
 ---
 
-Use this page to turn your cohort and your separate extracts into the one
-analysis-ready dataset that every analysis page starts from. Your extracts from
-[First extraction](first-extraction.qmd), [Extract from LPR (the National Patient Register)](extract-from-lpr.qmd) and
-[Extract variables](extract-variables.qmd) are stored as separate RDS (R's own file format, .rds) files. Once each
-extract is down to one row per cohort row ([Long ↔ wide format](long-wide.qmd)),
-you join them onto the cohort and check the joins. Follow-up time and the event
-indicator are worked out on [Follow-up and censoring](follow-up.qmd) and
-joined on here like any other extract. When you are done you have
-`analysis.rds`.
+Use this page to turn your cohort and your separate extracts into the one analysis-ready dataset that every analysis page starts from.
+
+::: {.page-aims}
+**You will be able to:** join the extracts onto the cohort, check the joins, and finish with `analysis.rds`. Follow-up time and the event indicator are worked out on [Follow-up and censoring](follow-up.qmd) and joined on here like any other extract.
+
+**You need first:** your extracts from [First extraction](first-extraction.qmd), [Extract from LPR](extract-from-lpr.qmd) and [Extract variables](extract-variables.qmd), each stored as a separate RDS (R's own file format, .rds) file. Each extract must be down to one row per cohort row first, see [Long ↔ wide format](long-wide.qmd).
+
+**Next:** [Analysis](analysis.qmd), step 13.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

@@ -5,7 +5,15 @@ pagetitle: "Understand LPR: open contacts and diagnosis dates"
 description: "LPR2 contacts that never closed are only in the open-contact tables, and an LPR2 diagnosis has no date of its own."
 ---
 
-Use this page when your study uses LPR2 and you need to know where diagnoses are missing or dated too early. It is part of [Understand LPR](understand-lpr.qmd).
+Use this page when your study uses LPR2 and you need to know where diagnoses are missing or dated too early.
+
+::: {.page-aims}
+**You will be able to:** find the contacts that are missing from `lpr_adm` and give each LPR2 diagnosis the right date.
+
+**You need first:** the overview in [Understand LPR](understand-lpr.qmd), which this page is part of, and the tables in [Tables and the LPR_A files](understand-lpr-structure.qmd).
+
+**Next:** [Diagnosis codes and types](understand-lpr-codes.qmd). This page is for later in a first study, when you check a diagnosis date.
+:::
 
 ## Open contacts are in separate LPR2 tables {#lpr2-open-contacts}
 

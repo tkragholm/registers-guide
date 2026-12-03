@@ -6,13 +6,15 @@ pagetitle: "Troubleshooting R errors on DST"
 description: "Fix R errors in DST register work: six first steps, a stuck console, common read_register, DuckDB and Arrow errors, zero-row results, and where to ask for help."
 ---
 
-Use this page when something has already gone wrong: a red error message, a
-console that will not respond, or a result that came back empty. Start with the
-six steps, then look your message up in the two error tables, and if you are
-still stuck, the last section says where to ask without breaking Statistics Denmark's (DST's) rules.
-If your code runs fine but you suspect the *answer* is wrong, use [DST
-pitfalls](dst-pitfalls.qmd) instead: it collects the traps that produce a
-plausible-looking result without any error.
+Use this page when something has already gone wrong: a red error message, a console that will not respond, or a result that came back empty.
+
+::: {.page-aims}
+**You will be able to:** work through six steps, look your message up in the two error tables, and, if you are still stuck, know where to ask without breaking [Statistics Denmark's (DST's)](glossary.qmd#dst) rules.
+
+**You need first:** the error message or the empty result in front of you.
+
+**Next:** if your code runs fine but you suspect the answer is wrong, use [DST pitfalls](dst-pitfalls.qmd). It collects the traps that produce a plausible-looking result without any error.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

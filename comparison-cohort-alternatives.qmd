@@ -6,11 +6,15 @@ pagetitle: "Active comparator and unmatched comparison groups"
 description: "Alternatives to a matched general-population comparison cohort in Danish registers: an indication-based pool, the active comparator new user design, and an unmatched comparison group."
 ---
 
-Use this page when a matched sample of the general population, the comparison
-group built on [Comparison cohort](comparison-cohort.qmd), does not fit your
-question. It covers a pool restricted to people with the indication, the
-active comparator, new user design for drug studies, and a comparison group
-that is not matched at all.
+Use this page when a matched sample of the general population, the comparison cohort built on [Comparison cohort](comparison-cohort.qmd), does not fit your question.
+
+::: {.page-aims}
+**You will be able to:** choose among a pool restricted to people with the indication, the active comparator new user design for drug studies, and a comparison group that is not matched at all.
+
+**You need first:** the main path on [Comparison cohort](comparison-cohort.qmd).
+
+**Next:** [Extract variables](extract-variables.qmd), step 11, once your comparison group is built.
+:::
 
 ## An indication-based pool for the example {#example-comparison-group}
 

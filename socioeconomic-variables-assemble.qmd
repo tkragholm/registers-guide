@@ -6,12 +6,15 @@ pagetitle: "Assemble socioeconomic variables onto the cohort"
 description: "R code that joins the education, employment and income categories onto the cohort by row_id and saves them as extract_ses.rds."
 ---
 
-Use this page when you have run the education, employment or income recipes
-and want one table to carry into [Assemble and prepare the
-dataset](data-manipulation.qmd). Run the recipes you need first:
-[education](socioeconomic-variables-education.qmd),
-[employment](socioeconomic-variables-employment.qmd) and
-[income](socioeconomic-variables-income.qmd).
+Use this page when you have run the education, employment or income recipes and want one table to carry into [Assemble and prepare the dataset](data-manipulation.qmd).
+
+::: {.page-aims}
+**You will be able to:** join the recipe tables onto the cohort and save one `extract_ses.rds`.
+
+**You need first:** the recipes you need, run first: [education](socioeconomic-variables-education.qmd), [employment](socioeconomic-variables-employment.qmd) and [income](socioeconomic-variables-income.qmd).
+
+**Next:** [Assemble and prepare the dataset](data-manipulation.qmd), step 12.
+:::
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
 

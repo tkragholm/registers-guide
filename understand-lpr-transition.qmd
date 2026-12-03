@@ -5,7 +5,15 @@ pagetitle: "Understand LPR: counts across the 2019 transition"
 description: "Diagnosis counts jump around 2019 and 2020 because LPR3 registers outpatient diagnoses per contact. How to check your own diagnoses."
 ---
 
-Use this page when your analysis counts diagnoses or contacts across 2019, or takes first and last diagnosis dates across the move from LPR2 to LPR3. It is part of [Understand LPR](understand-lpr.qmd).
+Use this page when your analysis counts diagnoses or contacts across 2019, or takes first and last diagnosis dates across the move from LPR2 to LPR3.
+
+::: {.page-aims}
+**You will be able to:** say why counts jump around 2019 and check your own diagnoses for the jump.
+
+**You need first:** the overview in [Understand LPR](understand-lpr.qmd), which this page is part of, and the two periods explained there.
+
+**Next:** [Extract from LPR](extract-from-lpr.qmd) for the code.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

@@ -7,11 +7,14 @@ description: "R recipe for educational level from UDDA (HFAUDD) in SEPLINE's thr
 ---
 
 Use this page when you need educational level as a covariate or an exposure.
-Run the [setup on the Socioeconomic variables page](socioeconomic-variables.qmd#setup) first: it makes
-`cohort`, `year_baseline` and `open_register()`, which the code below uses. The
-recipe ends with `education_ses`, one `education_cat` per cohort row. The index
-year and the year before it are discussed under [when each dimension is
-measured](socioeconomic-variables.qmd#timing).
+
+::: {.page-aims}
+**You will be able to:** make `education_ses`, one `education_cat` per cohort row. The index year and the year before it are discussed under [when each dimension is measured](socioeconomic-variables.qmd#timing).
+
+**You need first:** the [setup on the Socioeconomic variables page](socioeconomic-variables.qmd#setup). It makes `cohort`, `year_baseline` and `open_register()`, which the code below uses.
+
+**Next:** [Employment](socioeconomic-variables-employment.qmd) or [Income](socioeconomic-variables-income.qmd), or [Assemble the SES variables](socioeconomic-variables-assemble.qmd).
+:::
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
 

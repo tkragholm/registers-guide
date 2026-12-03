@@ -6,14 +6,15 @@ pagetitle: "Inspect your register data in R"
 description: "R commands to inspect a register extract: column types, glimpse, table and summary, missing values, dates, and whether each register covers your follow-up."
 ---
 
-Use this page every time you have pulled data into R and before you build
-anything on it: it collects the commands for checking what an extract actually
-contains. You need an extract to look at, so do [First
-extraction](first-extraction.qmd) first. When you are done you know the size,
-column types, values, missing values and date ranges of your extract. Whether
-each register you use reaches the end of your follow-up is a check of the
-delivery, not of an extract: it is on [Check your
-delivery](delivery-check.qmd#check-coverage).
+Use this page every time you have pulled data into R and before you build anything on it. It collects the commands for checking what an extract actually contains.
+
+::: {.page-aims}
+**You will be able to:** say the size, column types, values, missing values and date ranges of your extract. Whether each register reaches the end of your follow-up is a check of the delivery, not of an extract: it is on [Check your delivery](delivery-check.qmd#check-coverage).
+
+**You need first:** an extract to look at, so do [First extraction](first-extraction.qmd) first.
+
+**Next:** [Build your study population](build-study-population.qmd), step 10.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

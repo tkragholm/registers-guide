@@ -6,15 +6,15 @@ pagetitle: "Figures for publication with ggplot2"
 description: "Publication figures with ggplot2 from register data: bar charts, proportions with 95% CI, forest plots, and aggregating so they pass DST output control."
 ---
 
-Use this page when your analysis is done and you want figures for the paper:
-bar charts of counts, proportions with confidence intervals, and forest plots of
-model estimates, built with [`ggplot2`](https://ggplot2.tidyverse.org/) and
-saved to a file. You start from the analysis-ready dataset ([Assemble and
-prepare the dataset](data-manipulation.qmd)) or a fitted model ([Regression](regression.qmd),
-[Time-to-event](time-to-event.qmd)). On DST a figure is judged as if it were the
-table behind it, so you aggregate first and plot the aggregated numbers: a
-scatterplot with one point per person cannot leave. The rules are on [Export
-and repatriation](export.qmd#figures-and-curves).
+Use this page when your analysis is done and you want figures for the paper: bar charts of counts, proportions with confidence intervals, and forest plots of model estimates.
+
+::: {.page-aims}
+**You will be able to:** build figures with [`ggplot2`](https://ggplot2.tidyverse.org/) and save them to a file. On DST a figure is judged as if it were the table behind it, so you aggregate first and plot the aggregated numbers. A scatterplot with one point per person cannot leave. The rules are on [Export and repatriation](export.qmd#figures-and-curves).
+
+**You need first:** the analysis-ready dataset ([Assemble and prepare the dataset](data-manipulation.qmd)) or a fitted model ([Regression](regression.qmd), [Time-to-event](time-to-event.qmd)).
+
+**Next:** [Export and repatriation](export.qmd), step 14.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

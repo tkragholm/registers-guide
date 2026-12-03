@@ -6,10 +6,15 @@ date: last-modified
 description: "How to link a person to mother and father with mor_id and far_id in BEF, what the link means, which birth cohorts it covers, how to find siblings, and how to mark adoption with FTBARN."
 ---
 
-Use this page if your study needs to link a child to its parents, and from
-there to siblings or to a parent's characteristics. It is the first step of a
-[sibling design](special-designs.qmd#sibling-designs), and also of any study
-that needs the mother's or father's education, income or diagnoses.
+Use this page if your study needs to link a child to its parents, and from there to siblings or to a parent's characteristics.
+
+::: {.page-aims}
+**You will be able to:** link a child to its parents and siblings. It is the first step of a [sibling design](special-designs.qmd#sibling-designs), and also of any study that needs the mother's or father's education, income or diagnoses.
+
+**You need first:** the cohort from [Build your study population](build-study-population.qmd).
+
+**Next:** [Extract variables](extract-variables.qmd), step 11, for the parent's characteristics.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

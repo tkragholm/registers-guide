@@ -6,11 +6,15 @@ pagetitle: "Income from FAIK (famaekvivadisp_13) in Danish registers"
 description: "R recipe for equivalised disposable household income from FAIK via BEF in SEPLINE's three categories, with cutpoints computed in DuckDB."
 ---
 
-Use this page when you need household income at baseline as a covariate or an
-exposure. Run the [setup on the Socioeconomic variables page](socioeconomic-variables.qmd#setup)
-first: it makes `cohort`, `year_baseline`, the DuckDB connection `con` and
-`open_register()`, which the code below uses. The recipe ends with `income_ses`,
-with `mean_income` and `income_cat` per cohort row.
+Use this page when you need household income at baseline as a covariate or an exposure.
+
+::: {.page-aims}
+**You will be able to:** make `income_ses`, with `mean_income` and `income_cat` per cohort row.
+
+**You need first:** the [setup on the Socioeconomic variables page](socioeconomic-variables.qmd#setup). It makes `cohort`, `year_baseline`, the DuckDB connection `con` and `open_register()`, which the code below uses.
+
+**Next:** [Assemble the SES variables](socioeconomic-variables-assemble.qmd).
+:::
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
 

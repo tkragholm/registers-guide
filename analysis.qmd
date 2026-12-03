@@ -6,13 +6,15 @@ pagetitle: "Analysis of Danish register data"
 description: "Overview of the analysis pages for Danish register studies in R: Table 1, figures, regression, Cox, Poisson rates, IPTW/IPCW, healthcare costs and sensitivity analyses."
 ---
 
-Once you have assembled your analysis dataset ([Assemble and prepare the
-dataset](data-manipulation.qmd)), you are ready to analyse. This section stays
-**register-specific and practical**: when to use what, which packages, and a
-minimal example - it does not teach statistical theory. For depth, see the
-[Epidemiologist R Handbook](https://www.epirhandbook.com/en/), [R for Data
-Science](https://r4ds.hadley.nz/) and the introductory R course hosted by the Danish Diabetes and Endocrinology Academy (DDEA) (see [Learning
-resources](learning-resources.qmd)).
+Use this page once you have assembled your analysis dataset and are ready to analyse. This is step 13, and it points to the pages that fit your study.
+
+::: {.page-aims}
+**You will be able to:** choose the analysis pages for your study. This section stays register-specific and practical: when to use what, which packages, and a minimal example. It does not teach statistical theory. For depth, see the [Epidemiologist R Handbook](https://www.epirhandbook.com/en/), [R for Data Science](https://r4ds.hadley.nz/) and the introductory R course hosted by the Danish Diabetes and Endocrinology Academy (DDEA), listed in [Learning resources](learning-resources.qmd).
+
+**You need first:** the analysis dataset from [Assemble and prepare the dataset](data-manipulation.qmd).
+
+**Next:** [Export and repatriation](export.qmd), step 14. For a first study, read [Choosing a statistical analysis](choosing-analysis.qmd) and [Descriptive tables](descriptive-tables.qmd), then the one model page that fits your outcome and [Sensitivity analyses](sensitivity-analyses.qmd). The other pages are for when your study needs them.
+:::
 
 ## Pages in this section
 

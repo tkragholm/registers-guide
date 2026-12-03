@@ -6,11 +6,15 @@ pagetitle: "Pregnancy and birth variables in the Medical Birth Register (MFR)"
 description: "Gestational age and preterm birth, SGA and LGA and the choice of growth reference, parity and the immigrant pitfall, and multiple births in the Danish Medical Birth Register (MFR), with what to report."
 ---
 
-Use this page when a pregnancy or birth variable is your exposure, outcome or
-covariate. It covers three groups of variables from the Medical Birth Register
-(MFR): gestational age and size at birth, parity, and multiple births. For each
-it says which column to use, where the register is weak, and what to write in
-your methods.
+Use this page when a pregnancy or birth variable is your exposure, outcome or covariate.
+
+::: {.page-aims}
+**You will be able to:** choose the column to use for three groups of variables from the Medical Birth Register (MFR): gestational age and size at birth, parity, and multiple births. For each it says where the register is weak and what to write in your methods.
+
+**You need first:** your cohort from [Build your study population](build-study-population.qmd). The columns of each MFR table are in [Overview of registers](registers/mfr.qmd).
+
+**Next:** [Assemble and prepare the dataset](data-manipulation.qmd), step 12.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

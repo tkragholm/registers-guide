@@ -8,12 +8,15 @@ pagetitle: "Sensitivity analyses in register studies"
 description: "Is your register-based estimate robust? Change one choice at a time, and probe unmeasured confounding with negative control outcomes and active comparators."
 ---
 
-Use this page once your main analysis runs and you want to know how much the
-estimate depends on the choices you made. It covers changing one choice at a
-time, and two design checks for confounding you cannot measure. You need your
-main model from [Regression](regression.qmd), [Time-to-event](time-to-event.qmd)
-or [Rates and rate ratios](rates-poisson.qmd); when you are done you have a set
-of supplementary estimates to report next to it.
+Use this page once your main analysis runs and you want to know how much the estimate depends on the choices you made.
+
+::: {.page-aims}
+**You will be able to:** repeat your main analysis with one changed choice at a time, and run two design checks for confounding you cannot measure. You finish with a set of supplementary estimates to report next to the main one.
+
+**You need first:** your main model from [Regression](regression.qmd), [Time-to-event](time-to-event.qmd) or [Rates and rate ratios](rates-poisson.qmd).
+
+**Next:** [Export and repatriation](export.qmd), step 14.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

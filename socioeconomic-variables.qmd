@@ -12,11 +12,15 @@ moved:
   assemble: socioeconomic-variables-assemble.qmd
 ---
 
-Use this page when you need socioeconomic position as a covariate (or an
-exposure): educational level, labour market affiliation or household income at
-baseline. You need your cohort from [Build your study population](build-study-population.qmd), one
-row per person and index date. Run the [setup](#setup) on this page once, then
-any of the three recipes on its own, in any order.
+Use this page when you need socioeconomic position as a covariate or an exposure: educational level, labour market affiliation or household income at baseline.
+
+::: {.page-aims}
+**You will be able to:** make one table of socioeconomic variables per cohort row. Run the [setup](#setup) on this page once, then any of the three recipes on its own, in any order.
+
+**You need first:** your cohort from [Build your study population](build-study-population.qmd), one row per person and [index date](glossary.qmd#index-date).
+
+**Next:** [Assemble the SES variables](socioeconomic-variables-assemble.qmd) after the recipes you ran. For a first study, run the setup and the recipes your analysis plan names. [Education](socioeconomic-variables-education.qmd), [Employment](socioeconomic-variables-employment.qmd) and [Income](socioeconomic-variables-income.qmd) are separate subpages, and you need only those you adjust for.
+:::
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
 

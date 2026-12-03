@@ -6,13 +6,15 @@ pagetitle: "Extracting register data step by step in R"
 description: "The extraction pattern for Danish registers in R: open a register lazily with fastreg or arrow, filter and select, then collect() or compute() in DuckDB."
 ---
 
-Use this page to learn the one pattern that every extraction in the guide follows:
-open a register as a lazy connection, filter the rows, select the columns, and
-only then fetch the result into R with `collect()`. Read it after [File types
-and how to open them](file-formats.qmd), where you saw that parquet registers
-are opened lazily, and before you try the pattern yourself in [First
-extraction](first-extraction.qmd). When you are done you can read any extraction in the
-guide, and you can tell whether an object is data in R or still an unsent query.
+Use this page to learn the one pattern that every extraction in the guide follows: open a register as a lazy connection, filter the rows, select the columns, and only then fetch the result into R with `collect()`.
+
+::: {.page-aims}
+**You will be able to:** read any extraction in the guide, and tell whether an object is data in R or still an unsent query.
+
+**You need first:** [File types and how to open them](file-formats.qmd), where you saw that parquet registers are opened lazily.
+
+**Next:** [First extraction](first-extraction.qmd), step 8, where you try the pattern yourself.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

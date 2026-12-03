@@ -6,12 +6,15 @@ pagetitle: "Healthcare costs from Danish registers (DRG at DST)"
 description: "Healthcare costs from Danish registers: DRG-priced hospital contacts at Statistics Denmark (DST), the tariff year in the LPR3 DRG files, contact or hospital-course prices, and what a DRG price covers."
 ---
 
-Use this page if your study needs healthcare costs per person. The registers
-hold no single cost variable: costs are assembled from several sources, each
-priced in its own way. This page says where the costs are, and how to read the
-DRG (Diagnosis Related Groups) registers at Statistics Denmark (DST), which
-put a price on hospital contacts. How to analyse the costs once you have them is on [Analysing
-costs](analysing-costs.qmd).
+Use this page if your study needs healthcare costs per person.
+
+::: {.page-aims}
+**You will be able to:** say where the costs are and how to read the DRG (Diagnosis Related Groups) registers at [Statistics Denmark (DST)](glossary.qmd#dst), which put a price on hospital contacts. The registers hold no single cost variable: costs are assembled from several sources, each priced in its own way.
+
+**You need first:** your cohort from [Build your study population](build-study-population.qmd).
+
+**Next:** [Analysing costs](analysing-costs.qmd), which shows how to analyse the costs once you have them.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

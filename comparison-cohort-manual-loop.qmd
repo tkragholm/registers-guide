@@ -6,12 +6,15 @@ pagetitle: "Manual risk-set matching loop in R"
 description: "Match a comparison cohort in Danish registers with a manual risk-set loop in R, for caliper matching or criteria heaven::exposureMatch() cannot express, with a faster version for large pools."
 ---
 
-Use this page when `heaven::exposureMatch()` cannot express the matching you
-need, or is not available on your project. The loop here is Route B of Step 3
-on [Comparison cohort](comparison-cohort.qmd), where Route A uses
-`exposureMatch()`. It starts from `exposed` and
-`pool` from Steps 1 and 2 of that page, and you go back to its Step 4 when the
-loop has run.
+Use this page when `heaven::exposureMatch()` cannot express the matching you need, or is not available on your project.
+
+::: {.page-aims}
+**You will be able to:** match without `exposureMatch()`, for example with caliper matching or other criteria it cannot express. The loop here is Route B of code step 3 on [Comparison cohort](comparison-cohort.qmd), where Route A uses `exposureMatch()`.
+
+**You need first:** `exposed` and `pool` from code steps 1 and 2 of [Comparison cohort](comparison-cohort.qmd).
+
+**Next:** code step 4 of [Comparison cohort](comparison-cohort.qmd), when the loop has run.
+:::
 
 {{< include /includes/_code-status-not-at-dst.qmd >}}
 

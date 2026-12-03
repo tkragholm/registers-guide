@@ -6,6 +6,16 @@ pagetitle: "Check your DST register delivery"
 description: "Six checks to run on your own DST register delivery before building a cohort: years covered, documented columns, join keys, one row per key, missing registers."
 ---
 
+Use this page when you start working with your project's registers at [DST](glossary.qmd#dst), once you can open a register, and before you build a cohort. Spend an hour running the six checks against your own delivery.
+
+::: {.page-aims}
+**You will be able to:** say which registers, columns, keys and years you can rely on, and what to ask your [data manager](log-in-dst.qmd#data-manager) about. Each check comes with an example of what it catches.
+
+**You need first:** the skill to open a register: [File types and how to open them](file-formats.qmd) and [Extracting data step by step](extraction-step-by-step.qmd).
+
+**Next:** [Inspect your data](inspect-data.qmd), then [Build your study population](build-study-population.qmd), step 10.
+:::
+
 Statistics Denmark's (DST's) variable lists describe a register. Your project gets a **delivery**: a
 copy of the registers that someone ordered, converted and placed on your
 project's drive. The two can differ. Columns can be missing, keys renamed or
@@ -13,14 +23,6 @@ empty, years cut off, and registers left out of the parquet folder. None of this
 causes an error. Your code runs, and the result is quietly wrong.
 
 {{< include /includes/_code-status.qmd >}}
-
-Use this page when you start working with your project's registers on DST,
-once you can open a register ([File types and how to open
-them](file-formats.qmd) and [Extracting data step by
-step](extraction-step-by-step.qmd)), and before you build a cohort: spend an hour
-running the six checks against your own delivery. When you are done you know
-which registers, columns, keys and years you can rely on, and what to ask your
-[data manager](log-in-dst.qmd#data-manager) about. Each check comes with an example of what it catches.
 
 ::: {.callout-note}
 **The examples are examples.** Each one is a problem that turned up in one real

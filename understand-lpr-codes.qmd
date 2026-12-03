@@ -5,7 +5,15 @@ pagetitle: "Understand LPR: diagnosis codes and types"
 description: "The D-prefix on ICD codes in LPR, ICD-8 before 1994, the diagnosis types A, B, G, H, M and C, and retracted diagnoses in LPR3."
 ---
 
-Use this page when you write code lists and filters for LPR diagnoses. It is part of [Understand LPR](understand-lpr.qmd).
+Use this page when you write code lists and filters for [LPR](glossary.qmd#lpr) diagnoses.
+
+::: {.page-aims}
+**You will be able to:** write code lists that handle the D prefix and ICD-8 correctly, choose the diagnosis types, and drop retracted diagnoses in LPR3.
+
+**You need first:** the overview in [Understand LPR](understand-lpr.qmd), which this page is part of.
+
+**Next:** [Patient type](understand-lpr-patient-type.qmd), or [Extract from LPR](extract-from-lpr.qmd) for the code. A first study needs this page.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

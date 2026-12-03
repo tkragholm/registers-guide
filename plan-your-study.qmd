@@ -14,13 +14,15 @@ moved:
   active-comparator: comparison-cohort-alternatives.qmd#active-comparator
 ---
 
-Use this page before you write any code, ideally before you apply for data. It
-takes you through what to settle on paper: a precise research question and its
-time zero, which registers cover your exposure, outcome and covariates, which
-covariates to adjust for (chosen with a causal diagram), and who your comparison
-group is. When you
-are done you have a one-page overview of the study and the start of an analysis
-plan. Nothing here needs R or access to Statistics Denmark (DST).
+Use this page before you write any code, ideally before you apply for data. Nothing here needs R or access to [Statistics Denmark (DST)](glossary.qmd#dst).
+
+::: {.page-aims}
+**You will be able to:** write a one-page overview of your study and the start of an analysis plan. The overview holds a precise research question and its time zero, the registers for exposure, outcome and covariates, the covariates to adjust for (chosen with a causal diagram) and your comparison group.
+
+**You need first:** a research question, even a rough one.
+
+**Next:** [Find your registers](find-your-registers.qmd), step 2. For a first study, read this page and the worked example in [Target trial and time zero](plan-your-study-target-trial.qmd). The example is for when you want to see the answers written out.
+:::
 
 ## What type of study are you doing? {#study-type}
 

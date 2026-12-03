@@ -6,15 +6,15 @@ date: last-modified
 description: "OSDC finds the people in the Danish registers with type 1 or type 2 diabetes from BEF, LPR, LMDB, the health insurance registers and lab data. Run the osdc R package, or use a pre-computed population if your project has one."
 ---
 
-Use this page when diabetes is part of your study: as an exposure, an
-inclusion or exclusion criterion, or a covariate, and especially when you
-need to tell type 1 from type 2 diabetes, which diagnosis codes in LPR (the
-National Patient Register) alone do not do reliably. OSDC (Open Source Diabetes Classifier) is an open source
-algorithm, published as the R package `osdc`, that classifies diabetes from
-diagnoses, prescriptions, podiatrist services and HbA1c results. You need
-access to five registers (listed [below](#registers-osdc-needs)). You end with
-one row per person with diabetes, their type and the date they enter the
-diabetes population.
+Use this page when diabetes is part of your study: as an exposure, an inclusion or exclusion criterion, or a covariate, and especially when you need to tell type 1 from type 2 diabetes. Diagnosis codes in [LPR](glossary.qmd#lpr) (the National Patient Register) alone do not do this reliably.
+
+::: {.page-aims}
+**You will be able to:** classify diabetes with OSDC (Open Source Diabetes Classifier), an open source algorithm published as the R package `osdc`. It uses diagnoses, prescriptions, podiatrist services and HbA1c results. You finish with one row per person with diabetes, their type and the date they enter the diabetes population.
+
+**You need first:** access to five registers, listed [below](#registers-osdc-needs).
+
+**Next:** [Comorbidity](comorbidity.qmd) or [Build your study population](build-study-population.qmd), depending on how diabetes enters your study.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

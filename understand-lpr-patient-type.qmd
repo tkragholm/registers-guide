@@ -5,7 +5,15 @@ pagetitle: "Understand LPR: patient type"
 description: "How to derive inpatient, outpatient and emergency contacts in LPR2 (c_pattype) and in LPR3, which has no such field."
 ---
 
-Use this page when your study needs to tell inpatient contacts from outpatient and emergency contacts. It is part of [Understand LPR](understand-lpr.qmd).
+Use this page when your study needs to tell inpatient contacts from outpatient and emergency contacts.
+
+::: {.page-aims}
+**You will be able to:** separate inpatient, outpatient and emergency contacts in LPR2 and LPR3.
+
+**You need first:** the overview in [Understand LPR](understand-lpr.qmd), which this page is part of.
+
+**Next:** [Counts across the 2019 transition](understand-lpr-transition.qmd), or [Extract from LPR](extract-from-lpr.qmd) for the code.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

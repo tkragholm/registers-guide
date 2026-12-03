@@ -7,11 +7,15 @@ date: last-modified
 description: "IPTW vs IPCW in R: inverse probability weights against confounding (WeightIt, cobalt) and against censoring or missing outcomes, with robust standard errors."
 ---
 
-Use this page when you want to control confounding by weighting instead of
-matching or regression adjustment (IPTW), or to correct for people whose outcome
-you do not observe (IPCW). You start from the analysis-ready dataset ([Assemble
-and prepare the dataset](data-manipulation.qmd)) and end with a weighted estimate, a balance check
-and robust standard errors. The page does two related jobs, one per part.
+Use this page when you want to control confounding by weighting instead of matching or regression adjustment (IPTW), or to correct for people whose outcome you do not observe (IPCW). The page does these two related jobs, one per part.
+
+::: {.page-aims}
+**You will be able to:** fit a weighted estimate, check the balance and get robust standard errors.
+
+**You need first:** the analysis-ready dataset from [Assemble and prepare the dataset](data-manipulation.qmd).
+
+**Next:** [Sensitivity analyses](sensitivity-analyses.qmd), then [Export and repatriation](export.qmd), step 14.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

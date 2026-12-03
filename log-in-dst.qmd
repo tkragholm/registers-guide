@@ -6,12 +6,15 @@ pagetitle: "Log in to Statistics Denmark (DST)"
 description: "Log in to the Statistics Denmark (DST) research server via remote.dst.dk and Remote Desktop, set up your project folder and RStudio, and log off correctly."
 ---
 
-Use this page the first time you log in to the research server at Statistics
-Denmark (DST), and come back to it for the log-off routine. It takes you from the
-browser login to an RStudio project in your own folder. It assumes you already
-have access: a personal ident, a project number, and the FortiToken app that
-gives you the one-time code. When you are done you can run R code on the server
-and you know the rules that apply while you do.
+Use this page the first time you log in to the research server at [Statistics Denmark (DST)](glossary.qmd#dst), and come back to it for the log-off routine.
+
+::: {.page-aims}
+**You will be able to:** go from the browser login to an RStudio project in your own folder, run R code on the server, and say which rules apply while you do.
+
+**You need first:** access to the server: a personal ident, a project number, and the FortiToken app that gives you the one-time code.
+
+**Next:** [File types and how to open them](file-formats.qmd), step 5.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

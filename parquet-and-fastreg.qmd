@@ -5,17 +5,15 @@ date: last-modified
 description: "Set up fastreg's read_register() on your DST project, convert SAS files to parquet, read files it cannot find by name, and join registers in DuckDB."
 ---
 
-Use this page when you set up the reading of registers for a project. Most
-people need only the first section, [Point fastreg at your
-registers](#fastreg-paths): one `options()` call at the top of each script,
-which every `read_register()` example in this guide assumes. The later
-sections are for the person who converts SAS files to parquet (once per
-register, usually one person for the whole project), for registers that
-`read_register()` cannot find by name, and for heavy whole-population joins
-that must stay inside DuckDB. Which file types you meet on the server, and what
-opens each one, is [File types and how to open them](file-formats.qmd); the
-extraction pattern itself is [Extracting data step by
-step](extraction-step-by-step.qmd).
+Use this page when you set up the reading of registers for a project. Most people need only the first section, [Point fastreg at your registers](#fastreg-paths).
+
+::: {.page-aims}
+**You will be able to:** point fastreg at your registers with one `options()` call at the top of each script, which every `read_register()` example in this guide assumes. The later sections are for the person who converts SAS files to parquet (once per register, usually one person for the whole project), for registers that `read_register()` cannot find by name, and for heavy whole-population joins that must stay inside DuckDB.
+
+**You need first:** a login to the server, and an idea of which file types you will meet: see [File types and how to open them](file-formats.qmd).
+
+**Next:** [Extracting data step by step](extraction-step-by-step.qmd), step 7, for the extraction pattern itself.
+:::
 
 {{< include /includes/_code-status-dst-only.qmd >}}
 

@@ -6,12 +6,15 @@ pagetitle: "Learning resources for R and epidemiology"
 description: "Where to learn R for register research: the DDEA introductory course, R for Data Science, The Epidemiologist R Handbook, and statistics and causal inference."
 ---
 
-Use this page to find material that teaches what this guide assumes or only
-touches on: R itself, epidemiological methods and statistics. If you only pick
-one, start with the [DDEA (Danish Diabetes and Endocrine Academy) introductory
-course](https://r-cubed-intro.rostools.org/) if you are completely new to R, or
-[The Epidemiologist R Handbook](https://www.epirhandbook.com/en/) if you know a
-bit of R and want to go straight to health science applications.
+Use this page to find material that teaches what this guide assumes or only touches on: R itself, epidemiological methods and statistics.
+
+::: {.page-aims}
+**You will be able to:** pick a course or book for your gap. If you only pick one, start with the [DDEA (Danish Diabetes and Endocrine Academy) introductory course](https://r-cubed-intro.rostools.org/) if you are completely new to R, or [The Epidemiologist R Handbook](https://www.epirhandbook.com/en/) if you know a bit of R and want to go straight to health science applications.
+
+**You need first:** nothing.
+
+**Next:** [R: the bare essentials](r-intro.qmd), or the step of the guide you have reached.
+:::
 
 ## Getting started - learn R
 

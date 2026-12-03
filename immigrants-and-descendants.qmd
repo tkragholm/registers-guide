@@ -6,12 +6,15 @@ pagetitle: "Immigrants, descendants and country of origin in Danish registers"
 description: "Statistics Denmark's definitions of persons of Danish origin, immigrants and descendants (IE_TYPE), country of origin (OPR_LAND), the Western and non-Western grouping, and the limits of these variables in register studies."
 ---
 
-Use this page if your study needs to describe or adjust for immigrant status or
-country of origin. The registers do not hold ethnicity. They hold what the Civil
-Registration System (CPR) records about birthplace and citizenship, for the
-person and for the parents, and Statistics Denmark (DST) derives groups from
-that. This page says how DST defines the groups and what to check before you use
-them.
+Use this page if your study needs to describe or adjust for immigrant status or country of origin.
+
+::: {.page-aims}
+**You will be able to:** say how DST defines the immigrant and descendant groups and what to check before you use them. The registers do not hold ethnicity. They hold what the Civil Registration System (CPR) records about birthplace and citizenship, for the person and for the parents, and [Statistics Denmark (DST)](glossary.qmd#dst) derives groups from that.
+
+**You need first:** your cohort from [Build your study population](build-study-population.qmd).
+
+**Next:** [Assemble and prepare the dataset](data-manipulation.qmd), step 12. This page is for later in a first study, and only if your plan names immigrant status.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

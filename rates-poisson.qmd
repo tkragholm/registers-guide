@@ -7,12 +7,15 @@ date: last-modified
 description: "Incidence rate ratios (IRR) with Poisson regression and person-time in R: when to choose it over Cox, the offset, overdispersion, and rates by age and period."
 ---
 
-Use this page when you want an adjusted incidence rate ratio from your cohort:
-Poisson regression with person-time, when to choose it over Cox, its
-assumptions, and where to go when the rate changes with age or calendar time.
-You start from the analysis-ready dataset with event status and follow-up time
-([Follow-up and censoring](follow-up.qmd#follow-up-time)), and you end with rate ratios ready for a
-results table.
+Use this page when you want an adjusted incidence rate ratio from your cohort.
+
+::: {.page-aims}
+**You will be able to:** fit a Poisson regression with person-time, choose it over Cox when it fits, state its assumptions, and know where to go when the rate changes with age or calendar time. You finish with rate ratios ready for a results table.
+
+**You need first:** the analysis-ready dataset with event status and follow-up time, see [Follow-up and censoring](follow-up.qmd#follow-up-time).
+
+**Next:** [Sensitivity analyses](sensitivity-analyses.qmd), then [Export and repatriation](export.qmd), step 14.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

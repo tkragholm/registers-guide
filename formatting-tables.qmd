@@ -6,13 +6,15 @@ pagetitle: "DST format tables: translate codes to text"
 description: "Load DST's SAS format files from E:/Formater/ in R and join them on to turn codes into labels: municipality names, SOCIO13 employment and HFAUDD education."
 ---
 
-Use this page when a register column holds codes and you need to know what they
-mean: municipality numbers, employment codes, education codes. It shows where
-Statistics Denmark's (DST's) format tables are on the server, how to load one into R and join it onto
-your data, and how to pick the right file among the many with similar names.
-You need it when you build covariates and when you label a finished table. The
-join itself is explained in [Assemble and prepare the
-dataset](data-manipulation.qmd).
+Use this page when a register column holds codes and you need to know what they mean: municipality numbers, employment codes, education codes.
+
+::: {.page-aims}
+**You will be able to:** find [Statistics Denmark's (DST's)](glossary.qmd#dst) format tables on the server, load one into R, join it onto your data, and pick the right file among the many with similar names. You need it when you build covariates and when you label a finished table.
+
+**You need first:** a register extract with coded columns. The join itself is explained in [Assemble and prepare the dataset](data-manipulation.qmd).
+
+**Next:** [Assemble and prepare the dataset](data-manipulation.qmd), step 12, or [Descriptive tables](descriptive-tables.qmd) to label a finished table.
+:::
 
 {{< include /includes/_code-status.qmd >}}
 

@@ -450,6 +450,21 @@ div.sourceCode code span.co {
 .page-status p { margin: 0; }
 .page-status em { font-style: normal; }
 
+/* What a page gives and needs: three plain lines under the opening
+   sentence. A thin rule at the side, no fill, so it stays quieter than a
+   callout. */
+.page-aims {
+  margin: 0 0 1.25rem;
+  padding: 0 0 0 0.85rem;
+  border-left: 3px solid var(--grey-rule);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--grey-body);
+}
+.page-aims p { margin: 0 0 0.4rem; }
+.page-aims p:last-child { margin-bottom: 0; }
+.page-aims strong { color: var(--grey-strong); }
+
 /* Print: the page content only. Navigation, the feedback
    box and the repository links mean nothing on paper. */
 @media print {
