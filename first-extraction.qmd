@@ -43,9 +43,12 @@ The data is synthetic, from
 Schwartz): fictitious persons with the structure and column names of DST
 registers. `load_registers_schema()`, `generate_background_population()`, and
 `generate_registers()` return tibbles. You save those with `write_parquet()`,
-and you practise `open_dataset()` on the files. (These local examples use
-`open_dataset()`; fastreg's `read_register()` is for a configured DST project,
-not ad-hoc local folders.)
+and you practise `open_dataset()` on the files. fastreg's `read_register()`
+can read a local folder too, but only registers stored in its own layout,
+`<register>/year=YYYY/part-XXX.parquet`, in a folder you point it at with
+`options()` ([Parquet and fastreg](parquet-and-fastreg.qmd#when-read-register-fails)).
+The single files this page writes are not in that layout, so the page uses
+`open_dataset()`.
 
 The example extracts from `lpr_adm` - hospital *contacts*, dates only, with no
 diagnosis join. Pulling actual **diagnoses** brings in rules this page does not
@@ -93,6 +96,9 @@ write_parquet(tables$lpr_adm, "synth_data/lpr_adm/lpr_adm.parquet")
 
 BEF is quarterly from 2008, and `year` is an integer, so 2015 holds several rows
 per person. With `n = 60` that year has 240 rows but 60 people, enough for the sample below.
+
+`generate_registers()` prints warnings about columns it leaves empty because
+it has no code list for them. The page does not use those columns.
 
 ::: {.callout-tip}
 **The path is relative to your working directory.** `"synth_data/bef/"` is
@@ -248,15 +254,15 @@ Save with `saveRDS()` so the next script can reload it without re-running all
 the extractions.
 
 ```r {filename="step4_save.R"}
-# save to disk - change path to your own folder
-saveRDS(contacts, "path/to/extract_contacts.rds")
+# save to disk, in the folder the preparation made
+saveRDS(contacts, "synth_data/extract_contacts.rds")
 
 # Reload in the next script:
-contacts <- readRDS("path/to/extract_contacts.rds")
+contacts <- readRDS("synth_data/extract_contacts.rds")
 ```
 
-If you do not write a full path, the file is saved in your working directory.
-Run `getwd()` to see which folder that is.
+The path is relative, so the file is saved under your working directory. Run
+`getwd()` to see which folder that is.
 
 For a large extract, save it as Parquet instead. `readRDS()` always reads the
 whole file into memory, while a Parquet file can be opened without reading it
@@ -264,10 +270,10 @@ and filtered first, the same way as the registers:
 
 ```r
 # save the extract as Parquet
-arrow::write_parquet(contacts, "path/to/extract_contacts.parquet")
+arrow::write_parquet(contacts, "synth_data/extract_contacts.parquet")
 
 # reload it lazily, then filter() and collect() as with a register
-contacts_lazy <- arrow::open_dataset("path/to/extract_contacts.parquet")
+contacts_lazy <- arrow::open_dataset("synth_data/extract_contacts.parquet")
 ```
 
 ::: {.callout-warning}
@@ -316,6 +322,62 @@ study population in [Build your study population](build-study-population.qmd).
 This is a quick sanity check. The full toolkit for exploring data - `summary()`,
 `table()`, cross-tables and NA handling - is covered in [Inspect your
 data](inspect-data.qmd).
+
+## Check yourself {#check-yourself}
+
+Answer each question before you open the answer. Run the code where the
+question asks you to.
+
+**1.** For 2015, `tables$bef` has 240 rows but only 60 people. Why? Which line
+in Step 1 makes sure you sample 30 people and not 30 rows?
+
+<details>
+<summary>Answer</summary>
+
+BEF is quarterly from 2008, so each person has up to four rows a year.
+`distinct(pnr)` keeps one row per person before `slice_sample()` draws from
+them ([Step 1](#step-1---define-your-study-population)).
+
+</details>
+
+**2.** In Step 2, move `collect()` to straight after `open_dataset()`, before
+`semi_join()`. Does the result change? What would happen on DST?
+
+<details>
+<summary>Answer</summary>
+
+You get the same rows. The synthetic `lpr_adm` holds 60 people, so it fits in
+memory. On DST, `collect()` first would pull the whole register into memory
+before the filter, which can crash the session ([Filter rows and select
+columns before `collect()`](extraction-step-by-step.qmd#filter-before-collect)).
+
+</details>
+
+**3.** Run `class()` on the Step 2 query without `collect()`, and on
+`contacts`. What does each return, and which one tells you the data are in R?
+
+<details>
+<summary>Answer</summary>
+
+Without `collect()` you get `"arrow_dplyr_query"`, a query that has not been
+run. `contacts` is `"tbl_df" "tbl" "data.frame"`: the data are in R ([Check:
+do you have data or just a
+connection?](extraction-step-by-step.qmd#check-do-you-have-data-or-just-a-connection)).
+
+</details>
+
+**4.** In Inspect the result, what should `class(contacts$d_inddto)` return?
+What do you do if it returns `"character"`?
+
+<details>
+<summary>Answer</summary>
+
+`"Date"`. If it is `"character"`, convert it with `as.Date()` after
+`collect()`, as in [Step 3](#step-3---build-analysis-variables). Check the
+class before you calculate with a date ([Date columns are not always in Date
+format](dst-pitfalls.qmd#4-date-columns-are-not-always-in-date-format)).
+
+</details>
 
 ## Next steps
 

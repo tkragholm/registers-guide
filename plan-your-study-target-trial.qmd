@@ -4,17 +4,22 @@ subtitle: "The example study written as a trial protocol, what its comparison ca
 date: last-modified
 pagetitle: "Target trial emulation and time zero in register studies"
 description: "Write a register study as the protocol of the trial you would run: time zero, the example study's target trial, confounding by indication, immortal time bias, identifiability."
+moved:
+  run-the-example: run-the-example.qmd
 ---
 
 Use this page when you settle when follow-up starts and what your comparison can estimate. It belongs to [Plan your study](plan-your-study.qmd).
 
 ::: {.page-aims}
-**You will be able to:** write your own study out as the protocol of a target trial, with its time zero and outcome codes, and say what your comparison can and cannot estimate. The page does this for the guide's example study. It also shows how immortal time bias arises and gives the three conditions behind a causal estimate. The last section says how to run the example's code on synthetic registers.
+**You will be able to:** write your own study out as the protocol of a target trial, with its time zero and outcome codes, and say what your comparison can and cannot estimate. The page does this for the guide's example study. It also shows how immortal time bias arises and gives the three conditions behind a causal estimate.
 
 **You need first:** the six answers from [Plan your study](plan-your-study.qmd), or at least a draft of them.
 
 **Next:** [Find your registers](find-your-registers.qmd), step 2. This page is for a first study too, but you can read it after step 1 and return to it when you write the analysis plan.
 :::
+
+How to run the example's code on synthetic registers is on [Run the example
+study](run-the-example.qmd).
 
 ## Time zero and the target trial {#time-zero}
 
@@ -210,16 +215,63 @@ Matching, regression and [IP weighting](weighting-iptw.qmd) all rely on the
 same three. Each method handles positivity differently, so check it with the
 method you use.
 
-## Run the example's code {#run-the-example}
+## Check yourself {#check-yourself}
 
-To run the example's code on synthetic registers, from Build
-your study population to Export, write it out as numbered R scripts: in a
-copy of the [guide's
-repository](https://github.com/register-guide/registers-guide), run
-`Rscript tools/run-on-fiktive.R --export my-study`. It needs the R packages
-`fiktive`, `fastreg`, `arrow` and `callr`. Then run `00_setup.R` and the
-other scripts in order, from the `my-study` folder. Two scripts stop on the
-synthetic data: laboratory results (fiktive cannot make that register) and
-analysing costs (the cost model does not converge). The example does not use
-either. The numbers the scripts produce come from synthetic data and say
-nothing about real patients.
+Answer each question before you open the answer.
+
+**1.** Start from the correctly aligned rows of the table in [Immortal time
+bias](#immortal-time-bias). By mistake, 1,000 of the pre-surgery person-years
+are counted as surgery time. What are the two rates now, and what rate ratio
+would you report?
+
+<details>
+<summary>Answer</summary>
+
+Surgery: 24 deaths in 9,000 person-years, 2.7 per 1,000. No surgery: 51
+deaths in 16,000 person-years, 3.2 per 1,000. The rate ratio is 0.84. Surgery
+looks protective, although it does nothing. 1,000 misplaced person-years are
+enough to make a false benefit.
+
+</details>
+
+**2.** A comparator is matched to a patient operated on 1 March 2015. On which
+date does the comparator's follow-up start, and on which date must they be
+alive and resident in Denmark?
+
+<details>
+<summary>Answer</summary>
+
+1 March 2015 for both. The comparator gets the index date of the operated
+patient they are matched to, and eligibility is applied on that same date
+([Time zero and the target trial](#time-zero)).
+
+</details>
+
+**3.** A colleague reads the example's result as "bariatric surgery lowers the
+risk of hip fracture". What is wrong with that, and how should the result be
+described?
+
+<details>
+<summary>Answer</summary>
+
+The comparators come from the general population, so the two groups differ in
+obesity, the reason for surgery. BMI is not in the registers the example uses,
+so adjustment cannot remove this confounding by indication. Describe the
+result as how the risk after surgery compares with the risk in people of the
+same age and sex in the general population, not as the effect of surgery
+([What the example compares](#example-comparison)).
+
+</details>
+
+**4.** In your data, nobody over 75 had bariatric surgery. Which of the three
+conditions fails for that age group, and what can you say about the effect of
+surgery over 75?
+
+<details>
+<summary>Answer</summary>
+
+Positivity. Nobody over 75 was exposed, so the data say nothing about the
+effect of surgery at those ages ([Three conditions behind a
+causal estimate](#identifiability)).
+
+</details>
