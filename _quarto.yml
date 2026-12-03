@@ -269,6 +269,8 @@ website:
               href: register-reference.qmd
             - text: "Case definitions"
               href: case-definitions.qmd
+            - text: "Glossary"
+              href: glossary.qmd
             - text: "Find a variable"
               href: find-a-variable.qmd
             - text: "How the registers join"
