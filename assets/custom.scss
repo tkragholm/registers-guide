@@ -140,15 +140,16 @@ $grid-body-width: 1080px;
 
 /* Source Serif 4 Semibold, Latin subset from Fontsource (SIL OFL, licence
    in assets/fonts/). Only the 600 weight is loaded and only h1, h2 and the
-   wordmark use it, so no bold is ever synthesised. The path is relative to
-   the compiled stylesheet in site_libs/bootstrap/, so the font also loads in
-   a copy opened from disk. */
+   wordmark use it, so no bold is ever synthesised. Quarto reads the path
+   from the project root and copies the file to site_libs/bootstrap/assets/,
+   beside the compiled stylesheet, so the font also loads in a copy opened
+   from disk. */
 @font-face {
   font-family: "Source Serif 4";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("../../assets/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
+  src: url("assets/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
 }
 
 html {

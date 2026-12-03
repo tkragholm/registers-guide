@@ -401,7 +401,7 @@ format:
       # itself, so this one has none). Both files are listed under resources.
       - text: |
           <meta name="theme-color" content="#ffffff">
-          <link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+          <link rel="preload" href="/site_libs/bootstrap/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
           <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     include-after-body:
