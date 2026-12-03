@@ -405,9 +405,14 @@ body:has(.fd) #title-block-header {
   font-weight: 600;
   cursor: pointer;
 }
-/* The feedback box is for comments on a page, and there is no page here. */
+/* The feedback box is for comments on a page. The 404 page has no page to
+   comment on, and the front page has no text column to hold the button; its
+   footer links to "Errors or suggestions?" instead. */
 body:has(.nf) #dsthelp-fb,
 body:has(.nf) #dsthelp-fb-tab,
-body:has(.nf) #dsthelp-fb-panel {
+body:has(.nf) #dsthelp-fb-panel,
+body:has(.fd-buttons) #dsthelp-fb,
+body:has(.fd-buttons) #dsthelp-fb-tab,
+body:has(.fd-buttons) #dsthelp-fb-panel {
   display: none !important;
 }
