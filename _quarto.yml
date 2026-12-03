@@ -37,7 +37,7 @@ project:
     - "assets/favicon-192.png"
     - "assets/apple-touch-icon.png"
 
-# Lines under a page's opening paragraph: when its code last ran on synthetic
+# The code status under each page title: when its code last ran on synthetic
 # data, and who reviewed it (tools/page-status.lua).
 shortcodes:
   - tools/page-status.lua
@@ -46,6 +46,9 @@ shortcodes:
 # place (tools/moved-sections.lua; a page lists them under `moved:`).
 filters:
   - tools/moved-sections.lua
+  # Page header, At a glance panel and step cards (tools/page-anatomy.lua),
+  # drawn by assets/components.scss.
+  - tools/page-anatomy.lua
 
 # The built-in search matches literal text. These two say so, and point at the
 # page that does not, exactly when a reader needs to hear it.
@@ -343,6 +346,7 @@ format:
     theme:
       - flatly
       - assets/custom.scss
+      - assets/components.scss
     smooth-scroll: true
     # citation_title, citation_publication_date and citation_public_url in the
     # head, which Zotero and Google Scholar read. The visible "Citation" box

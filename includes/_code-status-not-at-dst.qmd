@@ -1,9 +1,9 @@
 <!-- Code-status line for pages whose code is known not to have been run end to
 end on real register data. See _code-status.qmd. -->
 
-::: {.page-status}
+::: {.page-status kind="not-at-dst"}
 Code status: run on synthetic data from the fiktive package, not yet run end to end on a DST project. Treat it as a starting point and check the column names against your own delivery and your analysis plan. Paths and variable names in the examples are generic, so replace them with your own. [How the code is tested](about.qmd#how-the-code-has-been-tested).
 {{< code-tested >}}
-:::
 
 {{< review-line >}}
+:::

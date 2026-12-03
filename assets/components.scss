@@ -1,0 +1,297 @@
+/*-- scss:rules --*/
+
+// Page components: the page header, At a glance, Note and Caution, folds,
+// code blocks, the end-of-page cards, the register facts grid and the right
+// margin. The markup comes from tools/page-anatomy.lua and
+// tools/components.lua. Colours are the tokens set on :root in custom.scss,
+// each with its value as fallback.
+//
+// Quarto's own markup used here, worth a look after a Quarto upgrade:
+// #title-block-header, .quarto-secondary-nav .breadcrumb, .callout-*,
+// .code-copy-outer-scaffold, .code-copy-button, nav.page-navigation,
+// .toc-actions.
+
+$c-ink: var(--rg-ink, #16212e);
+$c-text: var(--rg-text, #1e2935);
+$c-muted: var(--rg-muted, #4f5d6b);
+$c-link: var(--rg-link, #1558b0);
+$c-link-hover: var(--rg-link-hover, #0d3d7a);
+$c-teal: var(--rg-teal, #0b6e5f);
+$c-amber: var(--rg-amber, #8a5a00);
+$c-wash: var(--rg-wash, #f4f6f9);
+$c-rule: var(--rg-rule, #dde3ea);
+$c-rule-strong: var(--rg-rule-strong, #b9c4d0);
+$radius: var(--rg-radius, 6px);
+$amber-rule: #d9a441;
+$amber-wash: #fdf6e6;
+$small-caps: 0.74rem;
+
+@mixin label {
+  font-size: $small-caps;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $c-muted;
+}
+
+/* 1. Page header: eyebrow, title, lede and one meta line. On pages that have
+   it, Quarto's own title block (title, subtitle, "Last modified" and the
+   breadcrumb on wide screens) is hidden. */
+main.content:has(> .rg-head) > #title-block-header {
+  display: none;
+}
+
+.rg-head {
+  margin: 0 0 1.5rem;
+}
+
+.rg-eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $c-teal;
+}
+.rg-eyebrow a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(11, 110, 95, 0.35);
+  text-underline-offset: 2px;
+}
+.rg-eyebrow a:hover {
+  text-decoration-color: currentColor;
+}
+
+.rg-head h1.title {
+  margin: 0 0 0.55rem;
+  font-family: var(--rg-serif, inherit);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: $c-ink;
+}
+
+.rg-lede {
+  max-width: 44rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $c-muted;
+}
+
+.rg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid $c-rule;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: $c-muted;
+}
+.rg-meta p {
+  margin: 0;
+}
+
+.rg-status::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: $c-rule-strong;
+}
+.rg-status-ok::before { background: $c-teal; }
+.rg-status-warn::before { background: $amber-rule; }
+
+.rg-status-more > summary {
+  display: inline;
+  cursor: pointer;
+  list-style: none;
+  color: $c-muted;
+  text-decoration: underline;
+  text-decoration-color: $c-rule-strong;
+  text-underline-offset: 2px;
+}
+.rg-status-more > summary::-webkit-details-marker { display: none; }
+.rg-status-more > summary:hover { color: $c-ink; text-decoration-color: currentColor; }
+.rg-status-more[open] {
+  flex-basis: 100%;
+}
+.rg-status-text {
+  max-width: 65ch;
+  margin-top: 0.35rem;
+}
+.rg-status-text p { margin: 0 0 0.3rem; }
+.rg-status-text em { font-style: normal; }
+.rg-status-text a,
+.rg-status-plain a { color: inherit; }
+
+/* Phones: the breadcrumb in the bar under the navbar keeps the way back up,
+   without the last item, which repeats the page title. */
+.quarto-secondary-nav .breadcrumb-item:last-child:not(:first-child) {
+  display: none;
+}
+
+/* 2. At a glance: what the page gives, what it needs, where to go next. */
+.rg-glance {
+  max-width: 46rem;
+  margin: 0 0 2rem;
+  padding: 0.6rem 1.1rem 0.35rem;
+  border: 1px solid $c-rule;
+  border-left: 1px solid $c-rule;
+  border-radius: $radius;
+  background: $c-wash;
+  color: $c-text;
+}
+.rg-glance-title {
+  @include label;
+  color: $c-teal;
+  margin-bottom: 0.1rem;
+}
+.rg-glance dl {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  margin: 0;
+}
+.rg-glance dt,
+.rg-glance dd {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-top: 1px solid $c-rule;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.rg-glance dt:first-of-type,
+.rg-glance dd:first-of-type {
+  border-top: 0;
+}
+.rg-glance dt {
+  @include label;
+  padding-top: 0.78rem;
+}
+
+/* 6. End of page: Previous and Next as two cards. Step pages get cards to the
+   step before and after (tools/page-anatomy.lua), and Quarto's own page
+   navigation, used on other pages, is hidden there. */
+#quarto-content:has(.rg-step-nav) > nav.page-navigation {
+  display: none;
+}
+
+.rg-step-nav,
+nav.page-navigation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 46rem;
+  margin: 3rem 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+nav.page-navigation .nav-page {
+  display: flex;
+  min-width: 0;
+}
+nav.page-navigation .nav-page-next {
+  grid-column: 2;
+  justify-content: flex-end;
+}
+nav.page-navigation .nav-page a.pagination-link {
+  font-size: 0; // drops the spaces Quarto writes around the hidden arrow icon
+}
+.rg-step-nav > a,
+nav.page-navigation .nav-page a.pagination-link {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid $c-rule;
+  border-radius: $radius;
+  color: $c-link;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.rg-step-nav > a:hover,
+nav.page-navigation .nav-page a.pagination-link:hover {
+  border-color: $c-link;
+  background: #eef4fb;
+}
+.rg-step-nav > .rg-step-next,
+nav.page-navigation .nav-page-next a.pagination-link {
+  grid-column: 2;
+  text-align: right;
+}
+.rg-nav-label,
+nav.page-navigation .nav-page a.pagination-link::before {
+  @include label;
+  display: block;
+  margin-bottom: 0.15rem;
+}
+nav.page-navigation .nav-page-previous a.pagination-link::before { content: "Previous"; }
+nav.page-navigation .nav-page-next a.pagination-link::before { content: "Next"; }
+nav.page-navigation .nav-page a.pagination-link .bi {
+  display: none;
+}
+.rg-nav-title,
+nav.page-navigation .nav-page-text {
+  font-size: 1rem;
+}
+
+/* 8. Right margin: the contents, then one quiet line to edit the page or send
+   feedback. */
+#quarto-margin-sidebar .toc-actions {
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+}
+#quarto-margin-sidebar .toc-actions ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0;
+}
+#quarto-margin-sidebar .toc-actions a {
+  color: $c-muted;
+}
+#quarto-margin-sidebar .toc-actions .bi {
+  display: none;
+}
+/* The feedback link (assets/_feedback.html) sits under the edit link in the
+   same size and colour, so the two read as one line of page actions. */
+#quarto-margin-sidebar #dsthelp-fb-tab.docked-tab {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: $c-muted;
+  text-decoration-color: $c-rule-strong;
+  text-underline-offset: 2px;
+}
+#quarto-margin-sidebar #dsthelp-fb-tab.docked-tab:hover {
+  color: $c-ink;
+  text-decoration-color: currentColor;
+}
+
+/* Phones */
+@media (max-width: 576px) {
+  .rg-head h1.title { font-size: 1.65rem; }
+  .rg-lede { font-size: 1.02rem; }
+  .rg-glance { padding: 0.5rem 0.9rem 0.3rem; }
+  .rg-glance dl { grid-template-columns: minmax(0, 1fr); }
+  .rg-glance dt { padding-bottom: 0; }
+  .rg-glance dd { border-top: 0; padding-top: 0.15rem; }
+  .rg-glance dt:first-of-type { border-top: 0; }
+  .rg-step-nav,
+  nav.page-navigation { grid-template-columns: minmax(0, 1fr); }
+  .rg-step-nav > .rg-step-next,
+  nav.page-navigation .nav-page-next,
+  nav.page-navigation .nav-page-next a.pagination-link { grid-column: 1; }
+}
+
+/* Print: no step cards on paper. */
+@media print {
+  .rg-step-nav { display: none !important; }
+}
