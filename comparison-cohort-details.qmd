@@ -18,31 +18,47 @@ Use this page when you want the reasoning behind the choices in [Comparison coho
 
 ## What "risk set" means, and why the index date decides everything {#risk-set}
 
-**Study start vs. index date.** Study start is the common date the study begins
-to look at data (e.g. 1 January 2010) - the same for everyone. The index date is
-a person's *own* start of follow-up: for an exposed person it is the exposure
-date, and a comparison person is assigned the exposed person's index date. It
-therefore varies from one exposed person to the next, and each comparison person
-is judged on exactly that date. Requiring "at risk" on the index date rather
-than at study start is what stops you including someone who had already died or
-emigrated by the time the exposed person was exposed.
+**Study start and index date.** Study start is the common date on which the
+study begins to look at data, for example 1 January 2010. It is the same for
+everyone. The index date is a person's *own* start of follow-up. For an exposed
+person it is the exposure date. A comparison person is assigned the exposed
+person's index date. The index date therefore varies from one exposed person to
+the next, and each comparison person is judged on exactly that date.
 
-**The risk set** is a term from survival analysis: at each index date it is
-everyone still at risk right then - alive, outcome-free, under observation.
-Comparison persons are sampled from that set. An unexposed person stays in it
-until they themselves become exposed, then leaves it (and can become a case).
-Risk-set sampling captures that movement, because eligibility is judged on
-the index date rather than once and for all.
+Require "at risk" on the index date, not at study start. This stops you
+including someone who had already died or emigrated by the time the exposed
+person was exposed.
+
+**The risk set** is a term from survival analysis. At each index date it is
+everyone who is still at risk right then: alive, outcome-free and under
+observation. Comparison persons are sampled from that set. An unexposed person
+stays in the risk set until they themselves become exposed. Then they leave it,
+and they can become a case. Risk-set sampling captures that movement, because
+eligibility is judged on the index date and not once and for all.
 
 ![Risk-set sampling: on the case's index date (dashed line) comparison persons are sampled from those still at risk. A person who later becomes exposed can be a comparison person until their own exposure (crossover) and is then censored; someone who died or emigrated before index is not at risk.](images/risk_set_example.svg){fig-alt="Timeline with six people. A vertical dashed line marks the case's index date. People whose lifeline crosses the index date and are still alive form the risk set and can be sampled as comparison persons. One person later becomes exposed (crossover) and is then censored; another died or emigrated before index and is not at risk." width="100%"}
 
 ## Which variables to match on, and how many comparison persons per exposed {#matching-variables}
 
-Match only on what you want to adjust for by design (typically sex, age, calendar time). Avoid over-matching (matching on a mediator or on a consequence of the exposure itself). At best it just costs precision; at worst you risk introducing bias.
+Match only on what you want to adjust for by design, typically sex, age and
+calendar time. Avoid over-matching, which means matching on a mediator or on a
+consequence of the exposure itself. At best it costs precision. At worst it
+introduces bias.
 
-Ratio (e.g. 1:5): more comparison persons give more precision, but with diminishing returns - each extra comparison person raises precision less and less, so at some point the gain is not worth the extra data. A large ratio + a narrow pool can also deplete the pool, so some exposed get fewer than the ratio. Measure and report how many (see [Step 4](comparison-cohort.qmd#step-4---assemble-validate-and-save)).
+Ratio, for example 1:5: more comparison persons give more precision, but with
+diminishing returns. Each extra comparison person raises precision less than the
+one before, so at some point the gain is not worth the extra data. A large ratio
+and a narrow pool can also deplete the pool, so that some exposed people get
+fewer comparison persons than the ratio. Measure and report how many (see [Step
+4](comparison-cohort.qmd#step-4---assemble-validate-and-save)).
 
-**How many per exposed/case?** Precision rises with the ratio, but the gain flattens after a few comparison persons per exposed. For matched case-control studies, [Ury 1975](https://doi.org/10.2307/2529548) gives the efficiency of k1 controls per case relative to k2 as k1(k2 + 1)/k2(k1 + 1). Against an unlimited number of controls that is k/(k + 1): 80% with 4 controls, 83% with 5 and 91% with 10. Choose a higher ratio if the outcome is rare or the pool is plentiful.
+**How many per exposed person or case?** Precision rises with the ratio, but the
+gain flattens after a few comparison persons per exposed. For matched
+case-control studies, [Ury 1975](https://doi.org/10.2307/2529548) gives the
+efficiency of k1 controls per case relative to k2 as k1(k2 + 1)/k2(k1 + 1).
+Against an unlimited number of controls that is k/(k + 1): 80% with 4 controls,
+83% with 5 and 91% with 10. Choose a higher ratio if the outcome is rare or the
+pool is plentiful.
 
 For a thorough review of sampling strategies for comparison cohorts, see
 [Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456), *Clinical Epidemiology*.
@@ -54,27 +70,31 @@ more than once. The choice affects both the matching and the analysis
 afterwards, so decide it before you match.
 
 - **Default: sample with replacement (risk-set sampling).** A person can be
-  matched to several exposed (and themselves become exposed/a case later). In
-  [Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456),
-  sampling with replacement did not bias the comparators' outcome risk, whereas
-  5:1 sampling without replacement biased it in older, high-risk cohorts,
-  and chronological sampling without replacement failed to fill the matching
-  ratio. `exposureMatch()` and the [manual loop](comparison-cohort-manual-loop.qmd) both sample with
-  replacement by default.
-- **Without replacement** (each person used at most once) is not recommended
-  even when the pool is large. If you have a specific reason to use it, the
-  manual loop has a `WITHOUT_REPLACEMENT` switch - then check the match rate in
-  [Step 4](comparison-cohort.qmd#step-4---assemble-validate-and-save), and expect bias in older or high-risk cohorts.
+  matched to several exposed people, and can themselves become exposed or a case
+  later. In [Heide-Jørgensen et al.
+  2018](https://doi.org/10.2147/CLEP.S164456), sampling with replacement did not
+  bias the comparators' outcome risk. Sampling 5:1 without replacement did bias
+  it in older, high-risk cohorts. Chronological sampling without replacement
+  failed to fill the matching ratio. `exposureMatch()` and the [manual
+  loop](comparison-cohort-manual-loop.qmd) both sample with replacement by
+  default.
+- **Without replacement** means that each person is used at most once. It is not
+  recommended, even when the pool is large. If you have a specific reason to use
+  it, the manual loop has a `WITHOUT_REPLACEMENT` switch. Then check the match
+  rate in [Step
+  4](comparison-cohort.qmd#step-4---assemble-validate-and-save), and expect bias
+  in older or high-risk cohorts.
 
 ::: {.callout-important}
 **With replacement, use clustered standard errors in the analysis.** Standard
-models assume each row is an independent observation. When the same person
-appears several times (reuse or crossover), that does not hold: the rows are
+models assume that each row is an independent observation. When the same person
+appears several times (reuse or crossover), this does not hold. The rows are
 correlated, and the model treats them as more independent information than they
-are. The result is confidence intervals that are too narrow (and p-values too
-small). The fix is clustered (robust) standard errors: you tell the model which
-rows belong to the same person (clustering on person id), so the uncertainty is
-computed correctly, or you use a model that handles it. It is expanded in [Robust (clustered) standard
+are. The result is confidence intervals that are too narrow and p-values that
+are too small. The fix is clustered (robust) standard errors. You tell the model
+which rows belong to the same person (clustering on person id), so that the
+uncertainty is computed correctly. Or you use a model that handles it. It is
+expanded in [Robust (clustered) standard
 errors](regression.qmd#clustered-standard-errors).
 :::
 
@@ -86,61 +106,75 @@ errors](regression.qmd#clustered-standard-errors).
   | `Epi::ccwc()`              | nested case-control sampling                               | risk-set sampling, see [Case-control](case-control.qmd)   |
   | manual loop                | full control                                               | with replacement by default (`WITHOUT_REPLACEMENT` switch)    |
 
-That a control can be used for several cases is what replacement means (the
-control is "returned to the pool" and can be drawn again for another case).
-`heaven::exposureMatch()` has no argument to turn it off; the function does
-risk-set matching, where a not-yet-exposed person can be chosen as a control,
-and a future case can be a control until their own exposure (governed by
-`end.followup`). Confirm the actual behaviour with `heaven::matchReport()`,
-which shows how often each control is used (and thus whether there really is
-replacement). Also confirm package names and arguments on your own project.
+Replacement means that a control can be used for several cases. The control is
+"returned to the pool" and can be drawn again for another case.
+`heaven::exposureMatch()` has no argument to turn replacement off. The function
+does risk-set matching. In it, a not-yet-exposed person can be chosen as a
+control, and a future case can be a control until their own exposure (governed
+by `end.followup`). Confirm the actual behaviour with `heaven::matchReport()`.
+It shows how often each control is used, and so whether there really is
+replacement. Also confirm package names and arguments on your own project.
 
 ## Reading the exposureMatch() call {#exposurematch-call}
 
 The call is in [Route A](comparison-cohort.qmd#route-a).
 
-**Argument vs. value.** In a function call, the argument's name is on the
-left of `=` (fixed, defined by the function, cannot be changed), and the
-value you give it is on the right (usually the name of one of your columns,
-in quotes). E.g. `event = "event"`: the argument is called `event`, and we set
-it to our column `"event"`. Note the difference between `transmute(event = 1L)`
-(here we *create* a column called `event`) and `exposureMatch(event = "event")`
-(here we *point* the function's argument at that column). The arguments here:
-`ptid` = row id (here one per person and residence spell), `event` = 0/1 indicator, `terms` = matching variables (must
-be factor/character; categorize e.g. age), `data` = the dataset, `n.controls` =
-controls per case, `case.index` = the case's index date, `end.followup`,
-`date.terms` (here the entry date) and `seed`. What an argument is, is explained in the [Function
+**Argument and value.** In a function call, the name of the argument is on the
+left of `=`. It is defined by the function and cannot be changed. The value you
+give it is on the right, usually the name of one of your columns in quotes. For
+example, in `event = "event"` the argument is called `event`, and we set it to
+our column `"event"`. Note the difference between `transmute(event = 1L)` and
+`exposureMatch(event = "event")`. The first *creates* a column called `event`.
+The second *points* the function's argument at that column.
+
+The arguments here are:
+
+- `ptid`: the row id, here one per person and residence spell.
+- `event`: the 0/1 indicator.
+- `terms`: the matching variables. They must be factor or character, so
+  categorise, for example, age.
+- `data`: the dataset.
+- `n.controls`: the number of controls per case.
+- `case.index`: the case's index date.
+- `end.followup`.
+- `date.terms`: here the entry date.
+- `seed`.
+
+What an argument is, is explained in the [Function
 guide](function-guide.qmd).
 
-**See a function's arguments and help in R:** type `?exposureMatch` or
-`help(exposureMatch)`, use `args(exposureMatch)` for a quick list, or place the
-cursor in the function name and press `F1` in RStudio. For CRAN (the Comprehensive R Archive Network, where R packages are published) packages (e.g.
-[`MatchIt`](https://cran.r-project.org/package=MatchIt),
-[`Epi`](https://cran.r-project.org/package=Epi)) there is also an online page
-with vignettes. `heaven` is on GitHub
-([tagteam/heaven](https://github.com/tagteam/heaven)) - confirm availability and
-arguments on your own project (argument names have varied between versions). The
-design choice behind matching is in [Plan your
+**See a function's arguments and help in R.** Type `?exposureMatch` or
+`help(exposureMatch)`. Use `args(exposureMatch)` for a quick list. Or place the
+cursor in the function name and press `F1` in RStudio. CRAN is the Comprehensive
+R Archive Network, where R packages are published. Packages on CRAN, such as
+[`MatchIt`](https://cran.r-project.org/package=MatchIt) and
+[`Epi`](https://cran.r-project.org/package=Epi), also have an online page with
+vignettes. `heaven` is on GitHub
+([tagteam/heaven](https://github.com/tagteam/heaven)). Confirm availability and
+arguments on your own project, because argument names have varied between
+versions. The design choice behind matching is in [Plan your
 study](plan-your-study.qmd#comparator-cohort).
 
 ## Why one row per residence spell {#residence-spells}
 
-`exposureMatch()` gives each row one
-`end_fu`, i.e. a single continuous risk interval. With one row per person, someone
-who emigrates in 2008 and moves back in 2010 would leave the risk set in 2008 and
-never re-enter. With one row per spell they are at risk until 2008 and again once
-they meet the 5-year residence requirement after their return (from 2015), which
-is the same rule `eligibility_at_index()` applies to the exposed and Route B
-applies on each index date. Each row also ends at death, so nobody can be drawn
-for an index date after they died or emigrated, including people who become
-exposed later. The limits of the residence rule are described in [Build your
-study population: the source population](build-study-population.qmd#step-1).
+`exposureMatch()` gives each row one `end_fu`, which is a single continuous risk
+interval. With one row per person, someone who emigrates in 2008 and moves back
+in 2010 would leave the risk set in 2008 and never re-enter. With one row per
+residence spell, that person is at risk until 2008. They are at risk again once
+they meet the 5-year residence requirement after their return, from 2015. This
+is the same rule that `eligibility_at_index()` applies to the exposed and that
+Route B applies on each index date.
+
+Each row also ends at death. Nobody can be drawn for an index date after they
+died or emigrated, including people who become exposed later. The limits of the
+residence rule are described in [Build your study population: the source
+population](build-study-population.qmd#step-1).
 
 ## Checklist before you trust the matched cohort {#checklist}
 
 Every one of these is something you cannot repair after the fact:
 
-- **At risk ON the assigned index date** (not just at study start) - otherwise immortal time bias.
+- **At risk ON the assigned index date**, not just at study start. Otherwise you get immortal time bias.
 - **Exclusion BEFORE sampling and on both groups** (exposed + pool).
 - **Exposure-free ON index, not "never exposed":** do not exclude everyone ever exposed (crossover).
 - **Exclude prevalent outcome** in both groups, each relative to its own index date.
@@ -148,5 +182,5 @@ Every one of these is something you cannot repair after the fact:
 - **Compute age ONCE** (`/365.25`) and reuse the variable, so matching age and Table 1 agree.
 - **One row per person:** deduplicate (duplicate person-year rows produce duplicate matches).
 - **Avoid over-matching:** match only on confounders.
-- **With replacement** (or crossover) → clustered standard errors in the analysis.
-- **Several comparison cohorts** can share individuals - analyze each separately, do not pool them.
+- **With replacement** (or crossover): use clustered standard errors in the analysis.
+- **Several comparison cohorts** can share individuals. Analyse each separately, and do not pool them.
