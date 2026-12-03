@@ -2,32 +2,32 @@
 
 [All of UDDA on one page](registers/udda.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `hfaudd` | character | code | Highest completed education |
-| `udd` | character | code | Education code |
-| `hf_vfra` | date | date | Date the education was completed |
-| `year` | integer | date | Register year |
+| **`pnr`** | Personal identifier | character | join key |
+| `hfaudd` | Highest completed education | character | code |
+| `udd` | Education code | character | code |
+| `hf_vfra` | Date the education was completed | date | date |
+| `year` | Register year | integer | date |
 
 <details>
 <summary>All other columns (13)</summary>
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `hf_kilde` | character | code | Source of the education record |  |
-| `hfinstnr` | character | code | Institution that awarded the education |  |
-| `almaudd` | character | code | Highest completed general education |  |
-| `erhaudd` | character | code | Highest completed vocational education |  |
-| `alm_vfra` | date | date | Date the general education was obtained |  |
-| `erh_vfra` | date | date | Date the vocational education was obtained |  |
-| `ig_vfra` | date | date | Start date of the ongoing education |  |
-| `alminstnr` | character | code | Institution, general education |  |
-| `erhinstnr` | character | code | Institution, vocational education |  |
-| `iginstnr` | character | code | Institution, ongoing education |  |
-| `cprtjek` | character | code | CPR check | 2005 to 2025 |
-| `cprtype` | character | code | CPR type | 2005 to 2025 |
-| `version` | character | code | Module data version | 2005 to 2025 |
+| `hf_kilde` | Source of the education record | character | code |  |
+| `hfinstnr` | Institution that awarded the education | character | code |  |
+| `almaudd` | Highest completed general education | character | code |  |
+| `erhaudd` | Highest completed vocational education | character | code |  |
+| `alm_vfra` | Date the general education was obtained | date | date |  |
+| `erh_vfra` | Date the vocational education was obtained | date | date |  |
+| `ig_vfra` | Start date of the ongoing education | date | date |  |
+| `alminstnr` | Institution, general education | character | code |  |
+| `erhinstnr` | Institution, vocational education | character | code |  |
+| `iginstnr` | Institution, ongoing education | character | code |  |
+| `cprtjek` | CPR check | character | code | 2005 to 2025 |
+| `cprtype` | CPR type | character | code | 2005 to 2025 |
+| `version` | Module data version | character | code | 2005 to 2025 |
 
 - **`hf_kilde`:** DST ranks the sources by how trustworthy they are, and a higher-priority source always wins, whatever education level it reports. Priority 1: adult education (1), the membership register of IDA, the Danish engineers' union (5), the Danish Health Authority's authorisation register (8), the agency for recognising foreign qualifications (11), Greenland (12), the Danish Maritime Authority (13), PhD (14) and Elev3 (15). Priority 2: the 1970 census (2) and immigrants' own answers about education brought from abroad (3, 17). Priority 3: the education that gave access to further study (19). Priority 4: immigrants' education imputed by DST (9, 18). SEPLINE (Clinical Epidemiology) treats 9, 10 and 18 as imputed and groups them as missing in individual-level analyses; all three are immigrants' education imputed by DST. The value set also has two retired imputed codes from the old pupil registers, 7 (Elev1) and 16 (Elev3), which SEPLINE does not mention.
 - **`hfinstnr`:** The guide previously referred to this column as `INSTNR`. DST's list has no INSTNR; the institution columns are HFINSTNR, ALMINSTNR, ERHINSTNR and IGINSTNR, one per kind of education.
@@ -47,9 +47,12 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `hfaudd` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disced15-audd) |
+<details class="rg-sys">
+<summary><code>hfaudd</code> DISCED-15 AUDD (completed education), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disced15-audd)
+
+</details>
 
 - **`hfaudd`:** This is an identifier, not a scale. The level (short, medium, long) has to be looked up in a separate table, and cannot be read off the digits: 4112 is an electrician, and taking the first two digits as a level code makes it a long higher education. DST documents the ongoing-education codes separately as DISCED-15 UDD.
 

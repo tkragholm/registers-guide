@@ -1,15 +1,15 @@
 <!-- Generated from schema/registers/mfranaes.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`FK_MFR`** | character | join key |  |
+| **`FK_MFR`** |  | character | join key |
 
 <details>
 <summary>All other columns (1)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `SKSKODE` | character | code |  |
+| `SKSKODE` |  | character | code |
 
 - **`SKSKODE`:** No `code_system` attached: an open SKS code space restricted (by the register's own name and its correspondence to mfr.yaml's markoer_anaestesi_til_operation) to codes relevant to anaesthesia for an operation, but the exact restriction is not documented by DST - same reasoning as mfr_nyfoedte.yaml's Kejsersnit column.
 

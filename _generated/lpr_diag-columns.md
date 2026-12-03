@@ -2,22 +2,22 @@
 
 [All of LPR_DIAG on one page](registers/lpr_diag.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |  |
-| `c_diag` | character | code | Diagnosis code |  |
-| `c_diagtype` | character | code | Diagnosis type |  |
-| `c_tildiag` | character | code | Supplementary diagnosis | 1995 to 2019 |
-| `year` | integer | date | Register year |  |
+| **`recnum`** | Contact identifier | character | join key |  |
+| `c_diag` | Diagnosis code | character | code |  |
+| `c_diagtype` | Diagnosis type | character | code |  |
+| `c_tildiag` | Supplementary diagnosis | character | code | 1995 to 2019 |
+| `year` | Register year | integer | date |  |
 
 <details>
 <summary>All other columns (3)</summary>
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `c_diagmod` | character | code | Diagnosis modification | 1977 to 1994 |
-| `leverancedato` | date | date | Delivery date |  |
-| `version` | character | code | Version |  |
+| `c_diagmod` | Diagnosis modification | character | code | 1977 to 1994 |
+| `leverancedato` | Delivery date | date | date |  |
+| `version` | Version | character | code |  |
 
 - **`c_diagmod`:** Modifier for the ICD-8 era, for example 'obs. pro.' or 'ej befundet' (not found). A diagnosis with such a modifier was suspected and not confirmed, so check this column before counting pre-1994 diagnoses as cases.
 
@@ -34,12 +34,79 @@
 <details>
 <summary>Value sets for the coded columns (4)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `icd10_sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
-| `diagtype` | `A` Aktionsdiagnose, `B` Bidiagnose, `G` Grundmorbus, naar forskellig fra aktionsdiagnose, `H` Henvisningsdiagnose, `M` Midlertidig diagnose, kun for aabne somatisk ambulante besoeg, `C` Komplikation |
-| `c_diagmod` | `0` Ingen modifikation, `1` Obs. pro., `2` Ej befundet, `3` Sequelae, `4` Antea, `5` Recidivans, `6` Traktatus, `7` Operatus |
-| `icd8` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer) |
+<details class="rg-sys">
+<summary><code>icd10_sks</code> ICD-10, Danish SKS form (D-prefixed), not listed</summary>
+
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>diagtype</code> Diagnosetype (LPR2 c_diagtype), 6 codes</summary>
+
+::: {.rg-values}
+
+`A`
+:   Aktionsdiagnose
+
+`B`
+:   Bidiagnose
+
+`G`
+:   Grundmorbus, naar forskellig fra aktionsdiagnose
+
+`H`
+:   Henvisningsdiagnose
+
+`M`
+:   Midlertidig diagnose, kun for aabne somatisk ambulante besoeg
+
+`C`
+:   Komplikation
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_diagmod</code> Diagnosemodifikator (LPR2 c_diagmod), 8 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Ingen modifikation
+
+`1`
+:   Obs. pro.
+
+`2`
+:   Ej befundet
+
+`3`
+:   Sequelae
+
+`4`
+:   Antea
+
+`5`
+:   Recidivans
+
+`6`
+:   Traktatus
+
+`7`
+:   Operatus
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>icd8</code> ICD-8, not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer)
+
+</details>
 
 - **`icd10_sks`:** The D prefix is a Danish addition, not part of the WHO code. Matching WHO codes directly against LPR without allowing for it returns nothing. Do not carry the habit across to the cause-of-death registers: they hold the plain code, so stripping a D there removes the first real character instead.
 - **`diagtype`:** The guide long described this as an A/B/G column. There are six codes, and three of them stop: **G runs 1995-2003 only**, M 1998-2013 and C 2002-2013. A and B run the whole period, H from 1995. So a comorbidity definition built on G silently covers nine years and nothing else, and filtering to A/B/G drops referral diagnoses entirely. Which types to keep is a case definition, not a technicality: outcomes usually use A and B. Carry the type column into the extract so the definition can be varied later.

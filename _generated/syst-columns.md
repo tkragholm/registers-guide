@@ -2,22 +2,22 @@
 
 [All of SYST on one page](registers/syst.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `spec4` | character | code | Specialty, 4-digit |
-| `sumydl` | numeric | value | Sum of number of services |
-| `sumbru` | numeric | value | Sum of gross fees |
+| **`pnr`** | Personal identifier | character | join key |
+| `spec4` | Specialty, 4-digit | character | code |
+| `sumydl` | Sum of number of services | numeric | value |
+| `sumbru` | Sum of gross fees | numeric | value |
 
 <details>
 <summary>All other columns (4)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `kontakt` | numeric | value | Contact |
-| `sikgrup` | character | code | Insurance group |
-| `barnmak` | character | code | Child marker |
-| `kommune` | character | code | Municipality of residence |
+| `kontakt` | Contact | numeric | value |
+| `sikgrup` | Insurance group | character | code |
+| `barnmak` | Child marker | character | code |
+| `kommune` | Municipality of residence | character | code |
 
 - **`barnmak`:** Until 1 January 1996, services to a child under 16 were reported under the parent's CPR-number (Sahl Andersen et al. 2011, Scand J Public Health 39(Suppl 7):34-37). See the same column in SYSI.
 - **`kommune`:** All years are before the 2007 municipal reform, so these are the old municipality codes. The same number can mean a different municipality after 2007.
@@ -35,9 +35,12 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
+<details class="rg-sys">
+<summary><code>kom</code> Kommunekode (municipality code), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom)
+
+</details>
 
 - **`kom`:** These codes are valid from 1 January 2007. A study reaching further back needs the pre-reform classification, where the same number can mean a different municipality - confirmed for two reused codes against a current-only DST source: 707 is Norddjurs today, not its pre-2007 meaning, and likewise 849 is Jammerbugt. `lookup:` below covers only this post-2007 set (99 entries), not the full 278-code `values_from` file. Christiansø (411) is included in `lookup:` even though it is not a municipality (see description above): it is a real value a `kom` column can hold, and DST's own current-only classification lists it as its own area code alongside the 98 municipalities. Excluding it would just move the "unhandled code" problem this fix is meant to solve onto that one value.
 

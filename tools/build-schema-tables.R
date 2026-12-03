@@ -53,6 +53,37 @@ code_values <- function(cs) {
   }, character(1)), collapse = ", ")
 }
 
+# Text that goes into markdown as it is: no emphasis, links or HTML.
+md_plain <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  x <- gsub(">", "&gt;", x, fixed = TRUE)
+  gsub("([\\\\`*_\\[\\]#|])", "\\\\\\1", x)
+}
+
+# One code system as a fold: a summary with the system and its count, then one
+# code and its meaning per entry. Plain HTML, no script. A system that is not
+# listed (too long, or not yet sourced) says so in the fold instead.
+code_system_list <- function(cid, cs) {
+  title <- paste0("<code>", cid, "</code> ", html_text(cs$name %||% ""))
+  lk <- cs$lookup
+  if (identical(cs$enumerated, FALSE) || is.null(lk) || identical(lk, "unknown")) {
+    return(c("<details class=\"rg-sys\">",
+             paste0("<summary>", title, ", not listed</summary>"), "",
+             code_values(cs), "", "</details>", ""))
+  }
+  n <- length(lk)
+  entries <- unlist(lapply(names(lk), function(k) {
+    lab <- lk[[k]]$da
+    c(paste0("`", k, "`"), paste0(":   ", if (is.null(lab)) "\\ " else md_plain(lab)), "")
+  }))
+  c("<details class=\"rg-sys\">",
+    paste0("<summary>", title, ", ", n, if (n == 1) " code" else " codes", "</summary>"), "",
+    "::: {.rg-values}", "", entries, ":::", "", "</details>", "")
+}
+
+html_text <- function(x) gsub(">", "&gt;", gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE), fixed = TRUE)
+
 # What one row is, in words. NULL for `unknown`.
 grain_text <- function(r) {
   switch(r$one_row_per %||% "unknown",
@@ -111,9 +142,9 @@ register_body <- function(id, schema, with_joins = TRUE, page_link = FALSE) {
   # 1. the columns
   cols <- data.frame(
     Column = vapply(reg$columns, col_name, character(1)),
+    Label  = vapply(reg$columns, function(x) x$label$en %||% x$label$da %||% "", character(1)),
     Type   = vapply(reg$columns, function(x) x$type %||% "", character(1)),
     Role   = vapply(reg$columns, function(x) gsub("_", " ", x$role %||% ""), character(1)),
-    Label  = vapply(reg$columns, function(x) x$label$en %||% x$label$da %||% "", character(1)),
     stringsAsFactors = FALSE
   )
   # A column can start or stop inside the register's own lifetime. Show the years
@@ -206,16 +237,10 @@ register_body <- function(id, schema, with_joins = TRUE, page_link = FALSE) {
     lapply(reg$columns, function(x) x$previous_code_system$id)
   )))
   if (length(used)) {
-    tbl <- data.frame(
-      `Code system` = paste0("`", unlist(used), "`"),
-      Values = vapply(unlist(used), function(cid) code_values(schema$code_systems[[cid]]),
-                      character(1)),
-      check.names = FALSE, stringsAsFactors = FALSE
-    )
     out <- c(out,
              "<details>",
              paste0("<summary>Value sets for the coded columns (", length(used), ")</summary>"),
-             "", md_table(tbl), "")
+             "", unlist(lapply(unlist(used), function(cid) code_system_list(cid, schema$code_systems[[cid]]))))
     # A code system can carry a caveat a reader needs: which period a code set
     # is valid for, or a neighbouring system it is easily confused with.
     cs_notes <- Filter(Negate(is.null),

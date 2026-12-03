@@ -2,23 +2,23 @@
 
 [All of T_PSYK_SKSOPR on one page](registers/t_psyk_sksopr.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
-| `c_opr` | character | code | Procedure code |
+| **`recnum`** | Contact identifier | character | join key |
+| `c_opr` | Procedure code | character | code |
 
 <details>
 <summary>All other columns (7)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_oafd` | character | code | Performing department |
-| `c_oprart` | character | code | Procedure code type |
-| `c_osgh` | character | code | Performing hospital |
-| `c_tilopr` | character | code | Supplementary procedure code |
-| `d_odto` | date | date | Procedure date |
-| `v_ominut` | numeric | value | Procedure time, minutes |
-| `v_otime` | numeric | value | Procedure time, hour |
+| `c_oafd` | Performing department | character | code |
+| `c_oprart` | Procedure code type | character | code |
+| `c_osgh` | Performing hospital | character | code |
+| `c_tilopr` | Supplementary procedure code | character | code |
+| `d_odto` | Procedure date | date | date |
+| `v_ominut` | Procedure time, minutes | numeric | value |
+| `v_otime` | Procedure time, hour | numeric | value |
 
 - **`c_oprart`:** '+' marks a supplementary code held in c_tilopr, the same add-on mechanism as lpr_diag.yaml's diagnosis add-on codes.
 
@@ -33,9 +33,12 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
+<details class="rg-sys">
+<summary><code>sks</code> SKS procedure codes, not listed</summary>
+
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
+
+</details>
 
 - **`sks`:** The codes are hierarchical, so a prefix match selects a whole branch. That also makes it easy to select more than you meant: check how many characters your intended group actually needs before filtering with starts_with().
 

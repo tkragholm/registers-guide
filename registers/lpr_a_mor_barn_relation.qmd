@@ -43,7 +43,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -57,36 +57,36 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`DW_EK_MOR_BARN_RELATION`** | character | join key | Mother-child relation identifier |
-| **`PNR_BARN`** | character | join key | Child's personal identification number |
-| **`PNR_MOR`** | character | join key | Mother's personal identification number |
+| **`DW_EK_MOR_BARN_RELATION`** | Mother-child relation identifier | character | join key |
+| **`PNR_BARN`** | Child's personal identification number | character | join key |
+| **`PNR_MOR`** | Mother's personal identification number | character | join key |
 
 :::
 
 <details>
 <summary>All other columns (13)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `DW_EK_BORGER_BARN` | character | code | Child's citizen identifier |
-| `DW_EK_BORGER_MOR` | character | code | Mother's citizen identifier |
-| `BORGER_KOEN_BARN` | character | code | Child's sex code |
-| **`DW_EK_FORLOEB_BARN`** | character | join key | Child's course identifier |
-| **`DW_EK_FORLOEB_MOR`** | character | join key | Mother's course identifier |
-| `FORL_LABEL_BARN` | character | code | Child's course label code |
-| `FORL_LABEL_BARN_TEKST` | character | derived | Child's course label, text |
-| `FORL_LABEL_MOR` | character | code | Mother's course label code |
-| `FORL_LABEL_MOR_TEKST` | character | derived | Mother's course label, text |
-| `FORL_REF_TYPE_BARN` | character | code | Child's course reference type code |
-| `FORL_REF_TYPE_BARN_TEKST` | character | derived | Child's course reference type, text |
-| `CPRTJEK` | character | code | CPR check code |
-| `CPRTYPE` | character | code | CPR type code |
+| `DW_EK_BORGER_BARN` | Child's citizen identifier | character | code |
+| `DW_EK_BORGER_MOR` | Mother's citizen identifier | character | code |
+| `BORGER_KOEN_BARN` | Child's sex code | character | code |
+| **`DW_EK_FORLOEB_BARN`** | Child's course identifier | character | join key |
+| **`DW_EK_FORLOEB_MOR`** | Mother's course identifier | character | join key |
+| `FORL_LABEL_BARN` | Child's course label code | character | code |
+| `FORL_LABEL_BARN_TEKST` | Child's course label, text | character | derived |
+| `FORL_LABEL_MOR` | Mother's course label code | character | code |
+| `FORL_LABEL_MOR_TEKST` | Mother's course label, text | character | derived |
+| `FORL_REF_TYPE_BARN` | Child's course reference type code | character | code |
+| `FORL_REF_TYPE_BARN_TEKST` | Child's course reference type, text | character | derived |
+| `CPRTJEK` | CPR check code | character | code |
+| `CPRTYPE` | CPR type code | character | code |
 
 :::
 

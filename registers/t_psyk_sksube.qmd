@@ -47,7 +47,7 @@ This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -59,29 +59,29 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
-| `c_opr` | character | code | Procedure code |
+| **`recnum`** | Contact identifier | character | join key |
+| `c_opr` | Procedure code | character | code |
 
 :::
 
 <details>
 <summary>All other columns (7)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_oafd` | character | code | Performing department |
-| `c_oprart` | character | code | Procedure code type |
-| `c_osgh` | character | code | Performing hospital |
-| `c_tilopr` | character | code | Supplementary procedure code |
-| `d_odto` | date | date | Procedure date |
-| `v_ominut` | numeric | value | Procedure time, minutes |
-| `v_otime` | numeric | value | Procedure time, hour |
+| `c_oafd` | Performing department | character | code |
+| `c_oprart` | Procedure code type | character | code |
+| `c_osgh` | Performing hospital | character | code |
+| `c_tilopr` | Supplementary procedure code | character | code |
+| `d_odto` | Procedure date | date | date |
+| `v_ominut` | Procedure time, minutes | numeric | value |
+| `v_otime` | Procedure time, hour | numeric | value |
 
 :::
 
@@ -92,13 +92,12 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>sks</code> SKS procedure codes, not listed</summary>
 
-| Code system | Values |
-| --- | --- |
-| `sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
 
-:::
+</details>
 
 - **`sks`:** The codes are hierarchical, so a prefix match selects a whole branch. That also makes it easy to select more than you meant: check how many characters your intended group actually needs before filtering with starts_with().
 

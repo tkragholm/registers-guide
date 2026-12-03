@@ -2,47 +2,47 @@
 
 [All of SMR on one page](registers/smr.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `k_adm_id` | character | identifier | Administration identifier |
-| `k_region_id` | character | code | Reporting region |
-| `d_adm` | datetime | date | Administration time |
-| **`v_cpr`** | character | join key | Personal identifier |
-| `v_adm_dosis` | numeric | value | Dose given or dispensed |
-| `c_atc` | character | code | ATC code |
-| `c_slettet` | integer | code | Deleted |
+| `k_adm_id` | Administration identifier | character | identifier |
+| `k_region_id` | Reporting region | character | code |
+| `d_adm` | Administration time | datetime | date |
+| **`v_cpr`** | Personal identifier | character | join key |
+| `v_adm_dosis` | Dose given or dispensed | numeric | value |
+| `c_atc` | ATC code | character | code |
+| `c_slettet` | Deleted | integer | code |
 
 <details>
 <summary>All other columns (26)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `k_ord_id` | character | identifier | Order identifier |
-| `c_sor` | character | code | Administering unit (SOR code) |
-| `c_bruger_id` | character | identifier | Prescriber identifier |
-| `d_ord_start` | datetime | date | Order start |
-| `d_ord_slut` | datetime | date | Order end |
-| `c_ord_type` | character | code | Order type |
-| `c_indikation_kode` | character | code | Indication code |
-| `v_indikation` | character | value | Indication text |
-| `c_adm_vej` | character | code | Route of administration |
-| `c_adm_type` | character | code | Given or dispensed |
-| `c_kontakt_id` | character | identifier | LPR3 contact identifier |
-| `c_forloeb_id` | character | identifier | LPR3 course identifier |
-| `k_delelement_id` | character | identifier | Component identifier |
-| `v_adm_dosis_enhed` | character | code | Dose unit |
-| `c_varenummer` | character | code | Package number |
-| `v_drugid` | character | code | Drug identifier |
-| `v_laegemiddelnavn` | character | value | Drug name |
-| `v_laegemiddelform` | character | value | Pharmaceutical form |
-| `v_styrke_num` | numeric | value | Strength |
-| `v_styrke_enhed` | character | code | Strength unit |
-| `v_pakningsstoerrelse_num` | numeric | value | Package size |
-| `v_pakningsstoerrelse_enhed` | character | code | Package size unit |
-| `v_omkostning_srip` | numeric | value | Package purchase price |
-| `d_omkostning_srip` | datetime | date | Price date |
-| `d_aendret` | datetime | date | Changed |
-| `d_oprettet` | datetime | date | Created |
+| `k_ord_id` | Order identifier | character | identifier |
+| `c_sor` | Administering unit (SOR code) | character | code |
+| `c_bruger_id` | Prescriber identifier | character | identifier |
+| `d_ord_start` | Order start | datetime | date |
+| `d_ord_slut` | Order end | datetime | date |
+| `c_ord_type` | Order type | character | code |
+| `c_indikation_kode` | Indication code | character | code |
+| `v_indikation` | Indication text | character | value |
+| `c_adm_vej` | Route of administration | character | code |
+| `c_adm_type` | Given or dispensed | character | code |
+| `c_kontakt_id` | LPR3 contact identifier | character | identifier |
+| `c_forloeb_id` | LPR3 course identifier | character | identifier |
+| `k_delelement_id` | Component identifier | character | identifier |
+| `v_adm_dosis_enhed` | Dose unit | character | code |
+| `c_varenummer` | Package number | character | code |
+| `v_drugid` | Drug identifier | character | code |
+| `v_laegemiddelnavn` | Drug name | character | value |
+| `v_laegemiddelform` | Pharmaceutical form | character | value |
+| `v_styrke_num` | Strength | numeric | value |
+| `v_styrke_enhed` | Strength unit | character | code |
+| `v_pakningsstoerrelse_num` | Package size | numeric | value |
+| `v_pakningsstoerrelse_enhed` | Package size unit | character | code |
+| `v_omkostning_srip` | Package purchase price | numeric | value |
+| `d_omkostning_srip` | Price date | datetime | date |
+| `d_aendret` | Changed | datetime | date |
+| `d_oprettet` | Created | datetime | date |
 
 - **`k_ord_id`:** One order (ordination) covers one or more administrations. New in reporting guide 2.0, so empty for a region still reporting under 1.x.
 - **`c_sor`:** The unit that gave or dispensed the medicine, from the Sundhedsvæsenets Organisationsregister (SOR). Not always the unit responsible for the contact. Missing for Hovedstaden and Sjælland and partly for Nordjylland, which did not use SOR codes until March 2022.
@@ -77,9 +77,12 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `atc` | Not listed here - see [DST's classification](https://atcddd.fhi.no/atc/structure_and_principles/) |
+<details class="rg-sys">
+<summary><code>atc</code> ATC (Anatomical Therapeutic Chemical), not listed</summary>
+
+Not listed here - see [DST's classification](https://atcddd.fhi.no/atc/structure_and_principles/)
+
+</details>
 
 - **`atc`:** As a rule, filter on the full 7-character code rather than on the level columns: `atc2` holds three characters, so a longer pattern matched against it can never match, and it returns nothing at all with no error. The level columns are well suited to grouping, and to filtering when every code you want is the same length as the column.
 

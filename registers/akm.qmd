@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -59,67 +59,67 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col .nowrap-last-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols .nowrap-last-col}
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |  |
-| `socio13` | integer | code | Socioeconomic classification, 2013 version | 1991 to 2024 |
-| `socio02` | integer | code | Socioeconomic classification, 2002 version | 2002 to 2013 |
-| `socio` | integer | code | Socioeconomic classification, 1994-2001 version | 1994 to 2001 |
-| `socio_gl` | integer | code | Socioeconomic classification, 1976-1990 version | 1976 to 1990 |
-| `year` | integer | date | Register year |  |
+| **`pnr`** | Personal identifier | character | join key |  |
+| `socio13` | Socioeconomic classification, 2013 version | integer | code | 1991 to 2024 |
+| `socio02` | Socioeconomic classification, 2002 version | integer | code | 2002 to 2013 |
+| `socio` | Socioeconomic classification, 1994-2001 version | integer | code | 1994 to 2001 |
+| `socio_gl` | Socioeconomic classification, 1976-1990 version | integer | code | 1976 to 1990 |
+| `year` | Register year | integer | date |  |
 
 :::
 
 <details>
 <summary>All other columns (41)</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-last-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols .nowrap-last-col}
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `beskst13` | integer | code | Main source of income | 1991 to 2024 |
-| `disco08_alle_indk_13` | character | code | Occupation code, DISCO-08 | 2010 to 2024 |
-| `nace_db07_13` | character | code | Industry, DB07 | 2007 to 2024 |
-| `alder_ult_ink` | integer | value | Age at 31 December | 1991 to 2024 |
-| `ant_ansat_arbsted` | numeric | value | Number of employees at the main workplace | 2006 to 2013 |
-| `ant_ansat_arbsted_13` | numeric | value | Number of employees at the main workplace, 2013 definition | 2010 to 2024 |
-| `ant_ansat_senr` | numeric | value | Number of employees in the main employment (by SE number) | 1976 to 2005 |
-| `atpsum2` | numeric | value | Employment measure based on ATP contributions | 1976 to 2010 |
-| `beskst` | numeric | code | Employment status, 1980-2001 | 1976 to 2001 |
-| `beskst02` | numeric | code | Employment status, from 2002 | 2002 to 2013 |
-| `branche_77` | character | code | Danish industry code 1977, 1977-1993 | 1980 to 1999 |
-| `brchi` | character | code | Industry code for owner | 1976 to 2002 |
-| `brchl` | character | code | Industry code for employee | 1976 to 1999 |
-| `cprtjek` | character | code | CPR check | 1991 to 2024 |
-| `cprtype` | character | code | CPR type | 1991 to 2024 |
-| `disco08_alle_indk` | character | code | Occupation code (DISCO-08), from 2010 | 2010 to 2013 |
-| `disco08_loen_indk` | character | code | Occupation code (DISCO-08) for main employee job in the year | 2010 to 2024 |
-| `disco08_sel_indk` | character | code | Occupation code (DISCO-08) for self-employment | 2010 to 2024 |
-| `discoalle_indk` | character | code | Occupation code (DISCO), 1991-2009 | 1993 to 2009 |
-| `discoloen_indk` | character | code | Occupation code (DISCO) for main employee job in the year | 1991 to 2009 |
-| `discosel_indk` | character | code | Occupation code (DISCO) for self-employment | 1991 to 2009 |
-| `discotyp` | character | code | Source of the employee's DISCO code | 1991 to 2024 |
-| `disco_alle_indk_13` | character | code | Occupation code (DISCO), 1991-2009, 2013 definition | 1991 to 2009 |
-| `funk_timeant` | numeric | value | Total hours worked in the year | 2008 to 2024 |
-| `nace` | character | code | Industry of main employment, 1992-2007 | 1992 to 2007 |
-| `nacea` | character | code | Industry grouping of the workplace, 1993-2007 | 1992 to 2007 |
-| `nacea_db07` | character | code | Industry grouping of the workplace (DB07), from 2007 | 2007 to 2024 |
-| `nacei` | character | code | Industry code of the business of the self-employed or assisting spouse, 1993-2007 | 1993 to 2007 |
-| `nacei_db07` | character | code | Industry grouping for owner (self-employed or assisting spouse, DB07), from 2007 | 2007 to 2024 |
-| `nace_13` | character | code | Industry of main employment, 1993-2007, 2013 definition | 1993 to 2007 |
-| `nace_db07` | character | code | Industry of main employment (DB07), 2008-2013 | 2007 to 2013 |
-| `nystgr` | character | code | Occupational grouping, 1980-1995 | 1980 to 1999 |
-| `omfang` | character | code | Extent of tax liability | 1991 to 2024 |
-| `senr` | character | code | SE number (business identifier) | 1985 to 2002 |
-| `senri` | character | code | SE number of the business the person owns | 1985 to 2002 |
-| `senrl` | character | code | SE number of the employer | 1985 to 1998 |
-| `typ` | character | code | Job type | 1980 to 1999 |
-| `version` | character | code | Module data version | 1991 to 2024 |
-| `virkf` | numeric | value | Ownership type of the workplace with the highest earnings | 2001 to 2013 |
-| `virkfa` | numeric | value | Ownership type of the workplace with the highest wage income or hours | 2001 to 2024 |
-| `virkf_13` | numeric | value | Ownership type of the workplace with the highest earnings, 2013 definition | 2001 to 2024 |
+| `beskst13` | Main source of income | integer | code | 1991 to 2024 |
+| `disco08_alle_indk_13` | Occupation code, DISCO-08 | character | code | 2010 to 2024 |
+| `nace_db07_13` | Industry, DB07 | character | code | 2007 to 2024 |
+| `alder_ult_ink` | Age at 31 December | integer | value | 1991 to 2024 |
+| `ant_ansat_arbsted` | Number of employees at the main workplace | numeric | value | 2006 to 2013 |
+| `ant_ansat_arbsted_13` | Number of employees at the main workplace, 2013 definition | numeric | value | 2010 to 2024 |
+| `ant_ansat_senr` | Number of employees in the main employment (by SE number) | numeric | value | 1976 to 2005 |
+| `atpsum2` | Employment measure based on ATP contributions | numeric | value | 1976 to 2010 |
+| `beskst` | Employment status, 1980-2001 | numeric | code | 1976 to 2001 |
+| `beskst02` | Employment status, from 2002 | numeric | code | 2002 to 2013 |
+| `branche_77` | Danish industry code 1977, 1977-1993 | character | code | 1980 to 1999 |
+| `brchi` | Industry code for owner | character | code | 1976 to 2002 |
+| `brchl` | Industry code for employee | character | code | 1976 to 1999 |
+| `cprtjek` | CPR check | character | code | 1991 to 2024 |
+| `cprtype` | CPR type | character | code | 1991 to 2024 |
+| `disco08_alle_indk` | Occupation code (DISCO-08), from 2010 | character | code | 2010 to 2013 |
+| `disco08_loen_indk` | Occupation code (DISCO-08) for main employee job in the year | character | code | 2010 to 2024 |
+| `disco08_sel_indk` | Occupation code (DISCO-08) for self-employment | character | code | 2010 to 2024 |
+| `discoalle_indk` | Occupation code (DISCO), 1991-2009 | character | code | 1993 to 2009 |
+| `discoloen_indk` | Occupation code (DISCO) for main employee job in the year | character | code | 1991 to 2009 |
+| `discosel_indk` | Occupation code (DISCO) for self-employment | character | code | 1991 to 2009 |
+| `discotyp` | Source of the employee's DISCO code | character | code | 1991 to 2024 |
+| `disco_alle_indk_13` | Occupation code (DISCO), 1991-2009, 2013 definition | character | code | 1991 to 2009 |
+| `funk_timeant` | Total hours worked in the year | numeric | value | 2008 to 2024 |
+| `nace` | Industry of main employment, 1992-2007 | character | code | 1992 to 2007 |
+| `nacea` | Industry grouping of the workplace, 1993-2007 | character | code | 1992 to 2007 |
+| `nacea_db07` | Industry grouping of the workplace (DB07), from 2007 | character | code | 2007 to 2024 |
+| `nacei` | Industry code of the business of the self-employed or assisting spouse, 1993-2007 | character | code | 1993 to 2007 |
+| `nacei_db07` | Industry grouping for owner (self-employed or assisting spouse, DB07), from 2007 | character | code | 2007 to 2024 |
+| `nace_13` | Industry of main employment, 1993-2007, 2013 definition | character | code | 1993 to 2007 |
+| `nace_db07` | Industry of main employment (DB07), 2008-2013 | character | code | 2007 to 2013 |
+| `nystgr` | Occupational grouping, 1980-1995 | character | code | 1980 to 1999 |
+| `omfang` | Extent of tax liability | character | code | 1991 to 2024 |
+| `senr` | SE number (business identifier) | character | code | 1985 to 2002 |
+| `senri` | SE number of the business the person owns | character | code | 1985 to 2002 |
+| `senrl` | SE number of the employer | character | code | 1985 to 1998 |
+| `typ` | Job type | character | code | 1980 to 1999 |
+| `version` | Module data version | character | code | 1991 to 2024 |
+| `virkf` | Ownership type of the workplace with the highest earnings | numeric | value | 2001 to 2013 |
+| `virkfa` | Ownership type of the workplace with the highest wage income or hours | numeric | value | 2001 to 2024 |
+| `virkf_13` | Ownership type of the workplace with the highest earnings, 2013 definition | numeric | value | 2001 to 2024 |
 
 :::
 
@@ -146,23 +146,305 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (11)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>socio13</code> Socioøkonomisk klassifikation (SOCIO13), 31 codes</summary>
 
-| Code system | Values |
-| --- | --- |
-| `socio13` | `11` Selvstændige, `110` Selvstændige, `111` Selvstændige erhvervsdrivende med 10 eller flere ansatte, `112` Selvstændige erhvervsdrivende med 5-9 ansatte, `113` Selvstændige erhvervsdrivende med 1-4 ansatte, `114` Selvstændige erhvervsdrivende uden ansatte, `12` Medarbejdende ægtefælle, `120` Medarbejdende ægtefælle, `13` Lønmodtagere, `131` Lønmodtagere med ledelsesarbejde, `132` Lønmodtager i arbejde der forudsætter færdigheder på højeste niveau, `133` Lønmodtager i arbejde der forudsætter færdigheder på mellemniveau, `134` Lønmodtager i arbejde der forudsætter færdigheder på grundniveau, `135` Andre lønmodtagere, `139` Lønmodtager uden nærmere angivelse, `21` Arbejdsløs mindst halvdelen af året, `210` Arbejdsløse mindst halvdelen af året, `22` Sygedagpenge, orlov mv., `220` Modtager af sygedagpenge, uddannelsesgodtgørelse, orlovsydelser mv., `31` Uddannelsessøgende, `310` Under uddannelse, inkl. skoleelever på min. 15 år, `32` Pensionist/efterløn, `321` Førtidspensionister, `322` Folkepensionister, `323` Efterlønsmodtagere mv., `33` Kontanthjælp, `330` Kontanthjælpsmodtagere, `41` Andre, `410` Andre, `42` Børn, `420` Børn under 15 år, ultimo året |
-| `beskst02` | `01` Selvstændig, `02` Medarbejdende ægtefælle, `03` Lønmodtager og ejer af virksomhed, `04` Lønmodtager, `05` Lønmodtager med understøttelse, `06` Pensionist og ejer af virksomhed, `07` Pensionist, `08` Øvrige, `09` Efterlønsmodtager, `10` Arbejdsløs mindst halvdelen af året (nettoledighed), `11` Modtager af dagpenge (aktivering og lign., sygdom, barsel og orlov), `12` Kontanthjælpsmodtager, `99` Ikke i AKM |
-| `disco08` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disco08) |
-| `nace_db07` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/db07) |
-| `beskst` | `01` Selvstændig, `02` Medarbejd., `03` Lønmodt. m. virksom., `04` Lønmodtager, `05` Lønmodtager med understøt., `06` Pensionist m. virksom., `07` Pensionist, `08` Øvrige, `99` Ikke i AKM |
-| `branche_77` | Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/BRANCHE-77) |
-| `disco_old` | Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/DISCOALLE-INDK) |
-| `discotyp` | `0` Uoplyst, `1` Stat, `2` Kommune, `3` A-kasse, `4` Privat virksomhed, mindst 10 ansatte, `5` CPR (1991-1999), `6` Foregående år, samme arbejdsgiver og arbejdssted (2004-), `7` Uddannelse igangværende, `8` A-kasse og branchekode, `9` Uddannelse afsluttet + branche, `10` Danmarks Statistiks e-indkomstregister |
-| `nace_old` | Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/NACE) |
-| `nystgr` | Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/NYSTGR) |
-| `omfang` | `0` Børn under 15 år og uden indkomst og formue (1998-2001), `1` Fuldt skattepligtig og har bopæl både primo og ultimo året, `2` Har ikke boet i Danmark hele året, eller er død i løbet af året, `3` Findes i oplysningsseddelregisteret men ikke i slutligningsregisteret (fra 2002), `4` Personer under 15 år uden indkomst, samt personer der ikke er skattepligtige, `5` Er død (bobehandlingskode) og ingen indkomst i slutligningsregisteret, `6` Indkomst usandsynlig for mindst en person i familien, kan ikke rettes konsistent |
+::: {.rg-values}
+
+`11`
+:   Selvstændige
+
+`110`
+:   Selvstændige
+
+`111`
+:   Selvstændige erhvervsdrivende med 10 eller flere ansatte
+
+`112`
+:   Selvstændige erhvervsdrivende med 5-9 ansatte
+
+`113`
+:   Selvstændige erhvervsdrivende med 1-4 ansatte
+
+`114`
+:   Selvstændige erhvervsdrivende uden ansatte
+
+`12`
+:   Medarbejdende ægtefælle
+
+`120`
+:   Medarbejdende ægtefælle
+
+`13`
+:   Lønmodtagere
+
+`131`
+:   Lønmodtagere med ledelsesarbejde
+
+`132`
+:   Lønmodtager i arbejde der forudsætter færdigheder på højeste niveau
+
+`133`
+:   Lønmodtager i arbejde der forudsætter færdigheder på mellemniveau
+
+`134`
+:   Lønmodtager i arbejde der forudsætter færdigheder på grundniveau
+
+`135`
+:   Andre lønmodtagere
+
+`139`
+:   Lønmodtager uden nærmere angivelse
+
+`21`
+:   Arbejdsløs mindst halvdelen af året
+
+`210`
+:   Arbejdsløse mindst halvdelen af året
+
+`22`
+:   Sygedagpenge, orlov mv.
+
+`220`
+:   Modtager af sygedagpenge, uddannelsesgodtgørelse, orlovsydelser mv.
+
+`31`
+:   Uddannelsessøgende
+
+`310`
+:   Under uddannelse, inkl. skoleelever på min. 15 år
+
+`32`
+:   Pensionist/efterløn
+
+`321`
+:   Førtidspensionister
+
+`322`
+:   Folkepensionister
+
+`323`
+:   Efterlønsmodtagere mv.
+
+`33`
+:   Kontanthjælp
+
+`330`
+:   Kontanthjælpsmodtagere
+
+`41`
+:   Andre
+
+`410`
+:   Andre
+
+`42`
+:   Børn
+
+`420`
+:   Børn under 15 år, ultimo året
 
 :::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>beskst02</code> Beskaeftigelsesstatus, 2002 onwards (AKM/Indkomst), 13 codes</summary>
+
+::: {.rg-values}
+
+`01`
+:   Selvstændig
+
+`02`
+:   Medarbejdende ægtefælle
+
+`03`
+:   Lønmodtager og ejer af virksomhed
+
+`04`
+:   Lønmodtager
+
+`05`
+:   Lønmodtager med understøttelse
+
+`06`
+:   Pensionist og ejer af virksomhed
+
+`07`
+:   Pensionist
+
+`08`
+:   Øvrige
+
+`09`
+:   Efterlønsmodtager
+
+`10`
+:   Arbejdsløs mindst halvdelen af året (nettoledighed)
+
+`11`
+:   Modtager af dagpenge (aktivering og lign., sygdom, barsel og orlov)
+
+`12`
+:   Kontanthjælpsmodtager
+
+`99`
+:   Ikke i AKM
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>disco08</code> DISCO-08 fagklassifikation (occupation), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disco08)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>nace_db07</code> DB07 brancheklassifikation (industry, NACE Rev.2), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/db07)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>beskst</code> Beskaeftigelsesstatus, 1976-2001 (AKM/Indkomst), 9 codes</summary>
+
+::: {.rg-values}
+
+`01`
+:   Selvstændig
+
+`02`
+:   Medarbejd.
+
+`03`
+:   Lønmodt. m. virksom.
+
+`04`
+:   Lønmodtager
+
+`05`
+:   Lønmodtager med understøt.
+
+`06`
+:   Pensionist m. virksom.
+
+`07`
+:   Pensionist
+
+`08`
+:   Øvrige
+
+`99`
+:   Ikke i AKM
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>branche_77</code> Dansk branchekode, 1977-1993 (AKM), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/BRANCHE-77)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>disco_old</code> DISCO fagklassifikation, foer 2010, not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/DISCOALLE-INDK)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>discotyp</code> Kilde til DISCO-koden (AKM), 11 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Uoplyst
+
+`1`
+:   Stat
+
+`2`
+:   Kommune
+
+`3`
+:   A-kasse
+
+`4`
+:   Privat virksomhed, mindst 10 ansatte
+
+`5`
+:   CPR (1991-1999)
+
+`6`
+:   Foregående år, samme arbejdsgiver og arbejdssted (2004-)
+
+`7`
+:   Uddannelse igangværende
+
+`8`
+:   A-kasse og branchekode
+
+`9`
+:   Uddannelse afsluttet + branche
+
+`10`
+:   Danmarks Statistiks e-indkomstregister
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>nace_old</code> NACE brancheklassifikation, foer DB07 (2007), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/NACE)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>nystgr</code> Stillingsgruppering, 1980-1995 (AKM), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/NYSTGR)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>omfang</code> Omfang af skattepligt (AKM/Indkomst), 7 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Børn under 15 år og uden indkomst og formue (1998-2001)
+
+`1`
+:   Fuldt skattepligtig og har bopæl både primo og ultimo året
+
+`2`
+:   Har ikke boet i Danmark hele året, eller er død i løbet af året
+
+`3`
+:   Findes i oplysningsseddelregisteret men ikke i slutligningsregisteret (fra 2002)
+
+`4`
+:   Personer under 15 år uden indkomst, samt personer der ikke er skattepligtige
+
+`5`
+:   Er død (bobehandlingskode) og ingen indkomst i slutligningsregisteret
+
+`6`
+:   Indkomst usandsynlig for mindst en person i familien, kan ikke rettes konsistent
+
+:::
+
+</details>
 
 - **`socio13`:** Two codes are easy to misread. `410` is **Andre** (other), not unemployed: the unemployed are `210`. And `420` is **children under 15**, a known category rather than a missing value, so it appearing in an adult cohort means the index date is wrong rather than the data being incomplete.
 - **`beskst02`:** Not comparable with beskst (see beskst's own reader_note): DST states this directly, not just a difference of degree. Comparable with beskst13 with named exceptions: self-employment income is measured net of capital income in beskst13 rather than gross, and beskst13's amount thresholds are price-adjusted where beskst02's are not. A study spanning both should read DST's own change note before treating them as one continuous series.

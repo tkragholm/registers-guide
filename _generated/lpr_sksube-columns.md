@@ -2,26 +2,26 @@
 
 [All of LPR_SKSUBE on one page](registers/lpr_sksube.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
-| `c_opr` | character | code | Procedure code |
-| `d_odto` | date | date | Procedure date |
-| `year` | integer | date | Register year |
+| **`recnum`** | Contact identifier | character | join key |
+| `c_opr` | Procedure code | character | code |
+| `d_odto` | Procedure date | date | date |
+| `year` | Register year | integer | date |
 
 <details>
 <summary>All other columns (8)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_oprart` | character | code | Procedure type |
-| `c_osgh` | character | code | Hospital performing the procedure |
-| `c_tilopr` | character | code | Supplementary code |
-| `c_oafd` | character | code | Department performing the procedure |
-| `leverancedato` | date | date | Delivery date |
-| `version` | character | code | Version |
-| `v_ominut` | numeric | value | Procedure start, minute |
-| `v_otime` | numeric | value | Procedure start, hour |
+| `c_oprart` | Procedure type | character | code |
+| `c_osgh` | Hospital performing the procedure | character | code |
+| `c_tilopr` | Supplementary code | character | code |
+| `c_oafd` | Department performing the procedure | character | code |
+| `leverancedato` | Delivery date | date | date |
+| `version` | Version | character | code |
+| `v_ominut` | Procedure start, minute | numeric | value |
+| `v_otime` | Procedure start, hour | numeric | value |
 
 - **`c_oprart`:** Not the same column as c_oprart in lpr_sksopr. Here it is only an indicator: '+' when the procedure has an add-on code in c_tilopr, blank otherwise. The V/P/D values of the oprart code system do not occur.
 - **`c_osgh`:** Hospital code from the SHAK classification. Names change over time, so look up the name valid on d_odto.
@@ -43,9 +43,12 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
+<details class="rg-sys">
+<summary><code>sks</code> SKS procedure codes, not listed</summary>
+
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
+
+</details>
 
 - **`sks`:** The codes are hierarchical, so a prefix match selects a whole branch. That also makes it easy to select more than you meant: check how many characters your intended group actually needs before filtering with starts_with().
 

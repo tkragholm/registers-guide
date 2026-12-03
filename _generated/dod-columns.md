@@ -2,19 +2,19 @@
 
 [All of DOD on one page](registers/dod.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `doddato` | date | date | Date of death |
+| **`pnr`** | Personal identifier | character | join key |
+| `doddato` | Date of death | date | date |
 
 <details>
 <summary>All other columns (3)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `alder_haend` | integer | value | Age at the time of death |
-| `cprtjek` | character | value | CPR check |
-| `cprtype` | character | value | CPR type |
+| `alder_haend` | Age at the time of death | integer | value |
+| `cprtjek` | CPR check | character | value |
+| `cprtype` | CPR type | character | value |
 
 </details>
 

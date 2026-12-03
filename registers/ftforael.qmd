@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -60,40 +60,40 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`PNR`** | character | join key | Personal identifier |
-| **`FORAELDER_PNR`** | character | join key | Parent's personal identifier |
-| `MOR_FAR` | character | code | Whether the parent is the mother or the father |
+| **`PNR`** | Personal identifier | character | join key |
+| **`FORAELDER_PNR`** | Parent's personal identifier | character | join key |
+| `MOR_FAR` | Whether the parent is the mother or the father | character | code |
 
 :::
 
 <details>
 <summary>All other columns (17)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `FOED_DAG` | date | date | Date of birth |
-| `DOED_DATO` | date | date | Child's date of death |
-| `MDOED` | character | code | Death marker (stillborn, died in first year, survived first year, died later) |
-| `FLERFOLD` | character | code | Multiple birth (single, twin, triplet, quadruplet) |
-| `ADOP` | character | code | Adoptive or other non-biological relation to the child |
-| `PARITET` | numeric | value | Mother's delivery number as recorded in MFR |
-| `DEMOGRAFISK_PARITET` | numeric | value | Child's birth order among live-born siblings |
-| `ENKELT_PARITET` | numeric | value | Child's order among singleton-born siblings |
-| `FAMILIE_PARITET` | numeric | value | Child's order among siblings who survived their first year |
-| `MEDICINSK_PARITET` | numeric | value | Mother's delivery number (stillbirths count, a multiple birth counts once) |
-| `DEMOGRAFISK_SPACING` | numeric | value | Days to the next live-born sibling |
-| `ENKELT_SPACING` | numeric | value | Days to the next singleton-born sibling |
-| `FAMILIE_SPACING` | numeric | value | Days to the next sibling, both surviving their first year |
-| `MEDICINSK_SPACING` | numeric | value | Days to the mother's next delivery |
-| `CPRTJEK` | character | code | CPR check |
-| `CPRTYPE` | character | code | CPR type |
-| `VERSION` | character | value | Module data version |
+| `FOED_DAG` | Date of birth | date | date |
+| `DOED_DATO` | Child's date of death | date | date |
+| `MDOED` | Death marker (stillborn, died in first year, survived first year, died later) | character | code |
+| `FLERFOLD` | Multiple birth (single, twin, triplet, quadruplet) | character | code |
+| `ADOP` | Adoptive or other non-biological relation to the child | character | code |
+| `PARITET` | Mother's delivery number as recorded in MFR | numeric | value |
+| `DEMOGRAFISK_PARITET` | Child's birth order among live-born siblings | numeric | value |
+| `ENKELT_PARITET` | Child's order among singleton-born siblings | numeric | value |
+| `FAMILIE_PARITET` | Child's order among siblings who survived their first year | numeric | value |
+| `MEDICINSK_PARITET` | Mother's delivery number (stillbirths count, a multiple birth counts once) | numeric | value |
+| `DEMOGRAFISK_SPACING` | Days to the next live-born sibling | numeric | value |
+| `ENKELT_SPACING` | Days to the next singleton-born sibling | numeric | value |
+| `FAMILIE_SPACING` | Days to the next sibling, both surviving their first year | numeric | value |
+| `MEDICINSK_SPACING` | Days to the mother's next delivery | numeric | value |
+| `CPRTJEK` | CPR check | character | code |
+| `CPRTYPE` | CPR type | character | code |
+| `VERSION` | Module data version | character | value |
 
 :::
 

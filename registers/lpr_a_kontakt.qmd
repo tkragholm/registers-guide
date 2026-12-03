@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Source
 <details>
 <summary>Joins documented on 9 other registers</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Documented on | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -80,74 +80,74 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`dw_ek_kontakt`** | character | join key | Contact identifier |
-| `dw_ek_forloeb` | character | code | Course identifier |
-| `pnr` | character | identifier | Personal identifier |
-| `kont_starttidspunkt` | datetime | date | Contact start |
-| `kont_sluttidspunkt` | datetime | date | Contact end |
-| `kont_type` | character | code | Contact type |
-| `lprindberetningssystem` | character | code | Reporting system |
-| `adiag` | character | code | Primary diagnosis |
-| `prioritet` | character | code | Priority |
-| `kont_ans_hovedspec` | character | code | Responsible main specialty |
-| `year` | integer | date | Register year |
+| **`dw_ek_kontakt`** | Contact identifier | character | join key |
+| `dw_ek_forloeb` | Course identifier | character | code |
+| `pnr` | Personal identifier | character | identifier |
+| `kont_starttidspunkt` | Contact start | datetime | date |
+| `kont_sluttidspunkt` | Contact end | datetime | date |
+| `kont_type` | Contact type | character | code |
+| `lprindberetningssystem` | Reporting system | character | code |
+| `adiag` | Primary diagnosis | character | code |
+| `prioritet` | Priority | character | code |
+| `kont_ans_hovedspec` | Responsible main specialty | character | code |
+| `year` | Register year | integer | date |
 
 :::
 
 <details>
 <summary>All other columns (43)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `dw_sk_sygehusophold` | character | code | Hospital stay identifier |
-| `dw_ek_helbredsforloeb` | character | code | Health course identifier |
-| `dw_ek_borger` | character | code | Citizen identifier |
-| `adiag_tekst` | character | value | Primary diagnosis, text |
-| `kont_type_tekst` | character | value | Contact type, text |
-| `kont_patient_type` | character | code | Patient type |
-| `kont_patient_type_tekst` | character | value | Patient type, text |
-| `prioritet_tekst` | character | value | Priority, text |
-| `kont_aarsag` | character | code | Reason for the contact |
-| `kont_aarsag_tekst` | character | value | Reason for the contact, text |
-| `kont_henv_aarsag` | character | code | Referral reason |
-| `kont_henv_aarsag_tekst` | character | value | Referral reason, text |
-| `kont_henv_maade` | character | code | Referral mode |
-| `kont_henv_maade_tekst` | character | value | Referral mode, text |
-| `kont_henv_instans` | character | code | Referring body |
-| `kont_henv_tidspunkt` | datetime | date | Referral time |
-| `kont_indb_tidspunkt` | datetime | date | Reporting time |
-| `beh_starttidspunkt` | datetime | date | Treatment start |
-| `flag_kont_afsluttet` | numeric | code | Contact closed flag |
-| `kont_ans` | character | code | Responsible unit |
-| `kont_ans_inst` | character | code | Responsible institution |
-| `kont_ans_hovedspec_shak` | character | code | Responsible main specialty, SHAK |
-| `kont_ans_geo_reg` | character | code | Region of the treating unit, geographic |
-| `kont_ans_geo_reg_tekst` | character | value | Region of the treating unit, text |
-| `kont_ans_org_reg` | character | code | Region of the treating unit, organisational |
-| `kont_ans_org_reg_tekst` | character | value | Organisational region, text |
-| `kont_inst_ejertype` | character | code | Institution ownership type |
-| `kont_fir_kode` | character | code | Company code |
-| `kont_fir_tekst` | character | value | Company, text |
-| `kont_fritvalg` | character | code | Free choice of hospital |
-| `kont_fritvalg_tekst` | character | value | Free choice, text |
-| `kont_lpr_entity_id` | character | code | LPR entity identifier |
-| `borger_koen` | character | code | Sex |
-| `borger_foedselsdato` | date | date | Date of birth |
-| `borger_doedsdato` | date | date | Date of death |
-| `borger_alder_aar_ind` | numeric | value | Age in years at contact start |
-| `borger_alder_aar_ud` | numeric | value | Age in years at contact end |
-| `borger_bo_kom` | character | code | Municipality of residence |
-| `borger_bo_kom_tekst` | character | value | Municipality of residence, text |
-| `borger_bo_reg` | character | code | Region of residence |
-| `borger_bo_reg_tekst` | character | value | Region of residence, text |
-| `cprtjek` | character | code | CPR check |
-| `cprtype` | character | code | CPR type |
+| `dw_sk_sygehusophold` | Hospital stay identifier | character | code |
+| `dw_ek_helbredsforloeb` | Health course identifier | character | code |
+| `dw_ek_borger` | Citizen identifier | character | code |
+| `adiag_tekst` | Primary diagnosis, text | character | value |
+| `kont_type_tekst` | Contact type, text | character | value |
+| `kont_patient_type` | Patient type | character | code |
+| `kont_patient_type_tekst` | Patient type, text | character | value |
+| `prioritet_tekst` | Priority, text | character | value |
+| `kont_aarsag` | Reason for the contact | character | code |
+| `kont_aarsag_tekst` | Reason for the contact, text | character | value |
+| `kont_henv_aarsag` | Referral reason | character | code |
+| `kont_henv_aarsag_tekst` | Referral reason, text | character | value |
+| `kont_henv_maade` | Referral mode | character | code |
+| `kont_henv_maade_tekst` | Referral mode, text | character | value |
+| `kont_henv_instans` | Referring body | character | code |
+| `kont_henv_tidspunkt` | Referral time | datetime | date |
+| `kont_indb_tidspunkt` | Reporting time | datetime | date |
+| `beh_starttidspunkt` | Treatment start | datetime | date |
+| `flag_kont_afsluttet` | Contact closed flag | numeric | code |
+| `kont_ans` | Responsible unit | character | code |
+| `kont_ans_inst` | Responsible institution | character | code |
+| `kont_ans_hovedspec_shak` | Responsible main specialty, SHAK | character | code |
+| `kont_ans_geo_reg` | Region of the treating unit, geographic | character | code |
+| `kont_ans_geo_reg_tekst` | Region of the treating unit, text | character | value |
+| `kont_ans_org_reg` | Region of the treating unit, organisational | character | code |
+| `kont_ans_org_reg_tekst` | Organisational region, text | character | value |
+| `kont_inst_ejertype` | Institution ownership type | character | code |
+| `kont_fir_kode` | Company code | character | code |
+| `kont_fir_tekst` | Company, text | character | value |
+| `kont_fritvalg` | Free choice of hospital | character | code |
+| `kont_fritvalg_tekst` | Free choice, text | character | value |
+| `kont_lpr_entity_id` | LPR entity identifier | character | code |
+| `borger_koen` | Sex | character | code |
+| `borger_foedselsdato` | Date of birth | date | date |
+| `borger_doedsdato` | Date of death | date | date |
+| `borger_alder_aar_ind` | Age in years at contact start | numeric | value |
+| `borger_alder_aar_ud` | Age in years at contact end | numeric | value |
+| `borger_bo_kom` | Municipality of residence | character | code |
+| `borger_bo_kom_tekst` | Municipality of residence, text | character | value |
+| `borger_bo_reg` | Region of residence | character | code |
+| `borger_bo_reg_tekst` | Region of residence, text | character | value |
+| `cprtjek` | CPR check | character | code |
+| `cprtype` | CPR type | character | code |
 
 :::
 
@@ -166,17 +166,74 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (5)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>kont_type</code> Contact type (LPR3 kont_type), not listed</summary>
 
-| Code system | Values |
-| --- | --- |
-| `kont_type` | Not listed here - see [DST's classification](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/media/15700/LPR_indberetningsvejledning_v.1.2.pdf) |
-| `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
-| `icd10_sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
-| `reg` | `0` Uoplyst, `81` Region Nordjylland, `82` Region Midtjylland, `83` Region Syddanmark, `84` Region Hovedstaden, `85` Region Sjælland |
-| `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
+Not listed here - see [DST's classification](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/media/15700/LPR_indberetningsvejledning_v.1.2.pdf)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>lprindberetningssystem</code> Reporting system (LPR_A lprindberetningssystem), 4 codes</summary>
+
+::: {.rg-values}
+
+`LPR3`
+:   \ 
+
+`MiniPAS`
+:   \ 
+
+`LPR2`
+:   \ 
+
+`LPR1`
+:   \ 
 
 :::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>icd10_sks</code> ICD-10, Danish SKS form (D-prefixed), not listed</summary>
+
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>reg</code> Region, 6 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Uoplyst
+
+`81`
+:   Region Nordjylland
+
+`82`
+:   Region Midtjylland
+
+`83`
+:   Region Syddanmark
+
+`84`
+:   Region Hovedstaden
+
+`85`
+:   Region Sjælland
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>kom</code> Kommunekode (municipality code), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom)
+
+</details>
 
 - **`kont_type`:** `ALCA00` means physical attendance, which is the closest LPR3 gets to LPR2's inpatient flag. It marks attendance, not admission, so a study that treats it as "was admitted" will include outpatient visits. Check what your own delivery holds before filtering: single digits and SKS codes have been seen side by side in the same year, so `kont_type == "ALCA00"` can silently drop rows that are the same kind of contact recorded in the other form. Cross-tabulate it against `lprindberetningssystem` first. MiniPAS was the route private providers reported through, so the two forms are not only two notations, they are also two different parts of the health service.
 - **`lprindberetningssystem`:** Confirm the exact strings with `count(lprindberetningssystem)` before relying on "LPR2" or "LPR1" in a filter: they are well-established as concepts in this guide, but nobody has confirmed the literal value on a delivery the way it was done for "LPR3". "MiniPAS" is safe to rely on, since kont_type.yaml's coalescing logic already depends on it being exactly that string. This column is unrelated to LPR_F vs LPR_A: that choice is made before you open a file, this one lives inside the file you already chose.

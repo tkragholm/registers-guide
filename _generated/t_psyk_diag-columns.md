@@ -2,20 +2,20 @@
 
 [All of T_PSYK_DIAG on one page](registers/t_psyk_diag.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
-| `c_diag` | character | code | Diagnosis code |
-| `c_diagtype` | character | code | Diagnosis type |
-| `c_tildiag` | character | code | Supplementary diagnosis |
+| **`recnum`** | Contact identifier | character | join key |
+| `c_diag` | Diagnosis code | character | code |
+| `c_diagtype` | Diagnosis type | character | code |
+| `c_tildiag` | Supplementary diagnosis | character | code |
 
 <details>
 <summary>All other columns (2)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `leverancedato` | date | date |  |
-| `version` | character | code | Version |
+| `leverancedato` |  | date | date |
+| `version` | Version | character | code |
 
 </details>
 
@@ -30,10 +30,39 @@
 <details>
 <summary>Value sets for the coded columns (2)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `icd10_sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
-| `diagtype` | `A` Aktionsdiagnose, `B` Bidiagnose, `G` Grundmorbus, naar forskellig fra aktionsdiagnose, `H` Henvisningsdiagnose, `M` Midlertidig diagnose, kun for aabne somatisk ambulante besoeg, `C` Komplikation |
+<details class="rg-sys">
+<summary><code>icd10_sks</code> ICD-10, Danish SKS form (D-prefixed), not listed</summary>
+
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>diagtype</code> Diagnosetype (LPR2 c_diagtype), 6 codes</summary>
+
+::: {.rg-values}
+
+`A`
+:   Aktionsdiagnose
+
+`B`
+:   Bidiagnose
+
+`G`
+:   Grundmorbus, naar forskellig fra aktionsdiagnose
+
+`H`
+:   Henvisningsdiagnose
+
+`M`
+:   Midlertidig diagnose, kun for aabne somatisk ambulante besoeg
+
+`C`
+:   Komplikation
+
+:::
+
+</details>
 
 - **`icd10_sks`:** The D prefix is a Danish addition, not part of the WHO code. Matching WHO codes directly against LPR without allowing for it returns nothing. Do not carry the habit across to the cause-of-death registers: they hold the plain code, so stripping a D there removes the first real character instead.
 - **`diagtype`:** The guide long described this as an A/B/G column. There are six codes, and three of them stop: **G runs 1995-2003 only**, M 1998-2013 and C 2002-2013. A and B run the whole period, H from 1995. So a comorbidity definition built on G silently covers nine years and nothing else, and filtering to A/B/G drops referral diagnoses entirely. Which types to keep is a case definition, not a technicality: outcomes usually use A and B. Carry the type column into the extract so the definition can be varied later.

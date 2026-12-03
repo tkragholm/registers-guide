@@ -2,23 +2,23 @@
 
 [All of LPR_A_FORLOEBSMARKOER on one page](registers/lpr_a_forloebsmarkoer.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`DW_EK_FORLOEB`** | character | join key | Course identifier |
-| `MARKOER` | character | code | Marker code |
+| **`DW_EK_FORLOEB`** | Course identifier | character | join key |
+| `MARKOER` | Marker code | character | code |
 
 <details>
 <summary>All other columns (7)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `DW_EK_HELBREDSFORLOEB` | character | code | Health course identifier |
-| `DW_EK_MARKOERREGISTRERING` | character | identifier | Marker registration identifier |
-| `LPRINDBERETNINGSSYSTEM` | character | code | Reporting system |
-| `MARKOER_INDB_TIDSPUNKT` | datetime | date | Marker reporting time |
-| `MARKOER_SKS_TYPE` | character | code | Marker SKS code type |
-| `MARKOER_TEKST` | character | derived | Marker, text |
-| `MARKOER_TIDSPUNKT` | datetime | date | Marker event time |
+| `DW_EK_HELBREDSFORLOEB` | Health course identifier | character | code |
+| `DW_EK_MARKOERREGISTRERING` | Marker registration identifier | character | identifier |
+| `LPRINDBERETNINGSSYSTEM` | Reporting system | character | code |
+| `MARKOER_INDB_TIDSPUNKT` | Marker reporting time | datetime | date |
+| `MARKOER_SKS_TYPE` | Marker SKS code type | character | code |
+| `MARKOER_TEKST` | Marker, text | character | derived |
+| `MARKOER_TIDSPUNKT` | Marker event time | datetime | date |
 
 - **`DW_EK_HELBREDSFORLOEB`:** A level above dw_ek_forloeb, not documented anywhere else in this schema - a helbredsforloeb can group several forloeb rows. Not confirmed to match any single row in lpr_a_forloeb.yaml one-to-one.
 - **`LPRINDBERETNINGSSYSTEM`:** Filter to 'LPR3' when combining with LPR2, or the same marker risks being counted under both systems.
@@ -39,9 +39,26 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `lprindberetningssystem` | `LPR3`, `MiniPAS`, `LPR2`, `LPR1` |
+<details class="rg-sys">
+<summary><code>lprindberetningssystem</code> Reporting system (LPR_A lprindberetningssystem), 4 codes</summary>
+
+::: {.rg-values}
+
+`LPR3`
+:   \ 
+
+`MiniPAS`
+:   \ 
+
+`LPR2`
+:   \ 
+
+`LPR1`
+:   \ 
+
+:::
+
+</details>
 
 - **`lprindberetningssystem`:** Confirm the exact strings with `count(lprindberetningssystem)` before relying on "LPR2" or "LPR1" in a filter: they are well-established as concepts in this guide, but nobody has confirmed the literal value on a delivery the way it was done for "LPR3". "MiniPAS" is safe to rely on, since kont_type.yaml's coalescing logic already depends on it being exactly that string. This column is unrelated to LPR_F vs LPR_A: that choice is made before you open a file, this one lives inside the file you already chose.
 

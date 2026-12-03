@@ -1,17 +1,17 @@
 <!-- Generated from schema/registers/t_psyk_psykio.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
-| `c_indvilk` | character | code | Admission condition/legal basis code |
+| **`recnum`** | Contact identifier | character | join key |
+| `c_indvilk` | Admission condition/legal basis code | character | code |
 
 <details>
 <summary>All other columns (2)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_indfra` | character | code | Admitted from code |
-| `c_udtil` | character | code | Discharged to code |
+| `c_indfra` | Admitted from code | character | code |
+| `c_udtil` | Discharged to code | character | code |
 
 - **`c_indfra`:** ind fra = admitted from, by the variable name - not confirmed by any DST label.
 - **`c_udtil`:** ud til = discharged to, by the variable name - a different concept from t_psyk_udtilsgh.yaml's own hospital/department transfer destination, which is facility-coded rather than category-coded.

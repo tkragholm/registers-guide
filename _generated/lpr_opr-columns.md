@@ -2,19 +2,19 @@
 
 [All of LPR_OPR on one page](registers/lpr_opr.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
-| `c_opr` | character | code | Operation code |
+| **`recnum`** | Contact identifier | character | join key |
+| `c_opr` | Operation code | character | code |
 
 <details>
 <summary>All other columns (3)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_komb` | character | code | Combination code |
-| `c_oafd` | character | code | Operating department |
-| `c_osgh` | character | code | Operating hospital |
+| `c_komb` | Combination code | character | code |
+| `c_oafd` | Operating department | character | code |
+| `c_osgh` | Operating hospital | character | code |
 
 - **`c_komb`:** DST's own label is bare ('Kombination') with no further definition of what is being combined - not confirmed beyond the label itself.
 

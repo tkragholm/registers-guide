@@ -1,17 +1,17 @@
 <!-- Generated from schema/registers/lpr_vente.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
+| **`recnum`** | Contact identifier | character | join key |
 
 <details>
 <summary>All other columns (3)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_vstatus` | character | code | Waiting period status code |
-| `d_vsldto` | date | date | Waiting period end date |
-| `d_vstdto` | date | date | Waiting period start date |
+| `c_vstatus` | Waiting period status code | character | code |
+| `d_vsldto` | Waiting period end date | date | date |
+| `d_vstdto` | Waiting period start date | date | date |
 
 - **`d_vsldto`:** Read as the END date, following LPR2's own SLDTO=slut(end) naming convention - not independently labelled by DST for this column.
 - **`d_vstdto`:** Read as the START date under the same SLDTO/STDTO convention as d_vsldto above.

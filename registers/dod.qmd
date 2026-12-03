@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -59,25 +59,25 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `doddato` | date | date | Date of death |
+| **`pnr`** | Personal identifier | character | join key |
+| `doddato` | Date of death | date | date |
 
 :::
 
 <details>
 <summary>All other columns (3)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `alder_haend` | integer | value | Age at the time of death |
-| `cprtjek` | character | value | CPR check |
-| `cprtype` | character | value | CPR type |
+| `alder_haend` | Age at the time of death | integer | value |
+| `cprtjek` | CPR check | character | value |
+| `cprtype` | CPR type | character | value |
 
 :::
 

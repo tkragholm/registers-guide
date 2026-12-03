@@ -2,23 +2,23 @@
 
 [All of T_PSYK_AFL on one page](registers/t_psyk_afl.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`recnum`** | character | join key | Contact identifier |
+| **`recnum`** | Contact identifier | character | join key |
 
 <details>
 <summary>All other columns (8)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_oafd` | character | code | Operating department |
-| `c_opr` | character | code | Planned operation code |
-| `c_oprart` | character | code | Operation code type |
-| `c_osgh` | character | code | Operating hospital |
-| `c_tilopr` | character | code | Supplementary operation code |
-| `d_odto` | date | date | Planned operation date |
-| `v_ominut` | numeric | value | Planned operation time, minutes |
-| `v_otime` | numeric | value | Planned operation time, hour |
+| `c_oafd` | Operating department | character | code |
+| `c_opr` | Planned operation code | character | code |
+| `c_oprart` | Operation code type | character | code |
+| `c_osgh` | Operating hospital | character | code |
+| `c_tilopr` | Supplementary operation code | character | code |
+| `d_odto` | Planned operation date | date | date |
+| `v_ominut` | Planned operation time, minutes | numeric | value |
+| `v_otime` | Planned operation time, hour | numeric | value |
 
 - **`c_opr`:** The operation that was cancelled - not a completed one, so these rows should not be added to psychiatric operations counts elsewhere.
 

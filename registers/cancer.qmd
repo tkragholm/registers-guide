@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -59,55 +59,55 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col .nowrap-last-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols .nowrap-last-col}
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `c_icd10` | character | code | ICD10 diagnose | 1978 to 2024 |
-| `c_morfo03` | character | code | ICD3 - Histologi og morfologi | 1978 to 2024 |
-| `c_topo3` | character | code | Tumorens lokalisation | 1978 to 2024 |
-| `d_diagnosedato` | date | date | Diagnosedato |  |
-| **`k_cprnr`** | character | join key | CPR-nummer |  |
-| `k_tumornr` | character | code | Tumor løbenr. |  |
-| `v_diagnosealder` | numeric | value | Patientens alder |  |
+| `c_icd10` | ICD10 diagnose | character | code | 1978 to 2024 |
+| `c_morfo03` | ICD3 - Histologi og morfologi | character | code | 1978 to 2024 |
+| `c_topo3` | Tumorens lokalisation | character | code | 1978 to 2024 |
+| `d_diagnosedato` | Diagnosedato | date | date |  |
+| **`k_cprnr`** | CPR-nummer | character | join key |  |
+| `k_tumornr` | Tumor løbenr. | character | code |  |
+| `v_diagnosealder` | Patientens alder | numeric | value |  |
 
 :::
 
 <details>
 <summary>All other columns (28)</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-last-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols .nowrap-last-col}
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `c_amtf07` | character | code | Amtskode | 1968 to 2006 |
-| `c_behandling` | character | code | Behandlingskode | 1943 to 2003 |
-| `c_diaggr` | character | code | Diagnosegruppering ICD7 |  |
-| `c_diaggr_kp` | character | code | Diagnosegruppering KP | 1978 to 2024 |
-| `c_diaggr_nordcan` | character | code | Diagnosegruppering NordCan |  |
-| `c_grad` | character | code | Gradering | 1943 to 2008 |
-| `c_idc7` | character | code | ICD7 diagnose | 1943 to 1977 |
-| `c_komf07` | character | code | Patientens bopælskommune | 1968 to 2006 |
-| `c_kommune` | character | code | Bopælskommune | 1978 to 2024 |
-| `c_lateral` | character | code | Lateralitet |  |
-| `c_makrogrundlag` | character | code | Makroskopisk grundlag |  |
-| `c_mikrogrundlag` | character | code | Mikroskopisk grundlag |  |
-| `c_orggr` | character | code | ICD7 diagnosegruppering |  |
-| `c_orggr_idc10` | character | code | ICD10 diagnosegruppering | 1978 to 2024 |
-| `c_region` | character | code | Patientens bopælsregion | 2006 to 2024 |
-| `c_sarc` | character | code | Sarcom. eller ej | 1943 to 2006 |
-| `c_sex` | character | code | Patientens køn |  |
-| `c_status` | character | code | Patientens status |  |
-| `c_tnm_m` | character | code | Angiver fjernmetastaser | 2004 to 2024 |
-| `c_tnm_n` | character | code | Angiver lymfeknudemetastaser | 2004 to 2024 |
-| `c_tmn_t` | character | code | Størrelse af tumor | 2004 to 2024 |
-| `c_udbred` | character | code | Tumorens udbredelse | 1943 to 2003 |
-| `c_udbred_klassifikation` | character | code | Anvendt udbredelsesklassifikation |  |
-| `c_aa` | character | code | Ann Arbour klassifikation | 2004 to 2024 |
-| `d_fdsdato` | date | date | Fødselsdato |  |
-| `d_statdato` | date | date | Status dato |  |
-| `v_diagmd` | numeric | value | Diagnosemåned |  |
-| `v_diagaar` | numeric | value | Diagnoseår |  |
+| `c_amtf07` | Amtskode | character | code | 1968 to 2006 |
+| `c_behandling` | Behandlingskode | character | code | 1943 to 2003 |
+| `c_diaggr` | Diagnosegruppering ICD7 | character | code |  |
+| `c_diaggr_kp` | Diagnosegruppering KP | character | code | 1978 to 2024 |
+| `c_diaggr_nordcan` | Diagnosegruppering NordCan | character | code |  |
+| `c_grad` | Gradering | character | code | 1943 to 2008 |
+| `c_idc7` | ICD7 diagnose | character | code | 1943 to 1977 |
+| `c_komf07` | Patientens bopælskommune | character | code | 1968 to 2006 |
+| `c_kommune` | Bopælskommune | character | code | 1978 to 2024 |
+| `c_lateral` | Lateralitet | character | code |  |
+| `c_makrogrundlag` | Makroskopisk grundlag | character | code |  |
+| `c_mikrogrundlag` | Mikroskopisk grundlag | character | code |  |
+| `c_orggr` | ICD7 diagnosegruppering | character | code |  |
+| `c_orggr_idc10` | ICD10 diagnosegruppering | character | code | 1978 to 2024 |
+| `c_region` | Patientens bopælsregion | character | code | 2006 to 2024 |
+| `c_sarc` | Sarcom. eller ej | character | code | 1943 to 2006 |
+| `c_sex` | Patientens køn | character | code |  |
+| `c_status` | Patientens status | character | code |  |
+| `c_tnm_m` | Angiver fjernmetastaser | character | code | 2004 to 2024 |
+| `c_tnm_n` | Angiver lymfeknudemetastaser | character | code | 2004 to 2024 |
+| `c_tmn_t` | Størrelse af tumor | character | code | 2004 to 2024 |
+| `c_udbred` | Tumorens udbredelse | character | code | 1943 to 2003 |
+| `c_udbred_klassifikation` | Anvendt udbredelsesklassifikation | character | code |  |
+| `c_aa` | Ann Arbour klassifikation | character | code | 2004 to 2024 |
+| `d_fdsdato` | Fødselsdato | date | date |  |
+| `d_statdato` | Status dato | date | date |  |
+| `v_diagmd` | Diagnosemåned | numeric | value |  |
+| `v_diagaar` | Diagnoseår | numeric | value |  |
 
 :::
 
@@ -120,15 +120,46 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (3)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>icd10</code> ICD-10 (WHO form), not listed</summary>
 
-| Code system | Values |
-| --- | --- |
-| `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
-| `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
-| `reg` | `0` Uoplyst, `81` Region Nordjylland, `82` Region Midtjylland, `83` Region Syddanmark, `84` Region Hovedstaden, `85` Region Sjælland |
+Not listed here - see [DST's classification](https://icd.who.int/browse10/)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>kom</code> Kommunekode (municipality code), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>reg</code> Region, 6 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Uoplyst
+
+`81`
+:   Region Nordjylland
+
+`82`
+:   Region Midtjylland
+
+`83`
+:   Region Syddanmark
+
+`84`
+:   Region Hovedstaden
+
+`85`
+:   Region Sjælland
 
 :::
+
+</details>
 
 - **`icd10`:** Do not strip a leading D from these codes. The habit comes from LPR, where the D is really there, and applying it here removes the first character of a real code: E119 becomes 119, which matches nothing and raises no error. The danger is worst where a code genuinely begins with D. ICD-10 chapter D covers in-situ and benign neoplasms, so D46 is myelodysplastic syndrome, a whole code. Strip its "prefix" and you get 46, which looks like a code and is not one.
 - **`kom`:** These codes are valid from 1 January 2007. A study reaching further back needs the pre-reform classification, where the same number can mean a different municipality - confirmed for two reused codes against a current-only DST source: 707 is Norddjurs today, not its pre-2007 meaning, and likewise 849 is Jammerbugt. `lookup:` below covers only this post-2007 set (99 entries), not the full 278-code `values_from` file. Christiansø (411) is included in `lookup:` even though it is not a municipality (see description above): it is a real value a `kom` column can hold, and DST's own current-only classification lists it as its own area code alongside the 98 municipalities. Excluding it would just move the "unhandled code" problem this fix is meant to solve onto that one value.

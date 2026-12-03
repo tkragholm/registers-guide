@@ -51,7 +51,7 @@ This register is closed and replaced by [DODSAARSAGER](dodsaarsager.qmd). Check 
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -63,61 +63,61 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `d_dodsdato` | date | date | Date of death |
-| `c_dodtilgrundl_acme` | character | code | Underlying cause of death (ACME) |
-| `c_dod_1a` | character | code | Cause of death, certificate line 1a |
-| `c_dodsmaade` | character | code | Manner of death |
-| `aar` | integer | date | Year |
+| **`pnr`** | Personal identifier | character | join key |
+| `d_dodsdato` | Date of death | date | date |
+| `c_dodtilgrundl_acme` | Underlying cause of death (ACME) | character | code |
+| `c_dod_1a` | Cause of death, certificate line 1a | character | code |
+| `c_dodsmaade` | Manner of death | character | code |
+| `aar` | Year | integer | date |
 
 :::
 
 <details>
 <summary>All other columns (35)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `c_liste14` | character | code | Cause group, 14-item list |
-| `c_liste49` | character | code | Cause group, 49-item list |
-| `c_dodssted` | character | code | Place of death |
-| `cprtjek` | character | code | CPR check |
-| `cprtype` | character | code | CPR type |
-| `c_bopamtf07` | character | code | County of residence (pre-2007 counties) |
-| `c_bopkom` | character | code | Municipality of residence |
-| `c_bopkomf07` | character | code | Municipality of residence (pre-2007 codes) |
-| `c_dodkom` | character | code | Municipality of death |
-| `c_dodregion` | character | code | Region of death |
-| `c_dod_1b` | character | code | Contributing cause of death (line 1b) |
-| `c_dod_1c` | character | code | Contributing cause of death (line 1c) |
-| `c_dod_1d` | character | code | Underlying cause of death as written on the certificate (line 1d) |
-| `c_dod_21` | character | code | Contributing cause of death (part 2, first) |
-| `c_dod_22` | character | code | Contributing cause of death (part 2, second) |
-| `c_dod_23` | character | code | Contributing cause of death (part 2, third) |
-| `c_dod_24` | character | code | Contributing cause of death (part 2, fourth) |
-| `c_dod_25` | character | code | Contributing cause of death (part 2, fifth) |
-| `c_dod_26` | character | code | Contributing cause of death (part 2, sixth) |
-| `c_dod_27` | character | code | Contributing cause of death (part 2, seventh) |
-| `c_dod_28` | character | code | Contributing cause of death (part 2, eighth) |
-| `c_findested` | character | code | Place where the deceased was found |
-| `c_haendelsessted` | character | code | Place of the event leading to death |
-| `c_laegefunktion` | character | code | Certifying doctor's role in relation to the patient |
-| `c_listea` | character | code | Cause-of-death grouping, list A |
-| `c_listeb` | character | code | Cause-of-death grouping, list B |
-| `c_obduktion` | character | code | Whether an autopsy was performed |
-| `c_operation` | character | code | Whether the deceased had surgery before death |
-| `c_praecis_dodssted` | character | code | Place of death, detailed |
-| `c_praecis_findested` | character | code | Place where found, detailed |
-| `c_region` | character | code | Region of residence |
-| `c_sex` | character | code | Sex |
-| `d_findedato` | date | date | Date found |
-| `d_statdato` | date | date | Date of death or date found |
-| `v_alder` | numeric | value | Age of the deceased |
+| `c_liste14` | Cause group, 14-item list | character | code |
+| `c_liste49` | Cause group, 49-item list | character | code |
+| `c_dodssted` | Place of death | character | code |
+| `cprtjek` | CPR check | character | code |
+| `cprtype` | CPR type | character | code |
+| `c_bopamtf07` | County of residence (pre-2007 counties) | character | code |
+| `c_bopkom` | Municipality of residence | character | code |
+| `c_bopkomf07` | Municipality of residence (pre-2007 codes) | character | code |
+| `c_dodkom` | Municipality of death | character | code |
+| `c_dodregion` | Region of death | character | code |
+| `c_dod_1b` | Contributing cause of death (line 1b) | character | code |
+| `c_dod_1c` | Contributing cause of death (line 1c) | character | code |
+| `c_dod_1d` | Underlying cause of death as written on the certificate (line 1d) | character | code |
+| `c_dod_21` | Contributing cause of death (part 2, first) | character | code |
+| `c_dod_22` | Contributing cause of death (part 2, second) | character | code |
+| `c_dod_23` | Contributing cause of death (part 2, third) | character | code |
+| `c_dod_24` | Contributing cause of death (part 2, fourth) | character | code |
+| `c_dod_25` | Contributing cause of death (part 2, fifth) | character | code |
+| `c_dod_26` | Contributing cause of death (part 2, sixth) | character | code |
+| `c_dod_27` | Contributing cause of death (part 2, seventh) | character | code |
+| `c_dod_28` | Contributing cause of death (part 2, eighth) | character | code |
+| `c_findested` | Place where the deceased was found | character | code |
+| `c_haendelsessted` | Place of the event leading to death | character | code |
+| `c_laegefunktion` | Certifying doctor's role in relation to the patient | character | code |
+| `c_listea` | Cause-of-death grouping, list A | character | code |
+| `c_listeb` | Cause-of-death grouping, list B | character | code |
+| `c_obduktion` | Whether an autopsy was performed | character | code |
+| `c_operation` | Whether the deceased had surgery before death | character | code |
+| `c_praecis_dodssted` | Place of death, detailed | character | code |
+| `c_praecis_findested` | Place where found, detailed | character | code |
+| `c_region` | Region of residence | character | code |
+| `c_sex` | Sex | character | code |
+| `d_findedato` | Date found | date | date |
+| `d_statdato` | Date of death or date found | date | date |
+| `v_alder` | Age of the deceased | numeric | value |
 
 :::
 
@@ -150,15 +150,60 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (3)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>icd10</code> ICD-10 (WHO form), not listed</summary>
 
-| Code system | Values |
-| --- | --- |
-| `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
-| `c_dodsmaade_2002` | `0` Ulykke, `1` Voldshandling, `2` Selvmord, `4` Uoplyst, `5` Naturlig død |
-| `c_dodssted` | `-1` Ikke valgt (fordi afdøde er fundet død), `0` Død på sygehus eller hospice, `1` Død på bopælsadressen, `2` Død på kendt adresse, `3` Dødssted uden adresse |
+Not listed here - see [DST's classification](https://icd.who.int/browse10/)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_dodsmaade_2002</code> Doedsmaade, 2002 onwards (DAR t_dodsaarsag_2), 5 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Ulykke
+
+`1`
+:   Voldshandling
+
+`2`
+:   Selvmord
+
+`4`
+:   Uoplyst
+
+`5`
+:   Naturlig død
 
 :::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>c_dodssted</code> Doedssted, 5 codes</summary>
+
+::: {.rg-values}
+
+`-1`
+:   Ikke valgt (fordi afdøde er fundet død)
+
+`0`
+:   Død på sygehus eller hospice
+
+`1`
+:   Død på bopælsadressen
+
+`2`
+:   Død på kendt adresse
+
+`3`
+:   Dødssted uden adresse
+
+:::
+
+</details>
 
 - **`icd10`:** Do not strip a leading D from these codes. The habit comes from LPR, where the D is really there, and applying it here removes the first character of a real code: E119 becomes 119, which matches nothing and raises no error. The danger is worst where a code genuinely begins with D. ICD-10 chapter D covers in-situ and benign neoplasms, so D46 is myelodysplastic syndrome, a whole code. Strip its "prefix" and you get 46, which looks like a code and is not one.
 - **`c_dodsmaade_2002`:** This is the set behind the `c_dodsmaade` column in dodsaasg, and the numbers do not mean what the same numbers mean in `dodsaars`. There, under `c_dodsmaade`, 1 is Naturlig død, 2 is Ulykke and 5 is Uoplyst. Here 1 is Voldshandling, 2 is Selvmord and 5 is Naturlig død. A study that spans 2001 and 2002 is reading two different code sets out of two columns with the same name, and every value maps to something plausible in the other set, so nothing looks wrong. A blank is a registration error, not a missing manner of death.

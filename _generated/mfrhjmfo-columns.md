@@ -2,46 +2,46 @@
 
 [All of MFRHJMFO on one page](registers/mfrhjmfo.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`FK_MFR`** | character | join key |  |
+| **`FK_MFR`** |  | character | join key |
 
 <details>
 <summary>All other columns (31)</summary>
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| **`CPR_MODER`** | character | join key |  |  |
-| `FOEDSELSDATO` | date | date |  |  |
-| `FOEDSELSKLOKKESLAET` | character | value |  |  |
-| `KOEN_BARN` | character | code |  |  |
-| `LEVENDE_ELLER_DOEDFOEDT` | character | code |  |  |
-| `ENKELT_ELLER_FLERFOLDSFOEDSEL` | character | code |  |  |
-| `BARNSNUMMER_FLERFOLDSFOEDSEL` | numeric | value |  | 1997 to 2008 |
-| `GESTATIONSALDER_UGER` | numeric | value |  |  |
-| `GESTATIONSALDER_DAGE_EFTER_UGER` | numeric | value |  |  |
-| `TERMINSDATO` | date | date |  |  |
-| `PARITET` | numeric | value |  |  |
-| `NORMAL_GRAVIDITET` | character | code |  | 2002 to 2018 |
-| `RISIKOFAKTORER` | character | value |  |  |
-| `RYGERSTATUS_MODER` | character | code |  |  |
-| `VAEGT_BARN` | numeric | value |  |  |
-| `LAENGDE_BARN` | numeric | value |  |  |
-| `HOVEDOMFANG` | numeric | value |  |  |
-| `ABDOMINALOMFANG` | numeric | value |  |  |
-| `PLACENTAVAEGT` | numeric | value |  |  |
-| `APGARSCORE_EFTER5MINUTTER` | numeric | value |  |  |
-| `TEGN_PAA_ASPHXI` | character | code |  |  |
-| `FOSTERPRAESENTATION` | character | code |  |  |
-| `MISDANNELSER` | character | code |  |  |
-| `AMNITOMI_UNDER_FOEDSEL_HSP` | character | code | AMNITOMI_UNDER_FOEDSEL_HSP |  |
-| `EPISIOTOMI` | character | code |  |  |
-| `FOEDSELSKODER` | character | code |  |  |
-| `BESOEGHOSJORDEMODER` | character | value |  |  |
-| `BESOEGHOSLAEGE` | character | value |  |  |
-| `BESOEGHOSSPECIALLAEGE` | character | value |  |  |
-| `INSTITUTION_INTERN` | character | code |  |  |
-| `TIMES` | numeric | value |  |  |
+| **`CPR_MODER`** |  | character | join key |  |
+| `FOEDSELSDATO` |  | date | date |  |
+| `FOEDSELSKLOKKESLAET` |  | character | value |  |
+| `KOEN_BARN` |  | character | code |  |
+| `LEVENDE_ELLER_DOEDFOEDT` |  | character | code |  |
+| `ENKELT_ELLER_FLERFOLDSFOEDSEL` |  | character | code |  |
+| `BARNSNUMMER_FLERFOLDSFOEDSEL` |  | numeric | value | 1997 to 2008 |
+| `GESTATIONSALDER_UGER` |  | numeric | value |  |
+| `GESTATIONSALDER_DAGE_EFTER_UGER` |  | numeric | value |  |
+| `TERMINSDATO` |  | date | date |  |
+| `PARITET` |  | numeric | value |  |
+| `NORMAL_GRAVIDITET` |  | character | code | 2002 to 2018 |
+| `RISIKOFAKTORER` |  | character | value |  |
+| `RYGERSTATUS_MODER` |  | character | code |  |
+| `VAEGT_BARN` |  | numeric | value |  |
+| `LAENGDE_BARN` |  | numeric | value |  |
+| `HOVEDOMFANG` |  | numeric | value |  |
+| `ABDOMINALOMFANG` |  | numeric | value |  |
+| `PLACENTAVAEGT` |  | numeric | value |  |
+| `APGARSCORE_EFTER5MINUTTER` |  | numeric | value |  |
+| `TEGN_PAA_ASPHXI` |  | character | code |  |
+| `FOSTERPRAESENTATION` |  | character | code |  |
+| `MISDANNELSER` |  | character | code |  |
+| `AMNITOMI_UNDER_FOEDSEL_HSP` | AMNITOMI_UNDER_FOEDSEL_HSP | character | code |  |
+| `EPISIOTOMI` |  | character | code |  |
+| `FOEDSELSKODER` |  | character | code |  |
+| `BESOEGHOSJORDEMODER` |  | character | value |  |
+| `BESOEGHOSLAEGE` |  | character | value |  |
+| `BESOEGHOSSPECIALLAEGE` |  | character | value |  |
+| `INSTITUTION_INTERN` |  | character | code |  |
+| `TIMES` |  | numeric | value |  |
 
 - **`KOEN_BARN`:** Value codes not given by DST's page - not confirmed to share `koen` or `mfr_koen`'s encoding.
 - **`BARNSNUMMER_FLERFOLDSFOEDSEL`:** Not continuously available across its own 1997-2008 window: check per-year before assuming this column exists for a given year.

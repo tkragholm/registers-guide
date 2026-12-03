@@ -51,7 +51,7 @@ This register is closed and replaced by [SSSY](sssy.qmd). Check that it still co
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -63,42 +63,42 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `ydernr` | character | identifier | Provider number |
-| `speciale` | character | code | Specialty, 6-digit |
-| `ydlant` | integer | value | Number of services under the specialty |
-| `afrper` | character | date | Settlement period |
-| `sikgrup` | character | code | Insurance group |
-| `year` | integer | date | Register year |
+| **`pnr`** | Personal identifier | character | join key |
+| `ydernr` | Provider number | character | identifier |
+| `speciale` | Specialty, 6-digit | character | code |
+| `ydlant` | Number of services under the specialty | integer | value |
+| `afrper` | Settlement period | character | date |
+| `sikgrup` | Insurance group | character | code |
+| `year` | Register year | integer | date |
 
 :::
 
 <details>
 <summary>All other columns (15)</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-last-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols .nowrap-last-col}
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `ydtyp` | character | code | Provider type |  |
-| `ydltid` | character | code | Service timing code |  |
-| `ydersamt` | character | code | Provider's county |  |
-| `bruhon` | numeric | value | Gross fee to the provider |  |
-| `honuge` | character | date | Fee week |  |
-| `barnmak` | integer | code | Child marker |  |
-| `pattyp` | character | code | Patient type |  |
-| `praktyp` | character | code | Practice type |  |
-| `sikrekom` | character | code | Municipality of the insured |  |
-| `grdhon` | character | code | GRUNDHONORAR | 1997 to 2005 |
-| `henvisni` | character | code | Henvisningsydernummer |  |
-| `paragraf` | character | code | PARAGRAFRELATION | 1997 to 2005 |
-| `praksiso` | character | code | PRAKSISOMRÅDE | 1997 to 2005 |
-| `sikreamt` | character | code | Sikredes amt |  |
-| `vagtomr` | character | code | VAGTOMRÅDE | 1997 to 2005 |
+| `ydtyp` | Provider type | character | code |  |
+| `ydltid` | Service timing code | character | code |  |
+| `ydersamt` | Provider's county | character | code |  |
+| `bruhon` | Gross fee to the provider | numeric | value |  |
+| `honuge` | Fee week | character | date |  |
+| `barnmak` | Child marker | integer | code |  |
+| `pattyp` | Patient type | character | code |  |
+| `praktyp` | Practice type | character | code |  |
+| `sikrekom` | Municipality of the insured | character | code |  |
+| `grdhon` | GRUNDHONORAR | character | code | 1997 to 2005 |
+| `henvisni` | Henvisningsydernummer | character | code |  |
+| `paragraf` | PARAGRAFRELATION | character | code | 1997 to 2005 |
+| `praksiso` | PRAKSISOMRÅDE | character | code | 1997 to 2005 |
+| `sikreamt` | Sikredes amt | character | code |  |
+| `vagtomr` | VAGTOMRÅDE | character | code | 1997 to 2005 |
 
 :::
 
@@ -113,13 +113,12 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>kom</code> Kommunekode (municipality code), not listed</summary>
 
-| Code system | Values |
-| --- | --- |
-| `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom)
 
-:::
+</details>
 
 - **`kom`:** These codes are valid from 1 January 2007. A study reaching further back needs the pre-reform classification, where the same number can mean a different municipality - confirmed for two reused codes against a current-only DST source: 707 is Norddjurs today, not its pre-2007 meaning, and likewise 849 is Jammerbugt. `lookup:` below covers only this post-2007 set (99 entries), not the full 278-code `values_from` file. Christiansø (411) is included in `lookup:` even though it is not a municipality (see description above): it is a real value a `kom` column can hold, and DST's own current-only classification lists it as its own area code alongside the 98 municipalities. Excluding it would just move the "unhandled code" problem this fix is meant to solve onto that one value.
 

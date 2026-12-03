@@ -2,29 +2,29 @@
 
 [All of FTNAEVN on one page](registers/ftnaevn.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`PNR`** | character | join key | Personal identifier |
-| `AAR` | numeric | date | Register or census year |
+| **`PNR`** | Personal identifier | character | join key |
+| `AAR` | Register or census year | numeric | date |
 
 <details>
 <summary>All other columns (13)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `FOED_DAG` | date | date | Date of birth |
-| `KOEN` | character | code | Sex |
-| `ALDER_START` | numeric | value | Age at the start of the year |
-| `ALDER_SLUT` | numeric | value | Age at the end of the year |
-| `ANDEL` | numeric | value | Share of the fertile age interval lived in the population (percent) |
-| `ANTAL_BOERN_START` | numeric | value | Number of children (as mor1/far1) at the start of the year |
-| `ANTAL_BOERN_SLUT` | numeric | value | Number of children (as mor1/far1) at the end of the year |
-| `ANTAL_DAGE_START` | numeric | value | Days in the population at the start-of-year age |
-| `ANTAL_DAGE_SLUT` | numeric | value | Days in the population at the end-of-year age |
-| `PRIMO_ULTIMO` | character | code | In the population at the start, end or both of the year |
-| `CPRTJEK` | character | code | CPR check |
-| `CPRTYPE` | character | code | CPR type |
-| `VERSION` | character | value | Module data version |
+| `FOED_DAG` | Date of birth | date | date |
+| `KOEN` | Sex | character | code |
+| `ALDER_START` | Age at the start of the year | numeric | value |
+| `ALDER_SLUT` | Age at the end of the year | numeric | value |
+| `ANDEL` | Share of the fertile age interval lived in the population (percent) | numeric | value |
+| `ANTAL_BOERN_START` | Number of children (as mor1/far1) at the start of the year | numeric | value |
+| `ANTAL_BOERN_SLUT` | Number of children (as mor1/far1) at the end of the year | numeric | value |
+| `ANTAL_DAGE_START` | Days in the population at the start-of-year age | numeric | value |
+| `ANTAL_DAGE_SLUT` | Days in the population at the end-of-year age | numeric | value |
+| `PRIMO_ULTIMO` | In the population at the start, end or both of the year | character | code |
+| `CPRTJEK` | CPR check | character | code |
+| `CPRTYPE` | CPR type | character | code |
+| `VERSION` | Module data version | character | value |
 
 - **`KOEN`:** Not confirmed against either `koen` (DST's numeric 1/2/9) or `mfr_koen` (SDS's letter K/M/Ukendt) - see ftbarn.yaml's own KOEN column for the same unresolved question.
 - **`ALDER_START`:** Age at the start of the reference year, by the variable name.

@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Source
 <details>
 <summary>Joins documented on 11 other registers</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Documented on | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -83,91 +83,91 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`DW_EK_Nyfoedt`** | character | join key | Newborn key |
-| `LevendefoedtDoedfoedt` | character | code | Live birth or stillbirth |
-| **`CPRnummer_Barn`** | character | join key | Child's CPR-number |
-| `FoedselsDato_Barn` | date | date | Child's date of birth |
+| **`DW_EK_Nyfoedt`** | Newborn key | character | join key |
+| `LevendefoedtDoedfoedt` | Live birth or stillbirth | character | code |
+| **`CPRnummer_Barn`** | Child's CPR-number | character | join key |
+| `FoedselsDato_Barn` | Child's date of birth | date | date |
 
 :::
 
 <details>
 <summary>All other columns (67)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`DW_EK_Foedsel`** | character | join key | Birth event key |
-| `Foedsel` | numeric | code | First-born-of-this-birth indicator |
-| `FoedselsAar` | numeric | value | Birth year |
-| `Gestationsalder` | numeric | value | Gestational age (days) |
-| `GestationsalderUger` | numeric | value | Gestational age (full weeks) |
-| `Foedested_Faktisk` | character | code | Actual place of birth |
-| `FoedselsDiagnose_Barn` | character | code | Child's birth diagnosis |
-| `FoedselsDiagnose_Mor` | character | code | Mother's birth diagnosis |
-| `Kejsersnit` | character | code | Caesarean section procedure code |
-| `Igangsaettelse_Medicinsk` | character | code | Medical labour induction |
-| `Igangsaettelse_HSP` | character | code | Labour induction by membrane rupture (HSP) |
-| `Igangsaettelse_Ballonkateter` | character | code | Labour induction by balloon catheter |
-| `PrimaerVandafgang` | character | code | Primary rupture of membranes (incl. PROM/PPROM) |
-| `Fosterpraesentation` | character | code | Fetal presentation |
-| `AntalBoernIFoedslen` | numeric | value | Number of children in this birth |
-| `AntalLevendefoedteIFoedslen` | numeric | value | Number of live-born children in this birth |
-| `AntalDoedfoedteIFoedslen` | numeric | value | Number of stillborn children in this birth |
-| `BarnsNummerIFoedslen` | numeric | value | Child's number within this birth |
-| `Apgarscore` | numeric | value | 5-minute Apgar score |
-| `Vaegt_Barn` | numeric | value | Child's birth weight (grams) |
-| `Laengde_Barn` | numeric | value | Child's birth length (cm) |
-| `Hovedomfang` | numeric | value | Child's head circumference (cm) |
-| `Abdominalomfang` | numeric | value | Child's abdominal circumference (cm) |
-| `Placentavaegt` | numeric | value | Placental weight (grams) |
-| `Paritet` | numeric | value | Parity (completed pregnancies, incl. current) |
-| `Vaegt_Mor` | numeric | value | Mother's pre-pregnancy weight (kg) |
-| `Hoejde_Mor` | numeric | value | Mother's pre-pregnancy height (cm) |
-| `BMI_Mor` | numeric | value | Mother's pre-pregnancy BMI |
-| `Tobaksforbrug` | character | code | Mother's smoking status in pregnancy |
-| `AnsvarligRegion_Geo_Kode` | character | code | Geographic region of the reporting institution (code) |
-| `AnsvarligRegion_Geo_Tekst` | character | derived | Geographic region of the reporting institution (text) |
-| `AnsvarligRegion_Org_Kode` | character | code | Organisational region of the reporting hospital (code) |
-| `AnsvarligRegion_Org_Tekst` | character | derived | Organisational region of the reporting hospital (text) |
-| `AnsvarligInstitution_Kode` | character | code | Reporting institution (code) |
-| `AnsvarligInstitution_Tekst` | character | derived | Reporting institution (text) |
-| `AnsvarligInstitution_KodeType` | character | code | Code type of AnsvarligInstitution_Kode |
-| `SOR_EjerEnhedsType` | character | code | SOR owner type (public/private) of the reporting unit |
-| `SOR_SundhedsInstitution` | character | code | SOR health institution code |
-| `SOR_Enhed` | character | code | SOR unit code |
-| `SHAK_Sygehus` | character | code | SHAK hospital code (4 characters) |
-| `SHAK_Afdeling` | character | code | SHAK department code (6 characters) |
-| `SHAK_Afsnit` | character | code | SHAK ward code (7 characters) |
-| `DoedFoersteAar_Barn` | numeric | value | Days to the child's death within its first year of life |
-| `DoedFoersteAar_Mor` | numeric | value | Days from birth to the mother's death within the first year after |
-| `ErCPRnummerGyldigt_Barn` | character | code | Validity type of the child's CPR-number |
-| `Koen_Barn` | character | code | Child's sex |
-| `FoedselsTidspunkt` | character | value | Child's time of birth |
-| `Kilde_Barn` | character | code | Source of the child's birth record |
-| `IndberetningsSystem_Barn` | character | code | Reporting system for the child's birth contact |
-| `DW_EK_Kontakt_Barn` | character | code | Child's LPR birth contact key |
-| `DW_ID_Hjem_Barn` | character | code | Home/clinic birth paper-form key |
-| `DW_ID_Doed_Barn` | character | code | Stillbirth paper-form key |
-| **`CPRnummer_Mor`** | character | join key | Mother's CPR-number |
-| `ErCPRnummerGyldigt_Mor` | character | code | Validity type of the mother's CPR-number |
-| `Koen_Mor` | character | code | Sex on the mother's CPR-like number |
-| `FoedselsDato_Mor` | date | date | Mother's date of birth |
-| `Alder_Mor` | numeric | value | Mother's age at the child's birth |
-| `BopaelsKommune_Mor` | character | code | Mother's municipality of residence at the child's birth |
-| `BopaelsRegion_Mor` | character | code | Mother's region of residence at the child's birth |
-| `Kilde_Mor` | character | code | Source of the mother's record |
-| `DW_EK_Kontakt_Mor` | character | code | Mother's LPR birth contact key |
-| **`CPRnummer_Far`** | character | join key | Father's CPR-number |
-| `ErCPRnummerGyldigt_Far` | character | code | Validity type of the father's CPR-number |
-| `Koen_Far` | character | code | Sex on the father's CPR-like number |
-| `FoedselsDato_Far` | date | date | Father's date of birth |
-| `Alder_Far` | numeric | value | Father's age at the child's birth |
-| `Kilde_Far` | character | code | Source of the father's record |
+| **`DW_EK_Foedsel`** | Birth event key | character | join key |
+| `Foedsel` | First-born-of-this-birth indicator | numeric | code |
+| `FoedselsAar` | Birth year | numeric | value |
+| `Gestationsalder` | Gestational age (days) | numeric | value |
+| `GestationsalderUger` | Gestational age (full weeks) | numeric | value |
+| `Foedested_Faktisk` | Actual place of birth | character | code |
+| `FoedselsDiagnose_Barn` | Child's birth diagnosis | character | code |
+| `FoedselsDiagnose_Mor` | Mother's birth diagnosis | character | code |
+| `Kejsersnit` | Caesarean section procedure code | character | code |
+| `Igangsaettelse_Medicinsk` | Medical labour induction | character | code |
+| `Igangsaettelse_HSP` | Labour induction by membrane rupture (HSP) | character | code |
+| `Igangsaettelse_Ballonkateter` | Labour induction by balloon catheter | character | code |
+| `PrimaerVandafgang` | Primary rupture of membranes (incl. PROM/PPROM) | character | code |
+| `Fosterpraesentation` | Fetal presentation | character | code |
+| `AntalBoernIFoedslen` | Number of children in this birth | numeric | value |
+| `AntalLevendefoedteIFoedslen` | Number of live-born children in this birth | numeric | value |
+| `AntalDoedfoedteIFoedslen` | Number of stillborn children in this birth | numeric | value |
+| `BarnsNummerIFoedslen` | Child's number within this birth | numeric | value |
+| `Apgarscore` | 5-minute Apgar score | numeric | value |
+| `Vaegt_Barn` | Child's birth weight (grams) | numeric | value |
+| `Laengde_Barn` | Child's birth length (cm) | numeric | value |
+| `Hovedomfang` | Child's head circumference (cm) | numeric | value |
+| `Abdominalomfang` | Child's abdominal circumference (cm) | numeric | value |
+| `Placentavaegt` | Placental weight (grams) | numeric | value |
+| `Paritet` | Parity (completed pregnancies, incl. current) | numeric | value |
+| `Vaegt_Mor` | Mother's pre-pregnancy weight (kg) | numeric | value |
+| `Hoejde_Mor` | Mother's pre-pregnancy height (cm) | numeric | value |
+| `BMI_Mor` | Mother's pre-pregnancy BMI | numeric | value |
+| `Tobaksforbrug` | Mother's smoking status in pregnancy | character | code |
+| `AnsvarligRegion_Geo_Kode` | Geographic region of the reporting institution (code) | character | code |
+| `AnsvarligRegion_Geo_Tekst` | Geographic region of the reporting institution (text) | character | derived |
+| `AnsvarligRegion_Org_Kode` | Organisational region of the reporting hospital (code) | character | code |
+| `AnsvarligRegion_Org_Tekst` | Organisational region of the reporting hospital (text) | character | derived |
+| `AnsvarligInstitution_Kode` | Reporting institution (code) | character | code |
+| `AnsvarligInstitution_Tekst` | Reporting institution (text) | character | derived |
+| `AnsvarligInstitution_KodeType` | Code type of AnsvarligInstitution_Kode | character | code |
+| `SOR_EjerEnhedsType` | SOR owner type (public/private) of the reporting unit | character | code |
+| `SOR_SundhedsInstitution` | SOR health institution code | character | code |
+| `SOR_Enhed` | SOR unit code | character | code |
+| `SHAK_Sygehus` | SHAK hospital code (4 characters) | character | code |
+| `SHAK_Afdeling` | SHAK department code (6 characters) | character | code |
+| `SHAK_Afsnit` | SHAK ward code (7 characters) | character | code |
+| `DoedFoersteAar_Barn` | Days to the child's death within its first year of life | numeric | value |
+| `DoedFoersteAar_Mor` | Days from birth to the mother's death within the first year after | numeric | value |
+| `ErCPRnummerGyldigt_Barn` | Validity type of the child's CPR-number | character | code |
+| `Koen_Barn` | Child's sex | character | code |
+| `FoedselsTidspunkt` | Child's time of birth | character | value |
+| `Kilde_Barn` | Source of the child's birth record | character | code |
+| `IndberetningsSystem_Barn` | Reporting system for the child's birth contact | character | code |
+| `DW_EK_Kontakt_Barn` | Child's LPR birth contact key | character | code |
+| `DW_ID_Hjem_Barn` | Home/clinic birth paper-form key | character | code |
+| `DW_ID_Doed_Barn` | Stillbirth paper-form key | character | code |
+| **`CPRnummer_Mor`** | Mother's CPR-number | character | join key |
+| `ErCPRnummerGyldigt_Mor` | Validity type of the mother's CPR-number | character | code |
+| `Koen_Mor` | Sex on the mother's CPR-like number | character | code |
+| `FoedselsDato_Mor` | Mother's date of birth | date | date |
+| `Alder_Mor` | Mother's age at the child's birth | numeric | value |
+| `BopaelsKommune_Mor` | Mother's municipality of residence at the child's birth | character | code |
+| `BopaelsRegion_Mor` | Mother's region of residence at the child's birth | character | code |
+| `Kilde_Mor` | Source of the mother's record | character | code |
+| `DW_EK_Kontakt_Mor` | Mother's LPR birth contact key | character | code |
+| **`CPRnummer_Far`** | Father's CPR-number | character | join key |
+| `ErCPRnummerGyldigt_Far` | Validity type of the father's CPR-number | character | code |
+| `Koen_Far` | Sex on the father's CPR-like number | character | code |
+| `FoedselsDato_Far` | Father's date of birth | date | date |
+| `Alder_Far` | Father's age at the child's birth | numeric | value |
+| `Kilde_Far` | Source of the father's record | character | code |
 
 :::
 
@@ -200,22 +200,316 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (10)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>mfr_levendefoedt_doedfoedt</code> LevendefoedtDoedfoedt (MFR 2019+, live birth vs stillbirth), 2 codes</summary>
 
-| Code system | Values |
-| --- | --- |
-| `mfr_levendefoedt_doedfoedt` | `1` Levendefødt, `2` Dødfødt |
-| `mfr_foedested_faktisk` | `1` Hospital, `2` Fødeklinik, `3` Hjem, `4` Uden for hospital, fødeklinik og hjem, `9` Uoplyst |
-| `icd10` | Not listed here - see [DST's classification](https://icd.who.int/browse10/) |
-| `mfr_fosterpraesentation` | `DUP01` regelmæssig baghovedstilling, `RGAD01` regelmæssig baghovedstilling, `DUP02` uregelmæssig baghovedstilling, `RGAD02` uregelmæssig baghovedstilling, `DUP03` dyb tværstand, `RGAD03` dyb tværstand, `DUP04` forissepræsentation, `RGAD04` forissepræsentation, `DUP05` pandepræsentation, `RGAD05` pandepræsentation, `DUP06` ansigtspræsentation, `RGAD06` ansigtspræsentation, `DUP07` ren sædepræsentation, `RGAD07` ren sædepræsentation, `DUP08` fuldstændig sæde-fod-præsentation, `RGAD08` fuldstændig sæde-fod-præsentation, `DUP09` ufuldstændig sæde-fod-præsentation, `RGAD09` ufuldstændig sæde-fod-præsentation, `DUP10` fodpræsentation, `RGAD10` fodpræsentation, `DUP11` anden underkropspræsentation, `RGAD11` anden underkropspræsentation, `DUP12` tværleje/skråleje, `RGAD12` tværleje/skråleje, `DUP13` høj lige stand, `RGAD13` høj lige stand, `DUP14` asynklitisk hovedpræsentation, `RGAD14` asynklitisk hovedpræsentation, `DUP15` uspecificeret hovedpræsentation, `RGAD15` uspecificeret hovedpræsentation, `DUP16` uspecificeret underkropspræsentation, `RGAD16` uspecificeret underkropspræsentation, `DUP99` fosterpræsentation uden specifikation, `RGAD99` fosterpræsentation uoplyst |
-| `tobaksforbrug` | `DUT00` Moder ryger ikke, `RGAB00` moder ryger ikke, `DUT10` Moder ophørt med rygning i 1. trimester, `RGAB10` moder ophørt med rygning i 1. trimester, `DUT11` Moder ophørt med rygning efter 1. trimester, `RGAB11` moder ophørt med rygning efter 1. trimester, `DUT20` Moder ryger op til 5 cigaretter dagligt, `RGAB20` moder ryger op til 5 cigaretter dagligt, `DUT21` Moder ryger fra 6-10 cigaretter dagligt, `RGAB21` moder ryger fra 6-10 cigaretter dagligt, `DUT22` Moder ryger fra 11-20 cigaretter dagligt, `RGAB22` moder ryger fra 11-20 cigaretter dagligt, `DUT23` Moder ryger over 20 cigaretter dagligt, `RGAB23` moder ryger over 20 cigaretter dagligt, `DUT29` Moder ryger, mængde ikke oplyst, `RGAB29` moder ryger, mængde ikke oplyst, `DUT99` Moders rygestatus uoplyst, `RGAB99` moders rygestatus uoplyst |
-| `mfr_er_cprnummer_gyldigt` | `Gyldig hos CPR` Gyldig hos CPR, `Udgået hos CPR` Udgået hos CPR, `Erstatnings CPR` Erstatnings CPR, `Fiktivt` Fiktivt, `Andet CPR` Andet CPR |
-| `mfr_koen` | `K` Kvinde, `M` Mand, `Ukendt` Ukendt |
-| `mfr_kilde_barn` | `1` Landspatientregisteret (LPR), `2` Hjemmefødselsblanket, `3` Dødfødselsblanket |
-| `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
-| `mfr_kilde_forael` | `1` Landspatientregisteret (LPR), `2` Hjemmefødselsblanket, `3` Dødfødselsblanket, `4` CPR, `9` Uoplyst |
+::: {.rg-values}
+
+`1`
+:   Levendefødt
+
+`2`
+:   Dødfødt
 
 :::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>mfr_foedested_faktisk</code> Foedested_Faktisk (MFR 2019+, actual place of birth), 5 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Hospital
+
+`2`
+:   Fødeklinik
+
+`3`
+:   Hjem
+
+`4`
+:   Uden for hospital, fødeklinik og hjem
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>icd10</code> ICD-10 (WHO form), not listed</summary>
+
+Not listed here - see [DST's classification](https://icd.who.int/browse10/)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>mfr_fosterpraesentation</code> Fosterpraesentation (MFR, fetal presentation at birth), 34 codes</summary>
+
+::: {.rg-values}
+
+`DUP01`
+:   regelmæssig baghovedstilling
+
+`RGAD01`
+:   regelmæssig baghovedstilling
+
+`DUP02`
+:   uregelmæssig baghovedstilling
+
+`RGAD02`
+:   uregelmæssig baghovedstilling
+
+`DUP03`
+:   dyb tværstand
+
+`RGAD03`
+:   dyb tværstand
+
+`DUP04`
+:   forissepræsentation
+
+`RGAD04`
+:   forissepræsentation
+
+`DUP05`
+:   pandepræsentation
+
+`RGAD05`
+:   pandepræsentation
+
+`DUP06`
+:   ansigtspræsentation
+
+`RGAD06`
+:   ansigtspræsentation
+
+`DUP07`
+:   ren sædepræsentation
+
+`RGAD07`
+:   ren sædepræsentation
+
+`DUP08`
+:   fuldstændig sæde-fod-præsentation
+
+`RGAD08`
+:   fuldstændig sæde-fod-præsentation
+
+`DUP09`
+:   ufuldstændig sæde-fod-præsentation
+
+`RGAD09`
+:   ufuldstændig sæde-fod-præsentation
+
+`DUP10`
+:   fodpræsentation
+
+`RGAD10`
+:   fodpræsentation
+
+`DUP11`
+:   anden underkropspræsentation
+
+`RGAD11`
+:   anden underkropspræsentation
+
+`DUP12`
+:   tværleje/skråleje
+
+`RGAD12`
+:   tværleje/skråleje
+
+`DUP13`
+:   høj lige stand
+
+`RGAD13`
+:   høj lige stand
+
+`DUP14`
+:   asynklitisk hovedpræsentation
+
+`RGAD14`
+:   asynklitisk hovedpræsentation
+
+`DUP15`
+:   uspecificeret hovedpræsentation
+
+`RGAD15`
+:   uspecificeret hovedpræsentation
+
+`DUP16`
+:   uspecificeret underkropspræsentation
+
+`RGAD16`
+:   uspecificeret underkropspræsentation
+
+`DUP99`
+:   fosterpræsentation uden specifikation
+
+`RGAD99`
+:   fosterpræsentation uoplyst
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>tobaksforbrug</code> Tobaksforbrug / rygestatus (MFR, mother's smoking status in pregnancy), 18 codes</summary>
+
+::: {.rg-values}
+
+`DUT00`
+:   Moder ryger ikke
+
+`RGAB00`
+:   moder ryger ikke
+
+`DUT10`
+:   Moder ophørt med rygning i 1. trimester
+
+`RGAB10`
+:   moder ophørt med rygning i 1. trimester
+
+`DUT11`
+:   Moder ophørt med rygning efter 1. trimester
+
+`RGAB11`
+:   moder ophørt med rygning efter 1. trimester
+
+`DUT20`
+:   Moder ryger op til 5 cigaretter dagligt
+
+`RGAB20`
+:   moder ryger op til 5 cigaretter dagligt
+
+`DUT21`
+:   Moder ryger fra 6-10 cigaretter dagligt
+
+`RGAB21`
+:   moder ryger fra 6-10 cigaretter dagligt
+
+`DUT22`
+:   Moder ryger fra 11-20 cigaretter dagligt
+
+`RGAB22`
+:   moder ryger fra 11-20 cigaretter dagligt
+
+`DUT23`
+:   Moder ryger over 20 cigaretter dagligt
+
+`RGAB23`
+:   moder ryger over 20 cigaretter dagligt
+
+`DUT29`
+:   Moder ryger, mængde ikke oplyst
+
+`RGAB29`
+:   moder ryger, mængde ikke oplyst
+
+`DUT99`
+:   Moders rygestatus uoplyst
+
+`RGAB99`
+:   moders rygestatus uoplyst
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>mfr_er_cprnummer_gyldigt</code> ErCPRnummerGyldigt (MFR 2019+, CPR-number validity type), 5 codes</summary>
+
+::: {.rg-values}
+
+`Gyldig hos CPR`
+:   Gyldig hos CPR
+
+`Udgået hos CPR`
+:   Udgået hos CPR
+
+`Erstatnings CPR`
+:   Erstatnings CPR
+
+`Fiktivt`
+:   Fiktivt
+
+`Andet CPR`
+:   Andet CPR
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>mfr_koen</code> Koen (MFR 2019+, letter code), 3 codes</summary>
+
+::: {.rg-values}
+
+`K`
+:   Kvinde
+
+`M`
+:   Mand
+
+`Ukendt`
+:   Ukendt
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>mfr_kilde_barn</code> Kilde_Barn (MFR 2019+, source of the child's birth record), 3 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Landspatientregisteret (LPR)
+
+`2`
+:   Hjemmefødselsblanket
+
+`3`
+:   Dødfødselsblanket
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>kom</code> Kommunekode (municipality code), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>mfr_kilde_forael</code> Kilde_Mor / Kilde_Far (MFR 2019+, source of the parent's record), 5 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Landspatientregisteret (LPR)
+
+`2`
+:   Hjemmefødselsblanket
+
+`3`
+:   Dødfødselsblanket
+
+`4`
+:   CPR
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
 
 - **`mfr_levendefoedt_doedfoedt`:** A query written against the old 1997-2018 "Levendefødte" table may have relied on that table being DST's live-births dataset. The same query pointed at `mfr_nyfoedte` without `LevendefoedtDoedfoedt == 1` will silently pull in stillbirths too. Apgarscore is set to 0 for every stillbirth rather than left missing, which will also distort a naive mean/summary of Apgar scores computed without this filter.
 - **`mfr_foedested_faktisk`:** Do not try to derive this yourself from FoedselsDiagnose_Barn alone: the mapping from birth-diagnosis code to actual birthplace changed at two different boundaries (2012, and the LPR3 cutover in Feb/March 2019), and Sundhedsdatastyrelsen has already resolved that history into this single column. Recomputing it from the diagnosis code with only the current (post-2019) mapping will misclassify pre-2012 home births as "outside hospital, birth clinic and home".

@@ -43,7 +43,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Source
 <details>
 <summary>Joins documented on 1 other register</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Documented on | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -69,45 +69,45 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`DW_EK_SYGEHUSOPHOLD`** | character | join key | Hospital stay identifier |
-| **`PNR`** | character | join key | Personal identification number |
+| **`DW_EK_SYGEHUSOPHOLD`** | Hospital stay identifier | character | join key |
+| **`PNR`** | Personal identification number | character | join key |
 
 :::
 
 <details>
 <summary>All other columns (23)</summary>
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `DW_SK_SYGEHUSOPHOLD` | character | code | Hospital stay surrogate key |
-| `DW_EK_BORGER` | character | code | Citizen identifier |
-| `CPRTJEK` | character | code | CPR check code |
-| `CPRTYPE` | character | code | CPR type code |
-| `BORGER_KOEN` | character | code | Citizen sex code |
-| `BORGER_ALDER_AAR_IND` | numeric | value | Age in years at admission |
-| `BORGER_BO_REG_UD` | character | code | Region of residence at discharge |
-| `SGH_OPH_ORG_REG_UD` | character | code | Organisational region at discharge |
-| `SGH_OPH_STARTTIDSPUNKT` | date | date | Hospital stay start |
-| `SGH_OPH_SLUTTIDSPUNKT` | date | date | Hospital stay end |
-| `SGH_OPH_TYPE` | character | code | Hospital stay type code |
-| `SGH_OPH_PRIORITET` | character | code | Hospital stay priority code |
-| `BEH_TYPE_SGH_OPH` | character | code | Treatment type code |
-| `FLAG_BEH_TYPE_PSYKIATRI` | character | code | Psychiatric treatment flag |
-| `FLAG_BEH_TYPE_SOMATIK` | character | code | Somatic treatment flag |
-| `FLAG_SGH_TYPE_HOSP` | character | code | Hospital facility flag |
-| `FLAG_SGH_TYPE_OFF` | character | code | Public facility flag |
-| `FLAG_SGH_TYPE_PRV` | character | code | Private facility flag |
-| `FLAG_SGH_OPH_FINANSIERING_OFF` | character | code | Public financing flag |
-| `FLAG_SGH_OPH_FINANSIERING_PRV` | character | code | Private financing flag |
-| `ANTAL_KONT_SGH_OPH` | numeric | value | Number of contacts in the stay |
-| **`DW_EK_KONTAKT_FOERSTE`** | character | join key | First contact identifier |
-| **`DW_EK_KONTAKT_SIDSTE`** | character | join key | Last contact identifier |
+| `DW_SK_SYGEHUSOPHOLD` | Hospital stay surrogate key | character | code |
+| `DW_EK_BORGER` | Citizen identifier | character | code |
+| `CPRTJEK` | CPR check code | character | code |
+| `CPRTYPE` | CPR type code | character | code |
+| `BORGER_KOEN` | Citizen sex code | character | code |
+| `BORGER_ALDER_AAR_IND` | Age in years at admission | numeric | value |
+| `BORGER_BO_REG_UD` | Region of residence at discharge | character | code |
+| `SGH_OPH_ORG_REG_UD` | Organisational region at discharge | character | code |
+| `SGH_OPH_STARTTIDSPUNKT` | Hospital stay start | date | date |
+| `SGH_OPH_SLUTTIDSPUNKT` | Hospital stay end | date | date |
+| `SGH_OPH_TYPE` | Hospital stay type code | character | code |
+| `SGH_OPH_PRIORITET` | Hospital stay priority code | character | code |
+| `BEH_TYPE_SGH_OPH` | Treatment type code | character | code |
+| `FLAG_BEH_TYPE_PSYKIATRI` | Psychiatric treatment flag | character | code |
+| `FLAG_BEH_TYPE_SOMATIK` | Somatic treatment flag | character | code |
+| `FLAG_SGH_TYPE_HOSP` | Hospital facility flag | character | code |
+| `FLAG_SGH_TYPE_OFF` | Public facility flag | character | code |
+| `FLAG_SGH_TYPE_PRV` | Private facility flag | character | code |
+| `FLAG_SGH_OPH_FINANSIERING_OFF` | Public financing flag | character | code |
+| `FLAG_SGH_OPH_FINANSIERING_PRV` | Private financing flag | character | code |
+| `ANTAL_KONT_SGH_OPH` | Number of contacts in the stay | numeric | value |
+| **`DW_EK_KONTAKT_FOERSTE`** | First contact identifier | character | join key |
+| **`DW_EK_KONTAKT_SIDSTE`** | Last contact identifier | character | join key |
 
 :::
 

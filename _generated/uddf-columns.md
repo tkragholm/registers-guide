@@ -2,23 +2,23 @@
 
 [All of UDDF on one page](registers/uddf.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `hfaudd` | character | code | Highest completed education |
-| `hf_vfra` | date | date | Date the education was reached |
-| `hf_vtil` | date | date | Date the education stops being the highest |
+| **`pnr`** | Personal identifier | character | join key |
+| `hfaudd` | Highest completed education | character | code |
+| `hf_vfra` | Date the education was reached | date | date |
+| `hf_vtil` | Date the education stops being the highest | date | date |
 
 <details>
 <summary>All other columns (5)</summary>
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `cprtjek` | character | value | CPR check |
-| `cprtype` | character | value | CPR type |
-| `hf_kilde` | character | code | Source of the education record |
-| `instnr` | character | code | Institution number |
-| `version` | character | value | Version |
+| `cprtjek` | CPR check | character | value |
+| `cprtype` | CPR type | character | value |
+| `hf_kilde` | Source of the education record | character | code |
+| `instnr` | Institution number | character | code |
+| `version` | Version | character | value |
 
 - **`hf_kilde`:** Same variable and value set as hf_kilde in UDDA, see there for the source priorities and the codes for imputed immigrant education.
 
@@ -35,9 +35,12 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `hfaudd` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disced15-audd) |
+<details class="rg-sys">
+<summary><code>hfaudd</code> DISCED-15 AUDD (completed education), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disced15-audd)
+
+</details>
 
 - **`hfaudd`:** This is an identifier, not a scale. The level (short, medium, long) has to be looked up in a separate table, and cannot be read off the digits: 4112 is an electrician, and taking the first two digits as a level code makes it a long higher education. DST documents the ongoing-education codes separately as DISCED-15 UDD.
 

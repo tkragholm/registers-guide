@@ -47,7 +47,7 @@ Source
 
 ## Joins
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Joins to | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Source
 <details>
 <summary>Joins documented on 35 other registers</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-cells}
+::: {.ref-table .nowrap-first-col .nowrap-cells .rg-cards .rg-joins}
 
 | Documented on | Key | Cardinality | Years both cover |
 | --- | --- | --- | --- |
@@ -106,61 +106,61 @@ The schema lists the joins that someone has written down. A join that is missing
 
 ## Columns
 
-::: {.ref-table .nowrap-first-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols}
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `koen` | numeric | code | Sex |
-| `foed_dag` | date | date | Date of birth |
-| **`familie_id`** | character | join key | Household key |
-| `reg` | character | code | Region |
-| `civst` | character | code | Marital status |
-| `kom` | character | code | Municipality code |
-| `year` | integer | date | Register year |
-| `alder` | numeric | value | Age at the reference time point |
-| `opr_land` | numeric | code | Country of origin |
-| `referencetid` | date | date | Reference time point |
+| **`pnr`** | Personal identifier | character | join key |
+| `koen` | Sex | numeric | code |
+| `foed_dag` | Date of birth | date | date |
+| **`familie_id`** | Household key | character | join key |
+| `reg` | Region | character | code |
+| `civst` | Marital status | character | code |
+| `kom` | Municipality code | character | code |
+| `year` | Register year | integer | date |
+| `alder` | Age at the reference time point | numeric | value |
+| `opr_land` | Country of origin | numeric | code |
+| `referencetid` | Reference time point | date | date |
 
 :::
 
 <details>
 <summary>All other columns (30)</summary>
 
-::: {.ref-table .nowrap-first-col .nowrap-last-col}
+::: {.ref-table .nowrap-first-col .rg-cards .rg-cols .nowrap-last-col}
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `mor_id` | character | identifier | Mother's person id |  |
-| `far_id` | character | identifier | Father's person id |  |
-| `aegte_id` | character | identifier | Spouse id |  |
-| `e_faelle_id` | character | identifier | Cohabiting partner id |  |
-| `fdato` | date | date | Date of birth, CPR form |  |
-| `antboernf` | numeric | value | Number of children in the family |  |
-| `antboernh` | numeric | value | Number of children in the household |  |
-| `antpersf` | numeric | value | Number of people in the family |  |
-| `antpersh` | numeric | value | Number of people in the household |  |
-| `antefam` | numeric | value | Number of E-families in the household |  |
-| `familie_type` | numeric | code | Family type |  |
-| `fam_koen` | numeric | code | Sex of the family's reference person |  |
-| `plads` | numeric | code | Position in the family |  |
-| `hustype` | numeric | code | Household type |  |
-| `fm_mark` | numeric | code | Parent marker |  |
-| `civ_vfra` | date | date | Date the marital status took effect |  |
-| `bop_vfra` | date | date | Date of moving in or immigrating |  |
-| `ie_type` | numeric | code | Immigrant, descendant or Danish origin |  |
-| `foedreg_kode` | numeric | code | Place of birth registration |  |
-| `statsb` | numeric | code | Citizenship |  |
-| `opholdmd_dk` | numeric | value | Months of residence in Denmark |  |
-| `van_vtil` | date | date | Immigration date | 1985-12 to 2003-12 |
-| `foerste_indvandring` | date | date | First immigration date | 2004-12 to 2026-09 |
-| `seneste_indvandring` | date | date | Most recent immigration date | 2004-12 to 2026-09 |
-| `adresse_id` | character | identifier | Address id |  |
-| `fkirk` | character | code | Membership of the Danish National Church | 2004-12 to 2026-09 |
-| `cprtjek` | character | code | CPR check |  |
-| `cprtype` | character | code | CPR type |  |
-| `version` | numeric | code | Module data version | 2004-12 to 2026-09 |
-| `betalingskom` | character | code | Betalingskommune |  |
+| `mor_id` | Mother's person id | character | identifier |  |
+| `far_id` | Father's person id | character | identifier |  |
+| `aegte_id` | Spouse id | character | identifier |  |
+| `e_faelle_id` | Cohabiting partner id | character | identifier |  |
+| `fdato` | Date of birth, CPR form | date | date |  |
+| `antboernf` | Number of children in the family | numeric | value |  |
+| `antboernh` | Number of children in the household | numeric | value |  |
+| `antpersf` | Number of people in the family | numeric | value |  |
+| `antpersh` | Number of people in the household | numeric | value |  |
+| `antefam` | Number of E-families in the household | numeric | value |  |
+| `familie_type` | Family type | numeric | code |  |
+| `fam_koen` | Sex of the family's reference person | numeric | code |  |
+| `plads` | Position in the family | numeric | code |  |
+| `hustype` | Household type | numeric | code |  |
+| `fm_mark` | Parent marker | numeric | code |  |
+| `civ_vfra` | Date the marital status took effect | date | date |  |
+| `bop_vfra` | Date of moving in or immigrating | date | date |  |
+| `ie_type` | Immigrant, descendant or Danish origin | numeric | code |  |
+| `foedreg_kode` | Place of birth registration | numeric | code |  |
+| `statsb` | Citizenship | numeric | code |  |
+| `opholdmd_dk` | Months of residence in Denmark | numeric | value |  |
+| `van_vtil` | Immigration date | date | date | 1985-12 to 2003-12 |
+| `foerste_indvandring` | First immigration date | date | date | 2004-12 to 2026-09 |
+| `seneste_indvandring` | Most recent immigration date | date | date | 2004-12 to 2026-09 |
+| `adresse_id` | Address id | character | identifier |  |
+| `fkirk` | Membership of the Danish National Church | character | code | 2004-12 to 2026-09 |
+| `cprtjek` | CPR check | character | code |  |
+| `cprtype` | CPR type | character | code |  |
+| `version` | Module data version | numeric | code | 2004-12 to 2026-09 |
+| `betalingskom` | Betalingskommune | character | code |  |
 
 :::
 
@@ -187,21 +187,222 @@ The schema lists the joins that someone has written down. A join that is missing
 <details>
 <summary>Value sets for the coded columns (9)</summary>
 
-::: {.ref-table .nowrap-first-col}
+<details class="rg-sys">
+<summary><code>koen</code> Køn (sex), 3 codes</summary>
 
-| Code system | Values |
-| --- | --- |
-| `koen` | `1` Mand, `2` Kvinde, `9` Uoplyst |
-| `reg` | `0` Uoplyst, `81` Region Nordjylland, `82` Region Midtjylland, `83` Region Syddanmark, `84` Region Hovedstaden, `85` Region Sjælland |
-| `civst` | `U` Ugift, `G` Gift (+ separeret), `F` Skilt, `E` Enke/Enkemand, `P` Registreret partnerskab, `O` Ophævet partnerskab, `L` Længstlevende af 2 partnere, `D` Død, `9` Uoplyst civilstand |
-| `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
-| `familie_type` | `1` Ægtepar, `2` Registreret partnerskab, `3` Samlevende par, `4` Samboende par, `5` Enlig (herunder også ikke hjemmeboende børn), `7` Ægtepar forskellig køn, `8` Ægtepar samme køn, `9` Enlig, `10` Ikke hjemmeboende børn |
-| `plads` | `1` Hovedperson, `2` Ægtefælle/partner, `3` Hjemmeboende barn |
-| `hustype` | `1` Enlig mand, `2` Enlig kvinde, `3` Ægtepar, `4` Par i øvrigt, `5` Ikke hjemmeboende børn (under 18 år), `6` Andre husstande bestående af flere familier |
-| `fm_mark` | `1` Bor sammen med begge forældrene, `2` For børn: Bor hos mor, der er i nyt par. For voksne: Bor sammen med mor, `3` For børn: Bor hos enlig mor. For voksne: Værdien findes ikke, `4` For børn: Bor hos far, der er i nyt par. For voksne: Bor sammen med far, `5` For børn: Bor hos enlig far. For voksne: Værdien findes ikke, `6` Bor ikke hos forældrene |
-| `herkomst` | `1` Personer med dansk oprindelse, `2` Indvandrere, `3` Efterkommere, `9` Uoplyst |
+::: {.rg-values}
+
+`1`
+:   Mand
+
+`2`
+:   Kvinde
+
+`9`
+:   Uoplyst
 
 :::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>reg</code> Region, 6 codes</summary>
+
+::: {.rg-values}
+
+`0`
+:   Uoplyst
+
+`81`
+:   Region Nordjylland
+
+`82`
+:   Region Midtjylland
+
+`83`
+:   Region Syddanmark
+
+`84`
+:   Region Hovedstaden
+
+`85`
+:   Region Sjælland
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>civst</code> Civilstand (marital status), 9 codes</summary>
+
+::: {.rg-values}
+
+`U`
+:   Ugift
+
+`G`
+:   Gift (+ separeret)
+
+`F`
+:   Skilt
+
+`E`
+:   Enke/Enkemand
+
+`P`
+:   Registreret partnerskab
+
+`O`
+:   Ophævet partnerskab
+
+`L`
+:   Længstlevende af 2 partnere
+
+`D`
+:   Død
+
+`9`
+:   Uoplyst civilstand
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>kom</code> Kommunekode (municipality code), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>familie_type</code> Familietype (BEF), 9 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Ægtepar
+
+`2`
+:   Registreret partnerskab
+
+`3`
+:   Samlevende par
+
+`4`
+:   Samboende par
+
+`5`
+:   Enlig (herunder også ikke hjemmeboende børn)
+
+`7`
+:   Ægtepar forskellig køn
+
+`8`
+:   Ægtepar samme køn
+
+`9`
+:   Enlig
+
+`10`
+:   Ikke hjemmeboende børn
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>plads</code> Familiestatus (plads i familien), 3 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Hovedperson
+
+`2`
+:   Ægtefælle/partner
+
+`3`
+:   Hjemmeboende barn
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>hustype</code> Husstandstype, 6 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Enlig mand
+
+`2`
+:   Enlig kvinde
+
+`3`
+:   Ægtepar
+
+`4`
+:   Par i øvrigt
+
+`5`
+:   Ikke hjemmeboende børn (under 18 år)
+
+`6`
+:   Andre husstande bestående af flere familier
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>fm_mark</code> Foraeldremarkering, 6 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Bor sammen med begge forældrene
+
+`2`
+:   For børn: Bor hos mor, der er i nyt par. For voksne: Bor sammen med mor
+
+`3`
+:   For børn: Bor hos enlig mor. For voksne: Værdien findes ikke
+
+`4`
+:   For børn: Bor hos far, der er i nyt par. For voksne: Bor sammen med far
+
+`5`
+:   For børn: Bor hos enlig far. For voksne: Værdien findes ikke
+
+`6`
+:   Bor ikke hos forældrene
+
+:::
+
+</details>
+
+<details class="rg-sys">
+<summary><code>herkomst</code> Herkomst (origin), 4 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Personer med dansk oprindelse
+
+`2`
+:   Indvandrere
+
+`3`
+:   Efterkommere
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
 
 - **`koen`:** DST's classification KOEN_V1_1980 also defines `9` for not stated, which a delivery may not contain but a value set should. Sex is taken from the tenth digit of the CPR number: even is female, odd is male.
 - **`reg`:** DST's published classification writes these codes as text with a leading zero, "081" to "085". Check with `count(reg)` whether your delivery holds the number 81 or the text "081" before you filter on it. In R, `"081" == 81` is FALSE, so a filter written for one form returns nothing on the other. Code 0 for unknown is not in DST's published classification. Check with `count(reg)` whether your delivery uses it or leaves the value empty. Do not confuse these with AMT, the pre-2007 counties, which has 16 codes in the ranges 11-14, 21-24, 31-37 and 88. Different geography, different era.

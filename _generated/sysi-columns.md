@@ -2,36 +2,36 @@
 
 [All of SYSI on one page](registers/sysi.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| **`pnr`** | character | join key | Personal identifier |
-| `ydernr` | character | identifier | Provider number |
-| `speciale` | character | code | Specialty, 6-digit |
-| `ydlant` | integer | value | Number of services under the specialty |
-| `afrper` | character | date | Settlement period |
-| `sikgrup` | character | code | Insurance group |
-| `year` | integer | date | Register year |
+| **`pnr`** | Personal identifier | character | join key |
+| `ydernr` | Provider number | character | identifier |
+| `speciale` | Specialty, 6-digit | character | code |
+| `ydlant` | Number of services under the specialty | integer | value |
+| `afrper` | Settlement period | character | date |
+| `sikgrup` | Insurance group | character | code |
+| `year` | Register year | integer | date |
 
 <details>
 <summary>All other columns (15)</summary>
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `ydtyp` | character | code | Provider type |  |
-| `ydltid` | character | code | Service timing code |  |
-| `ydersamt` | character | code | Provider's county |  |
-| `bruhon` | numeric | value | Gross fee to the provider |  |
-| `honuge` | character | date | Fee week |  |
-| `barnmak` | integer | code | Child marker |  |
-| `pattyp` | character | code | Patient type |  |
-| `praktyp` | character | code | Practice type |  |
-| `sikrekom` | character | code | Municipality of the insured |  |
-| `grdhon` | character | code | GRUNDHONORAR | 1997 to 2005 |
-| `henvisni` | character | code | Henvisningsydernummer |  |
-| `paragraf` | character | code | PARAGRAFRELATION | 1997 to 2005 |
-| `praksiso` | character | code | PRAKSISOMRÅDE | 1997 to 2005 |
-| `sikreamt` | character | code | Sikredes amt |  |
-| `vagtomr` | character | code | VAGTOMRÅDE | 1997 to 2005 |
+| `ydtyp` | Provider type | character | code |  |
+| `ydltid` | Service timing code | character | code |  |
+| `ydersamt` | Provider's county | character | code |  |
+| `bruhon` | Gross fee to the provider | numeric | value |  |
+| `honuge` | Fee week | character | date |  |
+| `barnmak` | Child marker | integer | code |  |
+| `pattyp` | Patient type | character | code |  |
+| `praktyp` | Practice type | character | code |  |
+| `sikrekom` | Municipality of the insured | character | code |  |
+| `grdhon` | GRUNDHONORAR | character | code | 1997 to 2005 |
+| `henvisni` | Henvisningsydernummer | character | code |  |
+| `paragraf` | PARAGRAFRELATION | character | code | 1997 to 2005 |
+| `praksiso` | PRAKSISOMRÅDE | character | code | 1997 to 2005 |
+| `sikreamt` | Sikredes amt | character | code |  |
+| `vagtomr` | VAGTOMRÅDE | character | code | 1997 to 2005 |
 
 - **`bruhon`:** In ØRE for 1990-2004 and whole kroner from 2005, so divide the pre-2005 values by 100 before combining them with SSSY. It is the fee the provider received, broadly the public subsidy; the patient's own co-payment is not included. DST reports that the average fee rose about 10 percent from 2004 to 2005 because general practitioners' basic and practice fees were spread onto users from 2005, and that this break cannot be removed by cleaning the pre-2005 data.
 - **`honuge`:** The week the provider invoiced the county (from 2007, the region) for the service. It is a billing week, not the date of the contact.
@@ -50,9 +50,12 @@
 <details>
 <summary>Value sets for the coded columns (1)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `kom` | Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom) |
+<details class="rg-sys">
+<summary><code>kom</code> Kommunekode (municipality code), not listed</summary>
+
+Not listed here - see [DST's classification](https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/amt-kom)
+
+</details>
 
 - **`kom`:** These codes are valid from 1 January 2007. A study reaching further back needs the pre-reform classification, where the same number can mean a different municipality - confirmed for two reused codes against a current-only DST source: 707 is Norddjurs today, not its pre-2007 meaning, and likewise 849 is Jammerbugt. `lookup:` below covers only this post-2007 set (99 entries), not the full 278-code `values_from` file. Christiansø (411) is included in `lookup:` even though it is not a municipality (see description above): it is a real value a `kom` column can hold, and DST's own current-only classification lists it as its own area code alongside the 98 municipalities. Excluding it would just move the "unhandled code" problem this fix is meant to solve onto that one value.
 

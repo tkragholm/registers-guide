@@ -2,164 +2,164 @@
 
 [All of DRG_KONTAKTER on one page](registers/drg_kontakter.qmd): joins with the years both registers cover, sources, and where the guide uses it.
 
-| Column | Type | Role | Label |
+| Column | Label | Type | Role |
 | --- | --- | --- | --- |
-| `aktivitetsaar` | integer | date | Activity year |
-| `dia01` | character | code | Action diagnosis |
-| `drg` | character | code | DRG group after settlement rules |
-| **`drgsghforlob_id`** | character | join key | Hospital course identifier |
-| `drg_grouper` | character | code | DRG group from the grouper, for the single contact |
-| **`id`** | character | join key | Unique row identifier |
-| `indtidspunkt_drgkontakt` | datetime | date | Contact start |
-| `liggedage` | integer | value | Bed days the contact spans |
-| `pnr` | character | identifier | Personal identifier |
-| `pris_drg` | numeric | value | DRG tariff of the contact's DRG group |
-| `speciale` | character | code | Specialty of the responsible unit (from SOR) |
-| `sygehus` | character | code | Hospital (SOR code) |
-| `totalpris_drg` | numeric | value | Total price (price plus long-stay price) |
-| `udtidspunkt_drgkontakt` | datetime | date | Contact end |
+| `aktivitetsaar` | Activity year | integer | date |
+| `dia01` | Action diagnosis | character | code |
+| `drg` | DRG group after settlement rules | character | code |
+| **`drgsghforlob_id`** | Hospital course identifier | character | join key |
+| `drg_grouper` | DRG group from the grouper, for the single contact | character | code |
+| **`id`** | Unique row identifier | character | join key |
+| `indtidspunkt_drgkontakt` | Contact start | datetime | date |
+| `liggedage` | Bed days the contact spans | integer | value |
+| `pnr` | Personal identifier | character | identifier |
+| `pris_drg` | DRG tariff of the contact's DRG group | numeric | value |
+| `speciale` | Specialty of the responsible unit (from SOR) | character | code |
+| `sygehus` | Hospital (SOR code) | character | code |
+| `totalpris_drg` | Total price (price plus long-stay price) | numeric | value |
+| `udtidspunkt_drgkontakt` | Contact end | datetime | date |
 
 <details>
 <summary>All other columns (136)</summary>
 
-| Column | Type | Role | Label | Years |
+| Column | Label | Type | Role | Years |
 | --- | --- | --- | --- | --- |
-| `afslutningsmaade` | character | code | Mode of ending, from the course element |  |
-| `alder_aar` | integer | value | Age in years at contact start |  |
-| `alder_dage` | integer | value | Age in days at contact start |  |
-| `betaler` | character | code | Payer (SKS code ALFB) at contact end |  |
-| `betaler_kom` | character | code | Payer municipality |  |
-| `betaler_region` | character | code | Payer region |  |
-| `betalingsaftale` | character | code | Payment agreement (SKS code ALFA) at contact end |  |
-| `bo_kom` | character | code | Municipality of residence at contact end |  |
-| `bo_kom_source` | character | code | Source of the municipality of residence |  |
-| `bo_region` | character | code | Region of residence |  |
-| `cprtjek` | character | code | CPR check |  |
-| `cprtype` | character | code | CPR type |  |
-| `d90ua04` | integer | code | Marker: responsible department belongs to other specialties | 2021 to 2024 |
-| `d90ua05` | integer | code | Marker: payment agreement is research (ALFA6) |  |
-| `dia02` | character | code | Secondary diagnosis 1 |  |
-| `dia03` | character | code | Secondary diagnosis 2 |  |
-| `dia04` | character | code | Secondary diagnosis 3 |  |
-| `dia05` | character | code | Secondary diagnosis 4 |  |
-| `dia06` | character | code | Secondary diagnosis 5 |  |
-| `dia07` | character | code | Secondary diagnosis 6 |  |
-| `dia08` | character | code | Secondary diagnosis 7 |  |
-| `dia09` | character | code | Secondary diagnosis 8 |  |
-| `dia10` | character | code | Secondary diagnosis 9 | 2022 to 2025 |
-| `dia11` | character | code | Secondary diagnosis 10 | 2022 to 2025 |
-| `dia12` | character | code | Secondary diagnosis 11 | 2022 to 2025 |
-| `dia13` | character | code | Secondary diagnosis 12 | 2022 to 2025 |
-| `dia14` | character | code | Secondary diagnosis 13 | 2022 to 2025 |
-| `dia15` | character | code | Secondary diagnosis 14 | 2022 to 2025 |
-| `dia16` | character | code | Secondary diagnosis 15 | 2022 to 2025 |
-| `dia17` | character | code | Secondary diagnosis 16 | 2022 to 2025 |
-| `dia18` | character | code | Secondary diagnosis 17 | 2022 to 2025 |
-| `dia19` | character | code | Secondary diagnosis 18 | 2022 to 2025 |
-| `dia20` | character | code | Secondary diagnosis 19 | 2022 to 2025 |
-| `drgkontakttype` | integer | code | DRG contact type |  |
-| `drgsghforlob_nr` | integer | value | Position of the contact within the hospital course |  |
-| `drgsghforlob_type` | character | code | Hospital course type |  |
-| `drg_drgsghf` | character | code | DRG group of the hospital course the contact belongs to |  |
-| `drg_forlobselement_enhed` | character | code | Responsible unit (SOR code) of the course element |  |
-| `drg_kontakt_enhed` | character | code | Responsible unit (SOR code) of the contact |  |
-| `forlob_vaerdi` | character | code | Reporting ID of the course in LPR3 source data |  |
-| `forloebsprocedure` | integer | code | Marker: contact built from a procedure without a contact |  |
-| `henvisendeinstans` | character | code | Referring institution (SOR code) |  |
-| `henvisningsaarsag` | character | code | Referral reason |  |
-| `henvisningsmaade` | character | code | Referral mode |  |
-| `henvisningstidspunkt` | datetime | date | Referral received time |  |
-| `ink1` | character | code | Internal code 1 |  |
-| `ink2` | character | code | Internal code 2 |  |
-| `ink3` | character | code | Internal code 3 | 2022 to 2025 |
-| `ink4` | character | code | Internal code 4 | 2022 to 2025 |
-| `ink5` | character | code | Internal code 5 | 2022 to 2025 |
-| `ink6` | character | code | Internal code 6 | 2022 to 2025 |
-| `koen` | character | code | Sex |  |
-| `kontaktaarsag` | character | code | Contact reason |  |
-| `kontaktdage` | integer | value | Contact days |  |
-| `kontakttype` | character | code | Contact type |  |
-| `kontakt_vaerdi` | character | code | Reporting ID of the LPR contact in LPR3 source data |  |
-| `langliggerdage` | integer | value | Long-stay days (days beyond the trim point) |  |
-| `langliggerpris` | numeric | value | Long-stay price (long-stay rate times long-stay days) |  |
-| `mdc` | character | code | Major Diagnostic Category of the contact's action diagnosis |  |
-| `prioritet` | character | code | Priority |  |
-| `proc01` | character | code | Procedure 1 |  |
-| `proc02` | character | code | Procedure 2 |  |
-| `proc03` | character | code | Procedure 3 |  |
-| `proc04` | character | code | Procedure 4 |  |
-| `proc05` | character | code | Procedure 5 |  |
-| `proc06` | character | code | Procedure 6 |  |
-| `proc07` | character | code | Procedure 7 |  |
-| `proc08` | character | code | Procedure 8 |  |
-| `proc09` | character | code | Procedure 9 |  |
-| `proc10` | character | code | Procedure 10 |  |
-| `proc11` | character | code | Procedure 11 |  |
-| `proc12` | character | code | Procedure 12 |  |
-| `proc13` | character | code | Procedure 13 |  |
-| `proc14` | character | code | Procedure 14 |  |
-| `proc15` | character | code | Procedure 15 |  |
-| `proc16` | character | code | Procedure 16 |  |
-| `proc17` | character | code | Procedure 17 |  |
-| `proc18` | character | code | Procedure 18 |  |
-| `proc19` | character | code | Procedure 19 |  |
-| `proc20` | character | code | Procedure 20 |  |
-| `proc21` | character | code | Procedure 21 |  |
-| `proc22` | character | code | Procedure 22 |  |
-| `proc23` | character | code | Procedure 23 |  |
-| `proc24` | character | code | Procedure 24 |  |
-| `proc25` | character | code | Procedure 25 |  |
-| `proc26` | character | code | Procedure 26 |  |
-| `proc27` | character | code | Procedure 27 |  |
-| `proc28` | character | code | Procedure 28 |  |
-| `proc29` | character | code | Procedure 29 |  |
-| `proc30` | character | code | Procedure 30 | 2022 to 2025 |
-| `proc31` | character | code | Procedure 31 | 2022 to 2025 |
-| `proc32` | character | code | Procedure 32 | 2022 to 2025 |
-| `proc33` | character | code | Procedure 33 | 2022 to 2025 |
-| `proc34` | character | code | Procedure 34 | 2022 to 2025 |
-| `proc35` | character | code | Procedure 35 | 2022 to 2025 |
-| `proc36` | character | code | Procedure 36 | 2022 to 2025 |
-| `proc37` | character | code | Procedure 37 | 2022 to 2025 |
-| `proc38` | character | code | Procedure 38 | 2022 to 2025 |
-| `proc39` | character | code | Procedure 39 | 2022 to 2025 |
-| `proc40` | character | code | Procedure 40 | 2022 to 2025 |
-| `regel` | character | code | Grouping rule that produced the result |  |
-| `rtc` | integer | code | Grouper return code |  |
-| `specialiseringsniveau` | character | code | Specialisation level (SKS code ALFC) at contact end |  |
-| `sygdomsforlob_id` | character | code | Disease course identifier |  |
-| `sygehustype` | character | code | Hospital type |  |
-| `sygehus_region` | character | code | Region of the hospital |  |
-| `tdia01` | character | code | Additional code for the action diagnosis 1 |  |
-| `tdia02` | character | code | Additional code for the action diagnosis 2 |  |
-| `tdia03` | character | code | Additional code for the action diagnosis 3 |  |
-| `tdia04` | character | code | Additional code for the action diagnosis 4 |  |
-| `tdia05` | character | code | Additional code for the action diagnosis 5 |  |
-| `tdia06` | character | code | Additional code for the action diagnosis 6 | 2022 to 2025 |
-| `tdia07` | character | code | Additional code for the action diagnosis 7 | 2022 to 2025 |
-| `tdia08` | character | code | Additional code for the action diagnosis 8 | 2022 to 2025 |
-| `tdia09` | character | code | Additional code for the action diagnosis 9 | 2022 to 2025 |
-| `tdia10` | character | code | Additional code for the action diagnosis 10 | 2022 to 2025 |
-| `tdia11` | character | code | Additional code for the action diagnosis 11 | 2022 to 2025 |
-| `tdia12` | character | code | Additional code for the action diagnosis 12 | 2022 to 2025 |
-| `tdia13` | character | code | Additional code for the action diagnosis 13 | 2022 to 2025 |
-| `tdia14` | character | code | Additional code for the action diagnosis 14 | 2022 to 2025 |
-| `tproc01` | character | code | Additional code for procedures 1 |  |
-| `tproc02` | character | code | Additional code for procedures 2 |  |
-| `tproc03` | character | code | Additional code for procedures 3 |  |
-| `tproc04` | character | code | Additional code for procedures 4 |  |
-| `tproc05` | character | code | Additional code for procedures 5 |  |
-| `tproc06` | character | code | Additional code for procedures 6 |  |
-| `tproc07` | character | code | Additional code for procedures 7 |  |
-| `tproc08` | character | code | Additional code for procedures 8 |  |
-| `tproc09` | character | code | Additional code for procedures 9 |  |
-| `tproc10` | character | code | Additional code for procedures 10 |  |
-| `trimpunkt` | integer | value | Trim point of the contact's DRG group |  |
-| `tungeste_drgkontakt` | integer | code | Marker: heaviest contact in the hospital course |  |
-| `udfaldsgivende_kontakt` | integer | code | Marker: contact whose action diagnosis decides the course |  |
-| `udtidspunkt_drgsghf` | datetime | date | End of the hospital course |  |
-| `varighed_time` | integer | value | Duration of the contact in whole hours | 2022 to 2025 |
-| `varighed_time_type` | character | code | Duration class of the contact | 2022 to 2025 |
+| `afslutningsmaade` | Mode of ending, from the course element | character | code |  |
+| `alder_aar` | Age in years at contact start | integer | value |  |
+| `alder_dage` | Age in days at contact start | integer | value |  |
+| `betaler` | Payer (SKS code ALFB) at contact end | character | code |  |
+| `betaler_kom` | Payer municipality | character | code |  |
+| `betaler_region` | Payer region | character | code |  |
+| `betalingsaftale` | Payment agreement (SKS code ALFA) at contact end | character | code |  |
+| `bo_kom` | Municipality of residence at contact end | character | code |  |
+| `bo_kom_source` | Source of the municipality of residence | character | code |  |
+| `bo_region` | Region of residence | character | code |  |
+| `cprtjek` | CPR check | character | code |  |
+| `cprtype` | CPR type | character | code |  |
+| `d90ua04` | Marker: responsible department belongs to other specialties | integer | code | 2021 to 2024 |
+| `d90ua05` | Marker: payment agreement is research (ALFA6) | integer | code |  |
+| `dia02` | Secondary diagnosis 1 | character | code |  |
+| `dia03` | Secondary diagnosis 2 | character | code |  |
+| `dia04` | Secondary diagnosis 3 | character | code |  |
+| `dia05` | Secondary diagnosis 4 | character | code |  |
+| `dia06` | Secondary diagnosis 5 | character | code |  |
+| `dia07` | Secondary diagnosis 6 | character | code |  |
+| `dia08` | Secondary diagnosis 7 | character | code |  |
+| `dia09` | Secondary diagnosis 8 | character | code |  |
+| `dia10` | Secondary diagnosis 9 | character | code | 2022 to 2025 |
+| `dia11` | Secondary diagnosis 10 | character | code | 2022 to 2025 |
+| `dia12` | Secondary diagnosis 11 | character | code | 2022 to 2025 |
+| `dia13` | Secondary diagnosis 12 | character | code | 2022 to 2025 |
+| `dia14` | Secondary diagnosis 13 | character | code | 2022 to 2025 |
+| `dia15` | Secondary diagnosis 14 | character | code | 2022 to 2025 |
+| `dia16` | Secondary diagnosis 15 | character | code | 2022 to 2025 |
+| `dia17` | Secondary diagnosis 16 | character | code | 2022 to 2025 |
+| `dia18` | Secondary diagnosis 17 | character | code | 2022 to 2025 |
+| `dia19` | Secondary diagnosis 18 | character | code | 2022 to 2025 |
+| `dia20` | Secondary diagnosis 19 | character | code | 2022 to 2025 |
+| `drgkontakttype` | DRG contact type | integer | code |  |
+| `drgsghforlob_nr` | Position of the contact within the hospital course | integer | value |  |
+| `drgsghforlob_type` | Hospital course type | character | code |  |
+| `drg_drgsghf` | DRG group of the hospital course the contact belongs to | character | code |  |
+| `drg_forlobselement_enhed` | Responsible unit (SOR code) of the course element | character | code |  |
+| `drg_kontakt_enhed` | Responsible unit (SOR code) of the contact | character | code |  |
+| `forlob_vaerdi` | Reporting ID of the course in LPR3 source data | character | code |  |
+| `forloebsprocedure` | Marker: contact built from a procedure without a contact | integer | code |  |
+| `henvisendeinstans` | Referring institution (SOR code) | character | code |  |
+| `henvisningsaarsag` | Referral reason | character | code |  |
+| `henvisningsmaade` | Referral mode | character | code |  |
+| `henvisningstidspunkt` | Referral received time | datetime | date |  |
+| `ink1` | Internal code 1 | character | code |  |
+| `ink2` | Internal code 2 | character | code |  |
+| `ink3` | Internal code 3 | character | code | 2022 to 2025 |
+| `ink4` | Internal code 4 | character | code | 2022 to 2025 |
+| `ink5` | Internal code 5 | character | code | 2022 to 2025 |
+| `ink6` | Internal code 6 | character | code | 2022 to 2025 |
+| `koen` | Sex | character | code |  |
+| `kontaktaarsag` | Contact reason | character | code |  |
+| `kontaktdage` | Contact days | integer | value |  |
+| `kontakttype` | Contact type | character | code |  |
+| `kontakt_vaerdi` | Reporting ID of the LPR contact in LPR3 source data | character | code |  |
+| `langliggerdage` | Long-stay days (days beyond the trim point) | integer | value |  |
+| `langliggerpris` | Long-stay price (long-stay rate times long-stay days) | numeric | value |  |
+| `mdc` | Major Diagnostic Category of the contact's action diagnosis | character | code |  |
+| `prioritet` | Priority | character | code |  |
+| `proc01` | Procedure 1 | character | code |  |
+| `proc02` | Procedure 2 | character | code |  |
+| `proc03` | Procedure 3 | character | code |  |
+| `proc04` | Procedure 4 | character | code |  |
+| `proc05` | Procedure 5 | character | code |  |
+| `proc06` | Procedure 6 | character | code |  |
+| `proc07` | Procedure 7 | character | code |  |
+| `proc08` | Procedure 8 | character | code |  |
+| `proc09` | Procedure 9 | character | code |  |
+| `proc10` | Procedure 10 | character | code |  |
+| `proc11` | Procedure 11 | character | code |  |
+| `proc12` | Procedure 12 | character | code |  |
+| `proc13` | Procedure 13 | character | code |  |
+| `proc14` | Procedure 14 | character | code |  |
+| `proc15` | Procedure 15 | character | code |  |
+| `proc16` | Procedure 16 | character | code |  |
+| `proc17` | Procedure 17 | character | code |  |
+| `proc18` | Procedure 18 | character | code |  |
+| `proc19` | Procedure 19 | character | code |  |
+| `proc20` | Procedure 20 | character | code |  |
+| `proc21` | Procedure 21 | character | code |  |
+| `proc22` | Procedure 22 | character | code |  |
+| `proc23` | Procedure 23 | character | code |  |
+| `proc24` | Procedure 24 | character | code |  |
+| `proc25` | Procedure 25 | character | code |  |
+| `proc26` | Procedure 26 | character | code |  |
+| `proc27` | Procedure 27 | character | code |  |
+| `proc28` | Procedure 28 | character | code |  |
+| `proc29` | Procedure 29 | character | code |  |
+| `proc30` | Procedure 30 | character | code | 2022 to 2025 |
+| `proc31` | Procedure 31 | character | code | 2022 to 2025 |
+| `proc32` | Procedure 32 | character | code | 2022 to 2025 |
+| `proc33` | Procedure 33 | character | code | 2022 to 2025 |
+| `proc34` | Procedure 34 | character | code | 2022 to 2025 |
+| `proc35` | Procedure 35 | character | code | 2022 to 2025 |
+| `proc36` | Procedure 36 | character | code | 2022 to 2025 |
+| `proc37` | Procedure 37 | character | code | 2022 to 2025 |
+| `proc38` | Procedure 38 | character | code | 2022 to 2025 |
+| `proc39` | Procedure 39 | character | code | 2022 to 2025 |
+| `proc40` | Procedure 40 | character | code | 2022 to 2025 |
+| `regel` | Grouping rule that produced the result | character | code |  |
+| `rtc` | Grouper return code | integer | code |  |
+| `specialiseringsniveau` | Specialisation level (SKS code ALFC) at contact end | character | code |  |
+| `sygdomsforlob_id` | Disease course identifier | character | code |  |
+| `sygehustype` | Hospital type | character | code |  |
+| `sygehus_region` | Region of the hospital | character | code |  |
+| `tdia01` | Additional code for the action diagnosis 1 | character | code |  |
+| `tdia02` | Additional code for the action diagnosis 2 | character | code |  |
+| `tdia03` | Additional code for the action diagnosis 3 | character | code |  |
+| `tdia04` | Additional code for the action diagnosis 4 | character | code |  |
+| `tdia05` | Additional code for the action diagnosis 5 | character | code |  |
+| `tdia06` | Additional code for the action diagnosis 6 | character | code | 2022 to 2025 |
+| `tdia07` | Additional code for the action diagnosis 7 | character | code | 2022 to 2025 |
+| `tdia08` | Additional code for the action diagnosis 8 | character | code | 2022 to 2025 |
+| `tdia09` | Additional code for the action diagnosis 9 | character | code | 2022 to 2025 |
+| `tdia10` | Additional code for the action diagnosis 10 | character | code | 2022 to 2025 |
+| `tdia11` | Additional code for the action diagnosis 11 | character | code | 2022 to 2025 |
+| `tdia12` | Additional code for the action diagnosis 12 | character | code | 2022 to 2025 |
+| `tdia13` | Additional code for the action diagnosis 13 | character | code | 2022 to 2025 |
+| `tdia14` | Additional code for the action diagnosis 14 | character | code | 2022 to 2025 |
+| `tproc01` | Additional code for procedures 1 | character | code |  |
+| `tproc02` | Additional code for procedures 2 | character | code |  |
+| `tproc03` | Additional code for procedures 3 | character | code |  |
+| `tproc04` | Additional code for procedures 4 | character | code |  |
+| `tproc05` | Additional code for procedures 5 | character | code |  |
+| `tproc06` | Additional code for procedures 6 | character | code |  |
+| `tproc07` | Additional code for procedures 7 | character | code |  |
+| `tproc08` | Additional code for procedures 8 | character | code |  |
+| `tproc09` | Additional code for procedures 9 | character | code |  |
+| `tproc10` | Additional code for procedures 10 | character | code |  |
+| `trimpunkt` | Trim point of the contact's DRG group | integer | value |  |
+| `tungeste_drgkontakt` | Marker: heaviest contact in the hospital course | integer | code |  |
+| `udfaldsgivende_kontakt` | Marker: contact whose action diagnosis decides the course | integer | code |  |
+| `udtidspunkt_drgsghf` | End of the hospital course | datetime | date |  |
+| `varighed_time` | Duration of the contact in whole hours | integer | value | 2022 to 2025 |
+| `varighed_time_type` | Duration class of the contact | character | code | 2022 to 2025 |
 
 - **`betaler`:** SDS: LPR3 holds the payer as a text field, but an SKS classification exists for it. The payment information in force when the contact ended is used.
 - **`bo_kom`:** SDS: taken from the CPR register at contact end. If CPR is blank the municipality from LPR is used, then the country code from LPR, and otherwise `999` for unknown.
@@ -221,10 +221,30 @@
 <details>
 <summary>Value sets for the coded columns (2)</summary>
 
-| Code system | Values |
-| --- | --- |
-| `icd10_sks` | Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php) |
-| `koen` | `1` Mand, `2` Kvinde, `9` Uoplyst |
+<details class="rg-sys">
+<summary><code>icd10_sks</code> ICD-10, Danish SKS form (D-prefixed), not listed</summary>
+
+Not listed here - see [DST's classification](https://medinfo.dk/sks/brows.php)
+
+</details>
+
+<details class="rg-sys">
+<summary><code>koen</code> Køn (sex), 3 codes</summary>
+
+::: {.rg-values}
+
+`1`
+:   Mand
+
+`2`
+:   Kvinde
+
+`9`
+:   Uoplyst
+
+:::
+
+</details>
 
 - **`icd10_sks`:** The D prefix is a Danish addition, not part of the WHO code. Matching WHO codes directly against LPR without allowing for it returns nothing. Do not carry the habit across to the cause-of-death registers: they hold the plain code, so stripping a D there removes the first real character instead.
 - **`koen`:** DST's classification KOEN_V1_1980 also defines `9` for not stated, which a delivery may not contain but a value set should. Sex is taken from the tenth digit of the CPR number: even is female, odd is male.
