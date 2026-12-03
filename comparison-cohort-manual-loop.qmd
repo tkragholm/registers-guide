@@ -39,7 +39,7 @@ For standard register matching (sex, birth year, calendar time, alive/resident/o
 **Chronological order.** We sort the exposed by index date (`arrange(index_date)`), so the earliest-exposed person gets comparison persons first. This mirrors the real time sequence: each exposed person is matched against those who were at risk on exactly its index date. With replacement (the default) the order does not change who can be drawn; it only matters with `WITHOUT_REPLACEMENT = TRUE`, where the earliest exposed use up candidates first - which is why chronological sampling without replacement can fail to fill the ratio ([Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456)).
 
 ```r
-# Step 3 (Route B): manual risk-set loop ---------------------------------------
+# Part 3 (Route B): manual risk-set loop ---------------------------------------
 # fixed seed => reproducible sampling
 set.seed(20260620)
 # earliest exposed first (chronological)
@@ -142,5 +142,5 @@ cohort <- bind_rows(
 )
 ```
 
-Then go on with [Step 4](comparison-cohort.qmd#step-4---assemble-validate-and-save)
+Then go on with [Part 4](comparison-cohort.qmd#part-4---assemble-validate-and-save)
 on Comparison cohort: compute age, check the result and save it.

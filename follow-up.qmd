@@ -112,7 +112,7 @@ those deaths twice.
 VNDS has one row per migration event. Take the first exit **after the index
 date**, not simply the first ever: a person may have left and come back, and an
 exit before index censors nothing. Whether the person was resident at index at
-all is decided in [Build your study population](build-study-population.qmd#step-1).
+all is decided in [Build your study population](build-study-population.qmd#part-1).
 
 ```r
 # Emigration dates from VNDS:

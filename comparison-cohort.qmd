@@ -12,6 +12,10 @@ moved:
   without-matching-an-unmatched-comparison-group: comparison-cohort-alternatives.qmd#without-matching-an-unmatched-comparison-group
   the-example-studys-comparison-group: comparison-cohort.qmd#the-example-studys-comparison-cohort
   before-you-trust-the-result---checklist: comparison-cohort-details.qmd#checklist
+  step-1---prepare-the-exposed-for-matching: comparison-cohort.qmd#part-1---prepare-the-exposed-for-matching
+  step-2---build-the-comparison-pool: comparison-cohort.qmd#part-2---build-the-comparison-pool
+  step-3---match-the-comparison-group: comparison-cohort.qmd#part-3---match-the-comparison-cohort
+  step-4---assemble-validate-and-save: comparison-cohort.qmd#part-4---assemble-validate-and-save
 ---
 
 Use this page when your study compares exposed people with a matched group of
@@ -96,10 +100,10 @@ An indication-based pool, and the code that builds it, is under [An
 indication-based pool for the
 example](comparison-cohort-alternatives.qmd#example-comparison-group).
 
-## Step 1 - Prepare the exposed for matching {.step-heading}
+## Part 1 - Prepare the exposed for matching {.step-heading}
 
 The exposed come from [Build your study
-population](build-study-population.qmd#step-4): identified, prevalent cases
+population](build-study-population.qmd#part-4): identified, prevalent cases
 excluded and the eligibility criteria applied on each person's own index date.
 `exposed` has one row per person with `pnr`, `index_date`, birth date,
 `birth_year`, `sex` and `age_at_index`, which holds the matching variables.
@@ -113,19 +117,19 @@ function, so the matching age and Table 1 agree (see [Link your
 extracts](joins.qmd#derived-variables-create-new-columns)).
 
 ```r
-# Step 1: prepare the exposed for matching -------------------------------------
+# Part 1: prepare the exposed for matching -------------------------------------
 library(dplyr)
 
 # comparison persons per exposed
 RATIO <- 5L
 
-# From Build your study population, Steps 1 and 4: exposed, demographics,
+# From Build your study population, Parts 1 and 4: exposed, demographics,
 # vnds_ev, death, eligibility_at_index(), MIN_AGE and MIN_YEARS_RESIDENT.
 # STOPS with an error if NOT one row per person
 stopifnot(n_distinct(exposed$pnr) == nrow(exposed))
 ```
 
-## Step 2 - Build the comparison pool {.step-heading}
+## Part 2 - Build the comparison pool {.step-heading}
 
 Now you build the pool that the comparison cohort will be drawn from. A member
 must satisfy two things: (1) be in BEF in the relevant years (i.e. resident in
@@ -170,14 +174,14 @@ introduces bias.
 
 Each date table ends up as one row per person (just the date eligibility depends on), so the pool join below keys on `pnr`.
 
-`diagnoses` and `exposure_raw` come from [Build your study population](build-study-population.qmd). `diagnoses` is the table you built there in Step 3 with `get_lpr_diagnoses()`: every contact with an outcome code, for everyone in BEF and not only the exposed, with the columns `pnr`, `date_contact` and `c_diag`. It is not a raw register: the diagnosis registers (`lpr_diag`, `lpr_a_diagnose`) have neither `pnr` nor a date, which is why [Extract from LPR](extract-from-lpr.qmd) joins and combines them first. `exposure_raw` is built in 2.2 below from the procedure tables of Build your study population, Example A.
+`diagnoses` and `exposure_raw` come from [Build your study population](build-study-population.qmd). `diagnoses` is the table you built there in Part 3 with `get_lpr_diagnoses()`: every contact with an outcome code, for everyone in BEF and not only the exposed, with the columns `pnr`, `date_contact` and `c_diag`. It is not a raw register: the diagnosis registers (`lpr_diag`, `lpr_a_diagnose`) have neither `pnr` nor a date, which is why [Extract from LPR](extract-from-lpr.qmd) joins and combines them first. `exposure_raw` is built in 2.2 below from the procedure tables of Build your study population, Example A.
 
 ```r
 # Extract eligibility dates for the WHOLE population ---------------------------
 library(dplyr)
 
 # 2.1 First outcome date for EVERYONE ------------------------------------------
-# 'diagnoses' is the table from Build your study population, Step 3 (see the note above): outcome contacts for everyone in BEF.
+# 'diagnoses' is the table from Build your study population, Part 3 (see the note above): outcome contacts for everyone in BEF.
 # Filter on the outcome codes -> all persons with the diagnosis, regardless of exposure.
 # (In Build your study population we joined to the exposed; here we aggregate for everyone.)
 outcome <- diagnoses %>%
@@ -213,7 +217,7 @@ exp_dt <- exposure_raw %>%
   select(pnr, exposure_date)
 
 # 2.3 Date of death and migration events: 'death' and 'vnds_ev' from Build your
-# study population, Step 1, already cover the whole population.
+# study population, Part 1, already cover the whole population.
 
 # 2.4 Save as .rds (reused in both steps below) --------------------------------
 # first outcome per person
@@ -239,7 +243,7 @@ Extract these dates once for the whole population and reuse them for both the ex
 # demographics already has one row per person (pnr, foed_dag, birth_year, sex).
 # Note: the migration events (vnds_ev) are NOT joined in here. They are one row
 # per event, and which one applies depends on the index date - so they are looked
-# up at match time in Step 3, not here.
+# up at match time in Part 3, not here.
 
 pool <- demographics %>%
   # date of death;     NA = no registered death
@@ -248,7 +252,7 @@ pool <- demographics %>%
   left_join(outcome,    by = "pnr") %>%
   # first exposure;    NA = never exposed
   left_join(exp_dt,     by = "pnr")
-# Note: we do NOT remove all exposed - exposure-free status is decided ON index in Step 3.
+# Note: we do NOT remove all exposed - exposure-free status is decided ON index in Part 3.
 ```
 
 ::: {.callout-important}
@@ -262,7 +266,7 @@ selection bias. See [Heide-Jørgensen et al.
 sampling.
 :::
 
-## Step 3 - Match the comparison cohort {.step-heading}
+## Part 3 - Match the comparison cohort {.step-heading}
 
 Always set a seed before sampling, so the matching is reproducible.
 
@@ -290,7 +294,7 @@ the sampling itself is only the function call afterwards. (The manual Route B
 uses `exposed` and `pool` directly and does not need this assembly.)
 
 ```r
-# Step 3 (Route A): match with exposureMatch() ---------------------------------
+# Part 3 (Route A): match with exposureMatch() ---------------------------------
 # exposureMatch
 library(heaven)
 # we choose: last day of the study
@@ -397,7 +401,7 @@ matched <- exposureMatch(
 )
 # Output: data.table with 'case.id' identifying each matched set (1 case + its controls)
 
-# Give the result the same columns as the Route B cohort, so that Step 4 and the
+# Give the result the same columns as the Route B cohort, so that Part 4 and the
 # later pages work for both routes. 'matched' has one row per person per matched
 # set, and a control carries its case's index date in 'case_index'.
 cohort <- as_tibble(matched) %>%
@@ -430,7 +434,7 @@ call](comparison-cohort-details.qmd#exposurematch-call), and why the table has
 one row per residence spell under [Why one row per residence
 spell](comparison-cohort-details.qmd#residence-spells).
 
-## Step 4 - Assemble, validate and save {.step-heading}
+## Part 4 - Assemble, validate and save {.step-heading}
 
 With the manual loop (Route B), first put the exposed and the comparison cohort
 together as shown under [Assemble the
@@ -450,7 +454,7 @@ stopifnot(n_distinct(cohort$row_id) == nrow(cohort))
 stopifnot(n_distinct(exposed$pnr) == nrow(exposed))
 
 # Bug check: same comparison person used twice in the SAME matched set (should be 0 rows;
-# the usual cause is duplicate person-year rows in the pool, cf. Step 2)
+# the usual cause is duplicate person-year rows in the pool, cf. Part 2)
 cohort %>% filter(exposed == 0) %>% count(match_id, pnr) %>% filter(n > 1)
 
 # Info (not an error): a person can appear in several matched sets (replacement) or

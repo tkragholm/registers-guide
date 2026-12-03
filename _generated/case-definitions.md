@@ -27,7 +27,7 @@ Lists marked *earlier events only* were used to decide whether an event was the 
 
 **Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 code matters only when you look back before 1994 for an earlier infarction. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr-patient-type.qmd#patienttype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 code matters only when you look back before 1994 for an earlier infarction. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#part-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr-patient-type.qmd#patienttype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Sundbøll et al. 2016**
 
@@ -67,7 +67,7 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 
 **Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2009 and January 2010, which is LPR2 only. It says nothing about the same codes in LPR3. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr-patient-type.qmd#patienttype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
+**LPR2 and LPR3:** The study covers 2009 and January 2010, which is LPR2 only. It says nothing about the same codes in LPR3. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#part-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr-patient-type.qmd#patienttype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Wildenschild et al. 2014: national sample, 2009**
 
@@ -127,7 +127,7 @@ Lists marked *earlier events only* were used to decide whether an event was the 
 
 **Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 codes matter only when you look back before 1994 for an earlier event. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr-patient-type.qmd#patienttype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 codes matter only when you look back before 1994 for an earlier event. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#part-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr-patient-type.qmd#patienttype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Sundbøll et al. 2016**
 
@@ -184,7 +184,7 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 
 **Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 1998 to 2007, which is LPR2 only, and ICD-10 only. It says nothing about the same codes in LPR3 or about the ICD-8 years before 1994. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
+**LPR2 and LPR3:** The study covers 1998 to 2007, which is LPR2 only, and ICD-10 only. It says nothing about the same codes in LPR3 or about the ICD-8 years before 1994. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#part-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Thygesen et al. 2011**
 
@@ -245,7 +245,7 @@ Lists marked *earlier events only* were used to decide whether an event was the 
 
 **Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 codes matter only when you look back before 1994 for an earlier event. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr-patient-type.qmd#patienttype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 codes matter only when you look back before 1994 for an earlier event. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#part-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr-patient-type.qmd#patienttype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Sundbøll et al. 2016**
 
@@ -285,7 +285,7 @@ Every code also covers its sub-codes. In LPR an ICD-10 code has a D in front (`S
 
 **Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2014 to 2017, which is LPR2 only. It says nothing about the same codes in LPR3. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
+**LPR2 and LPR3:** The study covers 2014 to 2017, which is LPR2 only. It says nothing about the same codes in LPR3. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#part-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Hjelholt et al. 2020**
 
@@ -332,7 +332,7 @@ Lists marked *earlier events only* were used to decide whether an event was the 
 
 **Where these codes are at DST:** [`lpr_adm`](registers/lpr_adm.qmd) and [`lpr_diag`](registers/lpr_diag.qmd) (LPR2), [`lpr_a_kontakt`](registers/lpr_a_kontakt.qmd) and [`lpr_a_diagnose`](registers/lpr_a_diagnose.qmd) (LPR3). [Extract from LPR](extract-from-lpr.qmd#fetch-diagnoses-from-lpr) reads them together. What the study itself searched is under *Data searched* below.
 
-**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 codes matter only when you look back before 1994 for an earlier event. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr-patient-type.qmd#patienttype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
+**LPR2 and LPR3:** The study covers 2010 to 2012, which is LPR2 only. It says nothing about the same codes in LPR3. The ICD-8 codes matter only when you look back before 1994 for an earlier event. To use the codes in LPR3, the guide shows [how to read the LPR3 tables](extract-from-lpr.qmd#part-2-lpr3), [which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype), [how to tell an admission from other contacts, which LPR3 has no field for](understand-lpr-patient-type.qmd#patienttype) and [how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike). None of these steps was part of the validation, so say in your methods how you carried the definition into LPR3.
 
 **As published in Sundbøll et al. 2016**
 

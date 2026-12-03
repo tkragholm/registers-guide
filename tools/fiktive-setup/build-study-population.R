@@ -1,4 +1,4 @@
-# build-study-population.qmd, Step 3, uses get_lpr_diagnoses(), "the helper
+# build-study-population.qmd, Part 3, uses get_lpr_diagnoses(), "the helper
 # from Extract from LPR: define it first".
 library(fastreg)
 library(dplyr)

@@ -4,6 +4,8 @@ title: >-
 subtitle: "Linking a child to its parents with BEF (the population register) and FTBARN (the child file of DST's fertility database)"
 date: last-modified
 description: "How to link a person to mother and father with mor_id and far_id in BEF, what the link means, which birth cohorts it covers, how to find siblings, and how to mark adoption with FTBARN."
+moved:
+  step-1: family-links.qmd#part-1
 ---
 
 Use this page if your study needs to link a child to its parents, and from
@@ -30,7 +32,7 @@ Denmark, which obtains information on any changes occurring in the CRS"
 p. 442). In BEF you see this as snapshots: each snapshot holds the legal
 parents on its reference date, so an adopted child can have its parents
 before the adoption in early snapshots and its adoptive parents in later ones
-(which one you get is decided in [Step 1](#step-1)). Statistics Denmark (DST) is more careful
+(which one you get is decided in [Part 1](#part-1)). Statistics Denmark (DST) is more careful
 still: "Parent child relations in CPR is an administrative relations, which
 cannot necessarily be sided be legal or biological parent-child relations"
 ([DST, *Relatives*, accuracy and reliability](https://www.dst.dk/en/Statistik/dokumentation/documentationofstatistics/relatives/accuracy-and-reliability)).
@@ -97,7 +99,7 @@ Persons born before 1967 have too few registered parents and siblings, and for
 those born before 1935 the undercount may be very large (DST, *Relatives*,
 accuracy and reliability).
 
-## Step 1 - Take the link from BEF {#step-1}
+## Part 1 - Take the link from BEF {#part-1}
 
 BEF is a snapshot register (see [DST pitfalls, 5](dst-pitfalls.qmd#bef-snapshot)), so
 the same child has one row per snapshot, and `mor_id` and `far_id` can differ
@@ -110,15 +112,15 @@ snapshots at or after the child's birth. For a child born before the first BEF
 snapshot (December 1985) that is the link as it stood in 1985 or later. The
 rule also decides which parents an adopted child gets: a child adopted before
 its first snapshot gets the adoptive parents, and a child adopted later gets
-the parents from before the adoption. [Step 2](#adoption) shows how to find
+the parents from before the adoption. [Part 2](#adoption) shows how to find
 adopted children. To see how often the link changes in your data, count the
 children whose `mor_id` takes more than one value across snapshots.
 
-The rule is written as a function, because [Step 3](#siblings) runs it again
+The rule is written as a function, because [Part 3](#siblings) runs it again
 for the siblings outside your cohort.
 
 ```r
-# Step 1: one mother and one father per child, from BEF ------------------------
+# Part 1: one mother and one father per child, from BEF ------------------------
 # read_register()
 library(fastreg)
 # the verbs are translated to SQL and run in DuckDB
@@ -266,11 +268,11 @@ parents %>%
 ```
 :::
 
-## Step 2 - Check for adoption with FTBARN {#adoption}
+## Part 2 - Check for adoption with FTBARN {#adoption}
 
 Do this before you build siblings. BEF holds the legal parents, so once BEF
 holds the adoptive parents, an adopted child shares `mor_id` and `far_id` with
-its adoptive parents' other children, and Step 3 would make them siblings. BEF cannot tell you whether the
+its adoptive parents' other children, and Part 3 would make them siblings. BEF cannot tell you whether the
 relation is adoptive. FTBARN, the child file of the fertility database, can.
 It has one row per child from 1973 and, besides the parents (`mor1`, `far1`),
 two columns that mark the relation: `mor_foed_adop` for the mother and
@@ -327,7 +329,7 @@ missing value all become "unknown": a child in those groups is not
 non-biological, it is a child the registers cannot say anything about.
 
 ```r
-# Step 2: adoption markers for the cohort (FTBARN) ------------------------------
+# Part 2: adoption markers for the cohort (FTBARN) ------------------------------
 ftbarn <- read_register("ftbarn") %>%
   rename_with(tolower) %>%
   semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE) %>%
@@ -359,7 +361,7 @@ children were "unknown". If your cohort has children born before 1991, their
 fathers are "unknown" because of DST's rule, not because of an adoption, so say
 how you treat them.
 
-## Step 3 - Siblings {#siblings}
+## Part 3 - Siblings {#siblings}
 
 Siblings are children with the same parent id, and the type depends on how many
 parents they share:
@@ -377,14 +379,14 @@ analysis both ways if there are many of them.
 The siblings you need are not only the ones in your cohort. If the exposed
 child has a brother who is not in the cohort, he is still a sibling. So first
 find everyone in BEF who has the same mother or father as someone in your
-cohort, and run the rule from Step 1 for them too.
+cohort, and run the rule from Part 1 for them too.
 
-If your design needs biological siblings, use the groups from Step 2 to decide
+If your design needs biological siblings, use the groups from Part 2 to decide
 which children to keep, for example only children whose mother and father are
 both "presumed biological", and say so in your methods.
 
 ```r
-# Step 3: sibling pairs and their type ----------------------------------------
+# Part 3: sibling pairs and their type ----------------------------------------
 
 # 3a: everyone who has the same mother or father as someone in the cohort
 parent_ids <- tibble(id = unique(c(na.omit(parents$mor_id), na.omit(parents$far_id))))
@@ -396,7 +398,7 @@ family_pnrs <- union(
   collect() %>%
   pull(pnr)
 
-# 3b: the same rule as in Step 1, for the cohort and their siblings
+# 3b: the same rule as in Part 1, for the cohort and their siblings
 family <- parents_from_bef(union(cohort_pnrs, family_pnrs))
 
 # 3c: pairs of children with the same id in `key` (mor_id or far_id)
@@ -440,7 +442,7 @@ For a sibling analysis you also need a family id for the strata. For full siblin
 mother and father ids together identify the family. With half-siblings in the data, a person can belong to
 more than one family, so decide how the strata are formed and state it.
 
-## Step 4 - A parent's characteristic at the child's birth {#parent-characteristics}
+## Part 4 - A parent's characteristic at the child's birth {#parent-characteristics}
 
 Use `mor_id` or `far_id` as the `pnr` of the parent, and look the parent up in
 the register that holds the characteristic, in the year that matters. That

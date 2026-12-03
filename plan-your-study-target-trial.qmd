@@ -31,7 +31,7 @@ decisions the guide leaves open.
 
   | Protocol element | Target trial | Emulation in registers |
   | ---------------- | ------------ | ---------------------- |
-  | Eligibility | Adults living in Denmark, 2010–2024 | Adults in BEF at the index date; eligibility is applied at index ([Build your study population](build-study-population.qmd#step-4)) |
+  | Eligibility | Adults living in Denmark, 2010–2024 | Adults in BEF at the index date; eligibility is applied at index ([Build your study population](build-study-population.qmd#part-4)) |
   | Treatment strategies | Bariatric surgery, or no bariatric surgery | Surgery: SKS procedure codes in LPR (`lpr_sksopr` to early 2019, `lpr_a_procregistrering` from 2019). No surgery: matched comparison persons from BEF |
   | Assignment | Random | Not random: confounding by age, sex, comorbidity and SES is handled by matching and adjustment, chosen with the [DAG](plan-your-study.qmd#covariates-dag). Obesity, the reason for surgery, is not measured ([below](#example-comparison)) |
   | Time zero | The day of assignment | The date of surgery (index date). Each comparison person gets the index date of the operated patient it is matched to |
@@ -45,7 +45,7 @@ In a trial, three things happen on the same day: the person is found eligible,
 is assigned to a treatment, and starts being followed. In a register study you
 choose that day yourself, so make it the same day for all three. In this guide
 that day is the index date. Eligibility at index is applied in [Build your
-study population](build-study-population.qmd#step-4).
+study population](build-study-population.qmd#part-4).
 
 ## The example's outcome: hip fracture codes {#hip-fracture-codes}
 
@@ -108,7 +108,7 @@ This design has its own limits:
 
 In the code, the change is one more date per person: the first obesity
 diagnosis, found with `get_lpr_diagnoses()` as the outcome is in [Build your
-study population](build-study-population.qmd), Step 3. The exposed must meet
+study population](build-study-population.qmd), Part 3. The exposed must meet
 the rule at their index date, and the comparison pool keeps only people who
 meet it at the index date they are assigned ([Comparison
 cohort](comparison-cohort-alternatives.qmd#example-comparison-group)). The rest of the
@@ -123,8 +123,8 @@ If yes:
   diagnosis of obesity (ICD-10 E66), 2010–2024".
 - Plan your study, section 5 overview: "Matched comparison persons with an obesity diagnosis (LPR),
   drawn from BEF".
-- Build your study population: add the obesity date to Step 2 and the rule to
-  Step 4; Comparison cohort: use the fragment in
+- Build your study population: add the obesity date to Part 2 and the rule to
+  Part 4; Comparison cohort: use the fragment in
   comparison-cohort-alternatives.qmd#example-comparison-group in the main
   code, Route A and Route B.
 - DAG: add Obesity -> Surgery and Obesity -> HipFracture; the adjustment set

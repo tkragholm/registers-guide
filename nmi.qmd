@@ -594,7 +594,7 @@ your study population](build-study-population.qmd).
 :::
 
 The residence criterion on [Build your study
-population](build-study-population.qmd#step-4) does this: `years_resident >=
+population](build-study-population.qmd#part-4) does this: `years_resident >=
 MIN_YEARS_RESIDENT`, with `MIN_YEARS_RESIDENT <- 5`, applied to the exposed
 there and to the comparison pool on [Comparison cohort](comparison-cohort.qmd).
 Five years of residence only give five years of diagnoses if LPR covers those

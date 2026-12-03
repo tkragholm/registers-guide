@@ -126,7 +126,7 @@ depends on the diagnosis's role in your study:
 - **Outcome:** an outcome can be dated before the index date and be lost.
 - **Exposure:** an exposure can start too early.
 
-What you can do: [Extract from LPR](extract-from-lpr.qmd#step-4-stack) keeps a
+What you can do: [Extract from LPR](extract-from-lpr.qmd#part-4-stack) keeps a
 `source` column, so you can see which rows come from open contacts. Run a
 sensitivity analysis without them. If your question allows it, also run one
 that dates diagnoses from closed outpatient courses with `d_uddto` instead.

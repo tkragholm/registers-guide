@@ -84,7 +84,7 @@ A comparison cohort does not have to be matched. Matching and adjustment are
 two ways to handle the same confounders:
 
 - **Matching (design):** you balance the groups on e.g. sex, age and calendar
-  year before you look at the outcome (that is what [Step 3](comparison-cohort.qmd#step-3---match-the-comparison-group) does). The cost is
+  year before you look at the outcome (that is what [Part 3](comparison-cohort.qmd#part-3---match-the-comparison-cohort) does). The cost is
   that a matched variable can no longer be studied as an exposure of its own,
   and a narrow pool can be depleted.
 - **Adjustment (analysis):** you take a broader unexposed group *without*
@@ -94,7 +94,7 @@ If you "just" want a comparison cohort that is not matched on anything:
 
 1. **Define the eligible unexposed group** with the same inclusion and exclusion
    criteria as the exposed (alive, resident, outcome-free and exposure-free at
-   their index). This is still the pool from [Step 2](comparison-cohort.qmd#step-2---build-the-comparison-pool).
+   their index). This is still the pool from [Part 2](comparison-cohort.qmd#part-2---build-the-comparison-pool).
 2. **You need no matching function:** just combine exposed and unexposed with an
    `exposed` indicator (1/0).
 3. **Assign a start of follow-up (index)** to the unexposed, so follow-up begins
