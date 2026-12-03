@@ -1,0 +1,47 @@
+---
+title: "Assemble the SES variables"
+subtitle: "Join education, employment and income onto the cohort and save extract_ses.rds"
+date: last-modified
+pagetitle: "Assemble socioeconomic variables onto the cohort"
+description: "R code that joins the education, employment and income categories onto the cohort by row_id and saves them as extract_ses.rds."
+---
+
+Use this page when you have run the education, employment or income recipes
+and want one table to carry into [Assemble and prepare the
+dataset](data-manipulation.qmd). Run the recipes you need first:
+[education](socioeconomic-variables-education.qmd),
+[employment](socioeconomic-variables-employment.qmd) and
+[income](socioeconomic-variables-income.qmd).
+
+{{< include /includes/_code-status-not-at-dst.qmd >}}
+
+Each recipe ended with one table keyed on `row_id`. Join the ones you ran:
+
+```r
+cohort_ses <- cohort %>%
+  left_join(education_ses, by = "row_id") %>% # from the education recipe
+  left_join(employment_ses, by = "row_id") %>% # from the employment recipe
+  left_join(income_ses, by = "row_id") # from the income recipe
+
+stopifnot(nrow(cohort_ses) == nrow(cohort))
+
+# The Missing categories are people, not errors. Look at how many there are
+# in each, and whether they differ on your outcome (SEPLINE recommends it).
+cohort_ses %>% count(education_cat)
+cohort_ses %>% count(occupation_cat)
+cohort_ses %>% count(income_cat)
+
+# Save for Assemble and prepare the dataset, keyed on row_id
+saveRDS(
+  cohort_ses %>% select(row_id, education_cat, occupation_cat, income_cat),
+  "path/to/extract_ses.rds"
+)
+```
+
+## Next step
+
+You now have socioeconomic covariates in `extract_ses.rds`. Immigrant status
+and country of origin are on the next page, [Immigrants and
+descendants](immigrants-and-descendants.qmd). Extract any other
+variables you need ([Extract variables](extract-variables.qmd)), then join them
+onto the cohort in [Assemble and prepare the dataset](data-manipulation.qmd).
