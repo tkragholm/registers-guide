@@ -36,6 +36,8 @@ project:
     # Larger favicons, linked from the page header (see format: html: below).
     - "assets/favicon-192.png"
     - "assets/apple-touch-icon.png"
+    # The heading font, loaded by @font-face in assets/custom.scss.
+    - "assets/fonts/*.woff2"
 
 # Lines under a page's opening paragraph: when its code last ran on synthetic
 # data, and who reviewed it (tools/page-status.lua).
@@ -72,15 +74,19 @@ website:
   page-navigation: true
   back-to-top-navigation: true
   bread-crumbs: true
-  repo-actions: ["edit", "source", "issue"]
+  # Only "Edit this page". The feedback link under the table of contents
+  # covers reporting a problem, and the source is one click from there.
+  repo-actions: ["edit"]
   # Adds og: tags, so a link shared in Teams, Slack or email shows the page
   # title and its description instead of a bare URL.
   open-graph:
     image: assets/og-image.png
+    image-alt: "Register Guide: register-based research at Statistics Denmark"
   # Cards for links shared on X and similar. The image is the default for
   # every page; made from tools/og-image.html.
   twitter-card:
     image: assets/og-image.png
+    image-alt: "Register Guide: register-based research at Statistics Denmark"
   # Browser-tab icon, also the icon Google shows next to the site in search
   # results (without one it shows a grey globe). Kept in the repo root because
   # browsers and crawlers ask for /favicon.ico even when no page links to it.
@@ -89,9 +95,14 @@ website:
   favicon: favicon.ico
 
   navbar:
-    # The full name on wide screens, the short site name on narrow ones, where
-    # the long one is cut off. Both are in the markup; custom.scss shows one.
-    title: '<span class="brand-long">Register-based research at Statistics Denmark</span><span class="brand-short">Register Guide</span>'
+    # The mark, the wordmark and, on wide screens, the descriptor. custom.scss
+    # sets the wordmark in the serif and hides the descriptor on narrow
+    # screens. The logo is decorative: the wordmark beside it names the site.
+    # DRAFT for Sara: the name "Register Guide", the mark (assets/mark.svg),
+    # the brand navy and the serif are placeholders to approve.
+    logo: assets/mark.svg
+    logo-alt: ""
+    title: '<span class="brand-name">Register Guide</span><span class="brand-desc">Register-based research at Statistics Denmark</span>'
     # The brand title already links to the front page, so a separate Home entry
     # would be redundant.
     right:
@@ -319,8 +330,11 @@ website:
             - darter-register-paths-datastores.qmd
             - darter-pitfalls.qmd
 
+  # One quiet row: the guide and its licence, the visit counting, then the
+  # links. The offline profile replaces the centre text.
+  # DRAFT for Sara: the wording of the footer.
   page-footer:
-    left: "Sara Schwartz · [saras@clin.au.dk](mailto:saras@clin.au.dk) · [About this guide](/about.qmd)"
+    left: "Register Guide · Text and code under [CC BY 4.0](/LICENSE.md) · [About](/about.qmd)"
     # Says openly that visits are counted. GoatCounter sets no cookies, so no
     # consent banner is needed, but readers should still be able to see it.
     center: "Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies."
@@ -336,6 +350,8 @@ format:
       # square 180 px icon for iPhone/iPad home screens (iOS rounds the corners
       # itself, so this one has none). Both files are listed under resources.
       - text: |
+          <meta name="theme-color" content="#ffffff">
+          <link rel="preload" href="/assets/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
           <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
           <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     include-after-body:
@@ -343,6 +359,8 @@ format:
     theme:
       - flatly
       - assets/custom.scss
+    # "D MMMM YYYY": the day first, as the page-status line prints it.
+    date-format: "D MMMM YYYY"
     smooth-scroll: true
     # citation_title, citation_publication_date and citation_public_url in the
     # head, which Zotero and Google Scholar read. The visible "Citation" box
@@ -356,7 +374,7 @@ format:
     toc: true
     toc-depth: 3
     toc-title: "On this page"
-    highlight-style: github
+    highlight-style: assets/registerguide.theme
     code-fold: false
     callout-appearance: simple
 
