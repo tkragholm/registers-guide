@@ -238,6 +238,34 @@ table(df$income_cat, useNA = "always")
 `table()` hides NA by default; `useNA = "always"` shows the NA row. See
 [Inspect your data: `table()` hides NA](inspect-data.qmd#the-values).
 
+On the example study's analysis dataset, made from synthetic data, the two
+lines print the following. The numbers come from fiktive and say nothing
+about real data. What to look at is the shape: one count per column, and one
+count per category with `<NA>` last.
+
+```text
+# synthetic data (fiktive): the shape, not the numbers
+> colSums(is.na(df))
+        row_id            pnr     index_date       exposure
+             0              0              0              0
+   censor_date      time_days followup_years        outcome
+             0              0              0              0
+   status_code            age            sex            nmi
+             0              0              0              0
+occupation_cat  education_cat     income_cat       match_id
+             0              0              0              0
+
+> table(df$income_cat, useNA = "always")
+
+   High     Low  Medium Missing    <NA>
+     24      28      68       6       0
+```
+
+No column has `NA` here. The socioeconomic columns have none because
+[Socioeconomic variables](socioeconomic-variables.qmd) turns `NA` into a
+category of its own, `Missing`. Those people are counted under `Missing` in
+the table, and that count is a cell too.
+
 ## How the upload works {#how-it-works}
 
 You upload from the research machine. On its remote desktop there is a shortcut
@@ -297,6 +325,74 @@ results go home, and each is checked as above:
       spreadsheets (xlsx, csv), text (txt), HTML, PDF, Word (docx), code (R,
       SAS, Stata), images (png, jpg, svg, eps and others), presentations (pptx).
       Not `.rds`, `.RData`, Parquet or JSON, and not a saved model object
+
+## Check yourself {#check-yourself}
+
+Answer each question before you open the answer.
+
+**1.** A Table 1 has the row "Widowed: Overall 40, Exposed 3, Unexposed 37",
+with each group's N in the header. Which numbers must you hide, and what is
+the simpler fix?
+
+<details>
+<summary>Answer</summary>
+
+The 3, and the 37 beside it, since 40 - 37 = 3. The N of the exposed column
+gives the 3 back too, so hide a number in each of the two columns in another
+row, and check that the hidden numbers in each row and column add up to at
+least 5. The simpler fix is to merge widowed with another category, so nothing
+needs hiding ([A hidden number must not be possible to work
+out](#back-calculation)).
+
+</details>
+
+**2.** You have hidden the count of exposed people aged 90+, but the table
+still shows 0.4% beside it, with N = 282. Is that a problem?
+
+<details>
+<summary>Answer</summary>
+
+Yes. 0.4% of 282 is 1 person. Hide the percentage with the count
+([Percentages](#back-calculation)).
+
+</details>
+
+**3.** You mark the small count `<5` and the numbers you hid to protect it
+`..`. What does a reader learn from that?
+
+<details>
+<summary>Answer</summary>
+
+Which hidden number is the small one, 1 to 4. Next to a total, that can narrow
+it down, sometimes to a single value. Give every hidden number in the table the same mark,
+such as `..` ([The mark you use for a hidden number](#back-calculation)).
+
+</details>
+
+**4.** Can you take your fitted `coxph` model home as `model.rds`, to draw the
+figures on your own computer?
+
+<details>
+<summary>Answer</summary>
+
+No. `.rds` is not on DST's list of file types, and a `coxph` object holds each
+person's follow-up time, event and linear predictor. Export the coefficient
+table as `.csv` or `.xlsx` instead ([What may leave DST?](#what-may-leave-dst)).
+
+</details>
+
+**5.** A Kaplan-Meier figure for a subgroup has a table of the numbers at
+risk under it. What do you check before you export it?
+
+<details>
+<summary>Answer</summary>
+
+Each number at risk is a table cell, so each needs at least the minimum
+number of people. Each step in the curve is one or a few events, and DST's
+guidance names Kaplan-Meier curves in small populations as something to watch
+([Figures and curves](#figures-and-curves)).
+
+</details>
 
 ## After the export
 
