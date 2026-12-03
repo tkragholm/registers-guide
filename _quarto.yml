@@ -184,7 +184,14 @@ website:
             - section: "10 - Build your study population"
               href: build-study-population.qmd
               contents:
-                - understand-lpr.qmd
+                - section: "Understand LPR"
+                  href: understand-lpr.qmd
+                  contents:
+                    - understand-lpr-structure.qmd
+                    - understand-lpr-open-contacts.qmd
+                    - understand-lpr-codes.qmd
+                    - understand-lpr-patient-type.qmd
+                    - understand-lpr-transition.qmd
                 - extract-from-lpr.qmd
                 - comparison-cohort.qmd
                 - case-control.qmd

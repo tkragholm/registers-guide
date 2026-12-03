@@ -130,7 +130,7 @@ study period, and filter on both the old and the new code.
 ## Check your drugs before you use them {#check}
 
 Plot the number of administrations per region and month for the drugs in your
-study, as the [LPR (the National Patient Register) page](understand-lpr.qmd#lpr3-spike) does for the change in
+study, as the [LPR (the National Patient Register) page](understand-lpr-transition.qmd#lpr3-spike) does for the change in
 diagnoses around 2019-2020. A region where a drug is absent, or where the
 count jumps at a move to guide 2.0, tells you where the register cannot answer
 your question. The sketch below uses the declaration's column names in lower

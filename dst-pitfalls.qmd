@@ -41,11 +41,11 @@ done. If your code stopped with an error, go to
   pure LPR3.** Filter both with `lprindberetningssystem == "LPR3"`, or contacts
   from 2017 to 2019 are counted twice, and check that your LPR2 files reach
   31 March 2019 before you trust the filter. [Use the LPR_A files, and filter
-  them](understand-lpr.qmd#lpr-a-format), [the filter can drop real
+  them](understand-lpr-structure.qmd#lpr-a-format), [the filter can drop real
   contacts](extract-from-lpr.qmd#lpr3-filter-caveat).
 - []{#lpr2-open-contacts}**14. LPR2 contacts that never closed are not in
   `lpr_adm`.** Read the last year of `uaf_adm` and `uaf_diag` as well. [Open
-  contacts](understand-lpr.qmd#lpr2-open-contacts), [the
+  contacts](understand-lpr-open-contacts.qmd#lpr2-open-contacts), [the
   recipe](extract-from-lpr.qmd#step-1-open-contacts).
 
 **R code**
@@ -222,7 +222,7 @@ contact).
 LPR3 (the patient register from 2019) has two diagnosis types, and the table holds both: A (aktionsdiagnose, main
 diagnosis) and B (bidiagnose, secondary diagnosis). G (grundmorbus, underlying
 condition) is an LPR2 (the patient register up to 2019) type and is not reported in LPR3. The six LPR2 types and
-their years are in [Understand LPR (the National Patient Register)](understand-lpr.qmd#diagtype). So you still
+their years are in [Understand LPR (the National Patient Register)](understand-lpr-codes.qmd#diagtype). So you still
 choose the types yourself with a filter on `diag_kode_type`:
 
 ```r {.fragment}
@@ -241,7 +241,7 @@ The case that costs most is ICD-10. LPR stores it with a Danish `D` in front
 (`DE119`), the cause-of-death registers and the cancer register store the plain
 WHO (World Health Organization) code (`E119`). A code list built for one matches nothing in the other, and
 the habit of stripping the D turns `E119` into `119`. See [ICD (International Classification of Diseases) codes and the
-D-prefix](understand-lpr.qmd#d-prefix-not-everywhere).
+D-prefix](understand-lpr-codes.qmd#d-prefix-not-everywhere).
 
 In practice you extract demographic variables (sex, age) from BEF and rarely
 need to compare the same variable in another register. But if you do, always
@@ -307,7 +307,7 @@ nothing. Use the register's own date column instead, `kont_starttidspunkt` in
 split by year and filters correctly.
 
 Why four reporting systems end up in one file, and how to filter them, is
-explained in [Understand LPR](understand-lpr.qmd#lpr-a-format). How the `year`
+explained in [Understand LPR](understand-lpr-structure.qmd#lpr-a-format). How the `year`
 column is made is in [Reading a register that is split by
 year](file-formats.qmd#year-column).
 

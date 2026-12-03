@@ -622,10 +622,10 @@ lpr3_pointer <- function(d) {
     length(ct) > 0 && !all(c("inpatient", "outpatient", "emergency") %in% ct)
   }, logical(1)))
   steps <- c("[how to read the LPR3 tables](extract-from-lpr.qmd#step-2-lpr3)",
-             "[which diagnosis types LPR3 has](understand-lpr.qmd#diagtype)",
+             "[which diagnosis types LPR3 has](understand-lpr-codes.qmd#diagtype)",
              if (restricted) paste0("[how to tell an admission from other contacts, which LPR3 ",
-                                    "has no field for](understand-lpr.qmd#patienttype)"),
-             "[how to check your counts across 2019](understand-lpr.qmd#lpr3-spike)")
+                                    "has no field for](understand-lpr-patient-type.qmd#patienttype)"),
+             "[how to check your counts across 2019](understand-lpr-transition.qmd#lpr3-spike)")
   paste0(" To use the codes in LPR3, the guide shows ",
          paste(steps[-length(steps)], collapse = ", "), " and ", steps[length(steps)],
          ". None of these steps was part of the validation, so say in your methods how ",

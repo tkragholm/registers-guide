@@ -178,7 +178,7 @@ columns:
       verified_against: "Kolonner sheet: the action diagnosis on the child's birth contact (LPR) or birth-report form."
     reader_note: >-
       D-prefixed like LPR (e.g. DZ389), not the plain WHO code cancer/
-      dodsaars use. See [ICD codes and the D-prefix](understand-lpr.qmd#d-prefix-not-everywhere).
+      dodsaars use. See [ICD codes and the D-prefix](understand-lpr-codes.qmd#d-prefix-not-everywhere).
   - id: foedselsdiagnose_mor
     name: FoedselsDiagnose_Mor
     label: {da: null, en: "Mother's birth diagnosis"}

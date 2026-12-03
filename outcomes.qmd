@@ -147,7 +147,7 @@ The example takes cardiovascular death after index from the two registers
 since 2002. Add `dodsaars` in the same way if your follow-up starts before
 2002. `dodsaars` and `dodsaasg` store the plain WHO code, without the `D` that
 LPR puts in front ([Only the patient registers have the
-D-prefix](understand-lpr.qmd#d-prefix-not-everywhere)), so the pattern has no
+D-prefix](understand-lpr-codes.qmd#d-prefix-not-everywhere)), so the pattern has no
 `D`. Check the codes in `dodsaarsager` in your delivery the same way.
 
 ```r

@@ -308,7 +308,7 @@ Join: `lpr_adm` **LEFT JOIN** `lpr_diag` **ON** `recnum`.
 A contact that had not ended is not in `lpr_adm` or `lpr_diag`. It is in the
 open-contact tables, filed by the year it started and repeated in each later
 year while it stays open. Join `uaf_adm` to `uaf_diag` on `recnum` within the
-same year, and read [Understand LPR](understand-lpr.qmd#lpr2-open-contacts)
+same year, and read [Understand LPR](understand-lpr-open-contacts.qmd#lpr2-open-contacts)
 before you combine them with `lpr_adm`.
 
 {{< include _generated/uaf_adm-columns.md >}}
@@ -388,7 +388,7 @@ pure LPR3.** They also hold LPR1 (the oldest format of the National Patient Regi
 hospitals) rows, tagged by `lprindberetningssystem`, going back to around
 2017. Filter both tables on
 `lprindberetningssystem == "LPR3"` first, or you will double-count contacts
-already in `lpr_adm`. See [Understand LPR](understand-lpr.qmd#lpr-a-format)
+already in `lpr_adm`. See [Understand LPR](understand-lpr-structure.qmd#lpr-a-format)
 for why, and [Extract from LPR](extract-from-lpr.qmd#lpr3-filter-caveat) for
 open problems with that filter.
 :::

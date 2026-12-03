@@ -35,7 +35,7 @@ extracts](joins.qmd).
 **Check the column names in your own delivery.** The examples use the names the
 registers typically have, but LPR_A renamed a number of them, and [what you were
 given is not what the register
-contains](understand-lpr.qmd#lpr-is-split-into-two-periods). List them with
+contains](understand-lpr-structure.qmd#tables-and-columns). List them with
 [`arrow::schema()`](function-guide.qmd#arrow-schema), and look the confirmed
 ones up in [Overview of registers](register-reference.qmd).
 
@@ -64,10 +64,10 @@ If it is missing, ask DST to add the variable to your delivery.
 
 **Three facts from [Understand LPR](understand-lpr.qmd) that the code depends
 on.** Use the LPR_A files and filter them with `lprindberetningssystem ==
-"LPR3"` ([why](understand-lpr.qmd#lpr-a-format)), read LPR2's open contacts as
-well as `lpr_adm` ([why](understand-lpr.qmd#lpr2-open-contacts)), and expect a
+"LPR3"` ([why](understand-lpr-structure.qmd#lpr-a-format)), read LPR2's open contacts as
+well as `lpr_adm` ([why](understand-lpr-open-contacts.qmd#lpr2-open-contacts)), and expect a
 spike in diagnosis counts around 2019-2020 if your analysis counts diagnoses or
-looks at trends ([why](understand-lpr.qmd#lpr3-spike)).
+looks at trends ([why](understand-lpr-transition.qmd#lpr3-spike)).
 
 ::: {#lpr3-filter-caveat .callout-warning}
 **Check that your LPR2 files reach the end of March 2019 before you rely on the
@@ -134,7 +134,7 @@ Which code you use depends on how many outcomes your study has:
   function [`get_lpr_diagnoses()`](#reusable-function) does it in one call.
 
 Either way the shape is the same, and it follows from [how LPR is
-built](understand-lpr.qmd#contact-and-diagnosis-tables): a hospital contact's
+built](understand-lpr-structure.qmd#contact-and-diagnosis-tables): a hospital contact's
 `pnr` and date are in one table and the ICD code in another, so every extract is
 a join between a contact register and a diagnosis register, done once per LPR
 period and then stacked.
@@ -218,13 +218,13 @@ lpr2_dm <- lpr_adm %>%
 
 `uaf_adm` + `uaf_diag`. A contact that was never closed, for example one still open
 after the switch to LPR3, is not in `lpr_adm` at all, only in the open-contact
-tables ([why](understand-lpr.qmd#lpr2-open-contacts)). Same shape as above, with one
+tables ([why](understand-lpr-open-contacts.qmd#lpr2-open-contacts)). Same shape as above, with one
 addition: read only the **last year** of the open tables, because a contact
 that is open for several years is in each of them.
 
 Their diagnoses get the date the contact started, and an open contact can have
 started years before the diagnosis was made. Step 4 marks these rows so you can
-leave them out in a sensitivity analysis ([why](understand-lpr.qmd#lpr2-diagnosis-date)).
+leave them out in a sensitivity analysis ([why](understand-lpr-open-contacts.qmd#lpr2-diagnosis-date)).
 
 ```r
 uaf_adm  <- read_register("uaf_adm")  %>% rename_with(tolower)
@@ -265,7 +265,7 @@ those contacts had not ended when DST's copy was made, so none of them is in
 
 - **Your `lpr_adm` reaches the same year.** Check with `lpr_adm %>%
   summarise(last_year = max(year, na.rm = TRUE)) %>% collect()`. If the two
-  differ, read [Understand LPR](understand-lpr.qmd#lpr2-open-contacts) before
+  differ, read [Understand LPR](understand-lpr-open-contacts.qmd#lpr2-open-contacts) before
   you combine more years.
 - **`uaf_adm` and `uaf_diag` are split by year.** `count(uaf_adm, year) %>%
   collect()` should show one row per year. A single row means the column
@@ -276,7 +276,7 @@ Sundhedsdatastyrelsen's rule is that a contact moves from the open tables to
 `lpr_adm` in the year it ends, so the two should not share a contact. That
 DST's copy follows the rule is not documented, so check it. The key below is
 Sundhedsdatastyrelsen's key for a contact ([Understand
-LPR](understand-lpr.qmd#lpr2-open-contacts)), and the count should be 0:
+LPR](understand-lpr-open-contacts.qmd#lpr2-open-contacts)), and the count should be 0:
 
 ```r
 uaf_adm %>%
@@ -378,7 +378,7 @@ dm_dx <- bind_rows(
 ```
 
 An LPR2 diagnosis is dated with the start of its contact, which for a long
-outpatient course can be years before the diagnosis was made ([why](understand-lpr.qmd#lpr2-diagnosis-date)).
+outpatient course can be years before the diagnosis was made ([why](understand-lpr-open-contacts.qmd#lpr2-diagnosis-date)).
 Two sensitivity analyses test how much that matters: one without the open
 contacts, and one that dates diagnoses from closed outpatient courses with the
 end of the course instead:
@@ -398,7 +398,7 @@ dm_dx_end_date <- dm_dx %>%
 
 Code `"2"` also covers emergency contacts from 2014, which start and end on the
 same day, and meant night patients before 1987 ([Patient
-type](understand-lpr.qmd#patienttype)).
+type](understand-lpr-patient-type.qmd#patienttype)).
 
 **What must match, and what you choose.** The register's own names (`pnr`,
 `recnum`, `c_pattype`, `d_inddto`, `d_uddto`, `c_diag`, `c_diagtype`,
@@ -709,7 +709,7 @@ Use it when you have more than one or two outcomes:
 - Each outcome becomes a single call rather than ~40 lines
 - It keeps the diagnosis-type column (`c_diagtype`), so you can narrow the case
   definition for a sensitivity analysis later (see [Diagnosis
-  types](understand-lpr.qmd#diagtype)) without re-querying LPR
+  types](understand-lpr-codes.qmd#diagtype)) without re-querying LPR
 
 Read the four steps above first: when a column name in your delivery differs
 from the one the function assumes, you need to recognise which step it belongs

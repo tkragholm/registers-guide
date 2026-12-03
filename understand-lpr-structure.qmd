@@ -1,0 +1,119 @@
+---
+title: "Understand LPR: tables and the LPR_A files"
+date: last-modified
+pagetitle: "Understand LPR: tables and the LPR_A files"
+description: "The LPR2, LPR2 psychiatric and LPR3 tables side by side, how the contact and diagnosis tables join, and why LPR3 is delivered in the LPR_A files."
+---
+
+Use this page when you need to know which LPR tables hold what, how they join, and which columns to expect in LPR2, LPR2 psychiatric and LPR3. It is part of [Understand LPR](understand-lpr.qmd).
+
+## Tables and columns in LPR2 and LPR3 {#tables-and-columns}
+
+  |                        | LPR2 somatic                    | LPR2 psychiatric         | LPR3                                 |
+  | ---------------------- | ------------------------------- | ------------------------ | ------------------------------------ |
+  | **Period**             | 1977 to 31 March 2019           | 1995 to 31 March 2019    | February or March 2019 and onwards   |
+  | **Kinds of contact**   | inpatient only before 1995⁴     | all, from 1995           | all                                  |
+  | **Contact register**   | `lpr_adm`                       | `t_psyk_adm`             | `lpr_a_kontakt`                      |
+  | **Diagnosis register** | `lpr_diag`                      | `t_psyk_diag`            | `lpr_a_diagnose`                     |
+  | **Covers psychiatry**  | No                              | Yes                      | Yes (both combined)                  |
+  | **Join key**           | `recnum`                        | `recnum`¹                | `dw_ek_kontakt`                      |
+  | **Date column**        | `d_inddto` (Date)               | `d_inddto` (Date)        | `kont_starttidspunkt` (datetime)²    |
+  | **pnr column**         | `pnr`                           | `pnr`³                   | `pnr`                                |
+  | **Diagnosis code**     | `c_diag`                        | `c_diag`                 | `diag_kode`                          |
+  | **Diagnosis type**     | `c_diagtype`                    | `c_diagtype`             | `diag_kode_type`                     |
+  | **Contact type**       | `c_pattype` (`"0"` = inpatient) | `c_pattype`              | `kont_type` (`"ALCA00"` = physical attendance) |
+
+¹ ³ These are DST's names. Check whether your variables have been changed during
+delivery or data preprocessing: in one delivery the join key arrives as `k_recnum` in
+`t_psyk_adm` and `v_recnum` in `t_psyk_diag`, and the person column as `v_cpr`.
+Check `colnames()` and rename to `recnum` and `pnr` before joining. ² datetime
+format - convert with `as.Date()`.
+
+⁴ **LPR2 does not hold the same kinds of contact in all years.** From 1977
+through 1994 it holds inpatient contacts only. Outpatient and emergency
+department contacts, and contacts at psychiatric departments, are in it from
+1995. Some outpatient contacts were reported already in 1994, but not
+completely ([Schmidt et al. 2015](https://doi.org/10.2147/CLEP.S91125);
+[Sundhedsdatastyrelsen's LPR
+documentation](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5)).
+A study that counts outpatient or emergency contacts therefore cannot start
+before 1995.
+
+This table lists what the registers contain, not what your project was given.
+Run `colnames()` on your own extract before you build anything on a column here -
+`c_pattype` in particular is often left out (see [Patient type](understand-lpr-patient-type.qmd#patienttype)).
+
+## Contact table and diagnosis table: every extract is a join {#contact-and-diagnosis-tables}
+
+LPR splits each hospital contact into two tables. The **contact register**
+(e.g. `lpr_adm`) has one row per contact with `pnr`, dates and hospital, but not
+the diagnoses. The **diagnosis register** (e.g. `lpr_diag`) has one row per
+diagnosis with the ICD code, but neither `pnr` nor a date. One contact can have
+several diagnoses. You join the two on the contact key (`recnum` in LPR2,
+`dw_ek_kontakt` in LPR3) to get `pnr`, date and diagnosis in one table. The
+recipes in [Extract from LPR](extract-from-lpr.qmd) are built on that join.
+
+Operations and procedures work the same way: `lpr_sksopr` (LPR2) has the SKS
+(the Danish health care classification system) code and `recnum`, but not
+`pnr` or date, so it is joined to `lpr_adm` when you want to find who had an
+operation and when.
+
+## Psychiatry: separate tables in LPR2, combined in LPR3 {#psychiatry}
+
+Before 2019, contacts at psychiatric departments and their diagnoses (typically
+F-codes such as dementia and depression) were stored in separate registers
+(`t_psyk_adm`, `t_psyk_diag`). The structure resembles somatic LPR2, but column names can
+differ (see the table footnotes above). LPR3 combines both: somatic and
+psychiatric contacts and diagnoses are in the same tables, and no separate
+psychiatric query is needed.
+
+Psychiatric data older than 1995 exists but is not part of a standard LPR
+extract, see [Overview of registers](register-reference.qmd#psyk-before-1995).
+
+## LPR3 is delivered in the LPR_A files
+
+You access LPR3 through the LPR_A files (`lpr_a_kontakt`, `lpr_a_diagnose`).
+
+::: {.callout-important #lpr-a-format}
+**Use the LPR_A files, and filter them. Two things, both easy to get wrong.**
+
+1. **LPR_A, not LPR_F.** LPR3 has been delivered as two sets of tables: the
+   older LPR_F (`kontakter`, `diagnoser`, `forloeb`) and the current LPR_A
+   (`lpr_a_kontakt`, `lpr_a_diagnose`). DST released LPR_A in June 2025 and has
+   closed LPR_F for ordering. DST writes that the LPR_A tables largely
+   correspond to the LPR_F tables but hold considerably more variables (LPR_A
+   has 12 tables, LPR_F had 14), and that LPR_A, unlike LPR_F, also holds LPR2
+   rows from 2017-2019 ([DST, Nyt om grunddata, 2nd quarter
+   2025](https://www.dst.dk/da/TilSalg/data-til-forskning/nyt-og-meddelelser/2025/nyt-om-grunddata-2-kvartal-2025)).
+   Every example on this site uses `lpr_a_*`. An older project may have both
+   sets in its folder. They hold the same LPR3 contacts, so use one of them:
+   stacking both gives you duplicated rows.
+2. **LPR_A holds four reporting systems in one table.** Besides LPR3 contacts,
+   `lpr_a_kontakt` and `lpr_a_diagnose` hold contacts from the older systems
+   that ended in 2017 or later. Every row is tagged by
+   `lprindberetningssystem` (reporting system): `LPR1`, `LPR2`, `MiniPAS`
+   (records from private hospitals) and `LPR3`. DST says so in its [remark on
+   LPR_A_KONTAKT](https://www.dst.dk/extranet/ForskningVariabellister/Bemaerkning/LPR_A_KONTAKT%20-%20Landspatientregistret%20%28LPR3%29%20-Kontaktoplysninger%20omkring%20de%20enkelte%20kontakter.html).
+   That is why the files reach back to 2017, before LPR3 reporting began in
+   early 2019: "LPR3" as a period and "LPR_A" as a file are two different
+   things. Filter both `lpr_a_kontakt` and `lpr_a_diagnose` with
+   `lprindberetningssystem == "LPR3"`, or a contact already counted from
+   `lpr_adm` gets counted again from its `LPR2`-tagged copy in here. The
+   join key does not carry the reporting system, so filtering the contact
+   table alone leaves the diagnosis rows unchecked.
+
+   The filter can also drop real contacts: if your project's `lpr_adm` ends
+   before DST's own LPR2 files do (31 March 2019), the `LPR2`-tagged rows are
+   the only copy of the contacts in between. And private-hospital contacts
+   (MiniPAS) need a register of their own. Both are explained, with a check
+   to run on your own delivery, in [Extract from
+   LPR](extract-from-lpr.qmd#lpr3-filter-caveat). Read that before you trust
+   a count that spans 2019.
+
+*(The LPR_F data model is documented in [Vejledning til
+LPR3_F](https://sundhedsdatastyrelsen.dk/media/16364/Vejledning%20til%20LPR3_F.pdf)
+if you have inherited a project that used it. LPR_A documentation is still
+incomplete.)*
+:::
+
+Next: [Open contacts and diagnosis dates](understand-lpr-open-contacts.qmd), [Diagnosis codes and types](understand-lpr-codes.qmd), or back to [Understand LPR](understand-lpr.qmd).

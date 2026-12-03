@@ -83,7 +83,7 @@
 | `Kilde_Far` | character | code | Source of the father's record |
 
 - **`Foedsel`:** Filter to `Foedsel == 1` to count births instead of newborns: a twin birth otherwise contributes two rows to any count of "births".
-- **`FoedselsDiagnose_Barn`:** D-prefixed like LPR (e.g. DZ389), not the plain WHO code cancer/ dodsaars use. See [ICD codes and the D-prefix](understand-lpr.qmd#d-prefix-not-everywhere).
+- **`FoedselsDiagnose_Barn`:** D-prefixed like LPR (e.g. DZ389), not the plain WHO code cancer/ dodsaars use. See [ICD codes and the D-prefix](understand-lpr-codes.qmd#d-prefix-not-everywhere).
 - **`Kejsersnit`:** An open SKS procedure code space, not a small enumerated set: no `code_system` is attached here because the underlying classification is the general SKS procedure catalogue (see kont_type.yaml's own reader_note on the same issue), not a birth-specific value list. A non-missing value means a caesarean happened; treat the specific KMCA* variant as a procedure detail, not a category to enumerate.
 - **`Igangsaettelse_Medicinsk`:** Multiple induction methods can co-occur and are reported as separate indicator columns (this one, Igangsaettelse_HSP, Igangsaettelse_Ballonkateter): they are not mutually exclusive categories of one variable.
 - **`Apgarscore`:** -1 means not stated, not a real score - exclude or recode before computing a mean. Every stillbirth is set to 0 by definition, not -1: a naive "average Apgar score" across LevendefoedtDoedfoedt values will be pulled down by stillbirths unless filtered first.
