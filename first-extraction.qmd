@@ -329,18 +329,18 @@ Answer each question before you open the answer. Run the code where the
 question asks you to.
 
 **1.** For 2015, `tables$bef` has 240 rows but only 60 people. Why? Which line
-in Step 1 makes sure you sample 30 people and not 30 rows?
+in Part 1 makes sure you sample 30 people and not 30 rows?
 
 <details>
 <summary>Answer</summary>
 
 BEF is quarterly from 2008, so each person has up to four rows a year.
 `distinct(pnr)` keeps one row per person before `slice_sample()` draws from
-them ([Step 1](#step-1---define-your-study-population)).
+them ([Part 1](#part-1---define-your-study-population)).
 
 </details>
 
-**2.** In Step 2, move `collect()` to straight after `open_dataset()`, before
+**2.** In Part 2, move `collect()` to straight after `open_dataset()`, before
 `semi_join()`. Does the result change? What would happen on DST?
 
 <details>
@@ -353,7 +353,7 @@ columns before `collect()`](extraction-step-by-step.qmd#filter-before-collect)).
 
 </details>
 
-**3.** Run `class()` on the Step 2 query without `collect()`, and on
+**3.** Run `class()` on the Part 2 query without `collect()`, and on
 `contacts`. What does each return, and which one tells you the data are in R?
 
 <details>
@@ -373,7 +373,7 @@ What do you do if it returns `"character"`?
 <summary>Answer</summary>
 
 `"Date"`. If it is `"character"`, convert it with `as.Date()` after
-`collect()`, as in [Step 3](#step-3---build-analysis-variables). Check the
+`collect()`, as in [Part 3](#part-3---build-analysis-variables). Check the
 class before you calculate with a date ([Date columns are not always in Date
 format](dst-pitfalls.qmd#4-date-columns-are-not-always-in-date-format)).
 

@@ -68,7 +68,7 @@ links and medication. The example study uses these:
 1. [Build your study population](build-study-population.qmd): the operated
    patients and their index dates. It uses `get_lpr_diagnoses()` from
    [Extract from LPR](extract-from-lpr.qmd).
-2. [Comparison cohort](comparison-cohort.qmd): the matched comparators.
+2. [Comparison cohort](comparison-cohort.qmd): the matched comparison cohort.
 3. [Outcomes](outcomes.qmd) and [Follow-up and censoring](follow-up.qmd):
    hip fracture, death and emigration.
 4. [Socioeconomic variables](socioeconomic-variables.qmd): education,

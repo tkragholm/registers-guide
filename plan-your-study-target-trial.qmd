@@ -234,14 +234,14 @@ enough to make a false benefit.
 
 </details>
 
-**2.** A comparator is matched to a patient operated on 1 March 2015. On which
-date does the comparator's follow-up start, and on which date must they be
+**2.** A comparison person is matched to a patient operated on 1 March 2015. On which
+date does the comparison person's follow-up start, and on which date must they be
 alive and resident in Denmark?
 
 <details>
 <summary>Answer</summary>
 
-1 March 2015 for both. The comparator gets the index date of the operated
+1 March 2015 for both. The comparison person gets the index date of the operated
 patient they are matched to, and eligibility is applied on that same date
 ([Time zero and the target trial](#time-zero)).
 
@@ -254,7 +254,7 @@ described?
 <details>
 <summary>Answer</summary>
 
-The comparators come from the general population, so the two groups differ in
+The comparison cohort comes from the general population, so the two groups differ in
 obesity, the reason for surgery. BMI is not in the registers the example uses,
 so adjustment cannot remove this confounding by indication. Describe the
 result as how the risk after surgery compares with the risk in people of the
