@@ -117,8 +117,8 @@ EXAMPLE_CODES <- list(
   ),
   procedures = list(
     columns = c("lpr_sksopr.c_opr", "lpr_a_procregistrering.proc_kode"),
-    codes = c("KJDF10", "KJDF11", "KJDF40", "KJDF41"), # bariatric surgery
-    share = 0.10
+    codes = c("KJDF10", "KJDF11", "KJDF40", "KJDF41"), # bariatric surgery, enough for the example's models
+    share = 0.30
   ),
   drugs = list(
     columns = c("lmdb.atc"),

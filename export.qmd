@@ -260,14 +260,15 @@ occupation_cat  education_cat     income_cat       match_id
 
 > table(df$income_cat, useNA = "always")
 
-   High     Low  Medium Missing    <NA>
-     24      28      68       6       0
+  High    Low Medium   <NA>
+   193    184    605      0
 ```
 
 No column has `NA` here. The socioeconomic columns have none because
 [Socioeconomic variables](socioeconomic-variables.qmd) turns `NA` into a
-category of its own, `Missing`. Those people are counted under `Missing` in
-the table, and that count is a cell too.
+category of its own, `Missing`. In this synthetic run everyone has an income,
+so `Missing` does not appear. In your own data it often will, and its count is
+a cell too.
 
 ## How the upload works {#how-it-works}
 
