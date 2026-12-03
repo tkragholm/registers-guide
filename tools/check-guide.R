@@ -340,7 +340,7 @@ check_functions <- function() {
   cat(n_unknown, " calls look genuinely wrong.\n", sep = "")
 }
 
-# 3. style - the house rules from CLAUDE.md ------------------------------------
+# 3. style - the house rules in CONTRIBUTING.md, section "Writing" -------------
 check_style <- function() {
   header("3. House rules (em dash, %>%, colon after labels, formatter damage)")
 

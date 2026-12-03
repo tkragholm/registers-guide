@@ -368,7 +368,7 @@ cohort](comparison-cohort.qmd) and saved as `cohort` - and it is `cohort`, not
 <details>
 <summary>Example B: exposure defined by a hospital diagnosis (ICD-10 codes)</summary>
 
-```r
+```{.r .alternative}
 # Part 2B: identify the exposed via ICD diagnosis ------------------------------
 # Same LPR pattern as in Extract from LPR, but without semi_join(tibble(pnr = cohort_pnrs), by = "pnr", copy = TRUE),
 # as the cohort does not yet exist. You query the full population to identify the exposed.

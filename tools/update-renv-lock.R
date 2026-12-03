@@ -33,7 +33,7 @@ packages_in <- function(code) {
 
 # The blocks the runner runs: R blocks that are not marked dst-only or fragment.
 runnable_code <- function(page) {
-  blocks <- Filter(function(b) is_r_block(b$info) && !grepl("dst-only|fragment", b$info),
+  blocks <- Filter(function(b) is_r_block(b$info) && !grepl("dst-only|fragment|alternative", b$info),
                    extract_blocks(readLines(page, warn = FALSE)))
   unlist(lapply(blocks, function(b) b$code))
 }

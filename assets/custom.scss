@@ -67,11 +67,42 @@ $grid-body-width: 1080px;
 }
 
 /* Register overview (register-reference): wider than the text column, so it
-   extends into the right margin (column-page-right in the page). Register
-   names stay on one line, and the generated equal column widths give way to
+   scrolls sideways inside its own box at every width, with a shadow on the
+   edge that has more to show. Register names and
+   periods stay on one line, and the generated equal column widths give way to
    widths that fit the content. */
+.register-overview {
+  overflow-x: auto;
+  max-width: 100%;
+  background:
+    linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) 0 0,
+    linear-gradient(to right, rgba(255, 255, 255, 0), #fff 70%) 100% 0,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0)) 0 0,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0)) 100% 0;
+  background-color: #fff;
+  background-repeat: no-repeat;
+  background-size: 40px 100%, 40px 100%, 12px 100%, 12px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+/* Inside a scrolling box the header cannot stay at the top of the window. */
+.register-overview thead th {
+  position: static;
+}
+
 .register-overview table {
   table-layout: auto;
+  min-width: 100%;
+}
+
+.register-overview td:nth-child(4),
+.register-overview td:last-child {
+  white-space: nowrap;
+}
+
+/* The list of often used columns wraps between names. */
+.register-overview td:nth-child(5) code {
+  white-space: normal;
 }
 
 .register-overview col {
@@ -145,7 +176,7 @@ div.sourceCode code span.co {
 
 /* Use the screen width: tables, code blocks and figures may fill the whole
    wide content column, while body text and lists are held to a readable line
-   length (~75 characters) so long lines do not become tiring to read. */
+   length (about 75 characters) so long lines do not become tiring to read. */
 #quarto-document-content {
   max-width: none;
 }
@@ -154,7 +185,20 @@ div.sourceCode code span.co {
 #quarto-document-content li,
 #quarto-document-content .callout-body p,
 #quarto-document-content .callout-body li {
-  max-width: 75ch;
+  max-width: 60ch;
+}
+
+.page-status {
+  max-width: 65ch;
+}
+
+/* Heading steps: h2 and h3 differ clearly in size on every screen. */
+#quarto-document-content h2 {
+  margin-top: 2.5rem;
+}
+#quarto-document-content h3 {
+  font-size: 1.25rem;
+  margin-top: 2rem;
 }
 
 /* Code blocks inside callouts must scroll instead of widening the page.
@@ -468,6 +512,18 @@ div.sourceCode code span.co {
 /* Print: the page content only. Navigation, the feedback
    box and the repository links mean nothing on paper. */
 @media print {
+  pre,
+  pre code {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+  div.sourceCode {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
   #quarto-header,
   #quarto-sidebar,
   #quarto-margin-sidebar,
@@ -715,4 +771,51 @@ code span.at, code span.cf { color: #b3202f; }
 .ref-table.nowrap-last-col td:last-child,
 .ref-table.nowrap-last-col th:last-child {
   white-space: nowrap;
+}
+
+/* Phones: code blocks get more of the screen. Callouts lose their icon column
+   and side padding, and code blocks that scroll sideways show a shadow on the
+   edge that has more to show. Tap targets in the sidebar, breadcrumbs and
+   footer are at least 24 px tall. */
+@media (max-width: 576px) {
+  #quarto-document-content h2 {
+    font-size: 1.6rem;
+    margin-top: 2.25rem;
+  }
+  #quarto-document-content h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .callout .callout-icon-container {
+    display: none;
+  }
+  .callout.callout-style-simple {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .callout:not(.no-icon).callout-titled.callout-style-simple .callout-body {
+    padding-left: 0;
+  }
+  div.sourceCode pre {
+    background:
+      linear-gradient(to right, #f8f8f8 30%, rgba(248, 248, 248, 0)) 0 0,
+      linear-gradient(to right, rgba(248, 248, 248, 0), #f8f8f8 70%) 100% 0,
+      radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) 0 0,
+      radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0)) 100% 0;
+    background-color: #f8f8f8;
+    background-repeat: no-repeat;
+    background-size: 30px 100%, 30px 100%, 10px 100%, 10px 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+}
+@media (max-width: 991.98px) {
+  #quarto-sidebar .sidebar-link,
+  #quarto-sidebar .sidebar-item-toggle {
+    padding-block: 0.4rem;
+  }
+  .quarto-page-breadcrumbs a,
+  .nav-footer a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
 }
