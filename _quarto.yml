@@ -189,11 +189,16 @@ website:
                 - section: "Understand LPR"
                   href: understand-lpr.qmd
                   contents:
-                    - understand-lpr-structure.qmd
-                    - understand-lpr-open-contacts.qmd
-                    - understand-lpr-codes.qmd
-                    - understand-lpr-patient-type.qmd
-                    - understand-lpr-transition.qmd
+                    - text: "Tables and the LPR_A files"
+                      href: understand-lpr-structure.qmd
+                    - text: "Open contacts and diagnosis dates"
+                      href: understand-lpr-open-contacts.qmd
+                    - text: "Diagnosis codes and types"
+                      href: understand-lpr-codes.qmd
+                    - text: "Patient type"
+                      href: understand-lpr-patient-type.qmd
+                    - text: "Counts across the 2019 transition"
+                      href: understand-lpr-transition.qmd
                 - extract-from-lpr.qmd
                 - section: "Comparison cohort"
                   href: comparison-cohort.qmd
