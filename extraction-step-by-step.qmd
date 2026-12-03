@@ -241,7 +241,11 @@ gc()
 ## The pattern as a diagram {#what-happens-visually}
 
 ```{mermaid}
+%%| label: fig-extraction-flow
+%%| fig-cap: "From the parquet register on the DST server to a data frame saved in R."
 flowchart TD
+    accTitle: From the parquet register to a saved data frame
+    accDescr: The parquet register is opened with open_dataset, then filter chooses rows, select chooses columns and an optional inner_join links another table. These four steps are lazy and nothing moves. collect sends the query and returns only the chosen rows and columns as a data frame in R, and saveRDS saves it to the datasets folder.
     P[("Parquet register<br>on the DST server")]:::store
     L["open_dataset()"]:::lazy
     F["filter() - choose rows"]:::lazy

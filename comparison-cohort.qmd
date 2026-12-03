@@ -485,6 +485,10 @@ emigration after index, comorbidity and socioeconomic position before index.
 A join or a `group_by()` on `pnr` alone would mix those values across a
 person's index dates, without an error or an `NA`.
 
+<!-- DRAFT for Sara: new figure and caption. It shows one person in two cohort rows and where the outcome belongs. -->
+
+![One person, two cohort rows. The outcome belongs to the row whose follow-up it falls in.](figures/row-id.svg){#fig-row-id fig-alt="Person A is a comparison person from 1 March 2012 in row 7. On 10 June 2015 person A becomes exposed, which censors row 7 and starts row 19. Person A has the outcome on 14 September 2016, and it belongs to row 19 only. A table below lists the two rows. Joined on pnr alone, row 7 would also get the 2016 outcome."}
+
 So every later page works on `row_id`. A recipe starts from `cohort %>%
 select(row_id, pnr, index_date)`, looks up the register by `pnr`, filters each
 row against its own `index_date`, reduces to one row per `row_id`, and is

@@ -1,0 +1,24 @@
+/*-- scss:rules --*/
+
+/* Figures sit left on the text column at their own width. The caption is held
+   to the text measure and set in the muted colour. */
+#quarto-document-content .quarto-figure {
+  margin: 1.5rem 0 1.75rem;
+}
+#quarto-document-content .quarto-figure figure {
+  margin: 0;
+}
+#quarto-document-content .quarto-figure .figure-img {
+  display: block;
+  margin: 0;
+  max-width: 100%;
+  height: auto;
+}
+#quarto-document-content .quarto-figure figcaption {
+  max-width: 58ch;
+  margin-top: 0.6rem;
+  text-align: left;
+  color: var(--rg-muted, #4f5d6b);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}

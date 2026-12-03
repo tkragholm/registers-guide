@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Immortal time: the same two people, analysed two ways</title>
+  <desc id="d">Two people diagnosed with type 2 diabetes at year 0. Person 1 has surgery after 2 years and is followed to year 6. Person 2 dies after 1 year without surgery. In the top analysis, groups are formed by what happened later, so all of person 1's time counts as surgery time, including the first 2 years, during which person 1 could not have died and still been operated. Those 2 years are immortal time and are marked in amber. In the bottom analysis time zero is aligned: person 1's first 2 years count as no-surgery time and only the time after surgery counts as surgery time. Person 2 is in the no-surgery group in both.</desc>
+  <style>
+    text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #16212e); }
+    .mut { fill: var(--mut, #4f5d6b); }
+    .b { font-weight: 600; }
+    .t-teal { fill: var(--teal, #0b6e5f); }
+    .t-amber { fill: var(--amber, #8a5a00); }
+    .t-blue { fill: var(--blue, #1558b0); }
+    .ctx { stroke: var(--grey, #7b8794); stroke-width: 6; fill: none; }
+    .fu { stroke: var(--teal, #0b6e5f); stroke-width: 6; fill: none; }
+    .axis { stroke: var(--mut, #4f5d6b); stroke-width: 1; fill: none; }
+    .tick { stroke: var(--ink, #16212e); stroke-width: 2; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="var(--amber-bg, #fbf3e2)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--amber, #8a5a00)" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="400" fill="#fff"/>
+
+  <!-- x = 40 + 60 * years -->
+  <text x="20" y="22"><tspan class="t-amber b">Wrong:</tspan> groups formed by what came later</text>
+
+  <text x="40" y="54">Person 1, surgery after 2 years</text>
+  <line class="fu" x1="160" y1="70" x2="400" y2="70"/>
+  <rect x="40" y="62" width="120" height="16" fill="url(#hatch)" stroke="var(--amber, #8a5a00)" stroke-width="1.5"/>
+  <line class="tick" x1="160" y1="58" x2="160" y2="82"/>
+  <text x="40" y="100" class="t-amber">immortal, counted as surgery time</text>
+
+  <text x="40" y="132">Person 2, died after 1 year</text>
+  <line class="ctx" x1="40" y1="148" x2="100" y2="148"/>
+  <circle cx="100" cy="148" r="7" fill="var(--blue, #1558b0)"/>
+  <text x="116" y="153" class="mut">no-surgery group</text>
+
+  <line x1="20" y1="176" x2="460" y2="176" stroke="var(--rule, #dde3ea)" stroke-width="1"/>
+
+  <text x="20" y="206"><tspan class="t-teal b">Right:</tspan> time zero aligned</text>
+
+  <text x="40" y="238">Person 1</text>
+  <line class="ctx" x1="40" y1="254" x2="160" y2="254"/>
+  <line class="fu" x1="160" y1="254" x2="400" y2="254"/>
+  <line class="tick" x1="160" y1="242" x2="160" y2="266"/>
+  <text x="40" y="284" class="mut">no surgery</text>
+  <text x="172" y="284" class="t-teal">surgery time</text>
+
+  <text x="40" y="316">Person 2</text>
+  <line class="ctx" x1="40" y1="332" x2="100" y2="332"/>
+  <circle cx="100" cy="332" r="7" fill="var(--blue, #1558b0)"/>
+  <text x="116" y="337" class="mut">no-surgery group</text>
+
+  <line class="axis" x1="40" y1="356" x2="400" y2="356"/>
+  <g class="mut" text-anchor="middle">
+    <text x="40" y="376">0</text><text x="100" y="376">1</text><text x="160" y="376">2</text><text x="220" y="376">3</text><text x="280" y="376">4</text><text x="340" y="376">5</text><text x="400" y="376">6</text>
+  </g>
+  <text x="40" y="396" class="mut">Years since diabetes diagnosis. Dot: death.</text>
+</svg>

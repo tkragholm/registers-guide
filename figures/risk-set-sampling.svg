@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 384" width="480" height="384" role="img" aria-labelledby="t d">
+  <title id="t">Risk-set sampling on the exposed person's index date</title>
+  <desc id="d">Six people on a calendar time line. A dashed line marks the day one person becomes exposed, which is that person's index date. Two people still at risk that day are sampled as comparison persons and get the same index date; their follow-up starts there. One of them becomes exposed later and is censored on that day. One person at risk is not sampled. One person who already had the outcome, and one who died or emigrated, before the index date are not at risk and cannot be sampled.</desc>
+  <style>
+    text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #16212e); }
+    .mut { fill: var(--mut, #4f5d6b); }
+    .b { font-weight: 600; }
+    .t-teal { fill: var(--teal, #0b6e5f); }
+    .t-amber { fill: var(--amber, #8a5a00); }
+    .t-blue { fill: var(--blue, #1558b0); }
+    .ctx { stroke: var(--grey, #7b8794); stroke-width: 2; fill: none; }
+    .fu { stroke: var(--teal, #0b6e5f); stroke-width: 6; fill: none; }
+    .mark { stroke: var(--blue, #1558b0); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+    .axis { stroke: var(--mut, #4f5d6b); stroke-width: 1; fill: none; }
+    .cens { stroke: var(--amber, #8a5a00); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  </style>
+  <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#4f5d6b"/></marker></defs>
+  <rect width="480" height="384" fill="#fff"/>
+
+  <line class="mark" x1="280" y1="32" x2="280" y2="318"/>
+  <text x="280" y="20" text-anchor="middle" class="t-blue b">index date</text>
+
+  <!-- 1 exposed -->
+  <text x="20" y="56" class="b">Exposed person</text>
+  <line class="ctx" x1="20" y1="70" x2="280" y2="70"/>
+  <line class="fu" x1="280" y1="70" x2="460" y2="70"/>
+  <circle cx="280" cy="70" r="8" fill="var(--teal, #0b6e5f)"/>
+
+  <!-- 2 sampled -->
+  <text x="20" y="102">Sampled comparison</text>
+  <line class="ctx" x1="20" y1="116" x2="280" y2="116"/>
+  <line class="fu" x1="280" y1="116" x2="460" y2="116"/>
+  <circle cx="280" cy="116" r="7" fill="#fff" stroke="var(--teal, #0b6e5f)" stroke-width="3"/>
+
+  <!-- 3 sampled, exposed later -->
+  <text x="20" y="148">Sampled, exposed later</text>
+  <line class="ctx" x1="20" y1="162" x2="280" y2="162"/>
+  <line class="fu" x1="280" y1="162" x2="384" y2="162"/>
+  <circle cx="280" cy="162" r="7" fill="#fff" stroke="var(--teal, #0b6e5f)" stroke-width="3"/>
+  <path class="cens" d="M378 156 l12 12 m0 -12 l-12 12"/>
+  <text x="460" y="148" text-anchor="end" class="t-amber">censored</text>
+
+  <!-- 4 at risk, not sampled -->
+  <text x="20" y="194">At risk, not sampled</text>
+  <line class="ctx" x1="20" y1="208" x2="460" y2="208"/>
+
+  <!-- 5 outcome before index -->
+  <text x="20" y="240">Outcome before index</text>
+  <line class="ctx" x1="20" y1="254" x2="170" y2="254"/>
+  <circle cx="170" cy="254" r="7" fill="var(--blue, #1558b0)"/>
+  <text x="298" y="259" class="mut">not at risk</text>
+
+  <!-- 6 died or emigrated before index -->
+  <text x="20" y="286">Died or emigrated</text>
+  <line class="ctx" x1="20" y1="300" x2="210" y2="300"/>
+  <rect x="204" y="294" width="12" height="12" fill="#fff" stroke="var(--mut, #4f5d6b)" stroke-width="2.5"/>
+  <text x="298" y="305" class="mut">not at risk</text>
+
+  <line class="axis" x1="20" y1="334" x2="462" y2="334" marker-end="url(#ah)"/>
+  <text x="460" y="354" text-anchor="end" class="mut">calendar time</text>
+  <text x="20" y="378" class="mut">Teal is follow-up. It starts on the index date.</text>
+</svg>

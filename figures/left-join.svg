@@ -1,44 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 392" width="480" height="392" role="img" aria-labelledby="t d">
   <title id="t">left_join keeps every row of the cohort</title>
-  <desc id="d">Three small tables with made-up rows. The cohort has row_id 1, 2 and 3 with index dates. The outcome table has row_id 1, 3 and 4 with event dates. The result has row_id 1, 2 and 3. Row 2 has NA for the event date because it has no match. Row 4 of the outcome table is not in the result.</desc>
+  <desc id="d">Three small tables with made-up rows. The cohort has row_id 1, 2 and 3 with index dates. The outcome table has row_id 1, 3 and 4 with event dates, and row 4 is marked in amber. Below them, the result of left_join on row_id has row_id 1, 2 and 3. Row 2 has NA for the event date because it has no match. Row 4 of the outcome table is not in the result.</desc>
   <style>
-    text { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #1d2b3a); }
-    .mut { fill: var(--mut, #4a5a6a); }
-    .strong { font-weight: 600; }
-    .ctx { fill: var(--bg-soft, #f8fafc); stroke: var(--mut, #4a5a6a); stroke-width: 1; }
-    .kept { fill: var(--teal-bg, #e3f3ef); stroke: var(--teal, #0b6e5f); stroke-width: 1.5; }
-    .new { fill: var(--amber-bg, #fdf3dc); stroke: var(--amber, #8a5a00); stroke-width: 1.5; }
+    text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #16212e); }
+    .mut { fill: var(--mut, #4f5d6b); }
+    .b { font-weight: 600; }
+    .t-teal { fill: var(--teal, #0b6e5f); }
+    .t-amber { fill: var(--amber, #8a5a00); }
+    .t-blue { fill: var(--blue, #1558b0); }
+    .ctx { stroke: var(--grey, #7b8794); stroke-width: 2; fill: none; }
+    .fu { stroke: var(--teal, #0b6e5f); stroke-width: 6; fill: none; }
+    .box { fill: var(--bg-soft, #f4f6f9); stroke: var(--mut, #4f5d6b); stroke-width: 1; }
+    .box-teal { fill: var(--teal-bg, #e6f2ef); stroke: var(--teal, #0b6e5f); stroke-width: 1.5; }
+    .box-amber { fill: var(--amber-bg, #fbf3e2); stroke: var(--amber, #8a5a00); stroke-width: 1.5; stroke-dasharray: 5 3; }
     .mark { stroke: var(--blue, #1558b0); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
-    .marktext { fill: var(--blue, #1558b0); font-weight: 600; }
-    .axis { stroke: var(--mut, #4a5a6a); stroke-width: 1; fill: none; }
+    .axis { stroke: var(--mut, #4f5d6b); stroke-width: 1; fill: none; }
+    .cens { stroke: var(--amber, #8a5a00); stroke-width: 2.5; stroke-linecap: round; fill: none; }
   </style>
-  <text x="10" y="18" class="strong">cohort</text>
-  <rect class="ctx" x="10" y="26" width="170" height="104"/>
-  <g class="mut"><text x="18" y="46">row_id</text><text x="72" y="46">index_date</text></g>
-  <line class="axis" x1="10" y1="54" x2="180" y2="54"/>
-  <text x="18" y="76">1</text><text x="72" y="76">2015-03-01</text>
-  <text x="18" y="98">2</text><text x="72" y="98">2016-07-12</text>
-  <text x="18" y="120">3</text><text x="72" y="120">2014-11-30</text>
-
-  <text x="210" y="18" class="strong">outcome</text>
-  <rect class="ctx" x="210" y="26" width="170" height="104"/>
-  <g class="mut"><text x="218" y="46">row_id</text><text x="272" y="46">event_date</text></g>
-  <line class="axis" x1="210" y1="54" x2="380" y2="54"/>
-  <text x="218" y="76">1</text><text x="272" y="76">2017-05-02</text>
-  <text x="218" y="98">3</text><text x="272" y="98">2019-09-14</text>
-  <rect class="new" x="210" y="104" width="170" height="26"/>
-  <text x="218" y="120">4</text><text x="272" y="120">2018-01-20</text>
-
-  <text x="394" y="84" style="font-size: 24px">=</text>
-
-  <text x="430" y="18" class="strong">result</text>
-  <rect class="kept" x="430" y="26" width="260" height="104"/>
-  <g class="mut"><text x="438" y="46">row_id</text><text x="492" y="46">index_date</text><text x="590" y="46">event_date</text></g>
-  <line class="axis" x1="430" y1="54" x2="690" y2="54"/>
-  <text x="438" y="76">1</text><text x="492" y="76">2015-03-01</text><text x="590" y="76">2017-05-02</text>
-  <text x="438" y="98">2</text><text x="492" y="98">2016-07-12</text><text x="590" y="98" style="fill: var(--amber, #8a5a00); font-weight: 600">NA</text>
-  <text x="438" y="120">3</text><text x="492" y="120">2014-11-30</text><text x="590" y="120">2019-09-14</text>
-
-  <text x="10" y="158" class="mut">Row 2 has no match, so it keeps its row and gets NA.</text>
-  <text x="10" y="182" style="fill: var(--amber, #8a5a00)">Row 4 has no match in the cohort, so it is dropped.</text>
+  <rect width="480" height="392" fill="#fff"/>
+  <text x="10" y="22" class="b">cohort</text>
+  <rect class="box" x="10" y="30" width="210" height="108"/>
+  <text x="18" y="52" class="mut">row_id</text>
+  <text x="78" y="52" class="mut">index_date</text>
+  <line class="axis" x1="10" y1="60" x2="220" y2="60"/>
+  <text x="18" y="82">1</text>
+  <text x="78" y="82">2015-03-01</text>
+  <text x="18" y="106">2</text>
+  <text x="78" y="106">2016-07-12</text>
+  <text x="18" y="130">3</text>
+  <text x="78" y="130">2014-11-30</text>
+  <text x="250" y="22" class="b">outcome</text>
+  <rect class="box" x="250" y="30" width="210" height="108"/>
+  <text x="258" y="52" class="mut">row_id</text>
+  <text x="318" y="52" class="mut">event_date</text>
+  <line class="axis" x1="250" y1="60" x2="460" y2="60"/>
+  <text x="258" y="82">1</text>
+  <text x="318" y="82">2017-05-02</text>
+  <text x="258" y="106">3</text>
+  <text x="318" y="106">2019-09-14</text>
+  <rect class="box-amber" x="250" y="110" width="210" height="26"/>
+  <text x="258" y="130">4</text>
+  <text x="318" y="130">2018-01-20</text>
+  <text x="10" y="170" class="mut">left_join(cohort, outcome, by = "row_id")</text>
+  <text x="10" y="202" class="b">result</text>
+  <rect class="box-teal" x="10" y="210" width="450" height="108"/>
+  <text x="18" y="232" class="mut">row_id</text>
+  <text x="98" y="232" class="mut">index_date</text>
+  <text x="238" y="232" class="mut">event_date</text>
+  <line class="axis" x1="10" y1="240" x2="460" y2="240"/>
+  <text x="18" y="262">1</text>
+  <text x="98" y="262">2015-03-01</text>
+  <text x="238" y="262">2017-05-02</text>
+  <text x="18" y="286">2</text>
+  <text x="98" y="286">2016-07-12</text>
+  <text x="238" y="286" class="t-amber b">NA</text>
+  <text x="18" y="310">3</text>
+  <text x="98" y="310">2014-11-30</text>
+  <text x="238" y="310">2019-09-14</text>
+  <text x="10" y="352" class="mut">Row 2 has no match, so it keeps its row and gets NA.</text>
+  <text x="10" y="376" class="t-amber">Row 4 has no match in the cohort, so it is dropped.</text>
 </svg>

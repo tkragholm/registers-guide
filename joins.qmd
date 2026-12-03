@@ -48,7 +48,11 @@ costs](healthcare-costs.qmd#drg-lpr2-dates)). The ER (entity-relationship)
 diagram below shows extracts joined onto the cohort:
 
 ```{mermaid}
+%%| label: fig-extract-keys
+%%| fig-cap: "The full cohort and three extracts, joined on row_id."
 erDiagram
+    accTitle: The full cohort and three extracts joined on row_id
+    accDescr: The full cohort has one row per row_id with pnr, index date, exposure, sex and date of birth. Three extract tables, for hip fracture, socioeconomic variables and the Nordic Multimorbidity Index, each carry row_id and are joined to the cohort on it. Each cohort row has at most one row in each extract.
     full_cohort ||--o| extract_hip_fracture : "row_id"
     full_cohort ||--o| extract_ses : "row_id"
     full_cohort ||--o| extract_nmi : "row_id"
@@ -92,7 +96,7 @@ afterwards (did the row count grow?).
 
 @fig-left-join shows what `left_join()` does, on made-up rows.
 
-![`left_join(cohort, outcome, by = "row_id")` on toy rows. Every cohort row stays. A row without a match gets `NA`, and an outcome row without a cohort row is dropped.](figures/left-join.svg){#fig-left-join fig-alt="Three small tables. The cohort has row_id 1, 2 and 3. The outcome table has row_id 1, 3 and 4 with event dates. The result has row_id 1, 2 and 3, with NA as the event date for row 2. Row 4 of the outcome table is not in the result."}
+![`left_join(cohort, outcome, by = "row_id")` on toy rows. Every cohort row stays. A row without a match gets `NA`, and an outcome row without a cohort row is dropped.](figures/left-join.svg){#fig-left-join fig-alt="Two small tables side by side, the cohort with row_id 1 to 3 and the outcome table with row_id 1, 3 and 4, the last marked in amber. Below them the result has row_id 1 to 3. Row 2 has NA in the event date column, because it has no outcome row. Row 4 does not appear in the result."}
 
 ```r
 # left_join, inner_join, semi_join, anti_join

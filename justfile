@@ -43,6 +43,10 @@ check-guide check="all":
 run-on-fiktive *args:
   Rscript tools/run-on-fiktive.R {{args}}
 
+# Write the ggplot example figures as SVG into figures/ (needs svglite)
+build-figures:
+  Rscript tools/build-figures.R
+
 # Run all build-related recipes
 build-all: build-contributors build-website
 

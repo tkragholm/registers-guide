@@ -1,49 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 310" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 346" width="480" height="346" role="img" aria-labelledby="t d">
   <title id="t">LPR2 and LPR3 over time</title>
-  <desc id="d">Four rows on a time axis from 1977 to the present. LPR2 somatic holds inpatient contacts only from 1977 and all kinds of contact from 1995 to March 2019. LPR2 psychiatric holds all contacts from 1995 to March 2019. The LPR_A files hold rows from older systems from 2017 and LPR3 from February 2019. Diagnosis codes are ICD-8 up to 1993 and ICD-10 from 1994. Dashed lines mark 1995 and 2019.</desc>
+  <desc id="d">Four rows on a time axis from 1977 to the present. LPR2 somatic holds inpatient contacts only from 1977 and all kinds of contact from 1995 to March 2019. LPR2 psychiatric holds all contacts from 1995 to March 2019. The LPR_A files hold rows from older systems from 2017, and LPR3 starts in February 2019. Diagnosis codes are ICD-8 up to 1993 and ICD-10 from 1994. Dashed lines mark 1995 and 2019.</desc>
   <style>
-    text { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #1d2b3a); }
-    .mut { fill: var(--mut, #4a5a6a); }
-    .strong { font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
-    .ctx { fill: var(--bg-soft, #f8fafc); stroke: var(--mut, #4a5a6a); stroke-width: 1; }
-    .kept { fill: var(--teal-bg, #e3f3ef); stroke: var(--teal, #0b6e5f); stroke-width: 1.5; }
-    .new { fill: var(--amber-bg, #fdf3dc); stroke: var(--amber, #8a5a00); stroke-width: 1.5; }
+    text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink, #16212e); }
+    .mut { fill: var(--mut, #4f5d6b); }
+    .b { font-weight: 600; }
+    .t-teal { fill: var(--teal, #0b6e5f); }
+    .t-amber { fill: var(--amber, #8a5a00); }
+    .t-blue { fill: var(--blue, #1558b0); }
+    .ctx { stroke: var(--grey, #7b8794); stroke-width: 2; fill: none; }
+    .fu { stroke: var(--teal, #0b6e5f); stroke-width: 6; fill: none; }
+    .box { fill: var(--bg-soft, #f4f6f9); stroke: var(--mut, #4f5d6b); stroke-width: 1; }
+    .box-teal { fill: var(--teal-bg, #e6f2ef); stroke: var(--teal, #0b6e5f); stroke-width: 1.5; }
+    .box-amber { fill: var(--amber-bg, #fbf3e2); stroke: var(--amber, #8a5a00); stroke-width: 1.5; stroke-dasharray: 5 3; }
     .mark { stroke: var(--blue, #1558b0); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
-    .marktext { fill: var(--blue, #1558b0); font-weight: 600; }
-    .axis { stroke: var(--mut, #4a5a6a); stroke-width: 1; fill: none; }
+    .axis { stroke: var(--mut, #4f5d6b); stroke-width: 1; fill: none; }
+    .cens { stroke: var(--amber, #8a5a00); stroke-width: 2.5; stroke-linecap: round; fill: none; }
   </style>
-  <path class="mark" d="M204 8 V52 M204 88 V114 M204 240 V258"/>
-  <line class="mark" x1="466" y1="8" x2="466" y2="258"/>
-  <!-- x = 10 + (year - 1977) * 10.8 -->
-  <text x="10" y="18" class="strong">LPR2 somatic (lpr_adm)</text>
-  <rect class="ctx" x="10" y="26" width="194" height="24"/>
-  <text x="18" y="43">inpatient contacts only</text>
-  <rect class="kept" x="204" y="26" width="262" height="24"/>
-  <text x="212" y="43">all kinds of contact</text>
-
-  <text x="10" y="80" class="strong">LPR2 psychiatric (t_psyk_adm)</text>
-  <rect class="kept" x="204" y="88" width="262" height="24"/>
-  <text x="212" y="105">all contacts</text>
-
-  <text x="10" y="142" class="strong">LPR_A files (lpr_a_kontakt)</text>
-  <rect class="kept" x="372" y="150" width="94" height="24" stroke-dasharray="4 3"/>
-  <text x="365" y="167" text-anchor="end" class="mut">older systems from 2017</text>
-  <rect class="new" x="466" y="150" width="84" height="24"/>
-  <text x="474" y="167">LPR3</text>
-
-  <text x="10" y="204" class="strong">Diagnosis codes</text>
-  <rect class="kept" x="10" y="212" width="183" height="24"/>
-  <text x="18" y="229">ICD-8</text>
-  <rect class="new" x="193" y="212" width="357" height="24"/>
-  <text x="212" y="229">ICD-10 from 1994</text>
-
-
-  <line class="axis" x1="10" y1="256" x2="550" y2="256"/>
+  <rect width="480" height="346" fill="#fff"/>
+  <path class="mark" d="M182 8 V122 M182 190 V224"/>
+  <line class="mark" x1="398" y1="8" x2="398" y2="224"/>
+  <text x="20" y="26" class="b">LPR2 somatic</text>
+  <rect class="box" x="20" y="34" width="162" height="28"/>
+  <text x="28" y="54">inpatient only</text>
+  <rect class="box-teal" x="182" y="34" width="216" height="28"/>
+  <text x="190" y="54">all contacts</text>
+  <text x="20" y="86" class="b">LPR2 psychiatric</text>
+  <rect class="box-teal" x="182" y="94" width="216" height="28"/>
+  <text x="190" y="114">all contacts</text>
+  <text x="20" y="146" class="b">LPR_A files and LPR3</text>
+  <rect class="box-teal" x="380" y="154" width="18" height="28" stroke-dasharray="4 3"/>
+  <rect class="box-amber" x="398" y="154" width="62" height="28"/>
+  <text x="406" y="174">LPR3</text>
+  <text x="372" y="174" text-anchor="end" class="mut">older systems</text>
+  <text x="20" y="206" class="b">Diagnosis codes</text>
+  <rect class="box-teal" x="20" y="214" width="153" height="28"/>
+  <text x="28" y="234">ICD-8</text>
+  <rect class="box-amber" x="173" y="214" width="287" height="28"/>
+  <text x="181" y="234">ICD-10</text>
+  <line class="axis" x1="20" y1="262" x2="460" y2="262"/>
   <g class="mut" text-anchor="middle">
-    <text x="22" y="274">1977</text>
-    <text x="204" y="274">1995</text>
-    <text x="466" y="274">2019</text>
+    <text x="34" y="284">1977</text>
+    <text x="182" y="284">1995</text>
+    <text x="398" y="284">2019</text>
   </g>
-  <text x="10" y="296" class="marktext">1995: outpatient, emergency, psychiatry</text>
-  <text x="550" y="296" text-anchor="end" class="marktext">2019: LPR3 starts</text>
+  <text x="20" y="310" class="t-blue b">1995: outpatient, emergency, psychiatry</text>
+  <text x="20" y="334" class="t-blue b">2019: LPR3 starts</text>
 </svg>

@@ -171,6 +171,10 @@ about 2 years of guaranteed-alive person-time, labelled as surgery time.
   | Surgery (time correctly aligned)                | 24     | 8,000        | 3.0                |
   | No surgery (immortal time moved here)           | 51     | 17,000       | 3.0                |
 
+<!-- DRAFT for Sara: new figure and caption. It shows where the table's person-years come from, for two made-up people. -->
+
+![The same two people analysed two ways. Grouped by what happened later, person 1's first 2 years count as surgery time, although person 1 had to survive them to be operated. With time zero aligned, they count as no-surgery time.](figures/immortal-time.svg){#fig-immortal fig-alt="Two panels with the same two people. Person 1 has surgery after 2 years and is followed to year 6. Person 2 dies after 1 year. In the top panel, headed wrong, all of person 1's time is surgery time and the first 2 years are hatched in amber as immortal. In the bottom panel, headed right, person 1's first 2 years are no-surgery time and only the time after surgery is surgery time."}
+
 Correctly aligned, the 4,000 pre-surgery person-years count as no-surgery time,
 and the rates are identical (3.0): surgery does nothing. Counting those 4,000
 immortal person-years as surgery time drops its rate to 2.0, leaves the

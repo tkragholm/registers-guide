@@ -55,7 +55,7 @@ p
 
 With simulated numbers the figure looks like this:
 
-![Bar chart produced by the code above. The numbers are simulated.](images/figure_example_bar.png)
+![Bar chart produced by the code above. The numbers are simulated.](images/figure_example_bar.png){#fig-bar fig-alt="Grouped bars of the number of people in the exposed and unexposed groups, split by outcome. In both groups most people have no outcome, about 320 of 500 exposed and about 410 of 500 unexposed. The outcome bars are about 180 for the exposed and 90 for the unexposed."}
 
 The key parts:
 
@@ -174,7 +174,7 @@ p2                                     # print the figure
 
 With simulated numbers the figure looks like this:
 
-![Bar chart with 95% confidence intervals as error bars, produced by the code above. The numbers are simulated.](images/figure_example_errorbar.png)
+![Bar chart with 95% confidence intervals as error bars, produced by the code above. The numbers are simulated.](images/figure_example_errorbar.png){#fig-errorbar fig-alt="Three bars for low, medium and high exposure showing the proportion with the outcome: about 13%, 19% and 28%. Each bar has an error bar for the 95% confidence interval, about two percentage points either side for low and medium and three for high. The intervals of low and high do not overlap."}
 
 The key parts:
 
@@ -236,7 +236,7 @@ ggplot(est, aes(x = estimate, y = term)) +
 
 With simulated numbers the figure looks like this:
 
-![Forest plot (simulated data): hazard ratios with 95% confidence intervals and a reference line at 1.](images/figure_example_forest.png)
+![Forest plot (simulated data): hazard ratios with 95% confidence intervals and a reference line at 1.](images/figure_example_forest.png){#fig-forest fig-alt="Five horizontal lines, one per variable, each with a dot for the hazard ratio and bars for the 95% confidence interval, and a dashed vertical line at 1. Age 65 or older has the highest hazard ratio, about 1.85, and low income the lowest, about 1.15, with an interval that crosses 1."}
 
 The key parts:
 

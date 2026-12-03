@@ -164,7 +164,7 @@ without opening a new bias through a collider.
 
 Does bariatric surgery affect the risk of hip fracture?
 
-![DAG of surgery → hip fracture with a confounder (age), a mediator (bone loss) and a collider (hospitalisation).](images/dag_example.svg){#fig-dag fig-alt="Causal diagram with five variables: surgery (exposure), hip fracture (outcome), age (confounder), bone loss (mediator) and hospitalisation (collider)." width="92%"}
+![DAG of surgery and hip fracture with a confounder (age), a mediator (bone loss) and a collider (hospitalisation).](figures/dag-example.svg){#fig-dag fig-alt="Five boxes joined by arrows. Age points to surgery and to hip fracture, so it is the confounder to adjust for. Surgery points to bone loss and bone loss to hip fracture, so bone loss is a mediator and is not adjusted for. Surgery and hip fracture both point to hospitalisation, so it is a collider and is not adjusted for."}
 
 - **Age** is a confounder: it affects both the probability of surgery and of hip fracture. Adjust for it.
 - **Bone loss** (lower bone density after surgery) is a mediator: it lies on the path surgery → bone loss → hip fracture. Do not adjust, because that removes part of the effect you want to measure.

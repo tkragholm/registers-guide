@@ -17,6 +17,7 @@ project:
     - "**/*.qmd"
     - "**/*.md"
     - "!schema/"
+    - "!figures/README.md"
     - "!_ignore/"
   # Runs after every full render: search.json, sitemap and citation_title.
   post-render:
@@ -395,6 +396,10 @@ website:
     center: "Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies."
     right: "[Errors or suggestions?](mailto:saras@clin.au.dk) · [Recent changes](/changes.qmd)"
 
+# "Figure 1." instead of "Figure 1:" in captions and cross-references.
+crossref:
+  title-delim: "."
+
 format:
   html:
     # GoatCounter and the feedback form are in
@@ -416,6 +421,7 @@ format:
       - assets/custom.scss
       - assets/components.scss
       - assets/frontdoor.scss
+      - assets/figures.scss
     # "D MMMM YYYY": the day first, as the page-status line prints it.
     date-format: "D MMMM YYYY"
     smooth-scroll: true
