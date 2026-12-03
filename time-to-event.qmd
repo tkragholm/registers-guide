@@ -82,7 +82,7 @@ ggsurvplot(
 With simulated numbers the curves look like this (here the exposed drop faster,
 i.e. they get the outcome more often):
 
-![Kaplan-Meier curves with simulated data. `ggsurvplot()` typically also adds a risk table below the figure.](images/km_example.png)
+![Kaplan-Meier curves with simulated data. `ggsurvplot()` typically also adds a risk table below the figure.](images/km_example.png){#fig-km fig-alt="Two stepped curves of the share without the event against days since the index date, from 1 at day 0. Both fall steadily. The exposed curve is lower throughout and reaches about 0.15 at 1800 days, the unexposed about 0.30."}
 
 ::: {.callout-warning}
 ## Before you export a Kaplan-Meier curve

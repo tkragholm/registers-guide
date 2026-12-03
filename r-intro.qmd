@@ -31,7 +31,7 @@ resources](learning-resources.qmd).
 
 RStudio is divided into four panels:
 
-![RStudio's four panels](images/RStudio_IDE_screenshot.png){fig-alt="RStudio interface with four panels"}
+![RStudio's four panels](images/RStudio_IDE_screenshot.png){#fig-rstudio fig-alt="An RStudio window split into four panels. The script editor is at top left, the console below it, the Environment list at top right and a Plots panel, next to Files, Packages and Help, at bottom right."}
 
 *Source: [Wikipedia / RStudio](https://en.wikipedia.org/wiki/RStudio), CC BY-SA
 4.0*
