@@ -11,7 +11,9 @@
 -- point to the new place directly; this is for links from outside.
 
 local function target_url(t)
-  t = pandoc.utils.stringify(t)
+  -- The value is read as Markdown, so "---" in an anchor arrives as an em dash
+  -- and "--" as an en dash. Anchors have neither.
+  t = pandoc.utils.stringify(t):gsub("—", "---"):gsub("–", "--")
   return (t:gsub("%.qmd(#?)", ".html%1"))
 end
 
@@ -22,7 +24,9 @@ function Pandoc(doc)
   end
   local pairs_js = {}
   for anchor, t in pairs(moved) do
-    table.insert(pairs_js, string.format("%q:%q", anchor, target_url(t)))
+    -- JSON, not Lua's %q: %q writes bytes outside ASCII as Lua escapes, which
+    -- JavaScript reads as different characters.
+    table.insert(pairs_js, quarto.json.encode(anchor) .. ":" .. quarto.json.encode(target_url(t)))
   end
   table.sort(pairs_js)
   local js = "<script>(function(){var m={" .. table.concat(pairs_js, ",") ..
