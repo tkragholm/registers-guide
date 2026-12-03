@@ -265,7 +265,7 @@ automatically filled with `NA` for rows from the other table.
 
 Counting diagnoses across this combined `all_dx`? Expect a jump around
 2019-2020 that isn't a real change in disease occurrence - see
-[why](understand-lpr.qmd#lpr3-spike).
+[why](understand-lpr-transition.qmd#lpr3-spike).
 
 ::: {.callout-note}
 **When do you use which?** `bind_rows()` - when you have **two versions of the

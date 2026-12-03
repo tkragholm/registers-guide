@@ -90,7 +90,7 @@ washout that reaches further back than that.
 ## Extract the dispensings for your cohort {#the-pattern}
 
 ATC codes have no D-prefix (unlike the ICD codes, International Classification of Diseases, in LPR, see [Understand
-LPR](understand-lpr.qmd#icd-codes-and-the-d-prefix)), so you match directly
+LPR](understand-lpr-codes.qmd#icd-codes-and-the-d-prefix)), so you match directly
 on the start of the code. `read_register()` needs fastreg [pointed at your
 registers](parquet-and-fastreg.qmd#fastreg-paths).
 

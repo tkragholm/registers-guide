@@ -112,5 +112,5 @@ for the years before 1994 yourself.
 ## See also
 
 - [Extract from LPR](extract-from-lpr.qmd): `get_lpr_diagnoses()` and the D prefix
-- [Understand LPR](understand-lpr.qmd#diagtype): diagnosis types A, B and the others
+- [Understand LPR](understand-lpr-codes.qmd#diagtype): diagnosis types A, B and the others
 - [Outcomes](outcomes.qmd#where-does-your-codelist-come-from): where else to find code lists

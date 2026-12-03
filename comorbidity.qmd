@@ -157,7 +157,7 @@ above keeps the index date itself. Pick one and use it for every covariate.
 The lookback leaves out LPR2's open contacts (`uaf_adm`, `uaf_diag`), which
 `get_lpr_diagnoses()` reads by default, so the two routes on this page start
 from slightly different data. Add them as a fourth source if you want them,
-but read [why their dates are early](understand-lpr.qmd#lpr2-diagnosis-date)
+but read [why their dates are early](understand-lpr-open-contacts.qmd#lpr2-diagnosis-date)
 first.
 
 ```r

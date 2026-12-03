@@ -13,7 +13,7 @@ query,expected
 # Danish words and phrases
 dødsdato,register-reference.qmd#dod | dst-pitfalls.qmd#death-registers
 udvandring,register-reference.qmd#vnds---migration-register | joins.qmd#follow-up-time
-indlæggelse,understand-lpr.qmd#patienttype
+indlæggelse,understand-lpr-patient-type.qmd#patienttype
 uddannelse,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
 indkomst,socioeconomic-variables.qmd#faik-income | register-reference.qmd#faik---family-income
 recept,medication.qmd | register-reference.qmd#lmdb
@@ -31,7 +31,7 @@ merge tables,joins.qmd#joins-link-two-tables
 missing values,missing-data.qmd | inspect-data.qmd#check-missing-values
 first diagnosis,extract-from-lpr.qmd#one-row-per-person | build-study-population.qmd
 prescriptions,medication.qmd | register-reference.qmd#lmdb
-hospital admission,understand-lpr.qmd#patienttype
+hospital admission,understand-lpr-patient-type.qmd#patienttype
 income,socioeconomic-variables.qmd#faik-income | register-reference.qmd#faik---family-income
 education,socioeconomic-variables.qmd#education | register-reference.qmd#udda---education-register
 export results,export.qmd
@@ -82,8 +82,8 @@ små tal i tabeller,export.qmd
 # Danish words: letters typed both ways, endings and compounds
 dødsårsag,register-reference.qmd#dodsaars---cause-of-death-register-ends-2001 | dst-pitfalls.qmd#death-registers
 doedsaarsag,register-reference.qmd#dodsaars---cause-of-death-register-ends-2001 | dst-pitfalls.qmd#death-registers
-indlaeggelser,understand-lpr.qmd#patienttype
-ambulante besøg,understand-lpr.qmd#patienttype
+indlaeggelser,understand-lpr-patient-type.qmd#patienttype
+ambulante besøg,understand-lpr-patient-type.qmd#patienttype
 opfølgningstid,joins.qmd#follow-up-time
 indeksdato,plan-your-study.qmd#key-concepts | build-study-population.qmd
 kommunekoder,formatting-tables.qmd | build-study-population.qmd
@@ -138,22 +138,22 @@ proportional hazards,time-to-event.qmd#check-the-assumption-proportional-hazards
 # Abbreviations
 atc,medication.qmd
 iptw,weighting-iptw.qmd
-icd-10,understand-lpr.qmd#icd-codes-and-the-d-prefix
-icd10,understand-lpr.qmd#icd-codes-and-the-d-prefix
+icd-10,understand-lpr-codes.qmd#icd-codes-and-the-d-prefix
+icd10,understand-lpr-codes.qmd#icd-codes-and-the-d-prefix
 sks,register-reference.qmd#lpr---sks-procedure-codes | build-study-population.qmd#step-2---identify-the-exposed-or-cases
 nmi,nmi.qmd
 osdc,osdc.qmd
 sepline,socioeconomic-variables.qmd
 dag,plan-your-study.qmd#covariates-dag
 strobe,build-study-population.qmd#participant-flow-diagram-strobe
-lpr3,understand-lpr.qmd | register-reference.qmd#lpr3-march-2019-and-onwards
+lpr3,understand-lpr.qmd | understand-lpr-structure.qmd | register-reference.qmd#lpr3-march-2019-and-onwards
 pdc,medication.qmd
 
 # Variable and function names
 socio13,socioeconomic-variables.qmd#employment | formatting-tables.qmd#socio13-labels
 famaekvivadisp_13,socioeconomic-variables.qmd#faik-income
-c_pattype,understand-lpr.qmd#patienttype
-senere_afkraeftet,understand-lpr.qmd#retracted-diagnoses-in-lpr3-senere_afkraeftet
+c_pattype,understand-lpr-patient-type.qmd#patienttype
+senere_afkraeftet,understand-lpr-codes.qmd#retracted-diagnoses-in-lpr3-senere_afkraeftet
 haend_dato,build-study-population.qmd#use-bef-and-vnds-together | register-reference.qmd#vnds---migration-register
 dodsaars,register-reference.qmd#dodsaars---cause-of-death-register-ends-2001 | dst-pitfalls.qmd#death-registers
 read_register,parquet-and-fastreg.qmd | extraction-step-by-step.qmd

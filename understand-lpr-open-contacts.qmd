@@ -1,0 +1,135 @@
+---
+title: "Understand LPR: open contacts and diagnosis dates"
+date: last-modified
+pagetitle: "Understand LPR: open contacts and diagnosis dates"
+description: "LPR2 contacts that never closed are only in the open-contact tables, and an LPR2 diagnosis has no date of its own."
+---
+
+Use this page when your study uses LPR2 and you need to know where diagnoses are missing or dated too early. It is part of [Understand LPR](understand-lpr.qmd).
+
+## Open contacts are in separate LPR2 tables {#lpr2-open-contacts}
+
+`lpr_adm` and `lpr_diag` hold **closed** contacts, filed by the year the contact
+ended: the 2016 file holds the contacts that ended in 2016, including ones that
+started years earlier. A contact that has not ended is kept in a separate set of
+tables with the same structure, the *uafsluttede* (open) contacts. DST delivers
+them as `UAF_ADM`, `UAF_DIAG`, `UAF_SKSOPR`, `UAF_SKSUBE` and a `UAF_` table for
+most of the other LPR2 tables ([DST's register
+overview](https://www.dst.dk/extranet/forskningvariabellister/Oversigt%20over%20registre.html)).
+
+The open tables are filed by the year the contact **started**, and the contact
+stays in them for every year it is open. Sundhedsdatastyrelsen's example: a
+contact that starts in 2014 and ends in 2016 is in the open tables for 2014 and
+2015, and in the regular tables for 2016 ([Sundhedsdatastyrelsen's LPR
+documentation](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5),
+section "Datastruktur").
+
+::: {.callout-important}
+**A contact that never closed is not in `lpr_adm` or `lpr_diag` at all.** It is
+only in the open tables. If you read only `lpr_adm` and `lpr_diag`, you miss its
+diagnoses. A first-diagnosis date can then come out too late, and a person who
+already had the disease can stay in the cohort when you exclude prevalent
+cases. Reading them brings the opposite risk: their diagnoses are dated with
+the contact's start, which can be years before the diagnosis was made (see
+[An LPR2 diagnosis has no date of its own](#lpr2-diagnosis-date)).
+:::
+
+**Read only the last year of the open tables.** A contact that is open for
+several years is in each of those years' open tables, and in `lpr_adm` once it
+ends, so stacking all the tables counts it more than once. The last year holds
+the contacts that were still open when DST's copy was made, and none of them is
+in an `lpr_adm` taken from the same copy. The recipes in [Extract from
+LPR](extract-from-lpr.qmd#one-outcome) do this, and check that your `lpr_adm`
+reaches the same year.
+
+
+### Open contacts in more detail
+
+The register holds open outpatient courses from 1995 and open admissions from
+2015 (Sundhedsdatastyrelsen's LPR documentation, "Periode"). DST's open-contact tables start in 1996
+([DST's dataset list](https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/UAF_ADM%20-%20Landspatientregistret%20uafsluttede%20kontakter%20-%20administrative%20oplysninger.html)). Some outpatient contacts run for
+a long time, for example a course where the patient comes back for regular
+check-ups, and some are only closed when the patient dies. An open contact has
+no discharge date, so `d_uddto` is empty ([Sundhedsdatastyrelsen's extraction
+guide](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/638675370025223404/Udtrek-Landspatientregisteret.pdf)).
+
+**What happened to open contacts when LPR2 stopped.** At the switch to LPR3 in
+February and March 2019, the public hospitals had to close each open LPR2
+contact, either for good or by closing it in LPR2 and opening it again in LPR3.
+A contact closed this way ended in 2019, so it is in `lpr_adm`. Not every
+contact was closed: Sundhedsdatastyrelsen counted just under 192,000 LPR2
+contacts still open on 26 September 2020 ([data quality report on the
+transition, 2 October
+2020](https://cdn1.gopublic.dk/sundhedsdatastyrelsen/media/16445/Datakvalitetsrapport%20om%20LPR%202019%20_%20overgangen%20fra%20LPR2%20til%20LPR3.pdf),
+section 6.1.2). The report gives three reasons: some contacts are so old that
+the hospitals' current IT systems cannot reach them, some were closed but then
+reported again by mistake without an end date, and for some the closing report
+failed. It adds that the hospitals would close as many as they could, and that
+the rest "vil blive lukket maskinelt" (will be closed by machine).
+
+DST's `UAF_ADM2019` has about 167,000 rows, and it and `LPR_ADM2019` were both
+made in September 2022 ([DST's dataset list for
+UAF_ADM](https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/UAF_ADM%20-%20Landspatientregistret%20uafsluttede%20kontakter%20-%20administrative%20oplysninger.html); [for
+LPR_ADM](https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/LPR_ADM%20-%20Landspatientregistret%20-%20administrative%20oplysninger.html)).
+Where the contacts that were closed by machine ended up is not documented: if
+they got an end date after 2019, they are in neither table, because DST's
+`LPR_ADM` stops in 2019. Check the latest `d_uddto` in your `lpr_adm`.
+
+**Stacking the tables counts a contact more than once.** A contact open for
+three years is in three yearly open tables, and once it ends it is also in
+`lpr_adm`. `recnum` does not tell you which rows are the same contact across
+extracts: Sundhedsdatastyrelsen states that the record number changes when a
+contact is corrected, so an older and a newer extract cannot be linked on it.
+Its key for a contact is hospital,
+department, patient type, person, and the date, hour and minute the contact
+started (`c_sgh`, `c_afd`, `c_pattype`, `pnr`, `d_inddto`, `v_indtime`,
+`v_indminut`). That is also the key it tells you to use to find the same
+contacts again in a later extract (LPR documentation, "Enhed"; extraction
+guide, "Et levende register").
+
+Before 2014, an open outpatient course could also carry provisional diagnoses
+(type `M`, see [Diagnosis types](understand-lpr-codes.qmd#diagtype)), which an A and B filter leaves
+out.
+
+**Psychiatric LPR2 does not have this split.** Sundhedsdatastyrelsen keeps
+psychiatric contacts in tables that are not divided by year and hold both
+closed and open contacts ([LPR
+documentation](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5),
+"Datastruktur"), and DST delivers `PSYK_ADM` as one dataset ([DST's dataset
+list](https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/PSYK_ADM%20-%20Landspatientregistret%20psykiatri%20-%20administrative%20oplysninger.html)).
+Open psychiatric contacts are therefore already in `t_psyk_adm`, with an empty
+`d_uddto`.
+
+## An LPR2 diagnosis has no date of its own {#lpr2-diagnosis-date}
+
+A row in `lpr_diag` has no date. The only dates are the contact's: `d_inddto`,
+when the contact started, and `d_uddto`, when it ended. For an outpatient the
+contact is the whole course: `d_inddto` is the start of the outpatient contact
+and `d_uddto` the end of the outpatient course ([Sundhedsdatastyrelsen's LPR
+documentation](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=5),
+variables `d_inddto` and `d_uddto`).
+
+The recipes in this guide date every LPR2 diagnosis with `d_inddto`. For a
+short admission the difference is small. For an outpatient course that runs
+for years, a diagnosis first made late in the course still gets the date the
+course started. The date is then the earliest the diagnosis can have been
+made, not the date it was made, and nothing in LPR2 tells you the real date.
+The longest courses are the ones that never closed ([open contacts](#lpr2-open-contacts)):
+some have been open since 1995.
+
+The error only goes one way: the diagnosis is dated too early. What that does
+depends on the diagnosis's role in your study:
+
+- **Exclusion or baseline covariate:** a person can be counted as having the
+  disease before the index date when it was diagnosed after it, and be
+  excluded as a prevalent case or get a covariate they did not yet have.
+- **Outcome:** an outcome can be dated before the index date and be lost.
+- **Exposure:** an exposure can start too early.
+
+What you can do: [Extract from LPR](extract-from-lpr.qmd#step-4-stack) keeps a
+`source` column, so you can see which rows come from open contacts. Run a
+sensitivity analysis without them. If your question allows it, also run one
+that dates diagnoses from closed outpatient courses with `d_uddto` instead.
+If the results differ, report both.
+
+Back to [Understand LPR](understand-lpr.qmd).
