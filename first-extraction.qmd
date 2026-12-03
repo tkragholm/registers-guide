@@ -316,6 +316,62 @@ This is a quick sanity check. The full toolkit for exploring data - `summary()`,
 `table()`, cross-tables and NA handling - is covered in [Inspect your
 data](inspect-data.qmd).
 
+## Check yourself {#check-yourself}
+
+Answer each question before you open the answer. Run the code where the
+question asks you to.
+
+**1.** For 2015, `tables$bef` has 240 rows but only 60 people. Why? Which line
+in Step 1 makes sure you sample 30 people and not 30 rows?
+
+<details>
+<summary>Answer</summary>
+
+BEF is quarterly from 2008, so each person has up to four rows a year.
+`distinct(pnr)` keeps one row per person before `slice_sample()` draws from
+them ([Step 1](#step-1---define-your-study-population)).
+
+</details>
+
+**2.** In Step 2, move `collect()` to straight after `open_dataset()`, before
+`semi_join()`. Does the result change? What would happen on DST?
+
+<details>
+<summary>Answer</summary>
+
+You get the same rows. The synthetic `lpr_adm` holds 60 people, so it fits in
+memory. On DST, `collect()` first would pull the whole register into memory
+before the filter, which can crash the session ([Filter rows and select
+columns before `collect()`](extraction-step-by-step.qmd#filter-before-collect)).
+
+</details>
+
+**3.** Run `class()` on the Step 2 query without `collect()`, and on
+`contacts`. What does each return, and which one tells you the data are in R?
+
+<details>
+<summary>Answer</summary>
+
+Without `collect()` you get `"arrow_dplyr_query"`, a query that has not been
+run. `contacts` is `"tbl_df" "tbl" "data.frame"`: the data are in R ([Check:
+do you have data or just a
+connection?](extraction-step-by-step.qmd#check-do-you-have-data-or-just-a-connection)).
+
+</details>
+
+**4.** In Inspect the result, what should `class(contacts$d_inddto)` return?
+What do you do if it returns `"character"`?
+
+<details>
+<summary>Answer</summary>
+
+`"Date"`. If it is `"character"`, convert it with `as.Date()` after
+`collect()`, as in [Step 3](#step-3---build-analysis-variables). Check the
+class before you calculate with a date ([Date columns are not always in Date
+format](dst-pitfalls.qmd#4-date-columns-are-not-always-in-date-format)).
+
+</details>
+
 ## Next steps
 
 You have now made a complete extraction and saved it. Next, turn to your
