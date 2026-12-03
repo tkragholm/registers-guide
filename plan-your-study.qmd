@@ -205,7 +205,7 @@ diagnosis, found with `get_lpr_diagnoses()` as the outcome is in [Build your
 study population](build-study-population.qmd), Step 3. The exposed must meet
 the rule at their index date, and the comparison pool keeps only people who
 meet it at the index date they are assigned ([Comparison
-cohort](comparison-cohort.qmd#example-comparison-group)). The rest of the
+cohort](comparison-cohort-alternatives.qmd#example-comparison-group)). The rest of the
 guide's code is unchanged.
 
 <!-- DRAFT for Sara: switch the running example to the indication-based design?
@@ -218,8 +218,9 @@ If yes:
 - Section 5 overview: "Matched comparators with an obesity diagnosis (LPR),
   drawn from BEF".
 - Build your study population: add the obesity date to Step 2 and the rule to
-  Step 4; Comparison cohort: use the fragment in #example-comparison-group in
-  the main code, Route A and Route B.
+  Step 4; Comparison cohort: use the fragment in
+  comparison-cohort-alternatives.qmd#example-comparison-group in the main
+  code, Route A and Route B.
 - DAG: add Obesity -> Surgery and Obesity -> HipFracture; the adjustment set
   becomes {Age, Obesity}, with obesity only partly measured by the diagnosis.
 - tools/run-on-fiktive.R: EXAMPLE_CODES plants the hip-fracture and surgery

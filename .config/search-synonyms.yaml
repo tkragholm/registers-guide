@@ -220,3 +220,4 @@ pages:
   log-in-dst.qmd: [first time, first login, getting started, new user]
   find-your-registers.qmd: [which registers, what registers, registers do i need, choose registers, order registers]
   extract-from-lpr.qmd: [diagnoses, diagnosis, diagnosis codes, disease, icd-10, patient register, hospital diagnoses]
+  comparison-cohort.qmd: [comparison group, matched comparison group]

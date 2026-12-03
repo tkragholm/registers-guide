@@ -187,7 +187,12 @@ website:
               contents:
                 - understand-lpr.qmd
                 - extract-from-lpr.qmd
-                - comparison-cohort.qmd
+                - section: "Comparison cohort"
+                  href: comparison-cohort.qmd
+                  contents:
+                    - comparison-cohort-details.qmd
+                    - comparison-cohort-manual-loop.qmd
+                    - comparison-cohort-alternatives.qmd
                 - case-control.qmd
                 - special-designs.qmd
                 - family-links.qmd

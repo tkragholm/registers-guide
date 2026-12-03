@@ -4,6 +4,13 @@ subtitle: "Risk-set matching of unexposed comparison persons to your exposed, wi
 date: last-modified
 pagetitle: "Matched comparison cohort in Danish registers"
 description: "Build a matched comparison cohort from Danish registers: risk-set matching on the index date with BEF data and heaven::exposureMatch() or a manual loop in R."
+moved:
+  what-risk-set-means-and-why-the-index-date-decides-everything: comparison-cohort-details.qmd#risk-set
+  example-comparison-group: comparison-cohort-alternatives.qmd#example-comparison-group
+  with-or-without-replacement: comparison-cohort-details.qmd#with-or-without-replacement
+  route-b: comparison-cohort-manual-loop.qmd#route-b
+  without-matching-an-unmatched-comparison-group: comparison-cohort-alternatives.qmd#without-matching-an-unmatched-comparison-group
+  before-you-trust-the-result---checklist: comparison-cohort-details.qmd#checklist
 ---
 
 Use this page when your study compares exposed people with a matched group of
@@ -20,9 +27,17 @@ both groups, a matched-set id, the index date and a row id per row.
 Confirm that `heaven::exposureMatch()` is available on your
 project before you start.
 
-If you would rather not match and instead adjust for confounders in the
-analysis, go to [Without matching](#without-matching-an-unmatched-comparison-group)
-near the end of the page.
+This page takes the main path: a matched sample of the general population,
+drawn with `exposureMatch()`. Three pages under it go further:
+
+- [Matching in detail](comparison-cohort-details.qmd): the risk set, matching
+  variables and ratio, sampling with or without replacement, the
+  `exposureMatch()` call explained, and a checklist for the matched cohort.
+- [Manual matching loop](comparison-cohort-manual-loop.qmd): matching without
+  `exposureMatch()`, for caliper matching or criteria it cannot express.
+- [Other comparison groups](comparison-cohort-alternatives.qmd): a pool
+  restricted to people with the indication, and a comparison group without
+  matching.
 
 ## Risk-set sampling: who can be a comparison person {#a-little-theory-before-you-match}
 
@@ -38,33 +53,15 @@ not possibly have had the outcome). A person can be a comparison person now and
 become exposed themselves later; that is correct (see the crossover fold-out
 below).
 
-### What "risk set" means, and why the index date decides everything
-
-**Study start vs. index date.** Study start is the common date the study begins
-to look at data (e.g. 1 January 2010) - the same for everyone. The index date is
-a person's *own* start of follow-up: for an exposed person it is the exposure
-date, and a comparison person is assigned the exposed person's index date. It
-therefore varies from one exposed person to the next, and each comparison person
-is judged on exactly that date. Requiring "at risk" on the index date rather
-than at study start is what stops you including someone who had already died or
-emigrated by the time the exposed person was exposed.
-
-**The risk set** is a term from survival analysis: at each index date it is
-everyone still at risk right then - alive, outcome-free, under observation.
-Comparison persons are sampled from that set. An unexposed person stays in it
-until they themselves become exposed, then leaves it (and can become a case).
-Risk-set sampling captures that movement, because eligibility is judged on
-the index date rather than once and for all.
-
-![Risk-set sampling: on the case's index date (dashed line) comparison persons are sampled from those still at risk. A person who later becomes exposed can be a comparison person until their own exposure (crossover) and is then censored; someone who died or emigrated before index is not at risk.](images/risk_set_example.svg){fig-alt="Timeline with six people. A vertical dashed line marks the case's index date. People whose lifeline crosses the index date and are still alive form the risk set and can be sampled as comparison persons. One person later becomes exposed (crossover) and is then censored; another died or emigrated before index and is not at risk." width="100%"}
-
 ### The design choices
 
 Matching variables are typically sex and birth year, but can also be index
 date/calendar year, SES (socioeconomic status) and municipality. Whether a person may be reused is
-decided below. Whether to match at all is the other decision, and it is
-a different route through the page - see [Without
-matching](#without-matching-an-unmatched-comparison-group) after the four steps.
+decided under [With or without
+replacement](comparison-cohort-details.qmd#with-or-without-replacement).
+Whether to match at all is the other decision, and it is a different route -
+see [Without
+matching](comparison-cohort-alternatives.qmd#without-matching-an-unmatched-comparison-group).
 
 <details>
 <summary>Crossover: what to do with a comparison person who later becomes exposed</summary>
@@ -85,7 +82,7 @@ Choose based on your research question; some studies report both. If you use mor
 
 </details>
 
-### The example study's comparison group {#example-comparison-group}
+### The example study's comparison group
 
 The code on this page draws the example's comparators from the general
 population, matched on age and sex. For bariatric surgery that compares people
@@ -93,94 +90,9 @@ with severe obesity with people who mostly do not have it, and obesity is
 associated with hip fracture. What that comparison estimates, and what it
 cannot, is in [Plan your study](plan-your-study.qmd#example-comparison).
 
-An indication-based pool keeps only people with a hospital diagnosis of
-obesity (ICD-10 E66). On this page that is one more date per person, used like
-the outcome and exposure dates, and the same rule applies to the exposed
-before matching. Add it after [building the pool](#code-build-the-pool):
-
-```{.r .fragment}
-# first hospital diagnosis of obesity (ICD-10 E66) for everyone in BEF
-obesity <- get_lpr_diagnoses(pnr_vector = demographics$pnr, icd_codes = "E66") %>%
-  group_by(pnr) %>%
-  summarise(first_obesity_date = min(date_contact))
-
-pool <- pool %>% left_join(obesity, by = "pnr")
-# the exposed must have the diagnosis before their index date
-exposed <- exposed %>%
-  inner_join(obesity, by = "pnr") %>%
-  filter(first_obesity_date < index_date)
-
-# Route B, in the loop next to the exposure-free and outcome-free filters:
-#   filter(!is.na(first_obesity_date) & first_obesity_date < idx)
-# Route A, in spells (after joining obesity on pnr); no diagnosis gives NA,
-# and the filter on eligible_from < end_fu then drops the row:
-#   eligible_from = pmax(eligible_from, first_obesity_date + 1)
-```
-
-Whether the diagnosis must come before the index date or may fall on it is a
-design choice. Use the same rule for both groups.
-
-<details>
-<summary>Which variables to match on, and how many comparison persons per exposed</summary>
-
-Match only on what you want to adjust for by design (typically sex, age, calendar time). Avoid over-matching (matching on a mediator or on a consequence of the exposure itself). At best it just costs precision; at worst you risk introducing bias.
-
-Ratio (e.g. 1:5): more comparison persons give more precision, but with diminishing returns - each extra comparison person raises precision less and less, so at some point the gain is not worth the extra data. A large ratio + a narrow pool can also deplete the pool, so some exposed get fewer than the ratio. Measure and report how many (see Step 4).
-
-**How many per exposed/case?** Precision rises with the ratio, but the gain flattens after a few comparison persons per exposed. For matched case-control studies, [Ury 1975](https://doi.org/10.2307/2529548) gives the efficiency of k1 controls per case relative to k2 as k1(k2 + 1)/k2(k1 + 1). Against an unlimited number of controls that is k/(k + 1): 80% with 4 controls, 83% with 5 and 91% with 10. Choose a higher ratio if the outcome is rare or the pool is plentiful.
-
-</details>
-
-For a thorough review of sampling strategies for comparison cohorts, see
-[Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456), *Clinical Epidemiology*.
-
-### With or without replacement
-
-When you sample comparison persons, decide whether the same person may be used
-more than once. The choice affects both the matching and the analysis
-afterwards, so decide it before you match.
-
-- **Default: sample with replacement (risk-set sampling).** A person can be
-  matched to several exposed (and themselves become exposed/a case later). In
-  [Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456),
-  sampling with replacement did not bias the comparators' outcome risk, whereas
-  5:1 sampling without replacement biased it in older, high-risk cohorts,
-  and chronological sampling without replacement failed to fill the matching
-  ratio. `exposureMatch()` and the manual loop below both sample with
-  replacement by default.
-- **Without replacement** (each person used at most once) is not recommended
-  even when the pool is large. If you have a specific reason to use it, the
-  manual loop has a `WITHOUT_REPLACEMENT` switch - then check the match rate in
-  Step 4, and expect bias in older or high-risk cohorts.
-
-::: {.callout-important}
-**With replacement, use clustered standard errors in the analysis.** Standard
-models assume each row is an independent observation. When the same person
-appears several times (reuse or crossover), that does not hold: the rows are
-correlated, and the model treats them as more independent information than they
-are. The result is confidence intervals that are too narrow (and p-values too
-small). The fix is clustered (robust) standard errors: you tell the model which
-rows belong to the same person (clustering on person id), so the uncertainty is
-computed correctly, or you use a model that handles it. It is expanded in [Robust (clustered) standard
-errors](regression.qmd#clustered-standard-errors).
-:::
-
-  | Package                    | Used for                                                   | Replacement                                                   |
-  | -------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------- |
-  | `heaven::exposureMatch()`  | risk-set matching for a comparison cohort                  | see note below + `matchReport()`                              |
-  | `heaven::incidenceMatch()` | risk-set matching for [case-control](case-control.qmd) | see note below + `matchReport()`                              |
-  | `MatchIt::matchit()`       | general matching (e.g. propensity score)                   | explicit via `replace = TRUE/FALSE`                           |
-  | `Epi::ccwc()`              | nested case-control sampling                               | risk-set sampling, see [Case-control](case-control.qmd)   |
-  | manual loop                | full control                                               | with replacement by default (`WITHOUT_REPLACEMENT` switch)    |
-
-That a control can be used for several cases is what replacement means (the
-control is "returned to the pool" and can be drawn again for another case).
-`heaven::exposureMatch()` has no argument to turn it off; the function does
-risk-set matching, where a not-yet-exposed person can be chosen as a control,
-and a future case can be a control until their own exposure (governed by
-`end.followup`). Confirm the actual behaviour with `heaven::matchReport()`,
-which shows how often each control is used (and thus whether there really is
-replacement). Also confirm package names and arguments on your own project.
+An indication-based pool, and the code that builds it, is under [An
+indication-based pool for the
+example](comparison-cohort-alternatives.qmd#example-comparison-group).
 
 ## Step 1 - Prepare the exposed for matching {.step-heading}
 
@@ -355,7 +267,8 @@ Always set a seed before sampling, so the matching is reproducible.
 Route A and Route B do the same single step; pick one. A package like
 `exposureMatch()` replaces only the sampling loop. Everything else (prepare the
 exposed, build the pool, exclusions, assemble and validate) you do either way.
-If you take Route A, skip the manual loop and the performance fold-out.
+Route B, the manual loop, is on [Manual matching
+loop](comparison-cohort-manual-loop.qmd).
 
 ### Route A: heaven::exposureMatch() {#route-a}
 
@@ -509,175 +422,17 @@ cohort <- as_tibble(matched) %>%
   select(-exposure_date)
 ```
 
-::: {.callout-note}
-**Why one row per residence spell.** `exposureMatch()` gives each row one
-`end_fu`, i.e. a single continuous risk interval. With one row per person, someone
-who emigrates in 2008 and moves back in 2010 would leave the risk set in 2008 and
-never re-enter. With one row per spell they are at risk until 2008 and again once
-they meet the 5-year residence requirement after their return (from 2015), which
-is the same rule `eligibility_at_index()` applies to the exposed and Route B
-applies on each index date. Each row also ends at death, so nobody can be drawn
-for an index date after they died or emigrated, including people who become
-exposed later. The limits of the residence rule are described in [Build your
-study population: the source population](build-study-population.qmd#step-1).
-:::
-
-**What can `exposureMatch()` handle itself?** A great deal: it matches exactly
-on `terms`, and via `case.index` + `end.followup` it handles the risk-set time
-dimension - who was still at risk at the case's index. `end.followup` is
-the date a person stops being eligible as a control (death, emigration,
-own exposure, i.e. crossover, or outcome), so the function handles crossover and
-competing risks. Time-dependent comorbidities can be matched with `date.terms`.
-Only quite unusual criteria require the manual loop.
-
-**Argument vs. value.** In a function call, the argument's name is on the
-left of `=` (fixed, defined by the function, cannot be changed), and the
-value you give it is on the right (usually the name of one of your columns,
-in quotes). E.g. `event = "event"`: the argument is called `event`, and we set
-it to our column `"event"`. Note the difference between `transmute(event = 1L)`
-(here we *create* a column called `event`) and `exposureMatch(event = "event")`
-(here we *point* the function's argument at that column). The arguments here:
-`ptid` = row id (here one per person and residence spell), `event` = 0/1 indicator, `terms` = matching variables (must
-be factor/character; categorize e.g. age), `data` = the dataset, `n.controls` =
-controls per case, `case.index` = the case's index date, `end.followup`,
-`date.terms` (here the entry date) and `seed`. What an argument is, is explained in the [Function
-guide](function-guide.qmd).
-
-**See a function's arguments and help in R:** type `?exposureMatch` or
-`help(exposureMatch)`, use `args(exposureMatch)` for a quick list, or place the
-cursor in the function name and press `F1` in RStudio. For CRAN (the Comprehensive R Archive Network, where R packages are published) packages (e.g.
-[`MatchIt`](https://cran.r-project.org/package=MatchIt),
-[`Epi`](https://cran.r-project.org/package=Epi)) there is also an online page
-with vignettes. `heaven` is on GitHub
-([tagteam/heaven](https://github.com/tagteam/heaven)) - confirm availability and
-arguments on your own project (argument names have varied between versions). The
-design choice behind matching is in [Plan your
-study](plan-your-study.qmd#comparator-cohort).
-
-### Route B: manual risk-set loop {#route-b}
-
-<details>
-<summary>Route B code, for caliper matching or criteria Route A cannot express</summary>
-
-It also shows what `exposureMatch()` does under the hood. The manual loop gives full control, but you handle every step yourself, so there are more places it can go wrong; Route A is the safer starting point. Route B is needed when Route A cannot express what you need, e.g.:
-
-- **Interval / caliper matching:** `exposureMatch()` only matches exactly on fixed factor variables (e.g. same birth year). If you want to match within an interval around the case's value - e.g. birth year ±1, age ±2 years or BMI (body mass index) ±5 - that cannot be written as exact matching, so you have to loop yourself. (You can put e.g. age into groups and match exactly on the group in Route A; only a rolling ± around each case's value needs the loop.)
-- **Matching criteria computed relative to the case:** criteria that `date.terms`/`duration.terms` cannot express.
-- **Custom sampling:** e.g. counter-matching or special replacement rules, or your own per-matched-set variables.
-- **The package is not available:** heaven is missing on your project.
-
-For standard register matching (sex, birth year, calendar time, alive/resident/outcome-free/exposure-free at index, comorbidity timing) Route A is enough.
-
-**Chronological order.** We sort the exposed by index date (`arrange(index_date)`), so the earliest-exposed person gets comparison persons first. This mirrors the real time sequence: each exposed person is matched against those who were at risk on exactly its index date. With replacement (the default) the order does not change who can be drawn; it only matters with `WITHOUT_REPLACEMENT = TRUE`, where the earliest exposed use up candidates first - which is why chronological sampling without replacement can fail to fill the ratio ([Heide-Jørgensen et al. 2018](https://doi.org/10.2147/CLEP.S164456)).
-
-```r
-# Step 3 (Route B): manual risk-set loop ---------------------------------------
-# fixed seed => reproducible sampling
-set.seed(20260620)
-# earliest exposed first (chronological)
-exp_sorted  <- exposed %>% arrange(index_date)
-# FALSE = with replacement (default, recommended); TRUE = each person used at most once
-WITHOUT_REPLACEMENT <- FALSE
-# already-used pnr (only consulted if WITHOUT_REPLACEMENT)
-used        <- character(0)
-# empty list to collect each matched set
-match_list  <- vector("list", nrow(exp_sorted))
-
-# loop one exposed person at a time
-for (i in seq_len(nrow(exp_sorted))) {
-  # this exposed person's index date
-  idx <- exp_sorted$index_date[i]
-  # integer age at index
-  age <- floor(as.numeric(idx - exp_sorted$foed_dag[i]) / 365.25)
-
-  # find possible controls in the pool
-  eligible <- pool %>%
-    # same sex
-    filter(sex == exp_sorted$sex[i]) %>%
-    # same integer age ON idx (so the age criterion holds too)
-    filter(floor(as.numeric(idx - foed_dag) / 365.25) == age) %>%
-    # exposure-free ON index
-    filter(is.na(exposure_date)      | exposure_date      >  idx) %>%
-    # outcome-free on index (an outcome ON index is prevalent, as for the exposed)
-    filter(is.na(first_outcome_date) | first_outcome_date >  idx) %>%
-    # not already used (only without replacement)
-    filter(!WITHOUT_REPLACEMENT | !pnr %in% used) %>%
-    # controls are assigned the case's index date
-    mutate(index_date = idx) %>%
-    # the same function as for the exposed
-    eligibility_at_index(vnds_ev) %>%
-    # alive and resident ON idx, continuous residence
-    filter(alive, resident, years_resident >= MIN_YEARS_RESIDENT)
-
-  # draw up to RATIO (fewer if the pool is thin)
-  n <- min(RATIO, nrow(eligible))
-  # none eligible? skip to the next exposed
-  if (n == 0L) next
-
-  chosen <- eligible %>%
-    # draw n random controls
-    slice_sample(n = n) %>%
-    mutate(
-      # bind the controls to this case (matched set)
-      match_id       = exp_sorted$pnr[i],
-      crossover_date = if_else(!is.na(exposure_date) & exposure_date > idx,
-                               # censoring date if the control is later exposed
-                               exposure_date, as.Date(NA))
-    )
-  # store this matched set
-  match_list[[i]] <- chosen
-  # mark the chosen as used (only without replacement)
-  if (WITHOUT_REPLACEMENT) used <- c(used, chosen$pnr)
-}
-# combine all matched sets into one table
-comparison_group <- bind_rows(match_list)
-```
-
-</details>
-
-<details>
-<summary>Route B on a large pool: pre-split it by sex and birth year for speed</summary>
-
-With a pool of millions of rows it is expensive to filter the whole pool in every iteration (= one pass of the loop, i.e. one exposed person at a time). Pre-split it into a named list keyed by `sex + birth_year`, and pull only the neighbouring birth cohorts per iteration (birth year ±1). It is the same logic as the loop above, just faster.
-
-```r
-# build a key string per stratum
-pool <- pool %>% mutate(pool_key = paste(sex, birth_year))
-# named list; one element (a sub-table) per stratum
-pool_split <- split(pool, pool$pool_key)
-
-# Inside the loop: pull only the candidate strata instead of the whole pool
-# same sex, birth year ±1
-cand_keys   <- paste(exp_sorted$sex[i], exp_sorted$birth_year[i] + c(-1L, 0L, 1L))
-# look up the relevant strata in the list
-cand_frames <- pool_split[cand_keys]
-# combine them (drop empty strata)
-candidates  <- bind_rows(cand_frames[!sapply(cand_frames, is.null)]) %>%
-  # one row per person across the 3 birth cohorts
-  distinct(pnr, .keep_all = TRUE)
-# then apply the SAME eligibility filters as above on 'candidates'
-```
-
-Only with `WITHOUT_REPLACEMENT = TRUE`: remove the chosen ones from their strata after each sampling (`pool_split[[k]] <- filter(pool_split[[k]], !pnr %in% chosen$pnr)`) to speed up later iterations. If you keep person-year rows (one per BEF year) to require a BEF record in the index year as a residency proxy, add the BEF year to the key.
-
-</details>
+What each argument of the call does is under [Reading the exposureMatch()
+call](comparison-cohort-details.qmd#exposurematch-call), and why the table has
+one row per residence spell under [Why one row per residence
+spell](comparison-cohort-details.qmd#residence-spells).
 
 ## Step 4 - Assemble, validate and save {.step-heading}
 
-**Route B only.** Route A already assembled `cohort` at the end of its code, so
-skip this block. With the manual loop you put the exposed and the comparison
-group together yourself:
-
-```r
-cohort <- bind_rows(
-  # exposed = 1: the exposed; match_id = own pnr (their matched set)
-  exposed %>% mutate(exposed = 1L, match_id = pnr),
-  # exposed = 0: the comparison group
-  comparison_group %>% mutate(exposed = 0L)
-)
-```
-
-**Both routes.** Compute age, check the result and save it:
+With the manual loop (Route B), first put the exposed and the comparison group
+together as shown under [Assemble the
+cohort](comparison-cohort-manual-loop.qmd#assemble). Then, for both routes,
+compute age, check the result and save it:
 
 ```r
 # Age at index for EVERY row, as eligibility_at_index() computes it. The cohort
@@ -712,6 +467,9 @@ sum(!cohort$match_id[cohort$exposed == 1] %in% n_per_exp$match_id)
 saveRDS(cohort, "path/to/full_cohort.rds")
 ```
 
+Before you go on, go through the [checklist before you trust the matched
+cohort](comparison-cohort-details.qmd#checklist).
+
 ### One row key from here on: `row_id` {#row-id}
 
 With replacement, `pnr` no longer identifies a row of `cohort`. The same person
@@ -731,7 +489,8 @@ exception: it belongs to the person, whatever the index date, so it is joined
 on `pnr`.
 
 `pnr` stays in the cohort. It is what you look up in the registers, and it is
-the cluster for the clustered standard errors above.
+the cluster for the [clustered standard
+errors](comparison-cohort-details.qmd#with-or-without-replacement).
 
 `bind_rows()` here, and the `left_join()` you use next to attach outcomes and
 covariates, are explained in [Link your
@@ -746,54 +505,6 @@ conditional logistic regression in [case-control](case-control.qmd)), or at
 least clustered standard errors. Without `match_id` you cannot run a correct
 matched analysis. See [Analysis](analysis.qmd).
 :::
-
-## Without matching: an unmatched comparison group
-
-A comparison group does not have to be matched. Matching and adjustment are
-two ways to handle the same confounders:
-
-- **Matching (design):** you balance the groups on e.g. sex, age and calendar
-  year before you look at the outcome (that is what Step 3 does). The cost is
-  that a matched variable can no longer be studied as an exposure of its own,
-  and a narrow pool can be depleted.
-- **Adjustment (analysis):** you take a broader unexposed group *without*
-  matching and instead control for the same variables in the analysis.
-
-If you "just" want a comparison group that is not matched on anything:
-
-1. **Define the eligible unexposed group** with the same inclusion and exclusion
-   criteria as the exposed (alive, resident, outcome-free and exposure-free at
-   their index). This is still the pool from Step 2.
-2. **You need no matching function:** just combine exposed and unexposed with an
-   `exposed` indicator (1/0).
-3. **Assign a start of follow-up (index)** to the unexposed, so follow-up begins
-   at a comparable point. This is the hard part: do it so you avoid immortal
-   time (e.g. using calendar time as the time axis, or assigning index dates
-   from the exposed persons' distribution).
-4. **Adjust in the analysis** for the variables you would otherwise have matched
-   on (sex, age, calendar year, SES ...) - either as covariates in a regression
-   model or with weighting (IPTW). See [Analysis](analysis.qmd).
-
-Neither matching nor adjustment removes confounding from variables you have not
-measured. Choose based on your study: matching balances strong confounders at
-the design stage and is easy to communicate; adjustment retains all information
-and lets you study more variables. You can also combine the two (match on a few,
-adjust for the rest).
-
-## Checklist before you trust the matched cohort {#before-you-trust-the-result---checklist}
-
-Every one of these is something you cannot repair after the fact:
-
-- **At risk ON the assigned index date** (not just at study start) - otherwise immortal time bias.
-- **Exclusion BEFORE sampling and on both groups** (exposed + pool).
-- **Exposure-free ON index, not "never exposed":** do not exclude everyone ever exposed (crossover).
-- **Exclude prevalent outcome** in both groups, each relative to its own index date.
-- **`set.seed()` before sampling:** otherwise the matching is not reproducible.
-- **Compute age ONCE** (`/365.25`) and reuse the variable, so matching age and Table 1 agree.
-- **One row per person:** deduplicate (duplicate person-year rows produce duplicate matches).
-- **Avoid over-matching:** match only on confounders.
-- **With replacement** (or crossover) → clustered standard errors in the analysis.
-- **Several comparison cohorts** can share individuals - analyze each separately, do not pool them.
 
 ## Next step: extract outcomes and covariates for both groups {#what-now}
 
