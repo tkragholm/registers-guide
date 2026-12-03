@@ -61,7 +61,7 @@ contacts are in the same files as the somatic ones ([Psychiatry](understand-lpr-
 
 ### Timeline of the LPR tables
 
-![The LPR registers over time. Teal is the old format and amber the new one. The dashed lines mark 1995 and 2019.](figures/lpr2-to-lpr3-timeline.svg){#fig-lpr-timeline fig-alt="Timeline from 1977 to the present. LPR2 somatic holds inpatient contacts only until 1995 and all kinds of contact from 1995 to March 2019. LPR2 psychiatric holds all contacts from 1995 to March 2019. The LPR_A files hold rows from older systems from 2017 and LPR3 from February 2019. Diagnosis codes are ICD-8 to 1993 and ICD-10 from 1994."}
+![The LPR registers over time. Teal is the old format and amber the new one, grey is inpatient contacts only. The dashed lines mark 1995 and 2019.](figures/lpr2-to-lpr3-timeline.svg){#fig-lpr-timeline fig-alt="Four rows on a time axis from 1977. LPR2 somatic is grey up to 1995, when only inpatient contacts are held, and teal from 1995 to 2019, when all contacts are held. LPR2 psychiatric is teal from 1995 to 2019. The LPR_A files start in 2017 and LPR3 in amber from 2019. Diagnosis codes are ICD-8 up to 1993 and ICD-10 from 1994."}
 
 @fig-lpr-timeline shows three breaks that are easy to miss: the codes are ICD-8
 before 1994 ([ICD-8](understand-lpr-codes.qmd#icd8)), outpatient, emergency and psychiatric contacts

@@ -36,7 +36,7 @@ stays in the risk set until they themselves become exposed. Then they leave it,
 and they can become a case. Risk-set sampling captures that movement, because
 eligibility is judged on the index date and not once and for all.
 
-![Risk-set sampling: on the case's index date (dashed line) comparison persons are sampled from those still at risk. A person who later becomes exposed can be a comparison person until their own exposure (crossover) and is then censored; someone who died or emigrated before index is not at risk.](images/risk_set_example.svg){fig-alt="Timeline with six people. A vertical dashed line marks the case's index date. People whose lifeline crosses the index date and are still alive form the risk set and can be sampled as comparison persons. One person later becomes exposed (crossover) and is then censored; another died or emigrated before index and is not at risk." width="100%"}
+![Risk-set sampling on the index date of an exposed person (dashed line). Comparison persons are sampled from those still at risk that day.](figures/risk-set-sampling.svg){#fig-risk-set fig-alt="Six people on a calendar time line, with a dashed line on the day the exposed person becomes exposed. The exposed person and two sampled comparison persons have teal follow-up that starts on that line. One sampled person becomes exposed later and is censored then, drawn as an amber cross. A fourth person is at risk but not sampled. Two more people, one who already had the outcome and one who died or emigrated, left before the line and cannot be sampled."}
 
 ## Which variables to match on, and how many comparison persons per exposed {#matching-variables}
 

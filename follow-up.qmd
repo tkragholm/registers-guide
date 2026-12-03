@@ -44,7 +44,7 @@ they could not have had the outcome in ([Time zero](plan-your-study-target-trial
 @fig-follow-up shows five example persons. Each bar is one cohort row's
 follow-up, from the index date to the date that ended it.
 
-![Follow-up from the index date to the first stopping date, for five example persons.](figures/follow-up-time.svg){#fig-follow-up fig-alt="Five horizontal bars that all start at the index date. Person A ends at the outcome. Person B ends at death, drawn as an open square for a competing event. Persons C and D end at emigration and crossover and are censored, drawn as crosses. Person E is followed until the end of the data."}
+![Follow-up from the index date to the first stopping date, for five example persons. Only the outcome is a blue dot, censoring is an amber cross.](figures/follow-up-time.svg){#fig-follow-up fig-alt="Five teal bars that start together at the index date and end at different times. A ends at the outcome. B ends at death, drawn as an open square, a competing event. C ends at emigration and D at crossover, both drawn as amber crosses. E runs to the end of the data, marked by a dashed line, and is censored there."}
 
 Only person A has the outcome (blue dot, `outcome = 1`). C, D and E are
 censored (`outcome = 0`): their follow-up ended before an outcome was seen.
