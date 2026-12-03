@@ -3,29 +3,43 @@ title: "T_PSYK_PERS"
 subtitle: "PSYK_PERS - Landspatientregistret psykiatri - oplysninger om ambulante besoeg"
 pagetitle: "T_PSYK_PERS register: columns, joins and years covered"
 description: "One row per psychiatric outpatient (ambulant) visit, or home visit from 2003 onward, with the staff category involved, the service provided, and where it took place."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/t_psyk_pers.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of T_PSYK_PERS](../find-a-variable.html?register=t_psyk_pers) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 This page is generated from the schema and describes the register as documented, not your delivery.
+:::
 
 One row per psychiatric outpatient (ambulant) visit, or home visit from 2003 onward, with the staff category involved, the service provided, and where it took place. A single contact can have several visits, and even several per day. Carries no pnr: join to t_psyk_adm on recnum to reach the person.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("t_psyk_pers")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | several rows per record in the parent table |
-| Join key | `recnum` |
-| Documented years | 1995 to 2019 |
-| Refreshed | none, course |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/PSYK_PERS%20-%20Landspatientregistret%20psykiatri%20-%20oplysninger%20om%20ambulante%20bes%C3%B8g.html) |
+Read as
+:   `read_register("t_psyk_pers")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   several rows per record in the parent table
+
+Join key
+:   `recnum`
+
+Documented years
+:   1995 to 2019
+
+Refreshed
+:   none, course
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/PSYK_PERS%20-%20Landspatientregistret%20psykiatri%20-%20oplysninger%20om%20ambulante%20bes%C3%B8g.html)
 
 :::
+
+[Search the columns of T_PSYK_PERS](../find-a-variable.html?register=t_psyk_pers) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.

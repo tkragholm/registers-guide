@@ -3,29 +3,43 @@ title: "LPR_A_FORLOEB"
 subtitle: "LPR_A_FORLOEB - Landspatientregistret (LPR3) - forloeb"
 pagetitle: "LPR_A_FORLOEB register: columns, joins and years covered"
 description: "One row per LPR3 course element ('forloebselement') for the whole population, not restricted to birth-related courses the way mfr_barn_forloeb/mfr_mor_forloeb are."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/lpr_a_forloeb.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_A_FORLOEB](../find-a-variable.html?register=lpr_a_forloeb) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 This page is generated from the schema and describes the register as documented, not your delivery.
+:::
 
 One row per LPR3 course element ("forloebselement") for the whole population, not restricted to birth-related courses the way mfr_barn_forloeb/mfr_mor_forloeb are. Contacts (lpr_a_kontakt) reference a course element from this table via DW_EK_FORLOEB.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("lpr_a_forloeb")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `PNR` |
-| Documented years | 2019 to 2025 |
-| Refreshed | annual, course |
-| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+Read as
+:   `read_register("lpr_a_forloeb")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `PNR`
+
+Documented years
+:   2019 to 2025
+
+Refreshed
+:   annual, course
+
+Source
+:   [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx)
 
 :::
+
+[Search the columns of LPR_A_FORLOEB](../find-a-variable.html?register=lpr_a_forloeb) or see [how the registers join](../registers-join.qmd).
 
 ## Joins
 

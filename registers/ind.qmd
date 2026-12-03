@@ -3,29 +3,43 @@ title: "IND"
 subtitle: "Indkomst (personal income)"
 pagetitle: "IND register: columns, joins and years covered"
 description: "Personal income per person per year, from the tax authority's registers: wages, transfers, pensions, capital income, tax and the derived disposable income."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/ind.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/ind.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of IND](../find-a-variable.html?register=ind) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 Personal income per person per year, from the tax authority's registers: wages, transfers, pensions, capital income, tax and the derived disposable income. Some variables follow the 2013 revision of the income statistics and carry the suffix _13.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("ind")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | not documented |
-| Join key | `pnr` |
-| Documented years | 1980 to 2025 |
-| Refreshed | annual, status period |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/IND%20-%20Indkomst.html) |
+Read as
+:   `read_register("ind")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   not documented
+
+Join key
+:   `pnr`
+
+Documented years
+:   1980 to 2025
+
+Refreshed
+:   annual, status period
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/IND%20-%20Indkomst.html)
 
 :::
+
+[Search the columns of IND](../find-a-variable.html?register=ind) or see [how the registers join](../registers-join.qmd).
 
 ## Notes
 

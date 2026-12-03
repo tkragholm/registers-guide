@@ -3,29 +3,43 @@ title: "LPR_PAS"
 subtitle: "Landspatientregistret - passiv ventetid"
 pagetitle: "LPR_PAS register: columns, joins and years covered"
 description: "One row per period of passive waiting time (ventetid patienten selv har forlaenget, fx ved udsaettelse), with a reason, its start/end dates, and which department/hospi..."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/lpr_pas.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_PAS](../find-a-variable.html?register=lpr_pas) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 This page is generated from the schema and describes the register as documented, not your delivery.
+:::
 
 One row per period of passive waiting time (ventetid patienten selv har forlaenget, fx ved udsaettelse), with a reason, its start/end dates, and which department/hospital the patient returned to when active treatment resumed. Carries no pnr: join to lpr_adm on recnum to reach the person.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("lpr_pas")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | several rows per record in the parent table |
-| Join key | `recnum` |
-| Documented years | 1999 to 2019 |
-| Refreshed | none, status period |
-| Source | [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx) |
+Read as
+:   `read_register("lpr_pas")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   several rows per record in the parent table
+
+Join key
+:   `recnum`
+
+Documented years
+:   1999 to 2019
+
+Refreshed
+:   none, status period
+
+Source
+:   [variable list](https://www.dst.dk/extranet/forskningvariabellister/Bestillingsliste.xlsx)
 
 :::
+
+[Search the columns of LPR_PAS](../find-a-variable.html?register=lpr_pas) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.

@@ -3,29 +3,43 @@ title: "MFR_BARN_KONTAKTER"
 subtitle: "Barn_Kontakter - MFR 2019+ satellite table"
 pagetitle: "MFR_BARN_KONTAKTER register: columns, joins and years covered"
 description: "One row per LPR contact for the child, starting within 42 days of birth."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/mfr_barn_kontakter.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of MFR_BARN_KONTAKTER](../find-a-variable.html?register=mfr_barn_kontakter) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 This page is generated from the schema and describes the register as documented, not your delivery.
+:::
 
 One row per LPR contact for the child, starting within 42 days of birth. Satellite table of mfr_nyfoedte, structurally the same idea as lpr_a_kontakt but scoped to birth-related contacts only.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("mfr_barn_kontakter")` |
-| Held by | Sundhedsdatastyrelsen, not DST |
-| One row is | one row per event |
-| Join key | `DW_EK_Nyfoedt` |
-| Documented years | 2019 to 2026 |
-| Refreshed | continuous, event |
-| Source | [variable list](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/foedselsregisteret) |
+Read as
+:   `read_register("mfr_barn_kontakter")`
+
+Held by
+:   Sundhedsdatastyrelsen, not DST
+
+One row is
+:   one row per event
+
+Join key
+:   `DW_EK_Nyfoedt`
+
+Documented years
+:   2019 to 2026
+
+Refreshed
+:   continuous, event
+
+Source
+:   [variable list](https://sundhedsdatastyrelsen.dk/data-og-registre/nationale-sundhedsregistre/foedselsregisteret)
 
 :::
+
+[Search the columns of MFR_BARN_KONTAKTER](../find-a-variable.html?register=mfr_barn_kontakter) or see [how the registers join](../registers-join.qmd).
 
 ## Joins
 

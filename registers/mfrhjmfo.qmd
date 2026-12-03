@@ -3,29 +3,43 @@ title: "MFRHJMFO"
 subtitle: "MFRHJMFO - Hjemmefødsler fra det medicinske fødselsregister"
 pagetitle: "MFRHJMFO register: columns, joins and years covered"
 description: "Supplementary clinical detail for home births within the 1997-2018 Medical Birth Register era, joined to mfr.yaml via FK_MFR."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/mfrhjmfo.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/mfrhjmfo.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of MFRHJMFO](../find-a-variable.html?register=mfrhjmfo) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 Supplementary clinical detail for home births within the 1997-2018 Medical Birth Register era, joined to mfr.yaml via FK_MFR. Not a standalone population: every row here also has a row in mfr.yaml, which already flags home births via FOEDESTED/MARKOER_HJEMMEFOEDSEL_BEREGNET.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("mfrhjmfo")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `FK_MFR` |
-| Documented years | 1997 to 2018 |
-| Refreshed | status period |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/MFRHJMFO%20-%20Hjemmef%C3%B8dsler%20fra%20det%20medicinske%20f%C3%B8dselsregister.html) |
+Read as
+:   `read_register("mfrhjmfo")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `FK_MFR`
+
+Documented years
+:   1997 to 2018
+
+Refreshed
+:   status period
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/MFRHJMFO%20-%20Hjemmef%C3%B8dsler%20fra%20det%20medicinske%20f%C3%B8dselsregister.html)
 
 :::
+
+[Search the columns of MFRHJMFO](../find-a-variable.html?register=mfrhjmfo) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed. Check that it still covers your period.

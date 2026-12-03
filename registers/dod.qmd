@@ -3,29 +3,43 @@ title: "DOD"
 subtitle: "Døde i Danmark (deaths in Denmark)"
 pagetitle: "DOD register: columns, joins and years covered"
 description: "One row per deceased person."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/dod.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/dod.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of DOD](../find-a-variable.html?register=dod) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One row per deceased person. This is the register to use for date of death, and it covers the whole period on its own.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("dod")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `pnr` |
-| Documented years | 1970 to 2025 |
-| Refreshed | annual, event |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DOD%20-%20D%C3%B8de%20i%20Danmark.html) |
+Read as
+:   `read_register("dod")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `pnr`
+
+Documented years
+:   1970 to 2025
+
+Refreshed
+:   annual, event
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DOD%20-%20D%C3%B8de%20i%20Danmark.html)
 
 :::
+
+[Search the columns of DOD](../find-a-variable.html?register=dod) or see [how the registers join](../registers-join.qmd).
 
 ## Notes
 

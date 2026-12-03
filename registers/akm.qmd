@@ -3,29 +3,43 @@ title: "AKM"
 subtitle: "Arbejdsklassifikationsmodulet (labour classification module)"
 pagetitle: "AKM register: columns, joins and years covered"
 description: "One record per person per year with their socioeconomic classification: employed, self-employed, student, unemployed, pensioner, outside the labour market."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/akm.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/akm.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of AKM](../find-a-variable.html?register=akm) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One record per person per year with their socioeconomic classification: employed, self-employed, student, unemployed, pensioner, outside the labour market.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("akm")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per person per period |
-| Join key | `pnr` |
-| Documented years | 1976 to 2024 |
-| Refreshed | annual, status |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/AKM%20-%20Arbejdsklassifikationsmodulet.html) |
+Read as
+:   `read_register("akm")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per person per period
+
+Join key
+:   `pnr`
+
+Documented years
+:   1976 to 2024
+
+Refreshed
+:   annual, status
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/AKM%20-%20Arbejdsklassifikationsmodulet.html)
 
 :::
+
+[Search the columns of AKM](../find-a-variable.html?register=akm) or see [how the registers join](../registers-join.qmd).
 
 ## Notes
 

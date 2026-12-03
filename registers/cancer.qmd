@@ -3,29 +3,43 @@ title: "CANCER"
 subtitle: "Cancerregisteret"
 pagetitle: "CANCER register: columns, joins and years covered"
 description: "One row per incident cancer diagnosis: a person appears once per tumour, not once in total."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/cancer.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/cancer.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of CANCER](../find-a-variable.html?register=cancer) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One row per incident cancer diagnosis: a person appears once per tumour, not once in total. Running since 1943, which makes it one of the longest continuous cancer registries in the world.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("cancer")` |
-| Held by | Sundhedsdatastyrelsen, not DST |
-| One row is | one row per event |
-| Join key | `k_cprnr` |
-| Documented years | 1943 to 2024 |
-| Refreshed | annual, event |
-| Source | [variable list](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=23) |
+Read as
+:   `read_register("cancer")`
+
+Held by
+:   Sundhedsdatastyrelsen, not DST
+
+One row is
+:   one row per event
+
+Join key
+:   `k_cprnr`
+
+Documented years
+:   1943 to 2024
+
+Refreshed
+:   annual, event
+
+Source
+:   [variable list](https://www.esundhed.dk/Dokumentation/DocumentationExtended?id=23)
 
 :::
+
+[Search the columns of CANCER](../find-a-variable.html?register=cancer) or see [how the registers join](../registers-join.qmd).
 
 ## Notes
 

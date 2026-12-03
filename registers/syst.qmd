@@ -3,29 +3,43 @@ title: "SYST"
 subtitle: "Sygesikring (4-cifret)"
 pagetitle: "SYST register: columns, joins and years covered"
 description: "Primary-care services and fees already summed (sumydl, sumbru) under a 4-digit specialty code, 1992-2005."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/syst.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/syst.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of SYST](../find-a-variable.html?register=syst) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 Primary-care services and fees already summed (sumydl, sumbru) under a 4-digit specialty code, 1992-2005. DST does not document what the sums are taken over, so the grain is unknown. For anything at service level, or for the fee week and provider number, use SYSI for the same years.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("syst")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | not documented |
-| Join key | `pnr` |
-| Documented years | 1992 to 2005 |
-| Refreshed | status period |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/SYST%20-%20Sygesikring%20%284-cifret%29.html) |
+Read as
+:   `read_register("syst")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   not documented
+
+Join key
+:   `pnr`
+
+Documented years
+:   1992 to 2005
+
+Refreshed
+:   status period
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/SYST%20-%20Sygesikring%20%284-cifret%29.html)
 
 :::
+
+[Search the columns of SYST](../find-a-variable.html?register=syst) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed. Check that it still covers your period.

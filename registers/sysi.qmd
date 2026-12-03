@@ -3,29 +3,43 @@ title: "SYSI"
 subtitle: "Sygesikring (6-cifret)"
 pagetitle: "SYSI register: columns, joins and years covered"
 description: "Fees settled for primary-care activity: general practice, practising specialists, dentists, physiotherapists and so on."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/sysi.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/sysi.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of SYSI](../find-a-variable.html?register=sysi) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 Fees settled for primary-care activity: general practice, practising specialists, dentists, physiotherapists and so on. One row per settled service group, not one row per visit.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("sysi")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `pnr` |
-| Documented years | 1990 to 2005 |
-| Refreshed | status period |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/SYSI%20-%20Sygesikring%20%286-cifret%29.html) |
+Read as
+:   `read_register("sysi")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `pnr`
+
+Documented years
+:   1990 to 2005
+
+Refreshed
+:   status period
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/SYSI%20-%20Sygesikring%20%286-cifret%29.html)
 
 :::
+
+[Search the columns of SYSI](../find-a-variable.html?register=sysi) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed and replaced by [SSSY](sssy.qmd). Check that it still covers your period.

@@ -3,29 +3,43 @@ title: "SSSY"
 subtitle: "Sygesikring (6-cifret)"
 pagetitle: "SSSY register: columns, joins and years covered"
 description: "The continuation of SYSI: fees settled for primary-care activity."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/sssy.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/sssy.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of SSSY](../find-a-variable.html?register=sssy) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 The continuation of SYSI: fees settled for primary-care activity. Same shape, a few different columns. Both registers report 2005, so a study spanning the handover has to pick one source for that year or it will double-count.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("sssy")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `pnr` |
-| Documented years | 2005 to 2025 |
-| Refreshed | status period |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/SSSY%20-%20Sygesikring%20%286-cifret%29.html) |
+Read as
+:   `read_register("sssy")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `pnr`
+
+Documented years
+:   2005 to 2025
+
+Refreshed
+:   status period
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/SSSY%20-%20Sygesikring%20%286-cifret%29.html)
 
 :::
+
+[Search the columns of SSSY](../find-a-variable.html?register=sssy) or see [how the registers join](../registers-join.qmd).
 
 ## Notes
 

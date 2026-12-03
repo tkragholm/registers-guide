@@ -3,29 +3,43 @@ title: "T_PSYK_DIAG"
 subtitle: "Landspatientregistret psykiatri - diagnoser"
 pagetitle: "T_PSYK_DIAG register: columns, joins and years covered"
 description: "One row per diagnosis on a psychiatric contact."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/t_psyk_diag.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/t_psyk_diag.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of T_PSYK_DIAG](../find-a-variable.html?register=t_psyk_diag) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 One row per diagnosis on a psychiatric contact. Carries no person identifier: join to t_psyk_adm to reach the person.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("t_psyk_diag")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | several rows per record in the parent table |
-| Join key | `recnum` |
-| Documented years | 1995 to 2019 |
-| Refreshed | none, course |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/PSYK_DIAG%20-%20Landspatientregistret%20psykiatri%20-%20diagnoser.html) |
+Read as
+:   `read_register("t_psyk_diag")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   several rows per record in the parent table
+
+Join key
+:   `recnum`
+
+Documented years
+:   1995 to 2019
+
+Refreshed
+:   none, course
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/PSYK_DIAG%20-%20Landspatientregistret%20psykiatri%20-%20diagnoser.html)
 
 :::
+
+[Search the columns of T_PSYK_DIAG](../find-a-variable.html?register=t_psyk_diag) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.

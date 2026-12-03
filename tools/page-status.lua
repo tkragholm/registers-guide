@@ -1,4 +1,8 @@
--- page-status.lua - shortcodes for the lines under a page's opening paragraph.
+-- page-status.lua - shortcodes for the code status of a page.
+--
+-- Both are used inside the .page-status div of includes/_code-status*.qmd.
+-- tools/page-anatomy.lua lifts that div into the line under the page title,
+-- behind "What this means".
 --
 --   {{< code-tested >}}   the date and package versions of the last run of the
 --                         page's code on synthetic data, from the status file

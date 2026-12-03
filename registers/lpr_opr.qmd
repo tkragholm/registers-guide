@@ -3,29 +3,43 @@ title: "LPR_OPR"
 subtitle: "LPR_OPR - Landspatientregistret - operationer efter ICD8 klassifikationen"
 pagetitle: "LPR_OPR register: columns, joins and years covered"
 description: "One row per operation coded under the pre-1996 (ICD8-era) classification."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/lpr_opr.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of LPR_OPR](../find-a-variable.html?register=lpr_opr) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 This page is generated from the schema and describes the register as documented, not your delivery.
+:::
 
 One row per operation coded under the pre-1996 (ICD8-era) classification. Carries no pnr: join to lpr_adm on recnum to reach the person. Use lpr_sksopr.yaml instead for operations under the modern SKS coding used from 1996 onwards.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("lpr_opr")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | several rows per record in the parent table |
-| Join key | `recnum` |
-| Documented years | 1977 to 2019 |
-| Refreshed | none, status period |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_OPR%20-%20Landspatientregistret%20-%20operationer%20efter%20ICD8%20klassifikationen.html) |
+Read as
+:   `read_register("lpr_opr")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   several rows per record in the parent table
+
+Join key
+:   `recnum`
+
+Documented years
+:   1977 to 2019
+
+Refreshed
+:   none, status period
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/LPR_OPR%20-%20Landspatientregistret%20-%20operationer%20efter%20ICD8%20klassifikationen.html)
 
 :::
+
+[Search the columns of LPR_OPR](../find-a-variable.html?register=lpr_opr) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed and replaced by [LPR_A_KONTAKT](lpr_a_kontakt.qmd), [LPR_A_DIAGNOSE](lpr_a_diagnose.qmd). Check that it still covers your period.

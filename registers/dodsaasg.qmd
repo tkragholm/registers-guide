@@ -3,29 +3,43 @@ title: "DODSAASG"
 subtitle: "Dødsårsagsregister (2002-2022)"
 pagetitle: "DODSAASG register: columns, joins and years covered"
 description: "Cause of death for 2002-2022."
+sidebar-parent: register-reference.qmd
 ---
 
 <!-- Generated from schema/registers/dodsaasg.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/dodsaasg.md. -->
 
-Part of [Overview of registers](../register-reference.qmd). [Search the columns of DODSAASG](../find-a-variable.html?register=dodsaasg) or see [how the registers join](../registers-join.qmd).
-
+::: {.page-status kind="schema"}
 The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
+:::
 
 Cause of death for 2002-2022. Closed. Takes over from DODSAARS and is itself replaced by DODSAARSAGER.
 
-::: {.ref-table .nowrap-first-col}
+::: {.facts}
 
-| Field | Value |
-| --- | --- |
-| Read as | `read_register("dodsaasg")` |
-| Held by | Statistics Denmark (DST) |
-| One row is | one row per event |
-| Join key | `pnr` |
-| Documented years | 2002 to 2022 |
-| Refreshed | none, event |
-| Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DODSAASG%20-%20D%C3%B8ds%C3%A5rsagsregister.html) |
+Read as
+:   `read_register("dodsaasg")`
+
+Held by
+:   Statistics Denmark (DST)
+
+One row is
+:   one row per event
+
+Join key
+:   `pnr`
+
+Documented years
+:   2002 to 2022
+
+Refreshed
+:   none, event
+
+Source
+:   [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DODSAASG%20-%20D%C3%B8ds%C3%A5rsagsregister.html)
 
 :::
+
+[Search the columns of DODSAASG](../find-a-variable.html?register=dodsaasg) or see [how the registers join](../registers-join.qmd).
 
 ::: {.callout-warning}
 This register is closed and replaced by [DODSAARSAGER](dodsaarsager.qmd). Check that it still covers your period.
