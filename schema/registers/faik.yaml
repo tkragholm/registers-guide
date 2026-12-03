@@ -83,7 +83,7 @@ columns:
       verified_on: 2026-08-31
       verified_against: "DST variable list FAIK"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/faik.qmd
     reader_note: >-
       There is no person identifier here. Fetch familie_id from BEF for the
       relevant year, then join on it.
@@ -104,7 +104,7 @@ columns:
       verified_on: 2026-08-31
       verified_against: "DST variable list FAIK"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/faik.qmd
     derivation: >-
       FAMAEKVIVADISP_13 = FAMDISPONIBEL_13 / (1 + (0.5 * (number of people over
       14 in the family - 1)) + (0.3 * number of people under 15 in the family))
@@ -139,7 +139,7 @@ columns:
     added_by: fastreg
     provenance:
       source_type: unverified
-      guide_page: register-reference.qmd
+      guide_page: registers/faik.qmd
       verified_on: 2026-09-01
       verified_against: null
     reader_note: >-

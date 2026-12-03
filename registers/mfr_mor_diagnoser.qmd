@@ -7,7 +7,7 @@ description: "One row per diagnosis, contact reason, or diagnosis add-on code fo
 
 <!-- Generated from schema/registers/mfr_mor_diagnoser.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd#barn_diagnoser--mor_diagnoser---diagnoses). [Search the columns of MFR_MOR_DIAGNOSER](../find-a-variable.html?register=mfr_mor_diagnoser) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of MFR_MOR_DIAGNOSER](../find-a-variable.html?register=mfr_mor_diagnoser) or see [how the registers join](../registers-join.qmd).
 
 This page is generated from the schema and describes the register as documented, not your delivery.
 

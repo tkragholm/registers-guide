@@ -40,7 +40,7 @@ relationships:
       source_url: https://www.dst.dk/extranet/ForskningVariabellister/DRG_KONTAKTER%20-%20Landspatientregistret%20(LPR3)%20takster%20%E2%80%93%20DRG%20kontakter.html
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: DRGSGHFORLOB_ID is labelled 'Reference til DRG-sygehusforløbstabel ID'. SDS Bilagstabel 2 gives the same reference, and SDS section 6.1.1 says a DRG contact belongs to one and only one hospital course."
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - to: bef
     key: pnr
     to_key: pnr
@@ -49,7 +49,7 @@ relationships:
       source_type: unverified
       verified_on: 2026-11-23
       verified_against: "Both registers name the person key PNR ('Personnummer' in DST's variable list). No DST page states the join to BEF, so this is the usual reading of the person key, not a documented relationship."
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
 
 reader_note: >-
   The year in the file name is the tariff year. DST: "DRG_KONTAKTER_år, hvor
@@ -107,7 +107,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: aktivitetsaar
     name: aktivitetsaar
     label:
@@ -124,7 +124,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 3."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       This is the year of the activity, not the year in the file name. DST
       names each yearly file after the tariff year ("Takståret") and says the
@@ -168,7 +168,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: alder_dage
     name: alder_dage
     label:
@@ -184,7 +184,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: betaler
     name: betaler
     label:
@@ -200,7 +200,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 19."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: LPR3 holds the payer as a text field, but an SKS classification
       exists for it. The payment information in force when the contact ended
@@ -220,7 +220,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: betaler_region
     name: betaler_region
     label:
@@ -236,7 +236,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: betalingsaftale
     name: betalingsaftale
     label:
@@ -252,7 +252,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 19."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: bo_kom
     name: bo_kom
     label:
@@ -268,7 +268,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: taken from the CPR register at contact end. If CPR is blank the
       municipality from LPR is used, then the country code from LPR, and
@@ -288,7 +288,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: bo_region
     name: bo_region
     label:
@@ -304,7 +304,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       Region codes 1081 to 1085. Where the municipality cannot be linked to a
       region, a country code is used: 90 Greenland, 97 the Faroe Islands, 98
@@ -324,7 +324,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: cprtype
     name: cprtype
     label:
@@ -340,7 +340,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: d90ua04
     name: d90ua04
     label:
@@ -356,7 +356,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       DST's label: the marker is 1 if the home department belongs to other
       specialties than clinical or cross-cutting ones, otherwise 0. SDS's
@@ -378,7 +378,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 26."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: set to 1 if the contact's payment agreement is ALFA6 ('forskning'),
       otherwise 0. DST lists the column for 2021 to 2023 and 2025 in this
@@ -400,7 +400,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: the action diagnosis of the contact, from the diagnosis table where
       the type is ALGA01. Blank if the contact has no action diagnosis.
@@ -420,7 +420,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -442,7 +442,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -464,7 +464,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -486,7 +486,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -508,7 +508,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -530,7 +530,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -552,7 +552,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -574,7 +574,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -596,7 +596,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -618,7 +618,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -640,7 +640,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -662,7 +662,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -684,7 +684,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -706,7 +706,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -728,7 +728,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -750,7 +750,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -772,7 +772,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -794,7 +794,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -816,7 +816,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: secondary diagnoses (type ALGA02) in the contact's diagnosis table.
       SDS notes that duplicates of SKS codes are not repeated in the contact
@@ -838,7 +838,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 26."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: equals the grouper's DRG (`drg_grouper`) unless the research marker
       `d90ua05` is 1, in which case the settlement rule replaces the group and
@@ -858,7 +858,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 22."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: built from the LPR contact type and specialty. 1 diagnosis report,
       2 procedure without contact, 3 virtual contact, 4 other specialties, 6
@@ -879,7 +879,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Bilag 1 (Bilagstabel 2)."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       Points to `id` in DRG_SGHFORLOB: one hospital course holds one or more
       contacts, and a contact belongs to exactly one course (SDS section
@@ -899,7 +899,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 2."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: the order of the contacts in the course, sorted by start time, then
       contact type (descending), end time and `kontakt_vaerdi`. The first
@@ -919,7 +919,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 1."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: HJERNE (brain death), PRAEHOSP (prehospital), HJERTE (cardiac
       death), BAF (paid by research funds) or DRG. If a contact fits several,
@@ -940,7 +940,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 26."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       By the name and DST's label: the course's final DRG group, repeated on
       each contact row. Do not add it to the contact's own price.
@@ -959,7 +959,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 20."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       DST delivers the SOR codes in this column non-pseudonymised since 22 Jun
       2025, so the format differs from files delivered before that date. SDS:
@@ -981,7 +981,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: drg_kontakt_enhed
     name: drg_kontakt_enhed
     label:
@@ -997,7 +997,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 20."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       DST delivers the SOR codes in this column non-pseudonymised since 22 Jun
       2025, so the format differs from files delivered before that date. SDS:
@@ -1018,7 +1018,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: forloebsprocedure
     name: forloebsprocedure
     label:
@@ -1034,7 +1034,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: 1 for DRG contacts made from procedures that belong to a course
       element but to no LPR contact. These are registered as no-show contacts,
@@ -1054,7 +1054,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 18. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: henvisningsaarsag
     name: henvisningsaarsag
     label:
@@ -1070,7 +1070,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 18."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: henvisningsmaade
     name: henvisningsmaade
     label:
@@ -1086,7 +1086,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 18."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: henvisningstidspunkt
     name: henvisningstidspunkt
     label:
@@ -1102,7 +1102,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 18."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: id
     name: id
     label:
@@ -1119,7 +1119,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Bilag 1 (Bilagstabel 2). DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS lists this as the unique ID of the contact table. DRG_SGHFORLOB has
       its own `id` for the course, so a join between the two tables goes
@@ -1140,7 +1140,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: ink1
     name: ink1
     label:
@@ -1156,7 +1156,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: internal codes are made by Sundhedsdatastyrelsen for the grouping
       logic and are not part of the SKS classification. All types are included
@@ -1176,7 +1176,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: ink3
     name: ink3
     label:
@@ -1192,7 +1192,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: ink4
     name: ink4
     label:
@@ -1208,7 +1208,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: ink5
     name: ink5
     label:
@@ -1224,7 +1224,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: ink6
     name: ink6
     label:
@@ -1240,7 +1240,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: koen
     name: koen
     label:
@@ -1257,7 +1257,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: kontaktaarsag
     name: kontaktaarsag
     label:
@@ -1273,7 +1273,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: kontaktdage
     name: kontaktdage
     label:
@@ -1289,7 +1289,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Bilag 1 (Bilagstabel 2). DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS lists the number of contact days as an input to the grouper and does
       not define how it is counted in the documentation of tariff system 2025.
@@ -1308,7 +1308,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: ALCA00 physical attendance, ALCA01 outreach contact, ALCA03 virtual
       contact, ALCA10 death, ALCA20 diagnosis report. Blank for contacts built
@@ -1328,7 +1328,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Bilag 1 (Bilagstabel 2)."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: langliggerdage
     name: langliggerdage
     label:
@@ -1344,7 +1344,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: bed days beyond the DRG group's trim point, calculated as bed days
       minus trim point.
@@ -1363,7 +1363,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: liggedage
     name: liggedage
     label:
@@ -1380,7 +1380,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: end date minus start date, at least 1, in days.
   - id: mdc
@@ -1398,7 +1398,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: pnr
     name: pnr
     label:
@@ -1415,7 +1415,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       DST's name for the person key. SDS calls the same variable CPR and says
       it may be pseudonymised.
@@ -1434,7 +1434,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: pris_drg
     name: pris_drg
     label:
@@ -1451,7 +1451,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       A contact is grouped and priced on its own, so this is the tariff of the
       contact's own DRG group. The hospital course the contact belongs to is
@@ -1478,7 +1478,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: procedure codes from the procedure table, up to 40 per contact,
       without duplicates of SKS codes. The separate procedure table shows
@@ -1498,7 +1498,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc03
     name: proc03
     label:
@@ -1514,7 +1514,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc04
     name: proc04
     label:
@@ -1530,7 +1530,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc05
     name: proc05
     label:
@@ -1546,7 +1546,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc06
     name: proc06
     label:
@@ -1562,7 +1562,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc07
     name: proc07
     label:
@@ -1578,7 +1578,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc08
     name: proc08
     label:
@@ -1594,7 +1594,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc09
     name: proc09
     label:
@@ -1610,7 +1610,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc10
     name: proc10
     label:
@@ -1626,7 +1626,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc11
     name: proc11
     label:
@@ -1642,7 +1642,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc12
     name: proc12
     label:
@@ -1658,7 +1658,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc13
     name: proc13
     label:
@@ -1674,7 +1674,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc14
     name: proc14
     label:
@@ -1690,7 +1690,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc15
     name: proc15
     label:
@@ -1706,7 +1706,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc16
     name: proc16
     label:
@@ -1722,7 +1722,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc17
     name: proc17
     label:
@@ -1738,7 +1738,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc18
     name: proc18
     label:
@@ -1754,7 +1754,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc19
     name: proc19
     label:
@@ -1770,7 +1770,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc20
     name: proc20
     label:
@@ -1786,7 +1786,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc21
     name: proc21
     label:
@@ -1802,7 +1802,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc22
     name: proc22
     label:
@@ -1818,7 +1818,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc23
     name: proc23
     label:
@@ -1834,7 +1834,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc24
     name: proc24
     label:
@@ -1850,7 +1850,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc25
     name: proc25
     label:
@@ -1866,7 +1866,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc26
     name: proc26
     label:
@@ -1882,7 +1882,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc27
     name: proc27
     label:
@@ -1898,7 +1898,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc28
     name: proc28
     label:
@@ -1914,7 +1914,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc29
     name: proc29
     label:
@@ -1930,7 +1930,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc30
     name: proc30
     label:
@@ -1946,7 +1946,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc31
     name: proc31
     label:
@@ -1962,7 +1962,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc32
     name: proc32
     label:
@@ -1978,7 +1978,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc33
     name: proc33
     label:
@@ -1994,7 +1994,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc34
     name: proc34
     label:
@@ -2010,7 +2010,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc35
     name: proc35
     label:
@@ -2026,7 +2026,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc36
     name: proc36
     label:
@@ -2042,7 +2042,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc37
     name: proc37
     label:
@@ -2058,7 +2058,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc38
     name: proc38
     label:
@@ -2074,7 +2074,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc39
     name: proc39
     label:
@@ -2090,7 +2090,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: proc40
     name: proc40
     label:
@@ -2106,7 +2106,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: regel
     name: regel
     label:
@@ -2122,7 +2122,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: rtc
     name: rtc
     label:
@@ -2138,7 +2138,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: 0 grouping done, 1 action diagnosis missing, 2 sex missing, 3 sex
       does not fit the diagnosis, 4 too young for the diagnosis, 5 too old for
@@ -2160,7 +2160,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 20."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS's documentation says the DRG-grouped data hold only somatic activity
       ("Kun somatisk aktivitet", section 3.4.1.2), where psychiatric activity
@@ -2188,7 +2188,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 19."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: sygdomsforlob_id
     name: sygdomsforlob_id
     label:
@@ -2204,7 +2204,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 1."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: a disease course is one or more course elements linked by
       references in LPR3. Hospital courses are not formed across disease
@@ -2225,7 +2225,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 20. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: the SOR code of the hospital (unit type hospital) above the
       responsible unit. It is used to form the hospital courses.
@@ -2244,7 +2244,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 20."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: hos hospice, øvr other, prv private, off public.
   - id: sygehus_region
@@ -2262,7 +2262,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 20."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: region number from SOR for public hospitals and hospices, 1081 to
       1085, and 9999 for others.
@@ -2281,7 +2281,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: additional codes (tillægskoder) are included only for the action
       diagnosis (`dia01`).
@@ -2300,7 +2300,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia03
     name: tdia03
     label:
@@ -2316,7 +2316,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia04
     name: tdia04
     label:
@@ -2332,7 +2332,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia05
     name: tdia05
     label:
@@ -2348,7 +2348,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia06
     name: tdia06
     label:
@@ -2364,7 +2364,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia07
     name: tdia07
     label:
@@ -2380,7 +2380,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia08
     name: tdia08
     label:
@@ -2396,7 +2396,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia09
     name: tdia09
     label:
@@ -2412,7 +2412,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia10
     name: tdia10
     label:
@@ -2428,7 +2428,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia11
     name: tdia11
     label:
@@ -2444,7 +2444,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia12
     name: tdia12
     label:
@@ -2460,7 +2460,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia13
     name: tdia13
     label:
@@ -2476,7 +2476,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tdia14
     name: tdia14
     label:
@@ -2492,7 +2492,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: totalpris_drg
     name: totalpris_drg
     label:
@@ -2509,7 +2509,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       A contact is grouped and priced on its own, so this is the tariff of the
       contact's own DRG group. The hospital course the contact belongs to is
@@ -2536,7 +2536,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: additional codes for procedures, only those that matter in the
       grouping logic. Nothing shows which procedure a code belongs to.
@@ -2555,7 +2555,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tproc03
     name: tproc03
     label:
@@ -2571,7 +2571,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tproc04
     name: tproc04
     label:
@@ -2587,7 +2587,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tproc05
     name: tproc05
     label:
@@ -2603,7 +2603,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tproc06
     name: tproc06
     label:
@@ -2619,7 +2619,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tproc07
     name: tproc07
     label:
@@ -2635,7 +2635,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tproc08
     name: tproc08
     label:
@@ -2651,7 +2651,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tproc09
     name: tproc09
     label:
@@ -2667,7 +2667,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tproc10
     name: tproc10
     label:
@@ -2683,7 +2683,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 11."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: trimpunkt
     name: trimpunkt
     label:
@@ -2699,7 +2699,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: tungeste_drgkontakt
     name: tungeste_drgkontakt
     label:
@@ -2715,7 +2715,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: 1 for the contact that, grouped on its own, gives the highest DRG
       tariff in its course. Ties go to the highest `kontakt_vaerdi`.
@@ -2734,7 +2734,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: udtidspunkt_drgkontakt
     name: udtidspunkt_drgkontakt
     label:
@@ -2751,7 +2751,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: udtidspunkt_drgsghf
     name: udtidspunkt_drgsghf
     label:
@@ -2767,7 +2767,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_KONTAKTER: label and years. Meaning also checked against SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
   - id: varighed_time
     name: varighed_time
     label:
@@ -2783,7 +2783,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 4. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: end time minus start time in whole hours, rounded down, 0 if under
       one hour. DST lists the column from 2022.
@@ -2802,7 +2802,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 4. DST's variable list for DRG_KONTAKTER gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_kontakter.qmd
     reader_note: >-
       SDS: kort if under 12 hours, lang if 12 hours or more. DST lists the
       column from 2022.

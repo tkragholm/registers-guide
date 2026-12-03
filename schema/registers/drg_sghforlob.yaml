@@ -41,7 +41,7 @@ relationships:
       source_url: https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/638769532677303948/DRG-grupperet%20LPR3-data%20-%20Takstsystem%202025%20-%20Dokumentation.pdf
       verified_on: 2026-11-23
       verified_against: "SDS section 2 and section 6.1.1: a hospital course holds one or more DRG contacts, linked by the course ID that DRG_KONTAKTER carries as DRGSGHFORLOB_ID."
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - to: bef
     key: pnr
     to_key: pnr
@@ -50,7 +50,7 @@ relationships:
       source_type: unverified
       verified_on: 2026-11-23
       verified_against: "Both registers name the person key PNR ('Personnummer' in DST's variable list). No DST page states the join to BEF, so this is the usual reading of the person key, not a documented relationship."
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
 
 reader_note: >-
   The year in the file name is the tariff year. DST: "DRG_SGHFORLOB_år, hvor
@@ -111,7 +111,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: the action diagnosis of the contact that decides the course, that
       is the one giving the DRG group with the highest tariff. Ties go to the
@@ -132,7 +132,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 3. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: adiag_drgsgh_ud
     name: adiag_drgsgh_ud
     label:
@@ -149,7 +149,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 3. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: afslutningsmaade_drgsghf
     name: afslutningsmaade_drgsghf
     label:
@@ -165,7 +165,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: aktivitetsaar
     name: aktivitetsaar
     label:
@@ -182,7 +182,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 3. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       This is the year of the activity, not the year in the file name. DST
       names each yearly file after the tariff year ("Takståret") and says the
@@ -223,7 +223,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: alder_dage_drgsghf
     name: alder_dage_drgsghf
     label:
@@ -239,7 +239,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: antal_i_forlob
     name: antal_i_forlob
     label:
@@ -255,7 +255,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 3. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: betaler_drgsghf
     name: betaler_drgsghf
     label:
@@ -271,7 +271,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 19. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: betaler_kom_drgsghf
     name: betaler_kom_drgsghf
     label:
@@ -287,7 +287,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: betaler_region_drgsghf
     name: betaler_region_drgsghf
     label:
@@ -303,7 +303,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: betalingsaftale_drgsghf
     name: betalingsaftale_drgsghf
     label:
@@ -319,7 +319,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 19. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: bo_kom_drgsghf
     name: bo_kom_drgsghf
     label:
@@ -335,7 +335,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: bo_kom_source_drgsghf
     name: bo_kom_source_drgsghf
     label:
@@ -351,7 +351,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: bo_region_drgsghf
     name: bo_region_drgsghf
     label:
@@ -367,7 +367,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: cprtjek
     name: cprtjek
     label:
@@ -383,7 +383,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_SGHFORLOB: label and years."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: cprtype
     name: cprtype
     label:
@@ -399,7 +399,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_SGHFORLOB: label and years."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: d90ua04_drgsghf
     name: d90ua04_drgsghf
     label:
@@ -415,7 +415,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_SGHFORLOB: name and years only, DST gives no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen'). SDS's documentation does not define this variable."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       Not defined in SDS's documentation for tariff system 2025. DST lists the
       column for 2021 to 2023 here and for 2021 to 2024 in DRG_KONTAKTER. See
@@ -435,7 +435,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 26. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: taken from the first contact if all contacts in the course fall
       under the settlement rule.
@@ -454,7 +454,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 22. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: the highest DRG contact type among the contacts in the course.
       Codes are listed under `drgkontakttype` in DRG_KONTAKTER.
@@ -473,7 +473,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 2. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: the ID of the first DRG contact in the course, found by the sorting
       of the contacts. It is the `id` of a row in DRG_KONTAKTER.
@@ -492,7 +492,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 2. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: the ID of the last DRG contact in the course. It is the `id` of a
       row in DRG_KONTAKTER.
@@ -511,7 +511,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 1. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       Same codes as `drgsghforlob_type` in DRG_KONTAKTER.
   - id: drg_drgsghf
@@ -530,7 +530,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 26. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: equals `drg_grouper_drgsghf` unless every contact in the course
       falls under the research settlement rule, in which case the first
@@ -550,7 +550,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: drg_kontakt_id_drgsghf
     name: drg_kontakt_id_drgsghf
     label:
@@ -566,7 +566,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: the contact ID of the contact whose action diagnosis gives the
       course its DRG group.
@@ -585,7 +585,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 18. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: henvisningsaarsag_drgsghf
     name: henvisningsaarsag_drgsghf
     label:
@@ -601,7 +601,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 18. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: henvisningsmaade_drgsghf
     name: henvisningsmaade_drgsghf
     label:
@@ -617,7 +617,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 18. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: henvisningstidspunkt_drgsghf
     name: henvisningstidspunkt_drgsghf
     label:
@@ -633,7 +633,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 18. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: id
     name: id
     label:
@@ -650,7 +650,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Bilag 1 (Bilagstabel 1). DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS lists this as the unique ID of the hospital course table. It is the
       key that `drgsghforlob_id` in DRG_KONTAKTER points to.
@@ -670,7 +670,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: koen
     name: koen
     label:
@@ -687,7 +687,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 21. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: kontaktaarsag_drgsghf
     name: kontaktaarsag_drgsghf
     label:
@@ -703,7 +703,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: kontaktdage_drgsghf
     name: kontaktdage_drgsghf
     label:
@@ -719,7 +719,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Bilag 1 (Bilagstabel 1). DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS lists the number of contact days as an input to the grouper and does
       not define how it is counted in the documentation of tariff system 2025.
@@ -738,7 +738,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: bed days beyond the DRG group's trim point, calculated as bed days
       minus trim point.
@@ -757,7 +757,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: liggedage_drgsghf
     name: liggedage_drgsghf
     label:
@@ -774,7 +774,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: end date minus start date, at least 1, in days.
   - id: lonsumafgift_langliggerpris
@@ -792,7 +792,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: long-stay days times the payroll tax per long-stay day, if the
       priority is not ATA1 (acute). Only on the course.
@@ -811,7 +811,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: zero unless the course's DRG tariff is not zero and the priority is
       not ATA1 (acute). Only on the course.
@@ -830,7 +830,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 3. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: the month of the end time of the last contact.
   - id: mdc_drgsghf
@@ -848,7 +848,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: mrk_kirurgi
     name: mrk_kirurgi
     label:
@@ -864,7 +864,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 28. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: a follow-up marker for the emergency plan. 1 if the course holds an
       operation procedure code (KA to KQ) and further payer, course type and
@@ -884,7 +884,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 27. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: marker for goal 1 of the proximity financing scheme (reduced number
       of hospital stays per citizen), set to 1 when a list of conditions on
@@ -905,7 +905,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 27. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: marker for goal 2 of the proximity financing scheme (reduced
       hospital activity per citizen with chronic disease), set to 1 when a
@@ -926,7 +926,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 27. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: marker for goal 4 of the proximity financing scheme (increased
       share of virtual hospital treatment), set to 1 when a list of conditions
@@ -948,7 +948,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list DRG_SGHFORLOB: label and years."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       DST's name for the person key. SDS calls the same variable CPR and says
       it may be pseudonymised.
@@ -967,7 +967,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: pris_drg_drgsghf
     name: pris_drg_drgsghf
     label:
@@ -984,7 +984,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       The hospital course is grouped as a whole, so this is the tariff of the
       course's own DRG group and not the sum of the prices of its contacts,
@@ -1011,7 +1011,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: rtc_drgsghf
     name: rtc_drgsghf
     label:
@@ -1027,7 +1027,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 24. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       Same codes as `rtc` in DRG_KONTAKTER.
   - id: specialiseringsniveau_drgsghf
@@ -1045,7 +1045,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 19. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: sygdomsforlob_id
     name: sygdomsforlob_id
     label:
@@ -1061,7 +1061,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 1. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: sygehus
     name: sygehus
     label:
@@ -1078,7 +1078,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 20. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       SDS: the SOR code of the hospital (unit type hospital) above the
       responsible unit. It is used to form the hospital courses. DST changed
@@ -1111,7 +1111,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 20. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       Same codes as `sygehustype` in DRG_KONTAKTER.
   - id: sygehus_region
@@ -1129,7 +1129,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 20. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: totalpris_drgsghf
     name: totalpris_drgsghf
     label:
@@ -1146,7 +1146,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       The hospital course is grouped as a whole, so this is the tariff of the
       course's own DRG group and not the sum of the prices of its contacts,
@@ -1173,7 +1173,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 25. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: udtidspunkt_drgsghf
     name: udtidspunkt_drgsghf
     label:
@@ -1190,7 +1190,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 17. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Se dokumentation hos SDS/sundhedsdatastyrelsen')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
   - id: varighed_time_drgsghf
     name: varighed_time_drgsghf
     label:
@@ -1206,7 +1206,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 4. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       Rounded down. DST lists the column from 2022.
   - id: varighed_time_type_drgsghf
@@ -1224,7 +1224,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "SDS, DRG-grupperet LPR3-data - Takstsystem 2025 - Dokumentation v1.0, Table 4. DST's variable list for DRG_SGHFORLOB gives the name and years and no label ('Ingen label')."
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/drg_sghforlob.qmd
     reader_note: >-
       kort under 12 hours, lang 12 hours or more. DST lists the column from
       2022.

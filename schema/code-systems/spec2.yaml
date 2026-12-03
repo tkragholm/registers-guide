@@ -189,7 +189,7 @@ provenance:
   source_type: dst_documentation
   verified_on: 2026-11-23
   verified_against: "DST's TIMES page for SPEC2, value set with Gyldig fra and Gyldig til per code (83 codes, compared against the page on 2026-11-23)"
-  guide_page: register-reference.qmd
+  guide_page: registers/sssy.qmd
 
 reader_note: >-
   All codes are valid from 1 January 2005. Only code 10 has an end date, 31

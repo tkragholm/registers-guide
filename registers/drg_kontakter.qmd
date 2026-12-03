@@ -5,11 +5,11 @@ pagetitle: "DRG_KONTAKTER register: columns, joins and years covered"
 description: "One row per DRG contact: an LPR3 contact, or a contact constructed from a procedure that has a course element but no contact, grouped into a DRG on its own."
 ---
 
-<!-- Generated from schema/registers/drg_kontakter.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/drg_kontakter.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/drg_kontakter.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#drg-lpr3). [Search the columns of DRG_KONTAKTER](../find-a-variable.html?register=drg_kontakter) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of DRG_KONTAKTER](../find-a-variable.html?register=drg_kontakter) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One row per DRG contact: an LPR3 contact, or a contact constructed from a procedure that has a course element but no contact, grouped into a DRG on its own. Each contact belongs to exactly one hospital course in DRG_SGHFORLOB, which it points to with drgsghforlob_id. Carries pnr.
 
@@ -26,6 +26,10 @@ One row per DRG contact: an LPR3 contact, or a contact constructed from a proced
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/DRG_KONTAKTER%20-%20Landspatientregistret%20(LPR3)%20takster%20%E2%80%93%20DRG%20kontakter.html) |
 
 :::
+
+## Notes
+
+{{< include _notes/drg_kontakter.md >}}
 
 ## Joins
 
@@ -294,10 +298,6 @@ Where these values come from:
 - **`speciale`:** SDS's documentation says the DRG-grouped data hold only somatic activity ("Kun somatisk aktivitet", section 3.4.1.2), where psychiatric activity is defined by the SOR specialty of the responsible unit being 'psykiatri' or 'børne- og ungdomspsykiatri' (section 3.4.1.1). DST's register histories for the closed registers DRGPSYK_HEL and DRGPSYK_AMB give a different picture. The entries of 15 Jan 2024 say the registers were closed because tariffs for psychiatry are now included "sammen med takster for somatikken, i det nye DRG", and name DRG_KONTAKTER and DRG_SGHFORLOB as the new registers. The two statements are not reconciled here. Check the specialties in your own delivery before assuming that psychiatric contacts are present or absent.
 - **`sygehus`:** SDS: the SOR code of the hospital (unit type hospital) above the responsible unit. It is used to form the hospital courses.
 - **`totalpris_drg`:** A contact is grouped and priced on its own, so this is the tariff of the contact's own DRG group. The hospital course the contact belongs to is grouped again as a whole and carries its own price in DRG_SGHFORLOB. SDS's documentation does not describe the course price as the sum of its contacts' prices, so adding contact prices and course prices counts the same activity twice. Use one level. SDS gives no currency for the price columns, and tariffs hold for one calendar year, so prices from different tariff-year files are not comparable. The long-stay price is a separate column, and `totalpris_drg` is the sum of the two (SDS: "Pris + Langliggerpris").
-
-## Where the guide uses it
-
-- [Overview of registers](../register-reference.qmd): 150 columns.
 
 ## Sources and verification
 

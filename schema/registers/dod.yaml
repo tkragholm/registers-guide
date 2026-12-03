@@ -38,7 +38,7 @@ columns:
       verified_on: 2026-08-31
       verified_against: "DST variable list DOD"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/dod.qmd
 
   - id: doddato
     name: doddato
@@ -53,7 +53,7 @@ columns:
       verified_on: 2026-08-31
       verified_against: "DST variable list DOD"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/dod.qmd
     reader_note: >-
       This is the column to censor on. Not `d_dodsdto`, which belongs to
       DODSAARS and stops in 2001.

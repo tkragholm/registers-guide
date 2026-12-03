@@ -5,11 +5,11 @@ pagetitle: "VNDS_HIST register: columns, joins and years covered"
 description: "One row per migration event per person for 1973-2004."
 ---
 
-<!-- Generated from schema/registers/vnds_hist.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/vnds_hist.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/vnds_hist.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#vnds_hist---historical-migrations-1973-2004). [Search the columns of VNDS_HIST](../find-a-variable.html?register=vnds_hist) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of VNDS_HIST](../find-a-variable.html?register=vnds_hist) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One row per migration event per person for 1973-2004. Frozen: DST marks it as closed, and it is not updated.
 
@@ -30,6 +30,10 @@ One row per migration event per person for 1973-2004. Frozen: DST marks it as cl
 ::: {.callout-warning}
 This register is closed. Check that it still covers your period.
 :::
+
+## Notes
+
+{{< include _notes/vnds_hist.md >}}
 
 ## Joins
 

@@ -5,11 +5,11 @@ pagetitle: "FAIK register: columns, joins and years covered"
 description: "Household income per year, keyed on the household rather than the person."
 ---
 
-<!-- Generated from schema/registers/faik.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/faik.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/faik.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#faik---family-income). [Search the columns of FAIK](../find-a-variable.html?register=faik) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of FAIK](../find-a-variable.html?register=faik) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 Household income per year, keyed on the household rather than the person. Reaching it from a person means going through BEF for the familie_id.
 
@@ -26,6 +26,10 @@ Household income per year, keyed on the household rather than the person. Reachi
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/FAIK%20-%20Familieindkomster.html) |
 
 :::
+
+## Notes
+
+{{< include _notes/faik.md >}}
 
 ## Joins
 
@@ -264,7 +268,6 @@ FAMSUMINDKNETTORENT = FAMINDKOMSTIALT + FAMLEJEVAERDI - FAMRENTEUDGIFTER
 ## Where the guide uses it
 
 - [Socioeconomic variables](../socioeconomic-variables.qmd).
-- [Overview of registers](../register-reference.qmd): `familie_id`, `famaekvivadisp_13`, `year`.
 
 ## Sources and verification
 

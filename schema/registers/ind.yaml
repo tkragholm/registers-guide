@@ -73,7 +73,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST variable list IND"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/ind.qmd
   - id: perindkialt_13
     name: perindkialt_13
     label: {da: "Personindkomst i alt ekskl. beregnet lejeværdi af egen bolig", en: "Total personal income excluding imputed rent"}
@@ -88,7 +88,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST's high-quality variable page: data break within the variable"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/ind.qmd
     derivation: "PERINDKIALT_13 = ERHVERVSINDK_13 + OFF_OVERFORSEL_13 + PRIVAT_PENSION_13 + FORMUEINDK_BRUTTO + RESUINK_13"
     derivation_source: https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personindkomster/PERINDKIALT-13
     reader_note: >-
@@ -125,7 +125,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST's high-quality variable page: data break within and across variables"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/ind.qmd
     derivation: "LOENMV_13 = LOENSKPL + QSKATFRI (1994-) + JUBJUB (1995-) + QAKTIE (1999-) + ADAGPAGN (2002-2013) + ADAGPAG (1994-2001)"
     derivation_source: https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personindkomster/LOENMV-13
     reader_note: >-
@@ -159,7 +159,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST's high-quality variable page: data break within and across variables"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/ind.qmd
     derivation: "ERHVERVSINDK_13 = LOENMV_13 + HONNY + NETOVSKUD_13"
     derivation_source: https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personindkomster/ERHVERVSINDK-13
     reader_note: >-
@@ -192,7 +192,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST's high-quality variable page: no data break flagged; DST's register history for IND"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/ind.qmd
     derivation: "DISPON_13 = PERINDKIALT_13 + LEJEV_EGEN_BOLIG - RENTUDGPR - SKATMVIALT_13 - UNDERHOL"
     derivation_source: https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personindkomster/DISPON-13
     reader_note: >-
@@ -223,7 +223,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST's high-quality variable page: no data break flagged; DST's register history for IND"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/ind.qmd
     derivation: "AEKVIVADISP_13 = family disposable income / (1 + 0.5 * (number of people over 14 in the family - 1) + 0.3 * number of people under 15)"
     derivation_source: https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personindkomster/AEKVIVADISP-13
     reader_note: >-
@@ -256,7 +256,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST's high-quality variable page for BESKST13 (documented under AKM): data break within the variable; DST's register history for IND"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/ind.qmd
     reader_note: >-
       Code for the person's main source of income in the income year, built in a
       fixed order of priority (early retirement, unemployed, other outside
@@ -297,7 +297,7 @@ columns:
       verified_on: 2026-11-23
       verified_against: "DST's high-quality variable page: data break within the variable"
       type_inferred: true
-      guide_page: register-reference.qmd
+      guide_page: registers/ind.qmd
     reader_note: >-
       A preliminary version of socio13 in AKM, built from beskst13 and available
       a couple of months before it. DST recommends socio13 once AKM exists. It
@@ -319,7 +319,7 @@ columns:
     added_by: fastreg
     provenance:
       source_type: unverified
-      guide_page: register-reference.qmd
+      guide_page: registers/ind.qmd
       verified_on: 2026-11-23
       verified_against: null
     reader_note: >-

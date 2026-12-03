@@ -5,11 +5,11 @@ pagetitle: "FTNAEVN register: columns, joins and years covered"
 description: "One row per person per year, 1973-2025, giving that person's exposure time and status within reproductive age for that year - the denominator used to compute fertility..."
 ---
 
-<!-- Generated from schema/registers/ftnaevn.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/ftnaevn.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/ftnaevn.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#ftbarn). [Search the columns of FTNAEVN](../find-a-variable.html?register=ftnaevn) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of FTNAEVN](../find-a-variable.html?register=ftnaevn) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One row per person per year, 1973-2025, giving that person's exposure time and status within reproductive age for that year - the denominator used to compute fertility rates (ANDEL: proportion of the year spent in fertile age). Not restricted to parents in ftbarn/ftforael: this is a broader population-exposure table, not a birth-event table.
 
@@ -26,6 +26,10 @@ One row per person per year, 1973-2025, giving that person's exposure time and s
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/FTNAEVN%20-%20Fertilitet%20-%20N%C3%A6vner.html) |
 
 :::
+
+## Notes
+
+{{< include _notes/ftnaevn.md >}}
 
 ## Joins
 

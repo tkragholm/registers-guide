@@ -7,7 +7,7 @@ description: "One row per LPR contact for the child, starting within 42 days of 
 
 <!-- Generated from schema/registers/mfr_barn_kontakter.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd#barn_kontakter--mor_kontakter---contacts). [Search the columns of MFR_BARN_KONTAKTER](../find-a-variable.html?register=mfr_barn_kontakter) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of MFR_BARN_KONTAKTER](../find-a-variable.html?register=mfr_barn_kontakter) or see [how the registers join](../registers-join.qmd).
 
 This page is generated from the schema and describes the register as documented, not your delivery.
 

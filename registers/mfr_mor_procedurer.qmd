@@ -7,7 +7,7 @@ description: "One row per procedure, indication, or procedure add-on code for th
 
 <!-- Generated from schema/registers/mfr_mor_procedurer.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
 
-Part of [Overview of registers](../register-reference.qmd#barn_procedurer--mor_procedurer---procedures). [Search the columns of MFR_MOR_PROCEDURER](../find-a-variable.html?register=mfr_mor_procedurer) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of MFR_MOR_PROCEDURER](../find-a-variable.html?register=mfr_mor_procedurer) or see [how the registers join](../registers-join.qmd).
 
 This page is generated from the schema and describes the register as documented, not your delivery.
 

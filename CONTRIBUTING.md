@@ -96,6 +96,12 @@ attaches the guide sidebar (`id: guide` in `_quarto.yml`) to the register
 pages, so leave it when you clear out old pages.
 A page left over for a register that is no longer in the schema fails the same
 check: delete the page.
+Text that is not in the schema, such as a pitfall or a code example for one
+register, goes in `registers/_notes/<name>.md`. It is written by hand, is
+included on that register's page under "Notes" and is never regenerated. The
+folder starts with an underscore so that Quarto does not render the files as
+pages of their own. Links in a notes file are written from the `registers/`
+folder.
 
 ## Recent changes
 

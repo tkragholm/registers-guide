@@ -5,11 +5,11 @@ pagetitle: "IND register: columns, joins and years covered"
 description: "Personal income per person per year, from the tax authority's registers: wages, transfers, pensions, capital income, tax and the derived disposable income."
 ---
 
-<!-- Generated from schema/registers/ind.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/ind.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/ind.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#ind---personal-income). [Search the columns of IND](../find-a-variable.html?register=ind) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of IND](../find-a-variable.html?register=ind) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 Personal income per person per year, from the tax authority's registers: wages, transfers, pensions, capital income, tax and the derived disposable income. Some variables follow the 2013 revision of the income statistics and carry the suffix _13.
 
@@ -26,6 +26,10 @@ Personal income per person per year, from the tax authority's registers: wages, 
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/IND%20-%20Indkomst.html) |
 
 :::
+
+## Notes
+
+{{< include _notes/ind.md >}}
 
 ## Joins
 
@@ -455,10 +459,6 @@ AEKVIVADISP_13 = family disposable income / (1 + 0.5 * (number of people over 14
 - **`beskst13`:** Code for the person's main source of income in the income year, built in a fixed order of priority (early retirement, unemployed, other outside employment, social assistance, self-employed, and so on). It uses the same codes as beskst02, and is the basis of pre_socio and of socio13 in AKM. DST names two differences from beskst02: income of the self-employed is net of capital income and interest (about 8,000 people in 2012 change from self-employed to another category), and recipients of some benefits move from "other" to social assistance recipients. DST flags a data break within this variable. For 1980 to 1986 profit from self-employment is before interest expenses, which classifies more people as self-employed. From 2008 days on holiday benefit no longer count as unemployment, and working hours replace ATP as the measure of employment. From 2016 the data are extracted 7 to 8 months after the income year instead of 10 to 11 (11 months again for 2019 and 2020). DST's page for the variable, which is documented under AKM (https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/Personers-tilknytning-til-arbejdsmarkedet-set-over-hele-aaret--AKM-/BESKST13), gives validity from 1 January 1991, while the IND list shows it from 1980. DST's register history (https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IND.html) records a correction on 27 January 2017: "I indkomstregistret er 15 til 35 tusinde personer fejlagtigt blevet placeret som efterlønsmodtagere i de nuværende data". Most of them became self-employed and the rest pensioners and wage earners. The error concerned the 2013 definitions for 1987 to 2014, which DST re-ran. It affected beskst13 and pre_socio.
 - **`pre_socio`:** A preliminary version of socio13 in AKM, built from beskst13 and available a couple of months before it. DST recommends socio13 once AKM exists. It equals socio13 except that wage earners are not divided by occupation level, and it is built back to 1980 while socio13 starts in 1991. The self-employed are divided by number of employees from 1994. Students and young people in education who are wage earners in beskst13 and worked fewer than 950 hours in the year are coded 310 (student). DST flags a data break within this variable. DST's correction of 27 January 2017, described under beskst13, affected this variable for 1987 to 2014 in the 2013 definitions.
 - **`year`:** Not a DST variable. It comes from fastreg's parquet conversion, which concatenates the yearly deliveries, so it exists in the data you read but not in DST's own documentation of this register.
-
-## Where the guide uses it
-
-- [Overview of registers](../register-reference.qmd): 9 columns.
 
 ## Sources and verification
 

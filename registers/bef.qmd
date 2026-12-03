@@ -5,11 +5,11 @@ pagetitle: "BEF register: columns, joins and years covered"
 description: "Status register with one snapshot per person per reference time point."
 ---
 
-<!-- Generated from schema/registers/bef.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/bef.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/bef.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#bef---population-register). [Search the columns of BEF](../find-a-variable.html?register=bef) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of BEF](../find-a-variable.html?register=bef) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 Status register with one snapshot per person per reference time point. Delivered quarterly since 2008 (March, June, September, December); December only before that, so the cadence is not constant across the coverage.
 
@@ -26,6 +26,10 @@ Status register with one snapshot per person per reference time point. Delivered
 | Source | [variable list](https://www.dst.dk/extranet/ForskningVariabellister/BEF%20-%20Befolkningen.html) |
 
 :::
+
+## Notes
+
+{{< include _notes/bef.md >}}
 
 ## Joins
 
@@ -222,7 +226,6 @@ Where these values come from:
 ## Where the guide uses it
 
 - [Socioeconomic variables](../socioeconomic-variables.qmd).
-- [Overview of registers](../register-reference.qmd): `pnr`, `koen`, `foed_dag`, `familie_id`, `reg`, `civst`, `year`.
 
 ## Sources and verification
 

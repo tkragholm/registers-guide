@@ -5,11 +5,11 @@ pagetitle: "VNDS register: columns, joins and years covered"
 description: "One row per migration event per person: an immigration to or an emigration from Denmark, with the date it happened."
 ---
 
-<!-- Generated from schema/registers/vnds.yaml by tools/build-schema-tables.R. Do not edit by hand. -->
+<!-- Generated from schema/registers/vnds.yaml by tools/build-schema-tables.R. Do not edit by hand. The notes are written by hand in registers/_notes/vnds.md. -->
 
-Part of [Overview of registers](../register-reference.qmd#vnds---migration-register). [Search the columns of VNDS](../find-a-variable.html?register=vnds) or see [how the registers join](../registers-join.qmd).
+Part of [Overview of registers](../register-reference.qmd). [Search the columns of VNDS](../find-a-variable.html?register=vnds) or see [how the registers join](../registers-join.qmd).
 
-This page is generated from the schema and describes the register as documented, not your delivery.
+The tables on this page are generated from the schema. They describe the register as documented, not your delivery.
 
 One row per migration event per person: an immigration to or an emigration from Denmark, with the date it happened. Holds only events, so a person born in Denmark who never left has no rows at all - absence is the normal case, not missing data. Known to contain duplicates, which is why DST replaced it. Closed by DST and replaced by three registers: VNDS_IND and VNDS_UD from 2005, and VNDS_HIST for 1973-2004. VNDS itself runs to 2024, so its coverage overlaps both successors for 2005-2024. Closed by DST in February 2026 and split into VNDS_IND, VNDS_UD and VNDS_HIST. Still documented as a current register because deliveries made before the split contain only this one, which is the case for many projects.
 
@@ -34,6 +34,10 @@ This register is closed and replaced by [VNDS_IND](vnds_ind.qmd), [VNDS_UD](vnds
 ::: {.callout-note}
 Coverage overlaps the successors for 2005-2024, but they must not be combined. DST states that migration data over the years came from different sources and that this produced a number of duplicates, and that freezing the earliest data in a historical register reduces the problem. The three successors are therefore a correction of this register, not a reorganisation of it. Use either VNDS on its own, accepting the duplicates it is known to contain, or VNDS_HIST together with VNDS_IND and VNDS_UD - never a mixture.
 :::
+
+## Notes
+
+{{< include _notes/vnds.md >}}
 
 ## Joins
 
@@ -98,10 +102,6 @@ Where these values come from:
 **Worth knowing:**
 
 - **`indud_land`:** Not listed in the guide's own table. The country code set has not been sourced.
-
-## Where the guide uses it
-
-- [Overview of registers](../register-reference.qmd): `indud_kode`, `haend_dato`.
 
 ## Sources and verification
 
