@@ -10,7 +10,7 @@ description: "Incidence rate ratios (IRR) with Poisson regression and person-tim
 Use this page when you want an adjusted incidence rate ratio from your cohort.
 
 ::: {.page-aims}
-**You will be able to:** fit a Poisson regression with person-time, choose it over Cox when it fits, state its assumptions, and know where to go when the rate changes with age or calendar time. You finish with rate ratios ready for a results table.
+**You will be able to:** fit a Poisson regression with person-time, choose it over Cox when it fits, state its assumptions, and know where to go when the rate changes with age or calendar time. You finish with rate ratios for a [results table](time-to-event.qmd#results-table).
 
 **You need first:** the analysis-ready dataset with event status and follow-up time, see [Follow-up and censoring](follow-up.qmd#follow-up-time).
 
@@ -98,8 +98,8 @@ model <- glm(
 
 # send the model on to a table
 model %>%
-  # exponentiate = TRUE -> rate ratios (IRR)
-  tbl_regression(exponentiate = TRUE)
+  # exponentiate = TRUE -> rate ratios (IRR); include = exposure -> no covariate rows
+  tbl_regression(exponentiate = TRUE, include = exposure)
 ```
 
 - `family = poisson` makes it a rate model.
@@ -109,7 +109,8 @@ model %>%
   what you want. Zero follow-up gives `log(0) = -Inf`, which is why the
   [follow-up recipe](follow-up.qmd#zero-follow-up) drops people with no follow-up.
 - `exponentiate = TRUE` shows **rate ratios (IRR)** instead of log-rate
-  coefficients.
+  coefficients, and `include = exposure` shows the exposure only, as on
+  [Regression](regression.qmd#logistic-regression-binary-outcome).
 
 An IRR reads exactly like an OR or HR: **1 = no difference**, above 1 = higher
 rate, below 1 = lower. See [Reading your
@@ -160,7 +161,7 @@ sum(residuals(model_agg, type = "pearson")^2) / df.residual(model_agg)
 MASS::glm.nb(outcome ~ exposure + age + sex + offset(log(followup_years)),
        data = df_agg) %>%
   # -> IRR with confidence intervals that account for overdispersion
-  tbl_regression(exponentiate = TRUE)
+  tbl_regression(exponentiate = TRUE, include = exposure)
 ```
 
 Alternatively you can keep the Poisson model and use `family = quasipoisson`, which scales the standard errors up without changing the distribution. Both give wider, more honest confidence intervals than a pure Poisson when there is overdispersion.
